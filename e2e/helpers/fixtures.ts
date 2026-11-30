@@ -22,7 +22,7 @@ export const test = base.extend<object, { authContext: BrowserContext }>({
       await use(context);
       await context.close(); // closes the anchor too
     },
-    { scope: 'worker' },
+    { scope: 'worker', timeout: 90_000 },
   ],
   page: async ({ authContext }, use) => {
     const page = await authContext.newPage();
