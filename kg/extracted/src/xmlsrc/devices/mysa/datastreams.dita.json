@@ -1,0 +1,37 @@
+{
+  "source": "src/xmlsrc/devices/mysa/datastreams.dita",
+  "title": "Device data streams: Mysa",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "telemetry-stream", "fields": [
+      { "name": "startPowerMeterWh", "required": false },
+      { "name": "energyWh", "required": false },
+      { "name": "l1VoltageV", "required": false },
+      { "name": "l2VoltageV", "required": false },
+      { "name": "l3VoltageV", "required": false },
+      { "name": "l1CurrentA", "required": false },
+      { "name": "l2CurrentA", "required": false },
+      { "name": "l3CurrentA", "required": false },
+      { "name": "totalActiveEnergyWh", "required": false },
+      { "name": "totalActivePowerW", "required": false },
+      { "name": "totalReactiveEnergyWh", "required": false },
+      { "name": "soc", "required": false },
+      { "name": "frequency", "required": false },
+      { "name": "transactionId", "required": false }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Mysa data stream names map 1:1 to Flex telemetry stream names (14 streams).", "evidence": [{ "file": "src/xmlsrc/devices/mysa/datastreams.dita", "locator": "Device data streams: Mysa, table", "quote": "Flex retrieves a finite set of telemetry data streams from each on-boarded Mysa device." }] },
+    { "text": "Contact AutoGrid Customer Success to build additional graphs and reports with these data streams.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/datastreams.dita", "locator": "Using device telemetry data", "quote": "Contact AutoGrid Customer Success to build additional graphs and report with these data streams." }] }
+  ],
+  "outcomes": [
+    { "id": "telemetry-ingested-after-onboarding", "text": "After a Mysa device is onboarded, Flex queries its telemetry streams from the Mysa platform at regular intervals and ingests them into Flex's internal data repository.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/datastreams.dita", "locator": "body", "quote": "Flex queries the following telemetry data streams for the device from the Mysa platform at regular intervals" }] },
+    { "id": "telemetry-used-for-event-control", "text": "Flex uses information derived from some of these data streams to control the device through Flex events.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex uses the information derived from some of these data streams to control the device through Flex events." }] }
+  ],
+  "api_ops": [],
+  "open_questions": [
+    "The 'Using device telemetry data' section conrefs concepts/telemetry.dita#read-telemetry (how to view telemetry), which is documented in the concepts folder (not yet extracted).",
+    "The query interval ('regular intervals') is not quantified."
+  ]
+}

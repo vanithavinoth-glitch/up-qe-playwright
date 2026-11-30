@@ -1,0 +1,31 @@
+{
+  "source": "src/xmlsrc/devices/openadr/update/simple_sig_upd.dita",
+  "title": "Updating OpenADR Simple Signal",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "openadr-simple-signal-device", "fields": [{ "name": "id", "required": "not stated", "format": "device ID" }, { "name": "params", "required": "not stated", "format": "OpenADR Simple Signal parameters as documented for onboarding" }] }],
+  "tasks": [
+    {
+      "id": "update-openadr-simple-signal-csv",
+      "name": "Update OpenADR Simple Signal devices by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["openadr-simple-signal-device"], "creates": [],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": ["Obtain the original device CSV", "Remove rows for devices not being updated", "Replace add with edit on the target row and change fields as needed", "Save and upload the CSV"],
+      "preconditions": [{ "needs": "existing-device-and-original-csv", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/openadr/update/simple_sig_upd.dita", "locator": "CSV update", "quote": "Obtain a copy of the original CSV file that you used for adding devices." }] }],
+      "constraints": [], "outcomes": [], "api_ops": []
+    },
+    {
+      "id": "update-openadr-simple-signal-api",
+      "name": "Update OpenADR Simple Signal devices by API",
+      "variants": { "ui": "api" },
+      "operates_on": ["openadr-simple-signal-device"], "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/{device_id}",
+      "steps": ["PATCH the device resource with updated fields"],
+      "preconditions": [],
+      "constraints": [{ "text": "The source also documents the legacy PATCH /api/v3/devices/{device_id} endpoint.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/update/simple_sig_upd.dita", "locator": "API", "quote": "PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id" }] }],
+      "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
+  "open_questions": ["The short description mentions the Flex UI, but this topic provides no manual UI update steps."]
+}

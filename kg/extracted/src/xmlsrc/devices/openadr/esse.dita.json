@@ -1,0 +1,39 @@
+{
+  "source": "src/xmlsrc/devices/openadr/esse.dita",
+  "title": "Essential concepts",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "openadr-device", "fields": [{ "name": "ven_id", "required": "not stated", "format": "VEN identifier" }, { "name": "resource_id", "required": "not stated", "format": "unique identifier for each target device" }] },
+    { "id": "ven", "fields": [{ "name": "ven_id", "required": "not stated", "format": "string" }] },
+    { "id": "account", "fields": [] },
+    { "id": "service-point", "fields": [] },
+    { "id": "meter", "fields": [] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-openadr-ven-topology",
+      "name": "Configure an OpenADR VEN topology in Flex",
+      "operates_on": ["account", "service-point", "meter", "openadr-device"],
+      "creates": ["account", "service-point", "meter", "openadr-device"],
+      "ui_path": "Not stated",
+      "steps": ["Create an account for the VEN's devices", "Create a service point under the account", "Add the associated meter", "Add each target device under the service point, using the VEN ID and a unique resource ID"],
+      "preconditions": [],
+      "constraints": [
+        { "text": "When targeting individual devices behind a VEN gateway, add each target device rather than the VEN; adding only the VEN delegates distribution to it.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "Flex VTN and OpenADR device model", "quote": "add each individual target device to Flex and not the VEN" }] },
+        { "text": "OpenADR Simple Signal supports levels 0, 1, 2, and 3; Price Signal supports the listed price signal types with allowed values Any.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "Supported OpenADR device models table", "quote": "Simple levels" }, { "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "Supported OpenADR device models table", "quote": "Price or Relative Price or Price Multiplier" }] },
+        { "text": "VEN groups in this topology are defined by the VEN provider and are not Flex groups.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "Flex VTN and OpenADR device model", "quote": "groups defined by the VEN provider—not Flex groups" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints": [
+    { "text": "Flex acts as a VTN when sending control signals to VENs; Flex can act as a VEN for some DER use cases, which requires contacting Client Success.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "OpenADR architecture", "quote": "Flex communicates as a Virtual Top Node (VTN)." }] },
+    { "text": "Three OpenADR device models are described: OpenADR Simple Signal, OpenADR Price Signal, and OpenADR Device; the latter uses the classic VTN implementation.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "Supported models", "quote": "OpenADR Device: This device model utilizes the classic implementation of Flex's VTN." }] },
+    { "text": "Scheduled Flex events are translated to OadrDistributeEvent payloads; target elements vary by configured topology.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "OadrDistributeEvent payload", "quote": "Every event scheduled in Flex is translated to an OadrDistributeEvent payload." }] },
+    { "text": "The documented topology examples require onboarding all target devices, including meters, rather than only gateways.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/esse.dita", "locator": "Scenario 1: Deployments with VEN gateway devices", "quote": "you must on-board all the devices including meters (and not just the gateways)" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The source uses Flex terminology and describes a classic VTN implementation, but does not identify a FlexPlus or classic UI variant."]
+}

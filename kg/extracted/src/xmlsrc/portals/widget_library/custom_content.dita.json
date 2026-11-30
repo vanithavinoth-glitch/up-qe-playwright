@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/portals/widget_library/custom_content.dita",
+  "title": "Custom Content widget",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "custom-content-widget", "fields": [{ "name": "headline", "required": true }, { "name": "body text", "required": true, "format": "maximum 256 characters per section" }, { "name": "CTA label", "required": true }, { "name": "CTA link", "required": true }, { "name": "icon selection", "required": true, "format": "predefined library" }] }],
+  "tasks": [],
+  "constraints": [{ "text": "A widget supports at most three content sections; each section requires a CTA; body text is limited to 256 characters; icons come from a predefined library.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/custom_content.dita", "locator": "Basic considerations and limitations", "quote": "Maximum of three content sections per widget." }] }],
+  "outcomes": [{ "text": "The widget presents configured messaging sections with an icon, headline, body text, and CTA button.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/custom_content.dita", "locator": "What it looks like", "quote": "up to three content sections, each containing an icon, headline, short body text, and a call to action button." }] }], "api_ops": [],
+  "open_questions": [{ "question": "Configuration is described as content inputs but the widget-configuration procedure and navigation are not documented.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/custom_content.dita", "locator": "Data requirements", "quote": "provided during widget configuration" }] }]
+}

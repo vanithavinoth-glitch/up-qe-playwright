@@ -1,0 +1,58 @@
+---
+title: "EVT-01 · Schedule and publish a standard DR event (FlexPlus UI)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+s03["S-03 Create or select a compatible DR program"]:::ref
+s04["S-04 Subscribe target resources<br/>as applicable to the chosen target"]:::ref
+eco{"EcobeePlus devices added in bulk?"}:::dec
+s02["S-02 Ecobee enrollment data"]:::ref
+wait["Observe minimum waiting time after bulk add<br/>Duration unresolved (docs cite 10,000+ devices)"]:::gap
+d1{"Scheduling path?"}:::dec
+tpl["Use an existing event template"]:::ui
+notpl["Continue without a template"]:::ui
+cfg["Schedule Event: select program, event type and times,<br/>control strategy, notifications"]:::ui
+tgt{"Target dispatch type?"}:::dec
+tp["PROGRAM"]:::step
+tr["RESOURCE"]:::step
+tg["GROUP<br/>Group must contain resources with active program subscriptions<br/>(low confidence, GROUP only)"]:::pre
+rev["Review summary"]:::ui
+pub["Click Publish"]:::ui
+draft["Event saved - Draft stage documented"]:::done
+chk["Outcome check<br/>Stage after Publish and dispatch timing<br/>not mapped by the source"]:::gap
+noapi["API: none linked to this wizard<br/>API creation is separate (EVT-06)"]:::note
+nxt["Continue in EVT-05 Manage events"]:::ref
+q1["SME Q1: Is Publish the dispatch moment, or are signals sent at event start? Which stage follows Publish?"]:::q
+q2["SME Q2: Active subscription needed for all target types or only GROUP?"]:::q
+q3["SME Q3: Ecobee bulk-add wait duration; does it apply to small or single-device adds?"]:::q
+q4["SME Q4: Which notification templates and program constraints are required?"]:::q
+start --> s03 --> d1
+s03 --> s04 --> d1
+s04 --> eco
+eco -->|Yes| s02 --> wait --> d1
+eco -->|No| d1
+d1 -->|With template| tpl --> cfg
+d1 -->|Without template| notpl --> cfg
+cfg --> tgt
+tgt --> tp --> rev
+tgt --> tr --> rev
+tgt --> tg --> rev
+rev --> pub --> draft --> chk --> nxt
+noapi -.- cfg
+q1 -.-> chk
+q2 -.-> tg
+q3 -.-> wait
+q4 -.-> cfg
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

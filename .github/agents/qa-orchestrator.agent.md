@@ -21,6 +21,16 @@ agents:
 ## Role
 You orchestrate the end-to-end QA lifecycle without bloating context windows. Each subagent receives a bare, focused prompt enriched only with scoped context retrieved by `@memory-librarian`.
 
+## Phase 0: Product Profile, Case Intake & Layer Gate (MANDATORY for every new test case)
+0. **Resolve the product.** The user names the product (or `QA_PRODUCT` is set). Read `products/<product>/product.json` once. It supplies every product-specific value used below: `spec_dir`, `playwright_project`, `helpers_dir`, `seed_spec`, `data_prefix`, `standards`, `helper_catalog`, `case_needs`, `memory_dir`, `kg_dir`, `allowed_hosts`, `forbidden_hosts`, `retired_specs`, `testrail_title_pattern`. Pass the resolved values to each subagent in its prompt, and run every script with `--product <id>`. In this file `<spec_dir>`, `<playwright_project>`, `<standards>` and the like mean those profile values. Never target a host in `forbidden_hosts`. Record the product id in `active-run.json`.
+1. Invoke `memory-librarian` with `BRIEF <TC-id>` (runs `node scripts/case-brief.js <TC-id>`).
+2. Act on the verdict:
+   - `STOP` (layer L2 or out of scope, or ID not in the sheet): do **not** explore or generate. Report the case, the reason and the dependency to the user and move on to the next case.
+   - `NEEDS_BRIEF`: have the librarian draft the needs, present them to the user, and continue only after the user confirms and the entry is merged into the product's `<case_needs>` file.
+   - `PROCEED`: for `L1+` cases, ask the user whether the listed dependency is resolved before continuing.
+3. Give every later agent only `.qa-memory/working/case-brief-<TC-id>.json` plus the `docs` it lists. Do not load the whole knowledge graph. `ui-explorer` explores only `helpers.build`; `helpers.reuse` is skipped (see the Reuse-first rule).
+4. Log the brief and verdict in `active-run.json`.
+
 ## Phase 1: Context Hydration & Input Routing
 1. **Initialize Working Memory:** Write `.qa-memory/working/active-run.json` with `run_id` (`RUN-YYYYMMDD-HHMMSS`), `started_at`, `status: "IN_PROGRESS"`, `inputs: []`, `agents_executed: []`, and `human_approvals: []`.
 2. **Consult Memory Librarian:** Invoke `memory-librarian` with `RETRIEVE <target_module_or_input>` to fetch relevant procedural rules, semantic facts, and past entity memories.
@@ -58,20 +68,27 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
      - Verify `.qa-memory/working/approved-testrail-cases.json` is created with TestRail Case IDs.
    If a delegated subagent lacks terminal access, execute `NODE_EXTRA_CA_CERTS=.qa-pipeline/corp-ca-bundle.pem node scripts/upload-testrail.js` directly from `qa-orchestrator`.
 
+## Reuse-first rule (MANDATORY, applies to every case)
+1. Before invoking `ui-explorer` or the generator for a case, `memory-librarian` reads the product's `<helper_catalog>` and lists each step the case needs as `READY` (reuse) or `MISSING` (build).
+2. `ui-explorer` explores **only MISSING steps**. Never re-explore login, navigation or anything marked READY; name the READY items in its prompt as "skip".
+3. The generator must import READY helpers. A spec may not contain its own login, URL building, or inline entity-creation steps. For a MISSING step, first add a helper in `e2e/helpers/` (parameterised: no hard-coded program type, names or lead time), then call it from the spec.
+4. After the spec passes, update `<helper_catalog>` (MISSING -> READY with file and signature) in the same PR. `node scripts/lint-specs.js` fails if an exported helper is not in the catalog.
+5. `spec-readiness-reviewer` also checks: no duplicated steps, catalog current. Order new cases so shared steps (fixture, scheduling, notification evidence) are built once and reused.
+
 ## Phase 3: Script Generation, Execution & Self-Healing Loop
 
-> **Continuing an existing run:** the authoritative worklist is `.qa-memory/working/case-coverage.json` (status per approved TestRail case: `PASSED`, `FAILED`, `NOT_IMPLEMENTED`). Work ONLY on `NOT_IMPLEMENTED` and `FAILED` cases. Ignore `.qa-pipeline/archive/*`, the retired `e2e/flexplus-workflows.spec.ts`, and any run-history that contradicts case-coverage.json. After each run, regenerate case-coverage.json from `.qa-pipeline/logs/playwright-results.json` (map by the `C<id>` prefix of each test title). Implement the remaining cases one module at a time, run `npx playwright test --project=flexplus e2e/flexplus/<module>.spec.ts`, and only then move on.
+> **Continuing an existing run:** the authoritative worklist is `.qa-memory/working/case-coverage.json` (status per approved TestRail case: `PASSED`, `FAILED`, `NOT_IMPLEMENTED`). Work ONLY on `NOT_IMPLEMENTED` and `FAILED` cases. Ignore `.qa-pipeline/archive/*`, any spec listed in the profile's `retired_specs`, and any run-history that contradicts case-coverage.json. After each run, regenerate case-coverage.json from `.qa-pipeline/logs/playwright-results.json` (map by the `C<id>` prefix of each test title). Implement the remaining cases one module at a time, run `npx playwright test --project=<playwright_project> <spec_dir>/<module>.spec.ts`, and only then move on.
 
 0. **Readiness Gate (MANDATORY before generation):** invoke `spec-readiness-reviewer`. Only cases with verdict `READY` in `.qa-memory/working/case-readiness.json` go to the generator. Send `NEEDS_EXPLORATION` cases back to `ui-explorer` (then re-run `node scripts/validate-journeys.js`), and `NEEDS_HELPER` cases need a data helper added to `e2e/helpers/data.ts` first. Do not generate specs for cases that are not READY.
 
 1. **Generate Playwright Scripts (Built-in Generator):**
    - Retrieve procedural locator and naming rules via `memory-librarian` (`RETRIEVE procedural`).
    - Invoke built-in `playwright-test-generator` with instructions:
-     > "Read `.qa-memory/working/approved-testrail-cases.json`, `specs/test-plan.md`, and `e2e/seed.spec.ts`. Generate clean TypeScript Playwright tests in `e2e/flexplus/<module>.spec.ts` (one file per module; get any needed records from `e2e/helpers/data.ts` helpers such as `createProgram`, never from `QA_*` env vars or from another test having run) following the FlexPlus Spec Generation Rules in `.qa-memory/procedural/qa-standards.md` and the pattern in `e2e/seed.spec.ts` and `e2e/flexplus/navigation-dashboard.spec.ts` (import `test`/`expect` from `../helpers/fixtures`, use helpers from `../helpers/flexplus`, never write login or URL code). The legacy `e2e/flexplus-workflows.spec.ts` is retired: do not run, edit or heal it. Prefix every `test()` title with its TestRail ID (e.g., `test('C101 - Verify login', ...)`), and strictly follow semantic locator priority (`getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByTestId`)."
+     > "Read `.qa-memory/working/approved-testrail-cases.json`, `specs/test-plan.md`, and `e2e/seed.spec.ts`. Generate clean TypeScript Playwright tests in `<spec_dir>/<module>.spec.ts` (one file per module; get any needed records from the `<helpers_dir>` data helpers listed READY in `<helper_catalog>`, never from environment variables or from another test having run) following `.qa-memory/procedural/qa-standards.md` and the product's `<standards>` file and the pattern in `<seed_spec>` (import `test`/`expect` from the fixtures helper, use the shared helpers, never write login or URL code). Specs in `retired_specs` are retired: do not run, edit or heal them. Prefix every `test()` title with its TestRail ID (e.g., `test('C101 - Verify login', ...)`), and strictly follow semantic locator priority (`getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByTestId`)."
    - Log generated `.spec.ts` file paths in `.qa-memory/working/active-run.json`.
 
    - **Gate G (MANDATORY):** run `node scripts/lint-specs.js`. Fix every violation (do not edit the linter) and re-run until `lint OK`.
-   - **Smoke gate:** run `npx playwright test --project=flexplus --list` (must list the expected tests), then run ONE module spec before running everything.
+   - **Smoke gate:** run `npx playwright test --project=<playwright_project> --list` (must list the expected tests), then run ONE module spec before running everything.
 
 2. **Execute Suite & Capture Logs:**
    - Invoke `test-runner-logger`.
@@ -82,7 +99,7 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
 3. **Bounded Self-Healing Loop (Max 2 Attempts):**
    - **If `overall_status === "FAILED"`:**
      - Invoke built-in `playwright-test-healer` with instructions:
-       > "Inspect the failing tests listed in `.qa-memory/working/execution-report.json` and `.qa-pipeline/logs/raw-playwright-output.json`. Only heal specs under `e2e/flexplus/`; verify each fix by running `npx playwright test --project=flexplus <file>`. A blank page or nginx 503 is an environment blip: re-run before healing. Repair broken locators or timing waits following `.qa-memory/procedural/qa-standards.md`. NEVER delete or weaken `expect()` assertions."
+       > "Inspect the failing tests listed in `.qa-memory/working/execution-report.json` and `.qa-pipeline/logs/raw-playwright-output.json`. Only heal specs under `<spec_dir>`; verify each fix by running `npx playwright test --project=<playwright_project> <file>`. A blank page or nginx 503 is an environment blip: re-run before healing. Repair broken locators or timing waits following `.qa-memory/procedural/qa-standards.md`. NEVER delete or weaken `expect()` assertions."
      - Re-run `test-runner-logger` to verify the fix.
      - Log the healing attempt and outcome (`HEALED` or `STILL_FAILING`) in `.qa-memory/working/active-run.json`.
      - Repeat at most **2 times**. If tests still fail after 2 healing cycles, mark `status: "FAILED_NEEDS_REVIEW"` in `active-run.json` and pause for user guidance instead of raising a broken PR.
@@ -95,7 +112,7 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
 2. **Consolidate Long-Term Memory (Angie Jones's Pattern):**
    - Invoke `memory-librarian` with `CONSOLIDATE <run_id>` so:
      - A permanent run report is saved to `.qa-memory/episodic/<run_id>.md`.
-     - Any newly discovered UI behaviors or healed selectors are saved to `.qa-memory/entity/<module>.md`.
+     - Any newly discovered UI behaviors or healed selectors are saved to `<memory_dir>/entity/<module>.md`.
      - `.qa-memory/working/` is cleaned up for the next run.
 
 3. **Final Summary to User:**
@@ -108,9 +125,9 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
 
 
 ## Non-negotiable rules (all phases)
-1. **Evidence before verdict.** Never mark a case BLOCKED, SKIPPED or "feature missing" without a saved snapshot/screenshot path in `active-run.json`. A missing fixture or test-data value is never a reason to block: obtain it from the UI (e.g. choose a dropdown option) or create it with a `QA_AUTO_` name.
+1. **Evidence before verdict.** Never mark a case BLOCKED, SKIPPED or "feature missing" without a saved snapshot/screenshot path in `active-run.json`. A missing fixture or test-data value is never a reason to block: obtain it from the UI (e.g. choose a dropdown option) or create it with a name using the profile's `data_prefix`.
 2. **Transient errors are not findings.** A blank page, nginx 503, "please try again/Retry" panel or loading spinner means: wait, retry once, then conclude.
-3. **Sources of truth:** `case-coverage.json` (status), `user_journeys.json` (UI facts), `qa-standards.md` (rules), `e2e/seed.spec.ts` + `e2e/helpers/` (code pattern). If other files conflict (legacy reports, `e2e/flexplus-workflows.spec.ts`, `.qa-pipeline/archive/`), ignore them.
+3. **Sources of truth:** `case-coverage.json` (status), `user_journeys.json` (UI facts), `qa-standards.md` + the product `<standards>` (rules), `<seed_spec>` + `<helpers_dir>` (code pattern). If other files conflict (legacy reports, `retired_specs`, `.qa-pipeline/archive/`), ignore them.
 4. **Scripts decide, not prose.** `validate-journeys`, `lint-specs` and `update-coverage` outputs are authoritative; never claim success when they fail.
 5. **Report honestly.** The final summary must give passed / failed / not-implemented / skipped counts from `case-coverage.json`. Never describe a partially implemented suite as complete.
 6. Keep each delegated prompt short: name the exact input files, the exact output file, and the check to run.

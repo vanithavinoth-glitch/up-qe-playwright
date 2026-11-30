@@ -1,0 +1,85 @@
+{
+  "source": "src/xmlsrc/devices/sonnenBatterie/update.dita",
+  "title": "Update sonnenBatterie eco devices",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "device_model_id", "required": false, "type": "string" },
+      { "name": "service_point_id", "required": false, "type": "string" },
+      { "name": "device_protocol_id", "required": false, "type": "string" },
+      { "name": "mac_address", "required": false, "type": "string" },
+      { "name": "params.device_ids", "required": false, "type": "string" },
+      { "name": "params.api_token", "required": false, "type": "string" },
+      { "name": "params.remote_group_id", "required": false, "type": "string" },
+      { "name": "params.plannable", "required": false, "type": "boolean" },
+      { "name": "params.controllable", "required": false, "type": "boolean" },
+      { "name": "params.marginal_cost", "required": false, "type": "float" },
+      { "name": "params.max_capacity_mwh", "required": false, "type": "float" },
+      { "name": "params.minimum_state_of_charge_pct", "required": false, "type": "float" },
+      { "name": "params.maximum_state_of_charge_pct", "required": false, "type": "float" },
+      { "name": "params.max_charge_rate_mw", "required": false, "type": "float" },
+      { "name": "params.max_discharge_rate_mw", "required": false, "type": "float" },
+      { "name": "params.charge_efficiency_ratio", "required": false, "type": "float" },
+      { "name": "params.discharge_efficiency_ratio", "required": false, "type": "float" },
+      { "name": "params.locally_controlled", "required": false, "type": "boolean" },
+      { "name": "params.event_control_lead_time_sec", "required": false, "type": "int" },
+      { "name": "params.resume_default_control_lead_time_sec", "required": false, "type": "int" },
+      { "name": "params.reservation_control_lead_time_sec", "required": false, "type": "int" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-sonnenbatterie-devices-csv",
+      "name": "Update sonnenBatterie eco device protocol parameters by CSV",
+      "variants": { "ui": "classic" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "Not documented in this topic (CSV steps are conref'd from sinope/update.dita#update-csv; upload path not restated here)",
+      "steps": [
+        "Obtain a copy of the original CSV file used for adding devices",
+        "Remove the rows for devices you don't want to update",
+        "In the row for the device to update, replace add with edit and modify field values as necessary",
+        "Save the file",
+        "Upload the CSV file to Flex"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/update.dita", "locator": "body", "quote": "update the protocol parameters of the devices are already added in Flex" }] },
+        { "needs": "original-onboarding-csv-copy", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/update.dita", "locator": "update-csv (conref'd into this topic)", "quote": "Obtain a copy of the original CSV file that you used for adding devices." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "update-sonnenbatterie-devices-api",
+      "name": "Update sonnenBatterie eco devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+      "steps": [
+        "Send PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+        "Use headers Accept: application/vnd.api+json and Content-Type: application/vnd.api+json",
+        "In the body, send data[] with id, type, and attributes (device_model_id, service_point_id, device_protocol_id, mac_address, params)"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/update.dita", "locator": "body", "quote": "update the protocol parameters of the devices are already added in Flex" }] },
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/update.dita", "locator": "body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] }
+      ],
+      "constraints": [
+        { "text": "A legacy alternative exists: PATCH /api/v3/devices/device_id (Flex REST API Legacy Reference Guide).", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/update.dita", "locator": "NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] },
+        { "text": "Parameter descriptions for the params section are in 'Protocol parameters for sonnenBatterie eco devices' (cross-reference; not in this topic).", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/update.dita", "locator": "Request body", "quote": "For the description of each parameter in the params section" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}", "PATCH /api/v3/devices/{device_id}"]
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
+  "open_questions": [
+    "The shortdesc says devices can be updated via 'the Flex UI, CSV files, or the devices API', but the topic documents no UI update procedure.",
+    "The CSV update steps are conref'd from sinope/update.dita#update-csv; whether the generic steps fully apply to sonnenBatterie fields is not stated.",
+    "The request-body xref points to '#protocol-parameters-for-batteries' within this topic, but that section doesn't exist here (parameter descriptions live elsewhere)."
+  ]
+}

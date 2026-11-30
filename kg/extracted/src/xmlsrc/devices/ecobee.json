@@ -1,0 +1,48 @@
+{
+  "source": "src/xmlsrc/devices/ecobee/{prereq,onboarding,dispatch}.dita",
+  "title": "ecobee: prerequisites, onboarding, dispatch",
+  "variants": { "ui": "flexplus", "device_model": "EcobeePlus" },
+  "tasks": [
+    {
+      "id": "onboard-device-ecobee",
+      "name": "Add ecobee device (FlexPlus UI)",
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device",
+      "steps": ["Enter Identifier", "Enter Service Point ID", "Device Model ID = EcobeePlus", "Enter thermostat_serial_id and thermostat_group_id under Additional Params", "Submit"],
+      "preconditions": [
+        { "needs": "create-service-point", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/service_points/create_sps.dita", "locator": "closing paragraph", "quote": "you must add a service point before you can add devices" }] },
+        { "needs": "ecobee-customer-enrollment-uploaded", "basis": "stated", "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/devices/ecobee/onboarding.dita", "locator": "thermostat_serial_id", "quote": "The ID must match the id in the CSV file that you uploaded to the ZEUS portal." }] },
+        { "needs": "customer-enrolled-in-ecobee-byot", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/devices/ecobee/prereq.dita", "locator": "first list", "quote": "Enrolled in their service provider's Bring Your Own Thermostat (BYOT) program in the eco+ mobile app." }] }
+      ],
+      "constraints": [
+        { "text": "Add all devices of an ecobee thermostat group to the same program; a partial group is fully dispatched",
+          "evidence": [{ "file": "src/xmlsrc/devices/ecobee/onboarding.dita", "locator": "thermostat_group_id", "quote": "an event causes all the devices within the group to be dispatched" }] }
+      ],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    },
+    {
+      "id": "wait-after-bulk-device-add",
+      "name": "Wait after bulk-adding devices before dispatch",
+      "preconditions": [
+        { "needs": "onboard-device-ecobee", "basis": "stated", "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/devices/ecobee/dispatch.dita", "locator": "intro", "quote": "minimum waiting time between adding devices to a Flex program and dispatching the devices with an event" }] }
+      ],
+      "constraints": [{ "text": "10,000 devices: 2h15m; 50,000 devices: 10h" }]
+    },
+    {
+      "id": "configure-ecobee-control-strategy",
+      "name": "Choose heating or cooling in Control Strategy",
+      "constraints": [
+        { "text": "Event duration must not exceed six hours",
+          "evidence": [{ "file": "src/xmlsrc/devices/ecobee/dispatch.dita", "locator": "list", "quote": "The duration of each event must not exceed six hours." }] },
+        { "text": "Summer programs support cooling events only; winter programs support heating only",
+          "evidence": [{ "file": "src/xmlsrc/devices/ecobee/dispatch.dita", "locator": "list", "quote": "Summer programs support cooling events only and winter programs support heating events only." }] }
+      ]
+    }
+  ],
+  "open_questions": ["Is there a sandbox or simulated ecobee path for QE environments?"]
+}

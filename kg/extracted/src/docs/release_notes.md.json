@@ -1,0 +1,17 @@
+{
+  "source": "src/docs/release_notes.md",
+  "title": "Flex release notes 4.25",
+  "variants": { "ui": "flexplus" },
+  "entities": [],
+  "tasks": [],
+  "constraints": [
+    { "text": "FlexPlus supports overlapping events across programs with shared primary or secondary resources when each event targets a unique device set; this is unavailable in classic Flex UI and the v1/events API.", "evidence": [{ "file": "src/docs/release_notes.md", "locator": "New features and improvements > Support for overlapping events", "quote": "This feature isn't available with the classic Flex UI or the v1/events API." }] },
+    { "text": "Tesla Powerwall passive dispatch requires a DR Direct Load Control program and tenant enablement by the Uplight Account Manager.", "evidence": [{ "file": "src/docs/release_notes.md", "locator": "New onboarding and dispatch parameters for Tesla Powerwall", "quote": "The passive dispatch capability is available only if you use Tesla Powerwall with a DR - Direct Load Control program." }] },
+    { "text": "Flex 4.25 introduces the Mysa device model and stops onboarding and dispatching Mysa devices with OpenADR Simple Signal.", "evidence": [{ "file": "src/docs/release_notes.md", "locator": "New Mysa device model", "quote": "Flex ceases to onboard and dispatch Mysa devices with the OpenADR Simple Signal device model." }] },
+    { "text": "The subscriptions API response adds program_status and program_updated_at.", "evidence": [{ "file": "src/docs/release_notes.md", "locator": "REST API updates", "quote": "The subscriptions API includes the following new parameters in its response" }] },
+    { "text": "Tesla Powerwall event templates should be reviewed before upgrading because the device model introduces an Event type control-strategy parameter for DR Direct Load Control programs.", "evidence": [{ "file": "src/docs/release_notes.md", "locator": "Upgrade notes", "quote": "Review all existing DR event templates for Tesla Powerwall devices and make necessary modifications." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

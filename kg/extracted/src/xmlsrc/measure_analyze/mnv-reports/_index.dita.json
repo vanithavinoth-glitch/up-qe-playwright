@@ -1,0 +1,11 @@
+{
+  "source": "src/xmlsrc/measure_analyze/mnv-reports/_index.dita",
+  "title": "Measurement and Verification reports",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "mv-report", "fields": [] }],
+  "tasks": [
+    { "id": "access-mv-reports-flexplus-index", "name": "Access M&V reports in FlexPlus", "operates_on": ["mv-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > M&V", "steps": ["Open Reports > M&V"], "evidence": [{ "file": "src/xmlsrc/measure_analyze/mnv-reports/_index.dita", "locator": "Measurement and Verification reports", "quote": "the Reports > M&V section presents Measurement and Verification (M&V) reports." }], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "access-mv-portal-classic-index", "name": "Access the M&V portal in classic Flex", "operates_on": ["mv-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "M&V tab", "steps": ["Open the M&V tab"], "evidence": [{ "file": "src/xmlsrc/measure_analyze/mnv-reports/_index.dita", "locator": "Measurement and Verification reports", "quote": "you can open the M&V portal by clicking the M&V tab." }], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": [{ "question": "This overview covers both FlexPlus reports and the classic Flex M&V portal, so the topic-level UI variant is mixed.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/mnv-reports/_index.dita", "locator": "Measurement and Verification reports", "quote": "In the FlexPlus UI" }] }]
+}

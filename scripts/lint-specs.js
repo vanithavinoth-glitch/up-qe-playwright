@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Lints generated FlexPlus specs against .qa-memory/procedural/qa-standards.md.
+ * Lints generated specs against the common and product standards (product profile).
  * Usage: node scripts/lint-specs.js [dir]   (default e2e/flexplus)  exit 1 on violations.
  */
 const fs = require('fs');
+const P = require('./lib/product').load();
 const path = require('path');
-const dir = process.argv[2] || 'e2e/flexplus';
+const dir = process.argv.slice(2).find((a, i, v) => !a.startsWith('--') && v[i - 1] !== '--product') || P.spec_dir;
 const RULES = [
   [/from\s+['"]@playwright\/test['"]/, "import { test, expect } from '../helpers/fixtures' instead of '@playwright/test'"],
   [/expect\(.*\.count\(\)/, 'count() inside expect does not auto-wait: use toBeVisible/toHaveCount/expectAnyVisible'],
@@ -17,6 +18,7 @@ const RULES = [
   [/storageState(?!\s*:\s*\{\s*cookies:\s*\[\])/, 'storageState does not work on this tenant: use the fixtures login (an EMPTY state for an unauthenticated context is allowed)'],
   [/\.goto\(\s*(process\.env\.APP_URL|appUrl)/, 'do not navigate to APP_URL directly in tests: use openRoute (login-page tests may use appUrl() in a fresh context)', (f, src) => !/fresh|newContext/.test(src)],
   [/APP_PASSWORD\s*[:=]\s*['"][^'"]+['"]/, 'hardcoded password'],
+  [/process\.env\.APP_(USER|USERNAME|PASSWORD)/, 'do not read login credentials in a spec: the fixtures login signs in (login/authentication specs excepted)', (f) => !/(login|authentication)\.spec\.ts$/.test(f)],
 ];
 const files = [];
 (function walk(d) {
@@ -37,7 +39,20 @@ for (const f of files) {
   });
   if (!/from\s+['"]\.\.\/helpers\/fixtures['"]/.test(src)) { bad++; console.error(`${f}:1: must import { test, expect } from '../helpers/fixtures'`); }
   const titles = [...src.matchAll(/\btest(?:\.fixme)?\(\s*[`'"](.+?)[`'"]/g)].map((m) => m[1]);
-  titles.filter((t) => !/^C\d+ - /.test(t)).forEach((t) => { bad++; console.error(`${f}: test title must start with its TestRail ID ("C123 - ..."): "${t}"`); });
+  titles.filter((t) => !new RegExp(P.testrail_title_pattern).test(t)).forEach((t) => { bad++; console.error(`${f}: test title must match the TestRail pattern ${P.testrail_title_pattern} (e.g. \"C123 - ...\"): "${t}"`); });
+}
+// Reuse-first: every exported helper function must be listed in the helper catalog.
+const catalogPath = P.helper_catalog;
+const catalog = fs.existsSync(catalogPath) ? fs.readFileSync(catalogPath, 'utf8') : '';
+if (!catalog) { bad++; console.error(`${catalogPath} is missing: create it (reuse-first rule)`); }
+const helperDir = P.helpers_dir;
+if (catalog && fs.existsSync(helperDir)) {
+  for (const hf of fs.readdirSync(helperDir).filter((n) => /\.ts$/.test(n))) {
+    const hsrc = fs.readFileSync(path.join(helperDir, hf), 'utf8');
+    for (const m of hsrc.matchAll(/^export\s+(?:async\s+)?function\s+(\w+)/gm)) {
+      if (!catalog.includes(m[1])) { bad++; console.error(`${helperDir}/${hf}: helper "${m[1]}" is not in ${catalogPath}: add a row in the same change`); }
+    }
+  }
 }
 if (!files.length) { console.error(`no specs found in ${dir}`); process.exit(1); }
 if (bad) { console.error(`lint FAILED: ${bad} violation(s) in ${files.length} file(s)`); process.exit(1); }

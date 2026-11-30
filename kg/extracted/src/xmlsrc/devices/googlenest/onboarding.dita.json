@@ -1,0 +1,96 @@
+{
+  "source": "src/xmlsrc/devices/googlenest/onboarding.dita",
+  "title": "Add Google Nest devices in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "device", "fields": [
+    { "name": "Identifier", "required": true, "rule": "Unique device identifier" },
+    { "name": "Service Point ID", "required": true },
+    { "name": "Device Model ID", "required": true, "allowed": ["Nest"] },
+    { "name": "Device Protocol ID", "required": true, "default": "nest" },
+    { "name": "remote_group_id", "required": true, "rule": "Group ID from the Uplight-provided file; invalid or blank value leads to dispatch failure" },
+    { "name": "thermostat_id", "required": true, "rule": "Unique ID provided by Google Nest; not enforced as mandatory but blank leads to dispatch failure" },
+    { "name": "Plannable", "required": false, "rule": "Don't change the default setting" },
+    { "name": "Controllable", "required": false, "rule": "Don't change the default setting" }
+  ] }],
+  "tasks": [
+    {
+      "id": "add-nest-device-flexplus",
+      "name": "Add Google Nest device in FlexPlus",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device (or Resources > Service Points > <service point> > Devices > Add Device)",
+      "steps": ["Log on to the FlexPlus UI", "Open Add Device directly or via a service point's Devices tab", "Enter a unique Identifier and Service Point ID", "Select Nest as Device Model ID; Device Protocol ID is set to nest automatically", "Expand Additional Params", "Enter Remote Group ID and Thermostat ID", "Keep Plannable and Controllable defaults", "Click Submit", "Repeat for each thermostat"],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "nest-enrollment-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Remote Group ID", "quote": "You can find the group ID for a device in the Uplight-provided file" }] }
+      ],
+      "constraints": [
+        { "text": "Specifying an invalid Remote Group ID or leaving it blank leads to dispatch failure.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Remote Group ID", "quote": "Specifying an invalid ID or leaving the field blank leads to dispatch failure." }] },
+        { "text": "Leaving Thermostat ID blank leads to dispatch failure.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Thermostat ID", "quote": "Leaving it blank leads to dispatch failure." }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    },
+    {
+      "id": "add-nest-device-classic",
+      "name": "Add Google Nest device in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": ["Log on to the Flex UI", "Select a service point in Resources > Service Points", "In the Devices tab, click Add Devices > Add Devices", "Type a unique device ID", "Select Nest as device model; protocol is set to nest", "Type Remote Group id and Thermostat Id from the Uplight-provided file", "Keep Plannable and Controllable defaults (False)", "Click Save", "Repeat for each Nest device"],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Using the classic Flex UI", "quote": "select a service point to which you want to add a Google Nest device" }] },
+        { "needs": "nest-enrollment-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Using the classic Flex UI, TIP", "quote": "Use the Uplight-provided CSV file as the source of information" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-nest-devices-csv",
+      "name": "Add Google Nest devices by CSV upload",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": ["Create a CSV starting with version:v3,,,", "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,remote_group_id,thermostat_id", "Add one D_2/add row per enrolled Nest device using the Uplight-provided file", "Log on to the Flex UI", "Go to Resources > Accounts > Manage > Import from CSV", "Choose the file and click Upload"],
+      "preconditions": [
+        { "needs": "nest-enrollment-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Task 1: Prepare a CSV file", "quote": "with the help of the CSV file that you received from Uplight Flex Client Success" }] },
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Device data rows for Google Nest", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [
+        { "text": "All nine CSV fields are marked required; type is D_2 and action is add (or edit to update).", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Device data rows for Google Nest", "quote": "To add devices, specify add.To edit devices, specify edit." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Task 1 TIP", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-nest-devices-api",
+      "name": "Add Google Nest devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": ["Send POST with headers Accept/Content-Type application/vnd.api+json", "Body data[] with id, type=devices, device_model_id=Nest, service_point_id, device_protocol_id, params.remote_group_id, params.thermostat_id"],
+      "preconditions": [
+        { "needs": "nest-enrollment-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Request body parameters TIP", "quote": "Use the Uplight-provided CSV file as the source of information" }] }
+      ],
+      "constraints": [
+        { "text": "thermostat_id is not enforced as mandatory but skipping it leads to dispatch failure.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Request body parameters for Google Nest", "quote": "Although this is not a mandatory parameter, skipping it will lead to dispatch failure." }] },
+        { "text": "A legacy alternative exists: POST /api/v3/devices.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/onboarding.dita", "locator": "Add Google Nest devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    }
+  ],
+  "constraints": [],
+  "outcomes": [], "api_ops": ["POST /api/configuration/v1/devices"],
+  "open_questions": [
+    "The device_protocol_id value conflicts within the topic: UI sets it to 'nest' but the API parameter table and example say 'Nest'.",
+    "Market Product and custom attribute steps are conrefs to _dita_resources/device_snippets.dita and are not expanded here.",
+    "The CSV upload task describes the classic UI path (Resources > Accounts > Manage); no FlexPlus CSV upload path is documented in this topic."
+  ]
+}

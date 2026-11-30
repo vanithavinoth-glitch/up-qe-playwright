@@ -1,0 +1,31 @@
+{
+  "source": "src/xmlsrc/mgrres/meter_upload.dita",
+  "title": "Uploading meter interval data to Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "meter-interval-data", "fields": [
+    { "name": "DeviceID", "required": true, "rule": "Text, numbers, hyphens, and underscores only" },
+    { "name": "Unit", "required": true, "allowed": ["kWh"] },
+    { "name": "Interval", "required": true, "allowed": [1, 2, 3, 5, 10, 15, 20, 30, 60] },
+    { "name": "DateTime", "required": true, "rule": "UTC; YYYYMMDDHH24MISS; numeric; aligned to interval boundary" },
+    { "name": "Value", "required": true }
+  ] }],
+  "tasks": [{
+    "id": "upload-meter-interval-data",
+    "name": "Upload meter interval data by SFTP",
+    "creates": ["meter-interval-data"],
+    "ui_path": "Tenant SFTP > meterdata directory",
+    "steps": ["Prepare Flex-standard CSV", "Connect to provisioned tenant SFTP", "Place the file in meterdata"],
+    "preconditions": [{ "needs": "tenant-sftp-provisioned-and-connection-details-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/mgrres/meter_upload.dita", "locator": "Set up an SFTP client", "quote": "Uplight makes necessary provisioning to your tenant for you to log on to the SFTP directory." }] }],
+    "constraints": [
+      { "text": "CSV or gzip files must be at most 100 MB; up to 10 files may be uploaded at a time; each gzip must contain one CSV.", "evidence": [{ "file": "src/xmlsrc/mgrres/meter_upload.dita", "locator": "Prerequisites", "quote": "The size of each CSV or .gz file must not exceed 100 MB." }] },
+      { "text": "CSV upload is idempotent and repeated imports do not create duplicate records.", "evidence": [{ "file": "src/xmlsrc/mgrres/meter_upload.dita", "locator": "Introduction", "quote": "The CSV upload process is idempotent" }] },
+      { "text": "Headers are case sensitive and neither headers nor data may contain spaces.", "evidence": [{ "file": "src/xmlsrc/mgrres/meter_upload.dita", "locator": "Interval data file format", "quote": "Headers are case sensitive." }] }
+    ],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The topic describes data upload but does not state a UI variant."]
+}

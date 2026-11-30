@@ -1,0 +1,12 @@
+{
+  "source": "src/xmlsrc/devices/openadr/update/_index.dita",
+  "title": "Updating OpenADR devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "openadr-device", "fields": [] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Each OpenADR model can be updated through Flex UI, CSV, or devices API.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/update/_index.dita", "locator": "Overview", "quote": "use the Flex UI, CSV files, or the devices API to update a device" }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["The overview does not specify a UI variant or provide navigation steps."]
+}

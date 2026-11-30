@@ -1,0 +1,34 @@
+{
+  "source": "src/xmlsrc/devices/sonnenvpp/dispatch.dita",
+  "title": "Dispatching sonnenVPP clusters",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "sonnenvpp-cluster", "fields": [{ "name": "cluster_id", "required": true } ] }, { "id": "flexibility-reservation", "fields": [] }, { "id": "power-plan", "fields": [{ "name": "power-kw", "required": "not stated", "format": "0.0 cancels the planned dispatch" }] }],
+  "tasks": [
+    {
+      "id": "inspect-sonnenvpp-cluster",
+      "name": "Check sonnenVPP cluster configuration",
+      "variants": { "ui": "api" },
+      "operates_on": ["sonnenvpp-cluster"], "creates": [],
+      "ui_path": "GET /api/operations/v1/sonnenvpp/cluster_battery_configuration/",
+      "steps": ["GET cluster configuration using tenant_uid and cluster_id"],
+      "preconditions": [], "constraints": [{ "text": "Basic authentication is required and credentials come from AutoGrid Customer Success.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenvpp/dispatch.dita", "locator": "Authentication", "quote": "Basic authentication is required to use the sonnenvpp API." }] }],
+      "outcomes": [{ "text": "The API returns cluster configuration, including batteries configured under the cluster.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenvpp/dispatch.dita", "locator": "Check configuration", "quote": "including the list of batteries configured under a cluster" }] }],
+      "api_ops": ["GET /api/operations/v1/sonnenvpp/cluster_battery_configuration/"]
+    },
+    {
+      "id": "dispatch-sonnenvpp-cluster",
+      "name": "Dispatch sonnenVPP cluster using reservation and power plan APIs",
+      "variants": { "ui": "api" },
+      "operates_on": ["sonnenvpp-cluster", "flexibility-reservation", "power-plan"], "creates": ["flexibility-reservation", "power-plan"],
+      "ui_path": "flexibility-reservations API followed by power-plans API",
+      "steps": ["Set a flexibility reservation interval", "Upload a power plan covering the same period", "To cancel, upload a power plan with power-kw=0.0"],
+      "preconditions": [],
+      "constraints": [{ "text": "sonnenVPP clusters cannot be dispatched via Flex events; reservation window must match the power-plan schedule.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenvpp/dispatch.dita", "locator": "Dispatch procedure", "quote": "sonnenVPP clusters cannot be dispatched via Flex events" }] }],
+      "outcomes": [{ "text": "After the power plan is uploaded, Flex sends dispatch signals; no separate Flex event is needed.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenvpp/dispatch.dita", "locator": "Dispatch procedure", "quote": "you need not schedule a separate Flex event" }] }],
+      "api_ops": ["flexibility-reservations", "power-plans"]
+    }
+  ],
+  "constraints": [{ "text": "Dispatch feedback for sonnenVPP events is not available in the Events tab of the new Flex UI.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenvpp/dispatch.dita", "locator": "Dispatch procedure note", "quote": "Dispatch feedback for sonnenVPP events is not available" }] }],
+  "outcomes": [], "api_ops": ["GET /api/operations/v1/sonnenvpp/cluster_battery_configuration/", "flexibility-reservations", "power-plans"],
+  "open_questions": []
+}

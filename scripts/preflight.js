@@ -7,15 +7,18 @@
 const fs = require('fs');
 const https = require('https');
 const { spawnSync } = require('child_process');
+const P = require('./lib/product').load();
 try { require('dotenv').config({ quiet: true }); } catch (_) {}
 const offline = process.argv.includes('--offline');
 const fails = [];
 const ok = (m) => console.log('  ok   ' + m);
 const bad = (m) => { fails.push(m); console.error('  FAIL ' + m); };
 
-for (const v of ['APP_URL', 'APP_USERNAME', 'APP_PASSWORD']) (process.env[v] ? ok : bad)(`env ${v}` + (process.env[v] ? '' : ' is missing in .env'));
-if (process.env.APP_URL && new URL(process.env.APP_URL).hostname !== 'qa-test-flexkiosk.ks.autogridsystems.net') bad('APP_URL is not the confirmed QA host');
-for (const f of ['e2e/helpers/flexplus.ts', 'e2e/helpers/fixtures.ts', 'e2e/helpers/data.ts', 'e2e/seed.spec.ts', 'user_journeys.json', '.qa-memory/working/approved-testrail-cases.json', '.qa-memory/procedural/qa-standards.md']) {
+for (const v of [P.env_vars.app_url, P.env_vars.username, P.env_vars.password]) (process.env[v] ? ok : bad)(`env ${v}` + (process.env[v] ? '' : ' is missing in .env'));
+const appUrl = process.env[P.env_vars.app_url];
+if (appUrl && !P.allowed_hosts.includes(new URL(appUrl).hostname)) bad(`${P.env_vars.app_url} host is not in the profile's allowed_hosts`);
+if (appUrl && P.forbidden_hosts.some((h) => appUrl.includes(h))) bad(`${P.env_vars.app_url} points at a forbidden host`);
+for (const f of [P.helpers_dir, P.seed_spec, P.standards, P.helper_catalog, P.case_needs, 'user_journeys.json', '.qa-memory/working/approved-testrail-cases.json', '.qa-memory/procedural/qa-standards.md']) {
   (fs.existsSync(f) ? ok : bad)(`file ${f}` + (fs.existsSync(f) ? '' : ' is missing'));
 }
 for (const [name, cmd] of [['journeys validator', ['scripts/validate-journeys.js']], ['spec lint', ['scripts/lint-specs.js']]]) {
@@ -23,8 +26,8 @@ for (const [name, cmd] of [['journeys validator', ['scripts/validate-journeys.js
   (r.status === 0 ? ok : bad)(`${name}` + (r.status === 0 ? '' : '\n' + (r.stderr || r.stdout).split('\n').slice(0, 8).join('\n')));
 }
 const finish = () => { if (fails.length) { console.error(`preflight FAILED (${fails.length})`); process.exit(1); } console.log('preflight OK'); };
-if (offline || !process.env.APP_URL) { finish(); } else {
-  const u = new URL(process.env.APP_URL);
+if (offline || !appUrl) { finish(); } else {
+  const u = new URL(appUrl);
   const req = https.get({ host: u.host, path: u.pathname, timeout: 15000 }, (res) => {
     (res.statusCode < 500 ? ok : bad)(`QA host reachable (HTTP ${res.statusCode})`); res.resume(); finish();
   });

@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/events/standard_events/_index.dita",
+  "title": "Demand response events in the FlexPlus UI",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "event", "fields": [{ "name": "Program type", "required": true }] }],
+  "tasks": [],
+  "constraints": [{ "text": "The DR Management dashboard applies to DR programs and battery charge/discharge events for DERMS Aggregate Flexible Capacity Energy Storage; do not use it for flexibility dispatch with that DERMS program type.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/_index.dita", "locator": "Demand response events > disclaimer", "quote": "Don't use this dashboard for flexibility dispatch" }] }],
+  "outcomes": [{ "text": "The dashboard provides program and event-template lists and supports direct event scheduling.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/_index.dita", "locator": "Demand response events > body", "quote": "helps you schedule events directly from the FlexPlus UI." }] }],
+  "api_ops": [], "open_questions": []
+}

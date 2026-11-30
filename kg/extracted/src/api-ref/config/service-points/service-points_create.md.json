@@ -1,0 +1,32 @@
+{
+  "source": "src/api-ref/config/service-points/service-points_create.md",
+  "title": "Create a new service point",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "service-point", "fields": [
+    { "name": "id", "required": true },
+    { "name": "type", "required": true, "allowed": ["service_points"] },
+    { "name": "account_id", "required": true },
+    { "name": "time_zone", "required": "only when Flex is configured with multiple time zones" },
+    { "name": "controllable", "required": false, "default": false },
+    { "name": "weco_enabled", "required": "only if local bill optimization is enabled" },
+    { "name": "price_forecast_id", "required": "when weco_enabled is true" },
+    { "name": "custom_attributes", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "api-create-service-point",
+    "name": "Create service point using REST API",
+    "creates": ["service-point"],
+    "steps": ["POST /api/configuration/v1/service-points with service point data"],
+    "preconditions": [{ "needs": "account-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_create.md", "locator": "Request body parameters", "quote": "The unique ID of the account where the service point belongs." }] }],
+    "constraints": [
+      { "text": "A request can create up to 50 service points; bulk requests are atomic.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_create.md", "locator": "Request body parameters", "quote": "At a time, you can create up to 50 service points." }] },
+      { "text": "If weco_enabled is true, price_forecast_id must identify an uploaded forecast and local bill optimization must be enabled for the tenant.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_create.md", "locator": "Request body parameters", "quote": "price_forecast_id ... Y (if weco_enabled is set to true)" }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/service-points"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

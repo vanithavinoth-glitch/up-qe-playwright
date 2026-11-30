@@ -1,0 +1,29 @@
+{
+  "source": "src/xmlsrc/partner_device_extn/_index.dita",
+  "title": "Flex Partner Integration SDK",
+  "variants": { "ui": "unknown" },
+  "entities": [],
+  "tasks": [],
+  "constraints": [
+    {
+      "text": "The SDK connects an OEM platform to a Flex tenant's event streaming service so partners can integrate devices that do not use an open standard.",
+      "evidence": [{ "file": "src/xmlsrc/partner_device_extn/_index.dita", "locator": "Flex Partner Integration SDK", "quote": "integrate Flex with devices on any OEM cloud or platform" }]
+    },
+    {
+      "text": "Uplight may offer partner-specific publish and consume topics based on integration requirements; utility program managers do not have access to the partner topics listed here.",
+      "evidence": [{ "file": "src/xmlsrc/partner_device_extn/_index.dita", "locator": "Overview of integrating with the Flex Message Bus", "quote": "A utility program manager doesn't have access to the topics listed above." }]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    {
+      "question": "Which partner topics are allocated to a specific integration, and which other Flex Message Bus topics are accessible? The topic says access depends on requirements but does not enumerate assignments.",
+      "evidence": [{ "file": "src/xmlsrc/partner_device_extn/_index.dita", "locator": "Overview of integrating with the Flex Message Bus", "quote": "Based on your integration requirements, Uplight may offer you the following topics to stream messages" }]
+    },
+    {
+      "question": "Does this partner SDK content apply to FlexPlus, classic Flex, or both? No UI variant is identified in the topic.",
+      "evidence": [{ "file": "src/xmlsrc/partner_device_extn/_index.dita", "locator": "Flex Partner Integration SDK", "quote": "Flex Partner Integration SDK" }]
+    }
+  ]
+}

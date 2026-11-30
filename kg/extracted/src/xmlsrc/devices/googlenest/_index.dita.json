@@ -1,0 +1,13 @@
+{
+  "source": "src/xmlsrc/devices/googlenest/_index.dita",
+  "title": "Google Nest thermostats",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "google-nest-thermostat", "fields": [] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Use case is Residential DR; the compatible program type is DR - Direct Load Control.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/_index.dita", "locator": "Key details table, Compatible program types", "quote": "DR - Direct Load Control" }] },
+    { "text": "Enrollment is primarily in the Nest app, with Flex UI, CSV files, and devices API also listed.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/_index.dita", "locator": "Key details", "quote": "Primarily in the Nest app. You can also use the Flex UI, CSV files, or the devices API." }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["The overview says Flex UI without distinguishing FlexPlus or classic."]
+}

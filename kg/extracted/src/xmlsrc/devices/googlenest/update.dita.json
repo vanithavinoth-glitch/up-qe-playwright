@@ -1,0 +1,25 @@
+{
+  "source": "src/xmlsrc/devices/googlenest/update.dita",
+  "title": "Update Google Nest devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "nest-device", "fields": [
+    { "name": "remote_group_id", "required": "not stated", "format": "string" },
+    { "name": "thermostat_id", "required": "not stated", "format": "string" }
+  ] }],
+  "tasks": [{
+    "id": "update-nest-device-api",
+    "name": "Update Google Nest device parameters by API",
+    "variants": { "ui": "api" },
+    "operates_on": ["nest-device"],
+    "creates": [],
+    "ui_path": "PATCH /api/configuration/v1/devices/{device_id}",
+    "steps": ["Send PATCH with headers Accept/Content-Type application/vnd.api+json", "Body data[] with id, type, device_model_id, service_point_id, device_protocol_id, params.remote_group_id, params.thermostat_id"],
+    "preconditions": [{ "needs": "existing-nest-device", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/update.dita", "locator": "Introduction", "quote": "devices that are already added in Flex" }] }],
+    "constraints": [{ "text": "The source also documents the legacy PATCH /api/v3/devices/{device_id} endpoint.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/update.dita", "locator": "NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }],
+    "outcomes": [],
+    "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+  }],
+  "constraints": [],
+  "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
+  "open_questions": ["The CSV update method is included by conref from sinope/update.dita; no manual UI update steps are given in this topic."]
+}

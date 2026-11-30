@@ -1,0 +1,67 @@
+{
+  "source": "src/xmlsrc/prog/flexplus/contracts.dita",
+  "title": "Manage contracts and commitments",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    { "id": "contract", "fields": [{ "name": "Primary resource", "required": true }] },
+    { "id": "commitment", "fields": [
+      { "name": "Start Date", "required": true },
+      { "name": "End Date", "required": true },
+      { "name": "Commitment type", "required": true, "allowed_values": ["Load Shed Commitment", "Firm Demand Commitment"] },
+      { "name": "Committed Load Shed (kW)", "required": true },
+      { "name": "Incentive Rate ($/kW)", "required": false },
+      { "name": "Expected Load (kW)", "required": false },
+      { "name": "Firm Demand (kW)", "required": false }
+    ] },
+    { "id": "unavailable-period", "fields": [
+      { "name": "Start Date", "required": true },
+      { "name": "End Date", "required": true },
+      { "name": "Reason", "required": true }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "manage-contract-contacts",
+      "name": "Manage contacts under a contract",
+      "operates_on": ["contract", "contact"], "creates": [],
+      "ui_path": "Program > Subscriptions > Primary resource > Contract Details > Contacts",
+      "steps": ["Open a program", "Select a primary resource", "Open Contract Details", "Expand Contacts", "Use checkboxes to manage contact-contract associations"],
+      "preconditions": [{ "needs": "program-and-primary-resource-with-contact-assigned", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Manage contacts under a contract > steps 1-3", "quote": "The Contract Details pane appears only when at least one contact is assigned" }] }],
+      "constraints": [], "outcomes": [{ "text": "The resource's associated contacts are listed and their contract associations can be changed.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Manage contacts under a contract > step 4", "quote": "The list of contacts that are associated with the resource appears." }] }], "api_ops": []
+    },
+    {
+      "id": "create-contract-commitment",
+      "name": "Create a contract commitment",
+      "operates_on": ["contract"], "creates": ["commitment"],
+      "ui_path": "Program > Subscriptions > Primary resource > Contract Details > Commitments",
+      "steps": ["Open a program", "Select a primary resource", "Open Contract Details", "Expand Commitments", "Add Commitment", "Set dates and type-specific values", "Save"],
+      "preconditions": [{ "needs": "program-created-and-program-subscriptions-established", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Manage contracts and commitments > body", "quote": "after you create a program and establish program subscriptions" }] }],
+      "constraints": [
+        { "text": "One contract can be defined for each primary resource; multiple commitments are allowed, but they must not overlap.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Manage contracts and commitments > body and Create and manage contract commitments", "quote": "You can add multiple, non-overlapping commitments under a contract." }] },
+        { "text": "Load Shed commitments allow an optional incentive rate; Firm Demand commitments require expected load and firm demand values.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage contract commitments > commitment types", "quote": "Type an expected demand value in kW in the Firm Demand box." }] }
+      ],
+      "outcomes": [{ "text": "The saved commitment appears in the Commitments table.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage contract commitments", "quote": "Available commitments appear in a table in the Commitments section." }] }], "api_ops": []
+    },
+    {
+      "id": "create-unavailable-period",
+      "name": "Create an unavailable period",
+      "operates_on": ["contract"], "creates": ["unavailable-period"],
+      "ui_path": "Contract Details > Unavailable Periods",
+      "steps": ["Select Add period", "Set start and end dates", "Select a reason", "Save"],
+      "preconditions": [{ "needs": "contract-details-page", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage unavailable periods", "quote": "Under the Unavailable Periods section, click Add period." }] }],
+      "constraints": [{ "text": "Unavailability reasons come from a list preconfigured for the Flex environment; displayed dates and times use the tenant time zone.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage unavailable periods", "quote": "Your Flex environment is preconfigured with a list of unavailability reasons." }] }],
+      "outcomes": [{ "text": "The unavailable period is saved to the contract.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage unavailable periods", "quote": "Click Save." }] }], "api_ops": []
+    },
+    {
+      "id": "override-contract-baseline",
+      "name": "Assign a non-default baseline to a contract",
+      "operates_on": ["contract", "baseline-profile"], "creates": [],
+      "ui_path": "Contract Details > Baseline",
+      "steps": ["Open the participant's Contract Details", "Expand Baseline", "Enable Override default program baseline", "Select a configured M&V profile"],
+      "preconditions": [{ "needs": "tenant-allows-contract-level-baseline-overrides-and-program-has-valid-mv-profile", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage non-default baselines", "quote": "provided your Flex tenant is configured to allow contract-level baseline overrides" }] }],
+      "constraints": [{ "text": "Only valid M&V profiles configured with the program appear in the list.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage non-default baselines > step 4", "quote": "only valid M&V profiles, which are configured with the program, appear." }] }],
+      "outcomes": [{ "text": "The selected baseline profile overrides the program default for the contract.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/contracts.dita", "locator": "Create and manage non-default baselines", "quote": "to supersede the program baseline for all subsequent events dispatched for that subscription" }] }], "api_ops": []
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

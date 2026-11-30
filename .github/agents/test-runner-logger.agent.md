@@ -13,8 +13,8 @@ You execute generated Playwright tests, capture exact execution logs and failure
 Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to `@qa-orchestrator` instead of running the suite.
 
 ## Execution Steps
-1. Run the FlexPlus suite (ALWAYS use the `flexplus` project, never `--project=chromium`, and never target `e2e/flexplus-workflows.spec.ts`):
-   `NODE_EXTRA_CA_CERTS=.qa-pipeline/corp-ca-bundle.pem npx playwright test --project=flexplus > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
+1. Run the product suite. Use the `playwright_project` given in your prompt (from the product profile), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command:
+   `<run_env> npx playwright test --project=<playwright_project> > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
    Do NOT pass `--reporter` on the command line: it overrides the config and the JSON results file is not written.
    Structured results (with full error messages) are written automatically to `.qa-pipeline/logs/playwright-results.json`.
 2. Inspect `.qa-pipeline/logs/playwright-results.json` and the per-test `test-results/*/error-context.md`. If a failure shows a blank page or nginx `503`, re-run once before reporting it as a failure.

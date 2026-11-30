@@ -1,0 +1,33 @@
+{
+  "source": "src/xmlsrc/devices/openadr/prereq.dita",
+  "title": "Prerequisites",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "program", "fields": [{ "name": "program_type", "required": true, "format": "DR - Direct Load Control" }] },
+    { "id": "ven", "fields": [{ "name": "VEN name", "required": true }, { "name": "VEN ID", "required": true }, { "name": "VEN resource ID", "required": true }, { "name": "VEN group ID", "required": true }, { "name": "VEN intermediate certificates", "required": true }, { "name": "TLS algorithm", "required": true, "format": "RSA or ECC" }] },
+    { "id": "vtn", "fields": [{ "name": "VTN URL", "required": true }, { "name": "market_context", "required": true }, { "name": "VTN ID", "required": true }, { "name": "VTN intermediate certificates", "required": true }] }
+  ],
+  "tasks": [
+    {
+      "id": "prepare-openadr-ven-vtn",
+      "name": "Prepare OpenADR VEN and VTN communication",
+      "operates_on": ["program", "ven", "vtn"],
+      "creates": [],
+      "ui_path": "Flex UI is mentioned for Market Context; navigation is not stated",
+      "steps": ["Set up a DR - Direct Load Control program and record its ID", "Send VEN details to Flex Client Success", "Record the VTN URL, market context, VTN ID, and certificates from Client Success", "Create a new party on the VEN with Client Success", "Install VTN intermediate certificates on the VEN", "Post oadrCreatePartyRegistration, then oadrPoll to the VTN"],
+      "preconditions": [],
+      "constraints": [
+        { "text": "The VEN must be completely set up; if managed by a third-party partner, collect its details from that partner.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/prereq.dita", "locator": "Step 2", "quote": "VENs must be completely set up at your end." }] },
+        { "text": "VTN details listed in step 3 are required to configure VEN communication with Flex.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/prereq.dita", "locator": "Step 3", "quote": "All the details listed in this step are required to configure the VEN to communicate with Flex." }] }
+      ],
+      "outcomes": [
+        { "text": "The VTN acknowledges oadrCreatePartyRegistration and sends connection details; oadrPoll receives a poll status.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/prereq.dita", "locator": "Step 5", "quote": "the VTN sends the acknowledgement message and connection details to the VEN" }, { "file": "src/xmlsrc/devices/openadr/prereq.dita", "locator": "Step 5", "quote": "the VTN responds with the poll status" }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The source does not name a FlexPlus or classic UI variant."]
+}

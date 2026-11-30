@@ -1,0 +1,14 @@
+{
+  "source": "src/xmlsrc/devices/amazonsmart/_index.dita",
+  "title": "Amazon Smart Thermostat",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "amazon-smart-thermostat", "fields": [] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Use case is demand response; the compatible program type is DR - Direct Load Control.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/_index.dita", "locator": "Key details table, Compatible program types", "quote": "DR - Direct Load Control" }] },
+    { "text": "Customers onboard via the FlexSaver portal; utility administrators can add devices directly with the Flex UI, CSV files, or the devices API.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/_index.dita", "locator": "Key details", "quote": "FlexSaver; you can also use the Flex UI, CSV files, or the devices API." }] },
+    { "text": "Flex sends temperature offset values to the thermostats while scheduling an event.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/_index.dita", "locator": "Overview", "quote": "You can send temperature offset values to these thermostats while scheduling an event via Flex." }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["The overview says Flex UI without distinguishing FlexPlus or classic."]
+}

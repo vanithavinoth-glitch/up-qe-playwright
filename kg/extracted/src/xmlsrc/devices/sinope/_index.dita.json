@@ -1,0 +1,19 @@
+{
+  "source": "src/xmlsrc/devices/sinope/_index.dita",
+  "title": "Sinopé",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [] },
+    { "id": "program", "fields": [
+      { "name": "Compatible program types", "required": false, "allowed": ["DR - Direct Load Control"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Use case: demand response. Compatible program type: DR - Direct Load Control. Enrollment method: FlexSaver (link-out enrollment); the Flex UI, CSV files, or the devices API can also be used.", "evidence": [{ "file": "src/xmlsrc/devices/sinope/_index.dita", "locator": "Key details", "quote": "FlexSaver (link-out enrollment); you can also use the Flex UI, CSV files, or the devices API." }] },
+    { "text": "The Sinopé device model enables Sinopé devices to participate in demand response (DR) events.", "evidence": [{ "file": "src/xmlsrc/devices/sinope/_index.dita", "locator": "body", "quote": "Flex enables Sinopé devices to participate in demand response (DR) events" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

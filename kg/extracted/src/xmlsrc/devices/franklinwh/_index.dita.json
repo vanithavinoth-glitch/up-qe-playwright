@@ -1,0 +1,9 @@
+{
+  "source": "src/xmlsrc/devices/franklinwh/_index.dita",
+  "title": "FranklinWH systems",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "franklinwh-device", "fields": [] }],
+  "tasks": [],
+  "constraints": [{ "text": "The FranklinWH device model supports residential DR with DERMS energy-storage programs; best practice is to add the device under a service point already subscribed to that program.", "evidence": [{ "file": "src/xmlsrc/devices/franklinwh/_index.dita", "locator": "Best practice", "quote": "service point that has already subscribed to a DERMS" }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

@@ -1,0 +1,37 @@
+{
+  "source": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita",
+  "title": "Configure M&V jobs and data availability calculation",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "analytics-schedule", "fields": [
+    { "name": "Enabled", "required": true, "allowed_values": ["enabled"] },
+    { "name": "Look-back window start", "required": true, "format": "days relative to run date" },
+    { "name": "Look-back window trailing end", "required": true, "format": "days relative to look-back start" },
+    { "name": "Job Frequency", "required": true }
+  ] }],
+  "tasks": [
+    {
+      "id": "schedule-daily-mv-jobs",
+      "name": "Schedule the daily run of M&V jobs",
+      "operates_on": ["analytics-schedule", "program"], "creates": ["analytics-schedule"],
+      "ui_path": "Analytics Profiles > M&V > M&V Schedule > Schedules",
+      "steps": ["Add a schedule", "Enable it", "Set look-back window start and trailing end", "Set Job Frequency", "Submit"],
+      "preconditions": [{ "needs": "program-with-recurring-verified-meter-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs", "quote": "useful when verified meter data is sent to Flex on a consistent, recurring basis" }] }],
+      "constraints": [{ "text": "M&V jobs and data availability calculation for a program must not run concurrently.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs > look-back window", "quote": "Make sure that the M&V jobs and data availability calculation for a program do not run concurrently." }] }],
+      "outcomes": [{ "text": "The enabled schedule triggers the daily M&V jobs at the configured frequency for completed events in the look-back window.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs", "quote": "schedule the M&V jobs to run daily for completed events within a configured lookback window" }] }], "api_ops": []
+    },
+    {
+      "id": "schedule-meter-data-availability",
+      "name": "Schedule meter data availability calculation",
+      "operates_on": ["analytics-schedule", "program"], "creates": ["analytics-schedule"],
+      "ui_path": "Analytics Profiles > M&V > Data Availability",
+      "steps": ["Add a Data Availability schedule", "Enable it", "Set look-back window start and trailing end", "Set Job Frequency", "Submit"],
+      "preconditions": [{ "needs": "program-with-recurring-verified-meter-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "useful when verified meter data is sent to Flex on a consistent, recurring basis" }] }],
+      "constraints": [
+        { "text": "The process computes daily metrics for days in the configured rolling look-back window; it must not run concurrently with M&V jobs for the program.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "do not run concurrently" }] },
+        { "text": "Best practice is to avoid scheduling all programs' data availability calculations at the same time.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "don't schedule the data availability calculation process for all the programs to run at the same time." }] }
+      ],
+      "outcomes": [{ "text": "Daily data availability metrics are calculated for the configured look-back days.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "the process computes daily metrics for the days within the configured look-back window" }] }], "api_ops": []
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

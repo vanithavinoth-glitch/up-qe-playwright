@@ -1,0 +1,34 @@
+{
+  "source": "src/api-ref/config/contacts/contacts-create.md",
+  "title": "Create contacts",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "contact", "fields": [
+    { "name": "first_name", "required": true },
+    { "name": "last_name", "required": true },
+    { "name": "username", "required": false },
+    { "name": "email", "required": false },
+    { "name": "home_phone", "required": false, "rule": "Digits without spaces or special characters" },
+    { "name": "home_phone_country_code", "required": false, "rule": "Prefix with +; defaults to +1" },
+    { "name": "mobile_phone", "required": false },
+    { "name": "notification enabled flags", "required": false },
+    { "name": "primary_contact", "required": false },
+    { "name": "account_identifiers", "required": true }
+  ] }],
+  "tasks": [{
+    "id": "api-create-contact",
+    "name": "Create contact using REST API",
+    "creates": ["contact"],
+    "steps": ["POST /api/configuration/v1/contacts with contact details and account identifiers"],
+    "preconditions": [{ "needs": "account-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-create.md", "locator": "Request body parameters", "quote": "New contacts are mapped to all the accounts specified within the array." }] }],
+    "constraints": [
+      { "text": "SMS notification requires mobile_phone; voice notification requires mobile_phone, home_phone, or home_phone_alt.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-create.md", "locator": "Request body parameters", "quote": "if you set this to true, you must include the mobile_phone parameter." }] },
+      { "text": "The documentation says account_identifiers is an array and required, but also says only one account ID may be specified.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-create.md", "locator": "account_identifiers", "quote": "You can specify only one account ID." }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/contacts"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The request says account_identifiers is an array and says only one account ID may be specified; confirm intended cardinality."]
+}

@@ -1,0 +1,44 @@
+{
+  "source": "src/xmlsrc/events/event_config/messaging_tab.dita",
+  "title": "Messaging tab in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [{ "id": "messaging-template", "fields": [
+    { "name": "Reason type", "required": true }, { "name": "Template name", "required": false },
+    { "name": "Email subject/body", "required": false }, { "name": "SMS content", "required": false },
+    { "name": "Voice script", "required": false }, { "name": "Notification clips", "required": false }
+  ] }],
+  "tasks": [
+    {
+      "id": "create-messaging-template-classic",
+      "name": "Create a messaging template in classic Flex",
+      "operates_on": [], "creates": ["messaging-template"],
+      "ui_path": "Messaging > Templates > Add Template",
+      "steps": ["Click Add Template", "Select a reason type and Save", "Edit email, SMS, and voice sections", "Save"],
+      "preconditions": [],
+      "constraints": [{ "text": "Templates are listed alphabetically by reason type and cannot be sorted; template reason type cannot be changed after creation.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Messaging templates and Editing messaging templates", "quote": "You cannot change the reason type." }] }],
+      "outcomes": [{ "text": "The messaging template is saved and available for its reason type.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Create a new message template", "quote": "Click Save." }] }], "api_ops": []
+    },
+    {
+      "id": "edit-messaging-template-classic",
+      "name": "Edit a messaging template in classic Flex",
+      "operates_on": ["messaging-template"], "creates": [],
+      "ui_path": "Messaging > Templates > Reason Type > Edit Messaging Template",
+      "steps": ["Open the template", "Modify name or message content/settings", "Save"],
+      "preconditions": [{ "needs": "messaging template exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Edit an existing template", "quote": "Click the reason type next to the template." }] }],
+      "constraints": [{ "text": "Reason type cannot be changed; SMS and voice content are used only when their corresponding notification options are enabled.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Editing messaging templates", "quote": "You cannot change the reason type." }] }],
+      "outcomes": [{ "text": "The edited template is saved.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Editing messaging templates > final step", "quote": "After making all the modifications, click Save." }] }], "api_ops": []
+    },
+    {
+      "id": "delete-messaging-template-classic",
+      "name": "Delete a messaging template in classic Flex",
+      "operates_on": ["messaging-template"], "creates": [],
+      "ui_path": "Messaging > Templates > Delete",
+      "steps": ["Click Delete beside the template", "Confirm with OK"],
+      "preconditions": [{ "needs": "another template of the same reason type exists", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Remove an existing template", "quote": "Flex prevents you from deleting a template if no other templates of the same reason type exist" }] }],
+      "constraints": [{ "text": "Deleting default templates is not recommended; deletion is blocked when it would leave no template of that reason type.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Remove an existing template", "quote": "It's recommended that you don't delete any default templates." }] }],
+      "outcomes": [{ "text": "The selected template is removed if deletion is permitted.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Remove an existing template", "quote": "click Delete next to the template, and then click OK." }] }], "api_ops": []
+    }
+  ],
+  "constraints": [{ "text": "Available clips depend on notification method and event type; Resources Table clips are available for email but not SMS.", "evidence": [{ "file": "src/xmlsrc/events/event_config/messaging_tab.dita", "locator": "Notification clips", "quote": "The clips drop-down list changes depending on your chosen notification method and the event type" }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

@@ -1,0 +1,138 @@
+{
+  "source": "src/xmlsrc/devices/trane/onboarding.dita",
+  "title": "Add Trane thermostats in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier", "required": true, "rule": "Unique device identifier; enables Flex to uniquely identify a device" },
+      { "name": "Service Point ID", "required": true, "rule": "Unique ID of the service point to which the device is added" },
+      { "name": "Device Model ID", "required": true, "allowed": ["Trane"] },
+      { "name": "Device Protocol ID", "required": true, "default": "trane", "rule": "Set automatically when Trane is selected as model" },
+      { "name": "Vendor Device ID / vendor_device_id", "required": true, "rule": "The unique ID of the appliance provided by Trane" },
+      { "name": "Mac Address", "required": false, "rule": "Ignore this parameter for Trane" },
+      { "name": "Plannable", "required": false, "rule": "Don't change the default setting (false by default in classic UI)" },
+      { "name": "Controllable", "required": false, "rule": "Don't change the default setting; may be auto-set to true by FlexSaver enrollment" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "add-trane-device-flexplus",
+      "name": "Add Trane thermostat manually in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device, or Resources > Service Points > <service point> > Devices > Add Device",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Open Add Device directly from Resources > Devices, or via a service point's Devices tab",
+        "Type a unique Identifier",
+        "Type the Service Point ID (set automatically when adding via a service point; don't change it)",
+        "Select Trane as Device Model ID; Device Protocol ID is automatically set to trane; ignore the Mac Address parameter",
+        "Leave Market Product empty unless the device is for a Flex market product (conref dr-device-mkt-prod)",
+        "Click Additional Params to expand model-specific parameters",
+        "Type the unique Trane appliance ID in Vendor Device ID",
+        "Don't change the Plannable and Controllable defaults",
+        "Optionally configure Custom Attributes if the section appears (conref fp-cust-attr)",
+        "Click Submit",
+        "Repeat for each Trane device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "trane-vendor-device-id", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Additional Params section", "quote": "In the Vendor Device ID box, type the unique ID of the Trane appliance." }] }
+      ],
+      "constraints": [
+        { "text": "If the device was enrolled via FlexSaver, Controllable may already be true; don't update it (conref nonsteerable-controllable).", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Additional Params, Controllable (conref)", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device" }] },
+        { "text": "Ignore the Mac Address parameter.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Using the FlexPlus UI, Device Model ID, NOTE", "quote": "Ignore the Mac Address parameter." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-trane-device-classic",
+      "name": "Add Trane device manually in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the Flex UI",
+        "In Resources > Service Points, select a service point",
+        "In the Devices tab, click Add Devices > Add Devices; the Create New Device window opens",
+        "Type a unique device ID",
+        "Select Trane as device model; protocol is automatically set to trane",
+        "Type the unique Trane appliance ID in Vendor Device ID",
+        "Don't change the Plannable and Controllable defaults (false)",
+        "Click Save",
+        "Repeat for each Trane device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Using classic Flex UI, step 2", "quote": "select a service point to which you want to add a Trane device" }] },
+        { "needs": "trane-vendor-device-id", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Create New Device window", "quote": "In the Vendor Device ID box, type the unique ID of the Trane dappliance." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-trane-devices-csv",
+      "name": "Add Trane devices by CSV file",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "FlexPlus: Reports > CSV; classic: Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Create a CSV file with header: type,action,account_identifier,service_identifier,device_identifier,model,vendor_device_id,protocol",
+        "Add one D_2/add row per enrolled Trane device (model Trane, protocol trane, vendor_device_id from Trane)",
+        "To upload via FlexPlus UI: log on as an application administrator, go to Reports > CSV, browse or drag and drop the file under Upload CSV",
+        "To upload via classic Flex UI: log on as an application administrator, go to Resources > Accounts > Manage > Import from CSV, choose the file and click Upload"
+      ],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Device data rows for Trane", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] },
+        { "needs": "application-administrator-role", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Task 2: Upload the CSV file for Trane to Flex", "quote": "Log on to the FlexPlus UI as an application administrator." }] },
+        { "needs": "trane-vendor-device-id", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Device data rows for Trane, vendor_device_id", "quote": "The unique ID of the appliance provided by Trane" }] }
+      ],
+      "constraints": [
+        { "text": "All eight CSV fields are required; type is D_2, action is add.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Device data rows for Trane", "quote": "To add devices, specify add." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Task 1: Prepare a CSV file, TIP", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-trane-devices-api",
+      "name": "Add Trane devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": [
+        "Send POST https://<flex_gateway_fqdn>/api/configuration/v1/devices",
+        "Use headers Accept/Content-Type application/json",
+        "Body: data[] with id, type=devices, attributes (device_model_id=Trane, service_point_id, device_protocol_id=trane, params.vendor_device_id)"
+      ],
+      "preconditions": [
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Add Trane devices by using the devices API", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] },
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Request parameters for adding Trane devices, service_point_id", "quote": "Unique ID of the service point where the device needs to be added." }] }
+      ],
+      "constraints": [
+        { "text": "All request parameters (id, type, device_model_id, service_point_id, device_protocol_id, vendor_device_id) are required.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Request parameters for adding Trane devices", "quote": "The unique ID of the appliance." }] },
+        { "text": "A legacy alternative exists: POST /api/v3/devices.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Add Trane devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices", "POST /api/v3/devices"]
+    }
+  ],
+  "constraints": [
+    { "text": "FlexSaver is the primary enrollment tool for Trane devices.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "shortdesc", "quote": "FlexSaver is the primary enrollment tool for Trane devices." }] }
+  ],
+  "outcomes": [],
+  "api_ops": ["POST /api/configuration/v1/devices"],
+  "conflicts": [
+    { "text": "The Trane CSV Task 1 does not include the 'version:v3,,,' first line that sibling device CSV topics (e.g., Sinopé, FranklinWH) require.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Task 1: Prepare a CSV file", "quote": "Add a header row with the following fields in the CSV file:" }] },
+    { "text": "The CSV example row's device_identifier (AG_2022) and vendor_device_id (911852) differ from the field table examples (th_AG_2022, 811657).", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Example (CSV)", "quote": "D_2,add,AR102-E,AR102-E-SP,AG_2022,Trane,911852,trane" }] },
+    { "text": "The API parameter table's service_point_id example (AR102-E) matches the CSV account_identifier example, not the service point (AR102-E-SP).", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Request parameters for adding Trane devices, service_point_id", "quote": "Unique ID of the service point where the device needs to be added." }] }
+  ],
+  "open_questions": [
+    "Where the Trane appliance's unique ID (vendor_device_id) is obtained from is not documented beyond 'provided by Trane'."
+  ]
+}

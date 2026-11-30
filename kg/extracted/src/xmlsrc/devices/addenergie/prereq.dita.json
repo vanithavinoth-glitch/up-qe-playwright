@@ -1,0 +1,9 @@
+{
+  "source": "src/xmlsrc/devices/addenergie/prereq.dita",
+  "title": "Prerequisites for FLO devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "flo-device", "fields": [{ "name": "station_id", "required": true, "format": "unique station ID" }] }, { "id": "customer", "fields": [{ "name": "utility_program_enrollment", "required": true, "format": "sign-up using FLO app" }] }],
+  "tasks": [],
+  "constraints": [{ "text": "Before onboarding, residential and C&I customers with FLO devices must sign up for the utility program through the FLO app, and the station ID for each charging device must be obtained.", "evidence": [{ "file": "src/xmlsrc/devices/addenergie/prereq.dita", "locator": "Prerequisites", "quote": "have signed up for your utility program by using the FLO (Flo) app" }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

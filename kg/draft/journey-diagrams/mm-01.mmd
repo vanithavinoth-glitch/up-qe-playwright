@@ -1,0 +1,56 @@
+---
+title: "MM-01 · Monitor program, device and service-point data (FlexPlus UI)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+open["Open Monitoring in FlexPlus"]:::ui
+note0["Three separate views, not one combined wizard<br/>Not model-specific dispatch paths"]:::note
+d1{"Which view?"}:::dec
+subgraph PV["Program view"]
+  p0["Prerequisite: a program to select<br/>S-03 / S-04 only when selecting program membership"]:::pre
+  p1["Use the Program drop-down<br/>Choose a program and time range"]:::ui
+  p2["Review flexibility graphs and details"]:::ui
+  p3["Optional: export"]:::ui
+  p0 --> p1 --> p2 --> p3
+end
+subgraph DV["Device view"]
+  d0["Prerequisite: device exists with data available<br/>(SET-02)"]:::pre
+  d2["Select a device"]:::ui
+  d3["Review device health and time-series indicators"]:::ui
+  d0 --> d2 --> d3
+end
+subgraph SV["Service Point view"]
+  s0["Prerequisite: service point exists with data available<br/>(S-01)"]:::pre
+  s2["Select a service point"]:::ui
+  s3["Review load and forecasts"]:::ui
+  s0 --> s2 --> s3
+end
+noapi["API: none documented for these UI views"]:::note
+chk["Outcome check<br/>Data freshness, missing-data behavior and<br/>metric completeness not documented"]:::gap
+q1["SME Q1: Expected data freshness and latency per panel?"]:::q
+q2["SME Q2: Exact selectors and documented empty / error states?"]:::q
+q3["SME Q3: Does viewing require a subscription or only access rights?"]:::q
+start --> open --> note0 --> d1
+d1 -->|Program| p0
+d1 -->|Device| d0
+d1 -->|Service Point| s0
+p3 --> chk
+d3 --> chk
+s3 --> chk
+noapi -.- open
+q1 -.-> chk
+q2 -.-> d2
+q3 -.-> d1
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

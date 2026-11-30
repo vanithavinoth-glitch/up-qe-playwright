@@ -1,0 +1,55 @@
+{
+  "source": "src/xmlsrc/devices/googlenest/dispatch.dita",
+  "title": "Dispatching Google Nest devices",
+  "variants": { "ui": "unknown" },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "configure-nest-control-strategy-flexplus",
+      "name": "Configure Google Nest Control Strategy in FlexPlus",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "event"],
+      "creates": [],
+      "ui_path": "Control Strategy screen in the FlexPlus UI",
+      "steps": ["Set peak period temperature offset in Fahrenheit (-4.0 to 4.0)", "Set preconditioning temperature offset in Fahrenheit (-3.0 to 3.0)", "Set preconditioning duration in minutes (1 to 180)"],
+      "preconditions": [{ "needs": "nest-device-added-to-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch requirements", "quote": "Wait at least 5 minutes between adding a new Google Nest device to a Flex program and dispatching" }] }],
+      "constraints": [
+        { "text": "For Critical Rush Hour events leave the preconditioning offset and duration blank; preconditioning isn't supported for them.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Control Strategy screen in the FlexPlus UI, note", "quote": "the preconditioning feature isn't supported for Critical Rush Hour events" }] },
+        { "text": "For summer events the preconditioning offset is negative; for winter events it is positive.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Preconditioning temperature offset", "quote": "For summer events, the preconditioning offset is set to a negative value to lower the temperature." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-nest-dispatch-strategy-classic",
+      "name": "Configure Google Nest Dispatch Strategy in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program", "event"],
+      "creates": [],
+      "ui_path": "Dispatch Strategy screen in the classic Flex UI",
+      "steps": ["Set peak period temperature offset in Fahrenheit (-4.0 to 4.0)", "Set preconditioning temperature offset in Fahrenheit (-3.0 to 3.0)", "Set preconditioning duration in minutes (1 to 180)"],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Same preconditioning restriction for Critical Rush Hour events as in FlexPlus.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch Strategy screen in the classic Flex UI, note", "quote": "don't specify any values in the Preconditioning temperature offset and Preconditioning duration fields for Critical Rush Hour events" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints": [
+    { "text": "Understand Google Nest preconditioning requirements and seasonality constraints via the Google Nest Partners portal and account representative before creating event templates or scheduling events.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch requirements", "quote": "understand the preconditioning requirements and seasonality constraints for your program" }] },
+    { "text": "Wait at least 5 minutes between adding a new Google Nest device to a Flex program and dispatching it with an event.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch requirements", "quote": "Wait at least 5 minutes between adding a new Google Nest device to a Flex program and dispatching" }] },
+    { "text": "Select Mandatory for Critical Rush Hour events; don't select it for Standard Rush Hour events.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch requirements", "quote": "For Critical Rush Hour events, always select the Mandatory option" }] },
+    { "text": "Event lead time must not exceed seven days (168 hours); Critical Rush Hour events can't exceed 24 hours lead time.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch requirements", "quote": "must not exceed seven days (168 hours)" }] },
+    { "text": "A Nest group (unique remote group ID) must have at least 10 thermostats for a successful dispatch.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Dispatch requirements", "quote": "must have at least 10 thermostats for the dispatch to be successful" }] },
+    { "text": "Create or reschedule Critical Rush Hour events at least 40 minutes before start; no rescheduling within 40 minutes of start; they include no preconditioning.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Event lead time requirements", "quote": "Create or reschedule Critical Rush Hour events at least 40 minutes prior to the event start time." }] },
+    { "text": "Standard Rush Hour events: at least one hour lead before preconditioning start (with preconditioning) or event start (without); no rescheduling within 90 minutes (with) or 30 minutes (without).", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Event lead time requirements", "quote": "at least one hour prior to the preconditioning start time" }] },
+    { "text": "Cancelling or rescheduling after the lead-time threshold may still count the event against the Google Nest daily event quota.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Event lead time requirements", "quote": "the event may still be counted by Google Nest against the daily quota of events" }] },
+    { "text": "Lead time requirements reflect the standard configuration; environments may differ, so confirm with Uplight Flex Client Success.", "evidence": [{ "file": "src/xmlsrc/devices/googlenest/dispatch.dita", "locator": "Event lead time requirements, important", "quote": "some environments may be configured with different minimum lead time requirements" }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": [
+    "The dispatch introduction is a conref to _dita_resources/device_snippets.dita#dr-dispatch-intro and is not expanded here.",
+    "Add buffer time proportional to device count when scheduling, but no formula is documented."
+  ]
+}

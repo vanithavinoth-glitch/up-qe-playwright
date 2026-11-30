@@ -1,0 +1,131 @@
+{
+  "source": "src/xmlsrc/devices/sinope/onboarding.dita",
+  "title": "Onboarding Sinopé",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier", "required": true, "rule": "Unique device identifier; enables Flex to uniquely identify a device" },
+      { "name": "Service Point ID", "required": true, "rule": "Unique ID of the service point to which the device is added" },
+      { "name": "Device Model ID", "required": true, "allowed": ["Sinope"] },
+      { "name": "Device Protocol ID", "required": true, "default": "sinope", "rule": "Set automatically when Sinope is selected as model" },
+      { "name": "Vendor ID / vendor_identifier", "required": true, "rule": "Unique device identifier obtained from Sinopé" },
+      { "name": "program_participant_device_id", "required": true, "rule": "ID provided by Sinopé as part of the program setup" },
+      { "name": "Plannable", "required": false, "rule": "Don't change the default setting (False by default in classic UI)" },
+      { "name": "Controllable", "required": false, "rule": "Don't change the default setting; may be auto-set to true by FlexSaver enrollment" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "add-sinope-device-flexplus",
+      "name": "Add Sinopé device manually in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device, or Resources > Service Points > <service point> > Devices > Add Device",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Open Add Device directly from Resources > Devices, or via a service point's Devices tab",
+        "Type a unique Identifier",
+        "Type the Service Point ID (set automatically when adding via a service point; don't change it)",
+        "Select Sinope as Device Model ID; Device Protocol ID is automatically set to sinope",
+        "Leave Market Product empty unless the device is for a Flex market product (conref dr-device-mkt-prod)",
+        "Click Additional Params to expand model-specific parameters",
+        "Type the Vendor ID obtained from Sinopé",
+        "Type the program_participant_device_id provided by Sinopé",
+        "Don't change the Plannable and Controllable defaults",
+        "Optionally configure Custom Attributes if the section appears (conref fp-cust-attr)",
+        "Click Submit",
+        "Repeat for each device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "sinope-vendor-identifiers-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Additional Params section", "quote": "type the unique device identifier obtained from Sinopé" }] }
+      ],
+      "constraints": [
+        { "text": "If the device was enrolled via FlexSaver, Controllable may already be true; don't update it (conref nonsteerable-controllable).", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Additional Params, Controllable (conref)", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-sinope-device-classic",
+      "name": "Add Sinopé device manually in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the classic Flex UI",
+        "In Resources > Service Points, select a service point",
+        "In the Devices tab, click Add Devices > Add Devices; the Create New Device window opens",
+        "Type a unique device ID in the Identifier box",
+        "Select Sinope as device model; protocol is automatically set to sinope",
+        "Type the Vendor Device Identifier obtained from Sinopé",
+        "Type the Program Participant Device Id provided by Sinopé as part of the program setup",
+        "Don't change the Plannable and Controllable defaults (False)",
+        "Click Save",
+        "Repeat for each Sinopé device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Using the classic Flex UI, step 2", "quote": "select a service point to which you want to add a Sinope device" }] },
+        { "needs": "sinope-vendor-identifiers-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Create New Device window", "quote": "type the unique device identifier obtained from Sinopé" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-sinope-devices-csv",
+      "name": "Add Sinopé devices by CSV file",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Create a CSV file starting with version:v3,,,",
+        "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_identifier,program_participant_device_id",
+        "Add one D_2/add row per enrolled Sinopé device (model Sinope, protocol sinope)",
+        "Log on to the Flex UI",
+        "Go to Resources > Accounts > Manage > Import from CSV",
+        "Choose the file and click Upload"
+      ],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Device data rows for Sinopé", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] },
+        { "needs": "sinope-vendor-identifiers-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Device data rows for Sinopé, vendor_identifier", "quote": "The unique device identifier obtained from Sinopé." }] }
+      ],
+      "constraints": [
+        { "text": "All nine CSV fields are required; type is D_2, action is add (or edit to update).", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Device data rows for Sinopé", "quote": "To add devices, specify add. To edit devices, specify edit." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Task 1: Prepare a CSV file, TIP", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-sinope-devices-api",
+      "name": "Add Sinopé devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": [
+        "Send POST https://<flex_gateway_fqdn>/api/configuration/v1/devices",
+        "Use headers Accept/Content-Type application/vnd.api+json",
+        "Body: data[] with id, type=devices, attributes (device_model_id=Sinope, service_point_id, device_protocol_id=sinope, params.vendor_identifier, params.program_participant_device_id)"
+      ],
+      "preconditions": [
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Add Sinopé devices by using the devices API", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] },
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Request body parameters for Sinope, service_point_id", "quote": "Specify the unique ID of the service point in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [
+        { "text": "All request body parameters (id, type, device_model_id, service_point_id, device_protocol_id, vendor_identifier, program_participant_device_id) are required.", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Request body parameters for Sinope", "quote": "The ID provided by Sinopé as part of the program setup." }] },
+        { "text": "A legacy alternative exists: POST /api/v3/devices.", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Add Sinopé devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices", "POST /api/v3/devices"]
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": ["POST /api/configuration/v1/devices"],
+  "open_questions": []
+}

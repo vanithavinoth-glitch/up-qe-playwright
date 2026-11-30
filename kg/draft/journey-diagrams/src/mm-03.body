@@ -1,0 +1,34 @@
+MM-03 · Review completed-event load-shed and energy-savings results
+start(["Start"]):::start
+ev["Completed event from EVT-01 / EVT-02 / EVT-03 / EVT-04"]:::ref
+comp{"Is the event completed?"}:::dec
+wait["Wait<br/>Completed-stage definition for UI and API is unresolved"]:::gap
+mnv["MM-02 Run the required M&V calculations<br/>Report is generated only after M&V runs"]:::ref
+d1{"Which path?"}:::dec
+subgraph UIP["FlexPlus UI path"]
+  u1["Open the program-level event report"]:::ui
+  u2["Review load-shed and energy-savings results"]:::ui
+  u1 --> u2
+end
+subgraph APIP["REST API path"]
+  a0["Requires event_id"]:::pre
+  a1["GET /api/operations/v2/events/{event_id}/report"]:::api
+  a2["Report data response"]:::api
+  a0 --> a1 --> a2
+end
+par["Separate paths<br/>No UI / API parity is established"]:::note
+chk["Outcome check<br/>Report availability timing, partial data and<br/>stale-report behavior are undocumented"]:::gap
+q1["SME Q1: Which event stage counts as completed for the UI and API report?"]:::q
+q2["SME Q2: How long after M&V does a report become available? How are partial results identified?"]:::q
+q3["SME Q3: Does the API report require M&V completion or return a different readiness response?"]:::q
+start --> ev --> comp
+comp -->|No| wait --> comp
+comp -->|Yes| mnv --> d1
+d1 -->|UI| u1
+d1 -->|API| a0
+u2 --> chk
+a2 --> chk
+par -.- d1
+q1 -.-> comp
+q2 -.-> chk
+q3 -.-> a1

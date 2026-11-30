@@ -1,0 +1,67 @@
+{
+  "source": "src/xmlsrc/devices/emersonsensi/dispatch.dita",
+  "title": "Dispatching Emerson Sensi thermostats",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "control-strategy", "fields": [
+      { "name": "Unit", "required": false, "default": "Fahrenheit" },
+      { "name": "Peak Period Offset", "required": true, "rule": "Value between 1 and 9; cooling mode increases temperature by the offset, heating mode reduces it" },
+      { "name": "Precondition Offset", "required": false, "rule": "Value between 1 and 9; default 0.0 if not provided; cooling reduces, heating increases temperature before an event" },
+      { "name": "Precondition Duration in Minutes", "required": false, "rule": "Value between 1 and 240; required if Precondition Offset is set" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-sensi-control-strategy-flexplus",
+      "name": "Configure control strategy for Emerson Sensi dispatch (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event", "event-template", "device"],
+      "creates": ["control-strategy"],
+      "ui_path": "Control Strategy screen (event template or event scheduling workflow)",
+      "steps": [
+        "Open the Control Strategy screen in an event template or in the event scheduling workflow",
+        "Leave Unit at the default (Fahrenheit)",
+        "Set the mandatory Peak Period Offset (1-9)",
+        "Optionally set Precondition Offset (1-9) and Precondition Duration in Minutes (1-240)"
+      ],
+      "preconditions": [
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Emerson Sensi devices." }] }
+      ],
+      "constraints": [
+        { "text": "Peak Period Offset is mandatory; 1 to 9. The event dispatch signal determines the set mode (heating or cooling) of targeted devices.", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "Control Strategy screen in the FlexPlus UI, Peak Period Offset", "quote": "This is a mandatory field to achieve the targeted offset value during the actual event duration." }] },
+        { "text": "Precondition Offset and Precondition Duration in Minutes are optional, but if one is provided the other is required; otherwise no preconditioning is done.", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "Control Strategy screen in the FlexPlus UI, NOTE", "quote": "If either parameter is missing, no preconditioning action is done by Flex." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-sensi-dispatch-strategy-classic",
+      "name": "Configure dispatch strategy for Emerson Sensi (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event", "event-template", "device"],
+      "creates": ["control-strategy"],
+      "ui_path": "Dispatch Strategy screen (event template or event scheduling workflow)",
+      "steps": [
+        "Open the Dispatch Strategy screen",
+        "Leave Unit at the default F (Fahrenheit)",
+        "Optionally set Precondition Offset (1-9) and Precondition Duration in Minutes (1-240)",
+        "Set the mandatory Peak Period Offset (1-9)"
+      ],
+      "preconditions": [
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
+      ],
+      "constraints": [
+        { "text": "Same parameter rules as the FlexPlus Control Strategy screen (Peak Period Offset mandatory 1-9; preconditioning parameters paired).", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "Dispatch Strategy screen in the classic Flex UI, NOTE", "quote": "If either parameter is missing, no preconditioning action is done by Flex." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic documents control-strategy inputs only; the actual event scheduling/dispatch steps are documented elsewhere (events topics)."
+  ]
+}

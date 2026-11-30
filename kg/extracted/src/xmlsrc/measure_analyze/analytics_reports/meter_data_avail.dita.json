@@ -1,0 +1,12 @@
+{
+  "source": "src/xmlsrc/measure_analyze/analytics_reports/meter_data_avail.dita",
+  "title": "Meter Data Availability",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "meter-data-availability-report", "fields": [] }, { "id": "meter", "fields": [] }],
+  "tasks": [
+    { "id": "access-meter-data-availability-flexplus", "name": "Access the Meter Data Availability report", "operates_on": ["meter-data-availability-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Business Analytics > Asset & Monitoring", "steps": ["Open Reports > Business Analytics", "Open Asset & Monitoring and select the report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "access-meter-data-availability-classic", "name": "Access the Meter Data Availability report in classic Flex", "operates_on": ["meter-data-availability-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "Analytics > Asset & Monitoring", "steps": ["Open Analytics", "Open Asset & Monitoring and select the report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "filter-meter-data-availability", "name": "Filter meter data availability by date", "operates_on": ["meter-data-availability-report", "meter"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Meter Data Availability report > Date selector", "steps": ["Select a date range", "Clear the Date filter when needed"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "A column chart shows meter counts by data-availability label.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/meter_data_avail.dita", "locator": "Using the report", "quote": "the number of meters for each meter data availability label." }] }], "api_ops": [] }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

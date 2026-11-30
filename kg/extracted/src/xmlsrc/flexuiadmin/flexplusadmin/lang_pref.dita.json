@@ -1,0 +1,21 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/flexplusadmin/lang_pref.dita",
+  "title": "Event notification language",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "event-notification-language-preference", "fields": [{ "name": "preferred languages", "required": false }] }],
+  "tasks": [{
+    "id": "set-event-notification-language-preference",
+    "name": "Set preferred event notification languages",
+    "creates": ["event-notification-language-preference"],
+    "ui_path": "Profile > Settings > Language Preference",
+    "steps": ["Open Settings > Language Preference", "Select preferred languages"],
+    "preconditions": [],
+    "constraints": [{ "text": "Available non-English languages are preconfigured for the tenant.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/flexplusadmin/lang_pref.dita", "locator": "Introduction", "quote": "The list of available non-English languages is pre-configured in your Flex tenant." }] }],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

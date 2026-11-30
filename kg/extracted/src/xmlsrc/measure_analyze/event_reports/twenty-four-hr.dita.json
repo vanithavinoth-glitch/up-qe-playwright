@@ -1,0 +1,8 @@
+{
+  "source": "src/xmlsrc/measure_analyze/event_reports/twenty-four-hr.dita",
+  "title": "24-hour baseline report",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "24-hour-baseline-report", "fields": [] }, { "id": "event", "fields": [] }, { "id": "device", "fields": [] }],
+  "tasks": [{ "id": "download-24-hour-baseline-report", "name": "Download the 24-Hour Baseline Report", "operates_on": ["24-hour-baseline-report", "event"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Events > event Actions > Download CSV > 24-Hour Baseline Report", "steps": ["Open Reports > Events", "Locate an event", "Open its Actions menu and choose Download CSV", "Download the 24-Hour Baseline Report", "If File not found appears, generate the report and retry later"], "preconditions": [{ "needs": "event-selected", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/measure_analyze/event_reports/twenty-four-hr.dita", "locator": "To open the report", "quote": "In the events table, locate the event of your interest." }] }], "constraints": [], "outcomes": [{ "text": "A CSV report provides 24-hour time-series data for participating devices, including baseline and shed details.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/event_reports/twenty-four-hr.dita", "locator": "24-hour baseline report", "quote": "This report shows 24-hour time-series data for each participating device" }] }], "api_ops": [] }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

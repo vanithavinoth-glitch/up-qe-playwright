@@ -20,7 +20,7 @@ You prevent test failures caused by missing information or missing data. You run
     {
       "testrail_id": "C123",
       "temp_id": "TC-018",
-      "target_spec": "e2e/flexplus/programs.spec.ts",
+      "target_spec": "<spec_dir>/programs.spec.ts",
       "verdict": "READY | NEEDS_EXPLORATION | NEEDS_HELPER",
       "ui_facts": [{"needed": "Add Program form controls", "source": "user_journeys.json > Programs > forms[0]", "found": true}],
       "data": [{"needed": "a program to search for", "strategy": "create_in_test | pick_from_dropdown | fixed_fixture", "helper": "createProgram", "found": true}],
@@ -32,7 +32,7 @@ You prevent test failures caused by missing information or missing data. You run
 ```
 4. Rules for the verdict:
    - `ui_facts`: each control, option, locator, success message and error message the case's steps/expected results mention must exist in `user_journeys.json` as structured data (not prose). If not: `NEEDS_EXPLORATION` and list the exact missing item in `missing`.
-   - `data`: prefer `create_in_test` (a helper in `e2e/helpers/data.ts` that creates a `QA_AUTO_` record) or `pick_from_dropdown`. A `QA_*` environment variable is NOT acceptable unless it is already set in `.env`. If a creation helper does not exist yet: `NEEDS_HELPER`.
+   - `data`: prefer `create_in_test` (a helper in `<helpers_dir>` that creates a record named with the profile's `data_prefix`) or `pick_from_dropdown`. An environment variable for test data is NOT acceptable unless it is already set in `.env`. If a creation helper does not exist yet: `NEEDS_HELPER`.
    - A case must never depend on another case having run (e.g. a duplicate-name case creates its own record in its own setup). If it does, set `depends_on_other_cases: true` and verdict `NEEDS_HELPER`.
    - A missing fixture value is never a reason to mark a case unrunnable: derive it from the UI or create it.
    - "Unverified" facts (marked unverified or `success_result: null` in the journeys file) count as missing for cases that assert them.

@@ -1,0 +1,13 @@
+{
+  "source": "src/xmlsrc/measure_analyze/analytics_reports/ev_analytics.dita",
+  "title": "EV Analytics report",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "ev-analytics-report", "fields": [] }, { "id": "program", "fields": [] }, { "id": "group", "fields": [] }, { "id": "evse-device", "fields": [] }, { "id": "charging-session", "fields": [] }],
+  "tasks": [
+    { "id": "access-ev-analytics-flexplus", "name": "Access the EV Analytics report", "operates_on": ["ev-analytics-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Business Analytics > EV > EV Analytics", "steps": ["Open Reports > Business Analytics", "Open EV > EV Analytics"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "access-ev-analytics-classic", "name": "Access the EV Analytics report in classic Flex", "operates_on": ["ev-analytics-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "Analytics > EV > EV Analytics", "steps": ["Open Analytics", "Open EV > EV Analytics"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "review-ev-analytics", "name": "Review EVSE load and charging-session analytics", "operates_on": ["ev-analytics-report", "program", "group", "evse-device", "charging-session"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "EV Analytics report", "steps": ["Review hourly load and charging-session screens", "Filter by documented date, program, group, brand, city, or ZIP code", "Download filtered data as CSV", "Use the right arrow to advance screens"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "The report displays EVSE/EV charging load and charging-session summaries.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/ev_analytics.dita", "locator": "EV Analytics report", "quote": "The report displays the EVSE and EV charging load summary, charging session summary" }] }], "api_ops": [] }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [],
+  "open_questions": [{ "question": "Does the report continue to use the same filter set and export workflow on screens after the available source excerpt?", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/ev_analytics.dita", "locator": "EVSE Hourly Average Charging Load", "quote": "Click the right-arrow button to open the second screen." }] }]
+}

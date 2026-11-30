@@ -1,0 +1,36 @@
+{
+  "source": "src/xmlsrc/prog/droms/events/schedule.dita",
+  "title": "Schedule events",
+  "variants": { "ui": "classic" },
+  "entities": [{ "id": "event", "fields": [
+    { "name": "Program", "required": true }, { "name": "Event date/start/end/duration", "required": true },
+    { "name": "Event template", "required": false }, { "name": "Target resources/groups", "required": false },
+    { "name": "Notification settings", "required": false }, { "name": "Event reason", "required": false }
+  ] }],
+  "tasks": [
+    {
+      "id": "schedule-event-from-template-classic",
+      "name": "Schedule an event from a template in classic Flex",
+      "operates_on": ["program", "event-template"], "creates": ["event"],
+      "ui_path": "Programs > Program > Events > Schedule Event",
+      "steps": ["Open a program and Schedule Event", "Select a template", "Adjust event and notification timing", "Select resources when enabled", "Configure storage/notifications/reason as applicable", "Review details and Dispatch"],
+      "preconditions": [{ "needs": "event template created in classic Flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Scheduling an event by using an existing template", "quote": "make sure event templates are created within the classic Flex UI." }] }],
+      "constraints": [{ "text": "Wait at least five minutes after changing program resources before scheduling. Event duration must remain within the program's event window; resource selection is disabled when dispatch granularity is Entire Program.", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Schedule events and template workflow", "quote": "wait for at least 5 minutes before scheduling a new event." }] }],
+      "outcomes": [{ "text": "Dispatch schedules the event.", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Scheduling an event", "quote": "click Dispatch to schedule the event." }] }], "api_ops": []
+    },
+    {
+      "id": "schedule-event-without-template-classic",
+      "name": "Schedule an event without a template in classic Flex",
+      "operates_on": ["program"], "creates": ["event"],
+      "ui_path": "Programs > Program > Schedule Event > Create New Event",
+      "steps": ["Open the program and Create New Event", "Set date/start/end", "Configure storage control, reason, and mandatory setting as applicable", "Select target groups/resources", "Configure notifications and dispatch strategy", "Review and Dispatch"],
+      "preconditions": [{ "needs": "program exists; update program constraints when enabling group dispatch or resource add/remove", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Schedule an event without using a template > optional prerequisites", "quote": "To enable group-based dispatch" }] }],
+      "constraints": [
+        { "text": "Resource add/remove is not enabled by default and requires Individual Resources dispatch granularity plus Add/Remove Resources in Event=Yes; group dispatch requires Non-overlapping Groups or Individual Resources.", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Schedule without template and Add or remove resources", "quote": "The Add/Remove Resources option isn't enabled by default." }] },
+        { "text": "Fully charge/discharge modes are supported only for AutoGrid Message Bus batteries; changing between target-power and charge/discharge modes while rescheduling is restricted.", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Storage Control", "quote": "This option is supported only if the device protocol of the battery is AutoGrid Message Bus" }] }
+      ],
+      "outcomes": [{ "text": "The confirmation page allows review, then Dispatch schedules the event.", "evidence": [{ "file": "src/xmlsrc/prog/droms/events/schedule.dita", "locator": "Save & Confirm", "quote": "review the details, and then click Dispatch." }] }], "api_ops": []
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

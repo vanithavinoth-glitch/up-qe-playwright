@@ -1,0 +1,89 @@
+{
+  "source": "src/xmlsrc/devices/honeywellhome/onboarding.dita",
+  "title": "Add Honeywell Home in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "device", "fields": [
+    { "name": "Identifier", "required": true, "rule": "Unique device identifier" },
+    { "name": "Service Point ID", "required": true },
+    { "name": "Device Model ID", "required": true, "allowed": ["Honeywell Home"] },
+    { "name": "Device Protocol ID", "required": true, "default": "honeywellhome" },
+    { "name": "device_user_id", "required": false, "format": "integer", "rule": "Unique ID of the Honeywell Home user (end user of the thermostat); CSV/API tables mark it N" },
+    { "name": "vendor_device_id", "required": true, "rule": "The ID of the device provided by Honeywell" },
+    { "name": "Plannable", "required": false, "rule": "Don't change the default setting" },
+    { "name": "Controllable", "required": false, "rule": "Don't change the default setting" }
+  ] }],
+  "tasks": [
+    {
+      "id": "add-honeywell-home-device-flexplus",
+      "name": "Add Honeywell Home device in FlexPlus",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device (or Resources > Service Points > <service point> > Devices > Add Device)",
+      "steps": ["Log on to the FlexPlus UI", "Open Add Device directly or via a service point's Devices tab", "Enter a unique Identifier and Service Point ID", "Select Honeywell Home as Device Model ID; Device Protocol ID is set to honeywellhome automatically", "Expand Additional Params", "Enter device_user_id and Vendor Device Id", "Keep Plannable and Controllable defaults", "Click Submit"],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "vendor-device-id-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Vendor Device Id", "quote": "type the ID of the device provided by Honeywell" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    },
+    {
+      "id": "add-honeywell-home-device-classic",
+      "name": "Add Honeywell Home device in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": ["Log on to the Flex UI", "Select a service point in Resources > Service Points", "In the Devices tab, click Add Devices > Add Devices", "Type a unique device identifier", "Select Honeywell Home as device model; protocol is set to honeywellhome", "Type Device User Id and Vendor Device Id", "Keep Plannable and Controllable defaults (false)", "Click Save", "Repeat for each device"],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Using the classic Flex UI", "quote": "select a service point to which you want to add a Honeywell Home thermostat" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-honeywell-home-devices-csv",
+      "name": "Add Honeywell Home devices by CSV upload",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": ["Create a CSV starting with version:v3,,,", "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_device_id,device_user_id", "Add one D_2/add row per enrolled device", "Log on to the Flex UI", "Go to Resources > Accounts > Manage > Import from CSV", "Choose the file and click Upload"],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Device data rows for Honeywell Home", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [
+        { "text": "In the CSV, device_user_id is optional (Required column: N) and vendor_device_id is required (Y).", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Device data rows for Honeywell Home, device_user_id row (Required: N)", "quote": "The unique ID (integer value) of the Honeywell Home device user." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Task 1 tip", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-honeywell-home-devices-api",
+      "name": "Add Honeywell Home devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": ["Send POST with headers Accept/Content-Type application/vnd.api+json", "Body data[] with id, type=devices, device_model_id=Honeywell Home, service_point_id, device_protocol_id=honeywellhome, params.device_user_id (int), params.vendor_device_id"],
+      "preconditions": [],
+      "constraints": [
+        { "text": "device_user_id is optional (Required? column: N) in the API; vendor_device_id is required (Y).", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Request body parameters for Honeywell Home, device_user_id row (Required?: N)", "quote": "The unique ID (integer value) of the Honeywell Home device user that you want to enroll into your program" }] },
+        { "text": "A legacy alternative exists: POST /api/v3/devices.", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/onboarding.dita", "locator": "Add Honeywell Home devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    }
+  ],
+  "constraints": [],
+  "outcomes": [], "api_ops": ["POST /api/configuration/v1/devices"],
+  "open_questions": [
+    "device_user_id requirement conflicts within the topic: UI procedures present it as a value to type, but the CSV and API tables mark it optional (N).",
+    "Market Product and Additional Params notes are conrefs to _dita_resources/device_snippets.dita and are not expanded here.",
+    "The CSV upload task describes the classic UI path (Resources > Accounts > Manage); no FlexPlus CSV upload path is documented in this topic."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "source": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita",
+  "title": "Using the OpenADR Price Signal device model",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "openadr-price-signal-device", "fields": [{ "name": "identifier", "required": true, "format": "unique device ID" }, { "name": "service_point_id", "required": true, "format": "unique service point ID" }, { "name": "device_model_id", "required": true, "allowed_values": ["OpenADR Price Signal"] }, { "name": "device_protocol_id", "required": true, "allowed_values": ["openadr_connector"] }, { "name": "ven_id", "required": true, "format": "unique ID of representing VEN" }, { "name": "resource_id", "required": false }, { "name": "openadr_oem", "required": false, "format": "exact supported OEM label" }, { "name": "type_of_device", "required": false }, { "name": "openadr_model_name", "required": false }, { "name": "group_id", "required": false }, { "name": "party_id", "required": false }, { "name": "group_name", "required": false }, { "name": "transport_interface", "required": false, "allowed_values": ["XMPP", "simpleHTTP"] }, { "name": "service_location", "required": false }, { "name": "service_delivery_point", "required": false }, { "name": "service_area", "required": false }, { "name": "pricing_node", "required": false }, { "name": "meter_asset", "required": false }, { "name": "end_device_asset", "required": false }, { "name": "aggregated_pricing_node", "required": false }, { "name": "market_context", "required": false }, { "name": "OEM", "required": false }, { "name": "model_name", "required": false }], "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita", "locator": "Device parameters", "quote": "VEN ID" }, { "file": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita", "locator": "Device parameters", "quote": "Specify XMPP or simpleHTTP." }] }
+  ],
+  "tasks": [
+    {
+      "id": "add-openadr-price-signal-flexplus",
+      "name": "Add OpenADR Price Signal device in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["openadr-price-signal-device"],
+      "creates": ["openadr-price-signal-device"],
+      "ui_path": "Resources > Devices > + > Add Device; alternatively Resources > Service Points > select service point > Devices > +",
+      "steps": ["Enter a unique identifier and service point ID (or retain the selected service point)", "Select OpenADR Price Signal; openadr_connector is set automatically", "Expand Additional Params and enter model-specific parameters", "Submit"],
+      "preconditions": [],
+      "constraints": [{ "text": "Additional Params appears only after selecting the device model.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "fp-addl-params", "quote": "appears only when you select the device model" }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-openadr-price-signal-classic",
+      "name": "Add OpenADR Price Signal device in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["openadr-price-signal-device"],
+      "creates": ["openadr-price-signal-device"],
+      "ui_path": "Resources > Service Points > select service point > Devices > Add Devices > Add Devices",
+      "steps": ["Enter a unique device ID", "Select OpenADR Price Signal and openadr_connector", "Enter other device parameters", "Save"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-openadr-price-signal-csv",
+      "name": "Add OpenADR Price Signal devices by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["openadr-price-signal-device"],
+      "creates": ["openadr-price-signal-device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": ["Create CSV with version:v3,,, and the documented header fields", "Add one data row per device", "Choose the file and upload it"],
+      "preconditions": [],
+      "constraints": [{ "text": "Required CSV fields include type, action, account_identifier, service_identifier, device_identifier, model, protocol, and ven_id; model is OpenADR Price Signal and protocol is openadr_connector.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita", "locator": "Device data rows", "quote": "For OpenADR devices, specify OpenADR Price Signal." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-openadr-price-signal-api",
+      "name": "Add OpenADR Price Signal device by API",
+      "variants": { "ui": "api" },
+      "operates_on": ["openadr-price-signal-device"],
+      "creates": ["openadr-price-signal-device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": ["POST a device resource with the required model, service point, protocol, and VEN fields"],
+      "preconditions": [],
+      "constraints": [{ "text": "The topic also documents the legacy POST /api/v3/devices endpoint.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita", "locator": "API", "quote": "POST https://<flex_gateway_fqdn>/api/configuration/v1/devices" }] }],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints": [
+    { "text": "Price Signal fields additionally include optional OEM, type_of_device, and model_name; the topic recommends supported OEM/device-type values and exact OEM labels.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita", "locator": "Device parameters", "quote": "The OEM device model name." }] },
+    { "text": "Resource groups based on VEN IDs, VEN group IDs, or resource IDs enable event scheduling for selected target devices.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/price_sig_ob.dita", "locator": "Optional: Create resource groups", "quote": "schedule events that take effect on only a specific set of target devices" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The referenced OpenADR device-type values are defined in device_matrix.dita and were not duplicated here."]
+}

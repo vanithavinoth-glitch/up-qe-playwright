@@ -1,0 +1,30 @@
+{
+  "source": "src/xmlsrc/events/portfolio.dita",
+  "title": "Create a portfolio of events",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    { "id": "event-template", "fields": [{ "name": "Program", "required": true }, { "name": "Event parameters", "required": true }] },
+    { "id": "event-portfolio", "fields": [{ "name": "Programs", "required": true, "rule": "At most 20 events, each from a unique program" }] }
+  ],
+  "tasks": [{
+    "id": "schedule-events-in-portfolio",
+    "name": "Schedule events in a portfolio",
+    "operates_on": ["program", "event-template"], "creates": ["event-portfolio", "event"],
+    "ui_path": "Dashboard > DR Management > Programs > Schedule Event",
+    "steps": ["Select programs and Schedule Event", "Assign a FlexPlus-created template to each program", "Review or change allowed event times", "Validate", "Resolve validation errors if any", "Publish events", "Click Done"],
+    "preconditions": [
+      { "needs": "FlexPlus event template exists for each selected program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/events/portfolio.dita", "locator": "Prerequisites", "quote": "create event templates in the FlexPlus UI for each program" }] },
+      { "needs": "selected programs are enabled and have available templates", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/events/portfolio.dita", "locator": "Schedule events in a portfolio > step 2", "quote": "When templates don't exist for a selected program" }] }
+    ],
+    "constraints": [
+      { "text": "Only standard events are supported; a portfolio can contain up to 20 events from unique programs and cannot include multiple events for one program.", "evidence": [{ "file": "src/xmlsrc/events/portfolio.dita", "locator": "Create a portfolio of events > Key considerations", "quote": "You can bundle up to 20 events, each from a unique program, in a portfolio." }] },
+      { "text": "Classic Flex UI templates are not visible in FlexPlus, and FlexPlus templates are not visible in classic Flex.", "evidence": [{ "file": "src/xmlsrc/events/portfolio.dita", "locator": "Prerequisites", "quote": "Event templates created in the classic Flex UI aren't visible" }] },
+      { "text": "Only event start, event end, and enabled notification/reminder times can be modified from the template in this workflow.", "evidence": [{ "file": "src/xmlsrc/events/portfolio.dita", "locator": "Schedule events in a portfolio > step 3", "quote": "lets you modify the event start time, event end time, notification time" }] }
+    ],
+    "outcomes": [
+      { "text": "Validation results are shown on Validate & Publish; successful publication creates the events, and portfolio members are highlighted with the same color in Events.", "evidence": [{ "file": "src/xmlsrc/events/portfolio.dita", "locator": "Schedule events in a portfolio > steps 3-4 and Identifying members of a portfolio", "quote": "Members of a portfolio appear with the identical highlight." }] }
+    ],
+    "api_ops": []
+  }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

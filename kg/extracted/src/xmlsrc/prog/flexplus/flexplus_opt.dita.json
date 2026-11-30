@@ -1,0 +1,28 @@
+{
+  "source": "src/xmlsrc/prog/flexplus/flexplus_opt.dita",
+  "title": "Optimization jobs",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "optimization-job-schedule", "fields": [
+    { "name": "Job Interval (sec)", "required": false },
+    { "name": "Select Days", "required": false },
+    { "name": "Select Hours", "required": false },
+    { "name": "Select Minutes", "required": false },
+    { "name": "Time Zone", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "configure-optimization-job-schedule",
+    "name": "Configure optimization job schedule",
+    "operates_on": ["program"],
+    "creates": ["optimization-job-schedule"],
+    "ui_path": "Program > Optimization > Optimization Job Schedule Intervals",
+    "steps": ["Open a program", "Select Optimization", "Edit Planning Optimizer, Dispatch Optimizer, or FER Manager", "Set a regular interval or schedule days/hours/minutes", "Submit"],
+    "preconditions": [{ "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/flexplus_opt.dita", "locator": "Configure customized schedule", "quote": "Navigate to the program of your interest." }] }],
+    "constraints": [{ "text": "Consult an Uplight representative before changing these program parameters.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/flexplus_opt.dita", "locator": "Warning", "quote": "consult with your Uplight representative before making changes" }] }],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [{ "text": "Default job intervals are 3600 seconds for Planning Optimizer and 30 seconds for Dispatch Optimizer and FER Manager.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/flexplus_opt.dita", "locator": "Introduction", "quote": "run at every 3600 seconds, 30 seconds, and 30 seconds respectively" }] }],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

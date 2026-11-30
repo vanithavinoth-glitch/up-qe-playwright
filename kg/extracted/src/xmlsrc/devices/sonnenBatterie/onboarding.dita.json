@@ -1,0 +1,27 @@
+{
+  "source": "src/xmlsrc/devices/sonnenBatterie/onboarding.dita",
+  "title": "Add sonnenBatterie eco devices in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "device", "fields": [
+    { "name": "device identifier", "required": true },
+    { "name": "Device model", "required": true, "allowed": ["sonnenBatterie eco device"] },
+    { "name": "Device Protocol", "required": false, "default": "Sonnen Eco 8" },
+    { "name": "onboarding parameters", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "add-sonnenbatterie-device",
+    "name": "Add sonnenBatterie eco device",
+    "operates_on": ["service-point"],
+    "creates": ["device"],
+    "ui_path": "Resources > Service Points > Devices > Add Devices",
+    "steps": ["Select a service point", "Enter a unique device identifier", "Select sonnenBatterie eco device", "Save", "Edit the device and enter onboarding parameters", "Save"],
+    "preconditions": [{ "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/onboarding.dita", "locator": "Add sonnenBatterie eco devices manually", "quote": "select a service point to which you want to add a sonnenBatterie eco device" }] }],
+    "constraints": [{ "text": "All listed onboarding parameters are optional; configuring operational mode, operational constraints, and control mode is recommended.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenBatterie/onboarding.dita", "locator": "sonnenBatterie eco device on-boarding parameters", "quote": "All the parameters listed in this section are optional." }] }],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/devices"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The source uses ‘Flex UI’ but does not identify it as classic Flex UI or FlexPlus UI."]
+}

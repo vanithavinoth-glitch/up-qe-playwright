@@ -23,7 +23,7 @@ You handle final audit reporting to Confluence and automated GitHub Pull Request
    - Run via terminal:
      ```bash
      git checkout -b qa-auto/<run_id>
-     git add e2e/ playwright.config.ts scripts/ specs/ user_journeys.json .qa-memory/episodic/ .qa-memory/entity/ .qa-memory/semantic/
+     git add e2e/ playwright.config.ts scripts/ specs/ user_journeys.json .qa-memory/episodic/ products/ .qa-memory/entity/ .qa-memory/semantic/
      git commit -m "test(qa): add automated Playwright suite for <run_id>"
      git push -u origin qa-auto/<run_id>
      gh pr create --title "QA Automation: <run_id>" --body "Automated Playwright tests generated, healed, verified, and logged to Confluence." --reviewer "\$GITHUB_REPO_OWNER"

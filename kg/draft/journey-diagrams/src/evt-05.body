@@ -1,0 +1,39 @@
+EVT-05 · Manage scheduled and past events (FlexPlus UI)
+start(["Start"]):::start
+src["Events created by EVT-01 / EVT-02 / EVT-03 / EVT-04"]:::ref
+inv["Open Dashboard > DR Management > Events<br/>Browse, filter and search the event inventory"]:::ui
+exp["Optional: export inventory to CSV"]:::ui
+d1{"What do you want to do?"}:::dec
+subgraph MOD["Modify an event"]
+  m1["Check program constraints:<br/>is event rescheduling enabled?"]:::pre
+  m2["Edit supported fields<br/>Permitted fields vary by event stage"]:::ui
+  m3["Clone event<br/>Listed in source with NO procedure"]:::gap
+  m1 --> m2
+end
+subgraph NOT["Notifications"]
+  n1["Manage notifications and notification reports<br/>where event state permits"]:::ui
+  n2["Report readiness delay not documented"]:::gap
+  n1 --> n2
+end
+subgraph REP["Program-level event report"]
+  r0["MM-02 M&V calculations must have run<br/>Report is generated only after M&V"]:::ref
+  r1["Review the program-level event report"]:::ui
+  r0 --> r1
+end
+noapi["API: none for these UI steps<br/>API events are in EVT-06"]:::note
+chk["Outcome check<br/>Inventory rows and CSV export documented<br/>Stage timing not complete"]:::gap
+q1["SME Q1: Supported clone procedure?"]:::q
+q2["SME Q2: Editable stages and fields per event type, incl. PCD and battery?"]:::q
+q3["SME Q3: Expected notification-report readiness delay?"]:::q
+start --> src --> inv --> exp
+inv --> d1
+d1 -->|Edit or clone| m1
+d1 -->|Notifications| n1
+d1 -->|Report| r0
+m2 --> chk
+n2 --> chk
+r1 --> chk
+noapi -.- inv
+q1 -.-> m3
+q2 -.-> m2
+q3 -.-> n2

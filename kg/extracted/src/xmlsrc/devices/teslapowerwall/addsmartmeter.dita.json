@@ -1,0 +1,36 @@
+{
+  "source": "src/xmlsrc/devices/teslapowerwall/addsmartmeter.dita",
+  "title": "Add a smart meter device as a parent device",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "tesla-powerwall-device", "fields": [] },
+    { "id": "smart-meter-device", "fields": [{ "name": "parent_device", "required": true, "format": "Tesla Powerwall device" }, { "name": "service_point", "required": true, "format": "same service point as Tesla Powerwall" }] }
+  ],
+  "tasks": [
+    {
+      "id": "add-smart-meter-parent-device",
+      "name": "Add a smart meter device as a parent device",
+      "operates_on": ["tesla-powerwall-device", "smart-meter-device"],
+      "creates": ["smart-meter-device"],
+      "ui_path": "Not stated",
+      "steps": ["After successfully adding a Tesla Powerwall device, add a Smart Meter device in the same service point as its parent device."],
+      "preconditions": [
+        {
+          "needs": "tesla-powerwall-device-added",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/addsmartmeter.dita", "locator": "Instructions", "quote": "After successfully adding a Tesla Powerwall device in Flex" }]
+        }
+      ],
+      "constraints": [
+        { "text": "The Smart Meter must be in the same service point and is the Powerwall's parent device.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/addsmartmeter.dita", "locator": "Instructions", "quote": "in the same service point as a parent device" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The topic does not identify FlexPlus or classic UI, or specify UI navigation steps."]
+}

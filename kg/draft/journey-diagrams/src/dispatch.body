@@ -1,0 +1,27 @@
+Pilot · Dispatch a DR event to ecobee devices in FlexPlus (confidence: low)
+start(["Start"]):::start
+x["External prerequisite<br/>Customer enrolled in ecobee BYOT<br/>Enrollment CSV uploaded on ZEUS portal"]:::pre
+c1["1 Create account<br/>UI: Resources > Accounts > +<br/>API: POST /v1/accounts<br/>Only Identifier mandatory"]:::ui
+c2["2 Create service point<br/>UI: Resources > Service Points > +<br/>API: POST /v1/service-points<br/>Needs Identifier and Account Id"]:::ui
+c3["3 Add ecobee device<br/>UI: Resources > Devices > Add Device<br/>API: POST /v1/devices"]:::ui
+c4["4 Create DR-DLC program<br/>UI: Programs > List > +<br/>API: POST /v1/programs"]:::ui
+en["Does a new program need enabling?<br/>API has /programs/{id}/enable and /disable<br/>No UI topic mentions it"]:::gap
+c5["5 Subscribe resource to program<br/>UI path UNKNOWN: docs only cover view and edit<br/>API: POST /v1/subscriptions<br/>(program_id, resource_id, resource_type)<br/>CSV upload also exists"]:::gap
+wait["Wait after bulk add<br/>Documented wait times are for 10,000+ devices<br/>Applicability to small data sets unclear"]:::gap
+c6["6 Schedule event: create draft<br/>UI: Dashboard > DR Management > Programs > Schedule Event<br/>API: not found; v2 lists GET only, creation likely v1, to verify"]:::ui
+c7["7 Publish<br/>UI: Summary > Publish"]:::ui
+c8["8 Verify event in Events inventory<br/>UI: Dashboard > DR Management > Events<br/>API: GET /v2/events/{id}"]:::done
+con["Constraints<br/>Event duration at most 6 hours<br/>Summer programs: cooling events only<br/>Winter programs: heating events only<br/>All devices of an ecobee thermostat group must be in the same program<br/>Mandatory events cannot be opted out"]:::note
+q1["SME Q1: How does a user create a subscription in FlexPlus UI?"]:::q
+q2["SME Q2: Is Publish the dispatch? Docs never call it dispatch"]:::q
+q3["SME Q3: Is the post-bulk-add wait required for small QE data sets?"]:::q
+q4["SME Q4: Does a new program need enabling?"]:::q
+start --> c1 --> c2 --> c3
+x -.-> c3
+start --> c4 --> en --> c5
+c3 --> c5 --> wait --> c6 --> c7 --> c8
+con -.- c6
+q1 -.-> c5
+q2 -.-> c7
+q3 -.-> wait
+q4 -.-> en

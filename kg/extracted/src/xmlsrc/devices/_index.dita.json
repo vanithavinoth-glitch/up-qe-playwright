@@ -1,0 +1,13 @@
+{
+  "source": "src/xmlsrc/devices/_index.dita",
+  "title": "Devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "device", "fields": [{ "name": "device_identifier", "required": true, "format": "maximum 255 characters; no spaces; only hyphen and underscore special characters allowed" }, { "name": "device_model_id", "required": true }, { "name": "device_protocol_id", "required": true }] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "A Flex device is associated with a service point; the model identifies a device OEM or standard and has model-specific operational/identifier parameters.", "evidence": [{ "file": "src/xmlsrc/devices/_index.dita", "locator": "Overview", "quote": "device is the element that's associated with service point" }] },
+    { "text": "Device identifier length and characters are constrained: at most 255 characters, no spaces, and no special characters other than hyphen and underscore.", "evidence": [{ "file": "src/xmlsrc/devices/_index.dita", "locator": "Common parameters note", "quote": "doesn't exceed 255 characters and doesn't contain any spaces" }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["Duplicate-ID handling and resource-ID edit restrictions are included by conrefs from _dita_resources/device_snippets.dita and are not restated here."]
+}

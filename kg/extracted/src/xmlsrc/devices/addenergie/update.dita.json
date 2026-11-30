@@ -1,0 +1,9 @@
+{
+  "source": "src/xmlsrc/devices/addenergie/update.dita",
+  "title": "Updating FLO",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "flo-device", "fields": [{ "name": "params.station_id", "required": "not stated", "format": "string" }] }],
+  "tasks": [{ "id": "update-flo-api", "name": "Update FLO device by devices API", "variants": { "ui": "api" }, "operates_on": ["flo-device"], "creates": [], "ui_path": "PATCH /api/configuration/v1/devices/{device_id}", "steps": ["PATCH the existing device resource with updated parameters"], "preconditions": [{ "needs": "existing-flo-device", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/addenergie/update.dita", "locator": "Introduction", "quote": "devices that are already added in Flex" }] }], "constraints": [{ "text": "The source also documents legacy PATCH /api/v3/devices/{device_id}.", "evidence": [{ "file": "src/xmlsrc/devices/addenergie/update.dita", "locator": "API update", "quote": "PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id" }] }], "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"] }],
+  "constraints": [], "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
+  "open_questions": ["CSV instructions are included by conref from sinope/update.dita; manual UI update steps are not specified."]
+}

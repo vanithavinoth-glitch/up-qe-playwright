@@ -55,7 +55,7 @@ Do not create positive/negative/boundary test cases, automation scripts, or Test
 
 ## Exploration Strategy
 
-### Guided Prerequisite Chains (From `.qa-memory/entity/`)
+### Guided Prerequisite Chains (From the product's `<memory_dir>/entity/`)
 - If `@memory-librarian` provides an ordered prerequisite chain (e.g., `Program -> Account -> Service Point -> Device -> Event -> Dispatch`), explore and record those exact modules **in that sequential order** as one linked end-to-end journey in `user_journeys.json`, capturing the exact parent-child linking controls between each screen.
 
 ## Token-Efficient Browser Control (`playwright-cli`)
@@ -83,7 +83,7 @@ For every accessible primary area, identify the page name, URL/path where availa
 Identify meaningful observable actions such as creating, viewing, searching, updating, configuring, submitting, filtering, downloading, or exporting. These are examples only; actual journeys must come from observed behavior.
 
 ### Page-load rule (prevents false findings)
-Assume the target may be a slow single-page app (observed on FlexPlus). After every navigation, wait for the page to finish loading (`playwright-cli` equivalent of `waitForLoadState('networkidle')`, or wait until "Loading..." text is gone) BEFORE interacting. Opening a dialog too early can show a transient error such as "configuring program types - please try again / Retry" instead of the real form. If you see an error/Retry panel, close it, wait, and reopen. NEVER record a transient error panel as the application's behavior and never conclude a feature is missing from it. Record only what is seen after the page has settled, and re-snapshot once before concluding anything is absent.
+Assume the target may be a slow single-page app (observed on some products). After every navigation, wait for the page to finish loading (`playwright-cli` equivalent of `waitForLoadState('networkidle')`, or wait until "Loading..." text is gone) BEFORE interacting. Opening a dialog too early can show a transient error such as "configuring program types - please try again / Retry" instead of the real form. If you see an error/Retry panel, close it, wait, and reopen. NEVER record a transient error panel as the application's behavior and never conclude a feature is missing from it. Record only what is seen after the page has settled, and re-snapshot once before concluding anything is absent.
 
 ### Depth rules (prevents shallow coverage)
 Top-level navigation is only the starting point. Real workflows (dispatch, subscriptions, notifications) live two or three levels down, for example `Programs -> program -> Events -> event dialog`.
@@ -93,7 +93,7 @@ Top-level navigation is only the starting point. Real workflows (dispatch, subsc
 4. **Sweep every variant dimension.** Behavior often differs by a type/category/status/role/tier attribute shown in tables or dropdowns (for example a "Type" column, a status filter, a plan or category selector). For each such dimension, list every value present and, for each value, open one representative item (prefer an enabled/active one with data) and repeat rules 1-3 on it. Use the app's own search/filter to find examples. Record the item used. If a value cannot be explored, record why in `coverage.entity_types_swept[].reason_unexplored`.
 5. **Record scope and targeting concepts.** Wherever the UI exposes dispatch scope (program vs group vs resource), subscription levels (Primary / Secondary), targeted-resource counts, notification templates/times, or notification recipients, record them explicitly and note how they are linked across screens.
 6. **Find how events are created.** For event/dispatch workflows, locate where an event is created (Dashboard, Events tab, Reports, Messaging, Tools menu). If no creation control is visible on a screen, say so with snapshot evidence and keep searching other screens before concluding it is absent.
-7. **Do not conclude "scheduling is absent" from existing data.** An existing event with 0 targeted resources, or a program page without a Schedule control, is not evidence. In a QA environment, first create the minimum fixture (program, account, service point, device, subscription, all `QA_AUTO_`-prefixed) and re-check `Dashboard > DR Management > Events` and any template route. Only then record a `workflow_gaps[]` entry, with the snapshots and the fixture you created.
+7. **Do not conclude "scheduling is absent" from existing data.** An existing event with 0 targeted resources, or a program page without a Schedule control, is not evidence. In a QA environment, first create the minimum fixture (program, account, service point, device, subscription, all prefixed with the product's `data_prefix`) and re-check `Dashboard > DR Management > Events` and any template route. Only then record a `workflow_gaps[]` entry, with the snapshots and the fixture you created.
 
 ### Exhaustive traversal protocol (works for ANY application URL)
 The target application is unknown in advance. Do not rely on prior knowledge of any product; discover structure from the UI.
@@ -146,8 +146,8 @@ Do not perform unsafe or destructive final actions merely to discover the result
 1. **Multi-Step Form & Wizard Inspection (Always Allowed):**
    - Always click primary creation and workflow buttons (such as **Create Program**, **New Dispatch**, **Configure**, **Next**) to open every step of multi-page wizards and inspect all form fields, dropdown options, and validation rules.
 2. **Controlled QA Test Submissions (Allowed in QA/Staging only):**
-   - When `APP_URL` is a QA/test environment (contains `qa-`, `test`, or `staging`), you may complete end-to-end creation and dispatch journeys using clearly identifiable test names prefixed with `QA_AUTO_` (e.g., `QA_AUTO_Program_01`) so the post-submit confirmation screen and created state are captured in `user_journeys.json`.
-   - Never bulk delete, disable system-wide settings, or modify existing non-`QA_AUTO_` records.
+   - When `APP_URL` is a QA/test environment (contains `qa-`, `test`, or `staging`), you may complete end-to-end creation and dispatch journeys using clearly identifiable test names prefixed with the product's `data_prefix` (e.g., `<data_prefix>Program_01`) so the post-submit confirmation screen and created state are captured in `user_journeys.json`.
+   - Never bulk delete, disable system-wide settings, or modify existing records without the `data_prefix`.
    - **Created-entities log (mandatory).** Immediately after every record you create, append `{ "type", "name", "id", "created_at", "parent" }` to `created_entities.json`. A cleanup agent relies on this file; never delete anything not listed in it.
    - **Fake contact details only.** Use non-routable or test-owned values for any email address or phone number. Never enter a real person's contact details.
    - **Publish and notification gate.** Build and review wizards freely, but do NOT click Publish/Dispatch, and do NOT enable notification types or channels on a submitted event, unless the run instructions explicitly allow it. Otherwise stop at the review step, record it, and set `requires_human_authorization` to `true`.

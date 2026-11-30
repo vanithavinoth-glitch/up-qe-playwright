@@ -1,0 +1,25 @@
+{
+  "source": "src/xmlsrc/devices/teslapowerwall/dispatch.dita",
+  "title": "Overview of Flex's dispatch strategy for Tesla Powerwall",
+  "variants": { "ui": "flexplus" },
+  "entities": [],
+  "tasks": [{
+    "id": "configure-tesla-powerwall-dispatch",
+    "name": "Configure Tesla Powerwall dispatch strategy",
+    "operates_on": ["program", "event"],
+    "ui_path": "DR Management > Control Strategy",
+    "steps": ["For DR Direct Load Control, choose Active Event for standard events", "Set Send Notification if Tesla should notify the device owner", "For DERMS Energy Storage, choose Fully Charge or Fully Discharge"],
+    "preconditions": [{ "needs": "tesla-powerwall-device-added-to-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/dispatch.dita", "locator": "Dispatch with the DR - Direct Load Control program", "quote": "Select Active Event when you want to schedule a standard DR event." }] }],
+    "constraints": [
+      { "text": "Passive dispatch is available only for Tesla Powerwall in DR Direct Load Control and requires tenant enablement by the Uplight Account Manager.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/dispatch.dita", "locator": "Passive dispatch note", "quote": "To enable this capability for your Flex environment, contact Uplight Account Manager." }] },
+      { "text": "DR events must start within 168 hours after scheduling, last at least 15 minutes or a multiple of 15 minutes, and start at minute 0, 15, 30, or 45.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/dispatch.dita", "locator": "DR event requirements", "quote": "The event must start within the next 168 hours after scheduling." }] },
+      { "text": "No more than 450 events may remain active at a given time for each Tesla site.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/dispatch.dita", "locator": "Standard device dispatch", "quote": "make sure that no more than 450 events remain active at a given point in time for each Tesla site." }] }
+    ],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

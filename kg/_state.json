@@ -1,0 +1,19 @@
+{
+  "docs_repo": "https://github.com/auto-grid/documentation.git",
+  "docs_branch": "master",
+  "last_processed_sha": "9f6f363fd044336ad7517a2999d5c2d9d28c10a2",
+  "last_processed_date": "2026-11-24",
+  "kg_synced_at": "2026-11-30T18:34+05:30",
+  "synced_from": "flexplus-kg/kg (extraction working copy)",
+  "extraction": {
+    "status": "partial",
+    "dita_outputs": 217,
+    "dita_inventory": 460,
+    "devices": {
+      "processed": 107,
+      "total": 201
+    },
+    "batches": 42
+  },
+  "note": "Next freshness run: git diff last_processed_sha..HEAD on the docs repo; re-extract only changed topics."
+}
