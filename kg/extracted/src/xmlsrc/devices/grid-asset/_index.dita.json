@@ -1,0 +1,16 @@
+{
+  "source": "src/xmlsrc/devices/grid-asset/_index.dita",
+  "title": "Requirements for grid assets",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "grid-asset", "fields": [] }, { "id": "site", "fields": [] }, { "id": "site-meter", "fields": [] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Flex needs near-real-time, 15-minute interval meter readings; behind-the-meter sites require site-meter and each controllable asset's readings, while front-of-meter assets typically need asset-level metering.", "evidence": [{ "file": "src/xmlsrc/devices/grid-asset/_index.dita", "locator": "Metering requirements", "quote": "you must provide near-real-time, 15-minute interval meter reading data to Flex" }] },
+    { "text": "Meter data can be uploaded through Flex Message Bus, telemetry API, or SFTP.", "evidence": [{ "file": "src/xmlsrc/devices/grid-asset/_index.dita", "locator": "Metering requirements", "quote": "Use one of the following techniques to upload interval meter data to Flex" }] },
+    { "text": "SCADA-based assets must support Modbus, DNP3, MQTT, or OPC UA; Flex uses a VPN tunnel and an edge internet gateway with a static public IP, UPS, cellular path, and SIM/data plan.", "evidence": [{ "file": "src/xmlsrc/devices/grid-asset/_index.dita", "locator": "Prerequisites for SCADA-based grid asset communication", "quote": "protocols that are supported by Flex" }, { "file": "src/xmlsrc/devices/grid-asset/_index.dita", "locator": "Requirements for edge internet gateway", "quote": "Flex requires the static public IP address of the edge internet gateway." }] },
+    { "text": "The documentation presents Flex Message Bus, SCADA, and REST API-based connectivity as communication schemes; selection depends on site power rating, acceptable latency, security, and optimization use cases.", "evidence": [{ "file": "src/xmlsrc/devices/grid-asset/_index.dita", "locator": "Choosing the right communication scheme", "quote": "aggregated power rating of each site, acceptable latency in communication" }] },
+    { "text": "The topic lists telemetry mappings including GEN_POWER_ACTUAL, GEN_POWER_FORECAST, LOAD_POWER_ACTUAL, LOAD_POWER_BASELINE, LOAD_ENERGY_BASELINE, LOAD_ENERGY_BASELINE_RT, SOE_ABS_ACTUAL, SOE_PCT_ACTUAL, and INTERVAL_ENERGY_ACTUAL.", "evidence": [{ "file": "src/xmlsrc/devices/grid-asset/_index.dita", "locator": "Telemetry data streams", "quote": "Instantaneous real power production" }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["Several architecture details are included by conref from concepts/overview.dita and concepts/glossary.dita; those source topics have not yet been extracted.", "The topic provides a comparison-matrix reference but does not state the comparison results here."]
+}

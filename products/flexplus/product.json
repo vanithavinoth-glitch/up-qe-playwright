@@ -1,0 +1,37 @@
+{
+  "id": "flexplus",
+  "display_name": "FlexPlus",
+  "environment": "qe-test",
+  "platform_scope": "FlexPlus only (DROMS is out of scope)",
+  "env_vars": {
+    "app_url": "APP_URL",
+    "username": "APP_USERNAME",
+    "password": "APP_PASSWORD",
+    "test_mailbox": ["GMAIL_ID", "GMAIL_PSWD"]
+  },
+  "allowed_hosts": ["qa-test-flexkiosk.ks.autogridsystems.net"],
+  "forbidden_hosts": ["hk-prod01", "ca-prod01", "derms-prod01"],
+  "playwright_project": "flexplus",
+  "spec_dir": "e2e/flexplus",
+  "helpers_dir": "e2e/helpers",
+  "seed_spec": "e2e/seed.spec.ts",
+  "data_prefix": "QA_AUTO_",
+  "testrail_title_pattern": "^C\\d+ - ",
+  "retired_specs": ["e2e/flexplus-workflows.spec.ts"],
+  "standards": "products/flexplus/standards.md",
+  "helper_catalog": "products/flexplus/helper-catalog.md",
+  "case_needs": "products/flexplus/case-needs.json",
+  "memory_dir": "products/flexplus/memory",
+  "kg_dir": "kg",
+  "case_sheet": "Flex Platform - Test Cases.xlsx",
+  "case_table": "kg/draft/test-case-detail.csv",
+  "layers": {
+    "L1": "verifiable from the product UI with test data",
+    "L1+": "verifiable from the product UI with an extra dependency",
+    "L2": "needs a connector, simulator or mock",
+    "Out": "out of scope for this product"
+  },
+  "stop_layers": ["L2", "Out"],
+  "run_env": { "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem" },
+  "product_terms": ["FlexPlus", "flexplus", "qe-test", "DROMS", "BDR", "DLC", "AFC", "autogrid", "kiosk", "Flex Platform"]
+}

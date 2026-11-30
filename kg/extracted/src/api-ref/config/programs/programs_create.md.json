@@ -1,0 +1,30 @@
+{
+  "source": "src/api-ref/config/programs/programs_create.md",
+  "title": "Create a new program",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "program", "fields": [
+    { "name": "id", "required": true },
+    { "name": "type", "required": true, "allowed": ["programs"] },
+    { "name": "name", "required": true },
+    { "name": "program_type", "required": true, "allowed": ["bdr", "cp", "cpp", "dlc", "gdr", "pdr", "tou", "touabdr", "derms_afc_es", "esms_loo", "vpp_abc_es", "vpp_acc_es", "vpp_dm_r"] },
+    { "name": "description", "required": false },
+    { "name": "program_description", "required": false },
+    { "name": "time_zone", "required": "only for environments with multiple time zones" },
+    { "name": "display_on_dashboard", "required": false, "allowed": [true, false] },
+    { "name": "display_on_engage", "required": false, "allowed": [true, false] }
+  ] }],
+  "tasks": [{
+    "id": "api-create-program",
+    "name": "Create program using REST API",
+    "creates": ["program"],
+    "steps": ["POST /api/configuration/v1/programs with program data"],
+    "preconditions": [],
+    "constraints": [{ "text": "time_zone must only be supplied when the Flex tenant has multiple time zones enabled.", "evidence": [{ "file": "src/api-ref/config/programs/programs_create.md", "locator": "Request body parameters", "quote": "Don't use this parameter if your Flex tenant doesn't have multiple time zones enabled." }] }],
+    "outcomes": [{ "text": "A successful response returns the program data, including status and timestamps.", "evidence": [{ "file": "src/api-ref/config/programs/programs_create.md", "locator": "Response body parameters", "quote": "Possible values: enabled, disabled, deleted." }] }],
+    "api_ops": ["POST /api/configuration/v1/programs"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

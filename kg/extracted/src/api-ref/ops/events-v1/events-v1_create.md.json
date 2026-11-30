@@ -1,0 +1,39 @@
+{
+  "source": "src/api-ref/ops/events-v1/events-v1_create.md",
+  "title": "Create events",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "event", "fields": [
+    { "name": "utility_program_uid", "required": true, "rule": "Up to 255 characters; ISO basic Latin letters, digits, underscore only" },
+    { "name": "message", "required": false },
+    { "name": "group_uids", "required": false },
+    { "name": "start_time", "required": false, "rule": "ISO 8601" },
+    { "name": "end_time", "required": false, "rule": "ISO 8601" },
+    { "name": "notification_time", "required": false, "rule": "ISO 8601" },
+    { "name": "reminder_time", "required": false, "rule": "ISO 8601" },
+    { "name": "template_id", "required": false },
+    { "name": "event_reason", "required": false },
+    { "name": "market_product_id", "required": "required for absolute power commitment events" },
+    { "name": "flexibility_commitments", "required": false },
+    { "name": "event_buy_through_prices", "required": false },
+    { "name": "absolute_power_commitments", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "api-create-event-v1",
+    "name": "Create event using REST API v1",
+    "operates_on": ["program"],
+    "creates": ["event"],
+    "steps": ["POST /api/operations/v1/events with event parameters"],
+    "preconditions": [{ "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters", "quote": "The unique ID of the program for which you want to create an event." }] }],
+    "constraints": [
+      { "text": "A single request cannot create multiple events.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request", "quote": "Multiple events cannot be created with a single request." }] },
+      { "text": "group_uids requires the program to support group-based dispatch.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "group_uids", "quote": "make sure that the program is configured to support group-based dispatch." }] },
+      { "text": "flexibility_commitments and absolute_power_commitments are restricted to specified DERMS energy-storage configurations.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters", "quote": "Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs" }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/operations/v1/events"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

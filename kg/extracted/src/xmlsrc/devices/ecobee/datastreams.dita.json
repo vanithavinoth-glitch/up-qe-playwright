@@ -1,0 +1,7 @@
+{
+  "source": "src/xmlsrc/devices/ecobee/datastreams.dita",
+  "title": "Empty source topic",
+  "variants": { "ui": "unknown" },
+  "entities": [], "tasks": [], "constraints": [], "outcomes": [], "api_ops": [],
+  "open_questions": ["The DITA source file is empty; no user-visible facts could be extracted."]
+}

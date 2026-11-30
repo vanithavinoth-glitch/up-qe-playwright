@@ -1,0 +1,32 @@
+{
+  "source": "src/xmlsrc/service_points/sp_avail.dita",
+  "title": "Configure service point availability",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "service-point-availability", "fields": [
+    { "name": "Bound", "required": true, "allowed": ["Power"] },
+    { "name": "Availability range", "required": true, "allowed": ["Daily", "Weekly", "Time Constraint"] },
+    { "name": "Minimum power", "required": false },
+    { "name": "Maximum power", "required": false },
+    { "name": "Start Time", "required": false },
+    { "name": "End Time", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "configure-service-point-availability",
+    "name": "Configure service point availability",
+    "operates_on": ["service-point"],
+    "creates": ["service-point-availability"],
+    "ui_path": "Resources > Service Points > Availability",
+    "steps": ["Open a service point", "Open Availability", "Choose Daily, Weekly, or Time Constraint", "Set minimum and maximum power or a time window", "Publish or Submit"],
+    "preconditions": [{ "needs": "program-subscribed-to-participating-service-point", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/service_points/sp_avail.dita", "locator": "Introduction", "quote": "After a program subscribes to all the participating service point, you can configure service point availability." }] }],
+    "constraints": [
+      { "text": "Power bounds can only be applied to service points.", "evidence": [{ "file": "src/xmlsrc/service_points/sp_avail.dita", "locator": "Availability page", "quote": "you can only apply power bounds to service points." }] },
+      { "text": "Availability is displayed in tenant time zone; other FlexPlus pages use browser time zone.", "evidence": [{ "file": "src/xmlsrc/service_points/sp_avail.dita", "locator": "Time zone note", "quote": "The Availability page shows the data in the tenant time zone" }] }
+    ],
+    "outcomes": [{ "text": "The configured availability can be viewed using the Time Series option.", "evidence": [{ "file": "src/xmlsrc/service_points/sp_avail.dita", "locator": "View configured availability", "quote": "To view the configured service point availability, select the Time Series option" }] }],
+    "api_ops": ["POST /api/operations/v1/power_constraints"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

@@ -1,0 +1,8 @@
+{
+  "source": "src/xmlsrc/upsuite_reports/csv_reports/_index.dita",
+  "title": "CSV reports",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "application-activity-report", "fields": [] }, { "id": "enrollment-report", "fields": [] }],
+  "tasks": [{ "id": "retrieve-upsuite-csv-reports", "name": "Retrieve scheduled UpSuite CSV reports", "operates_on": ["application-activity-report", "enrollment-report"], "creates": [], "variants": { "ui": "unknown" }, "ui_path": "SFTP report folder", "steps": ["Access the assigned SFTP folder", "Retrieve the scheduled full snapshot CSV"], "evidence": [{ "file": "src/xmlsrc/upsuite_reports/csv_reports/_index.dita", "locator": "CSV reports", "quote": "Uplight delivers most reports to your secure file transfer (SFTP) folder." }], "preconditions": [], "constraints": [{ "text": "Reports are daily full master snapshots delivered by SFTP in CSV format; delivery times are UTC.", "evidence": [{ "file": "src/xmlsrc/upsuite_reports/csv_reports/_index.dita", "locator": "Report Delivery", "quote": "Full master snapshot (Daily)" }] }], "outcomes": [{ "text": "Offline CSV data is available for analysis in BI tools and audits.", "evidence": [{ "file": "src/xmlsrc/upsuite_reports/csv_reports/_index.dita", "locator": "CSV reports", "quote": "They allow you to analyze your program data offline." }] }], "api_ops": [] }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

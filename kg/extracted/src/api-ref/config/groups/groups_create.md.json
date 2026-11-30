@@ -1,0 +1,29 @@
+{
+  "source": "src/api-ref/config/groups/groups_create.md",
+  "title": "Create a new group",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "resource-group", "fields": [
+    { "name": "type", "required": true, "allowed": ["group"] },
+    { "name": "id", "required": false, "rule": "Alphanumeric characters, hyphen, underscore, colon" },
+    { "name": "name", "required": true },
+    { "name": "resource attributes", "required": false },
+    { "name": "custom_attributes", "required": false, "rule": "Keys use resource type and custom attribute key; values are arrays of strings" }
+  ] }],
+  "tasks": [{
+    "id": "api-create-group",
+    "name": "Create resource group using REST API",
+    "creates": ["resource-group"],
+    "steps": ["POST /api/configuration/v1/groups with group data"],
+    "preconditions": [],
+    "constraints": [
+      { "text": "The group name is required; the group ID is optional and has a restricted character set.", "evidence": [{ "file": "src/api-ref/config/groups/groups_create.md", "locator": "Request body parameters", "quote": "This parameter's value can contain only alphanumeric characters and the following special characters" }] },
+      { "text": "Custom attribute grouping keys use the custom attribute key, not the custom attribute name, and values must be arrays of strings.", "evidence": [{ "file": "src/api-ref/config/groups/groups_create.md", "locator": "Specifying custom attributes", "quote": "Always set this parameter in the custom_attributes object to an array of strings" }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/groups"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

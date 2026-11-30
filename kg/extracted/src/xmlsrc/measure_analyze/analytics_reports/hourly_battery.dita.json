@@ -1,0 +1,13 @@
+{
+  "source": "src/xmlsrc/measure_analyze/analytics_reports/hourly_battery.dita",
+  "title": "Hourly Battery Storage report",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "hourly-battery-report", "fields": [] }, { "id": "program", "fields": [] }, { "id": "event", "fields": [] }, { "id": "battery", "fields": [] }],
+  "tasks": [
+    { "id": "access-hourly-battery-report-flexplus", "name": "Access the Hourly Battery Storage report", "operates_on": ["hourly-battery-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Business Analytics > Virtual Power Plant", "steps": ["Open Reports > Business Analytics", "Open Virtual Power Plant and select the report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "access-hourly-battery-report-classic", "name": "Access the Hourly Battery Storage report in classic Flex", "operates_on": ["hourly-battery-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "Analytics > Virtual Power Plant", "steps": ["Open Analytics", "Open Virtual Power Plant and select the report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "filter-hourly-battery-report", "name": "Filter hourly battery report data", "operates_on": ["hourly-battery-report", "program", "event", "battery"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Hourly Battery Storage report filters", "steps": ["Filter by day, program, event, or battery", "Optionally highlight a particular hour"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "Charts show hourly battery power and absolute state of energy.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/hourly_battery.dita", "locator": "Hourly Battery Storage report", "quote": "Power generated (or consumed) by the batteries" }] }], "api_ops": [] },
+    { "id": "analyze-hourly-battery-report", "name": "Inspect or export focused battery report data", "operates_on": ["hourly-battery-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Hourly Battery Storage report > chart > View Data", "steps": ["Select a chart bar", "Choose Keep Only or Exclude, or open View Data", "Download all rows as a text file to export raw data"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "View Data presents full or summarized data for the selected graph.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/hourly_battery.dita", "locator": "Perform focused analysis", "quote": "The View Data page presents the data from Flex for the selected graph." }] }], "api_ops": [] }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

@@ -1,0 +1,21 @@
+{
+  "source": "src/xmlsrc/devices/ecobee/update.dita",
+  "title": "Update ecobee devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "ecobee-device", "fields": [{ "name": "thermostat_serial_id", "required": "not stated", "format": "string" }, { "name": "thermostat_group_id", "required": "not stated", "format": "string" }] }],
+  "tasks": [
+    {
+      "id": "update-ecobee-device-api",
+      "name": "Update ecobee device parameters by API",
+      "variants": { "ui": "api" },
+      "operates_on": ["ecobee-device"], "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/{device_id}",
+      "steps": ["PATCH the device resource with updated parameters"],
+      "preconditions": [{ "needs": "existing-ecobee-device", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/ecobee/update.dita", "locator": "Introduction", "quote": "devices that are already added in Flex" }] }],
+      "constraints": [{ "text": "The source also documents the legacy PATCH /api/v3/devices/{device_id} endpoint.", "evidence": [{ "file": "src/xmlsrc/devices/ecobee/update.dita", "locator": "API update", "quote": "PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id" }] }],
+      "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
+  "open_questions": ["The CSV method is included by conref from sinope/update.dita; the topic gives no manual UI update steps."]
+}

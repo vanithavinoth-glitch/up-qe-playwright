@@ -1,0 +1,25 @@
+{
+  "source": "src/xmlsrc/devices/honeywellhome/update.dita",
+  "title": "Update Honeywell Home devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "honeywell-home-device", "fields": [
+    { "name": "device_user_id", "required": "not stated", "format": "int" },
+    { "name": "vendor_device_id", "required": "not stated", "format": "string" }
+  ] }],
+  "tasks": [{
+    "id": "update-honeywell-home-device-api",
+    "name": "Update Honeywell Home device parameters by API",
+    "variants": { "ui": "api" },
+    "operates_on": ["honeywell-home-device"],
+    "creates": [],
+    "ui_path": "PATCH /api/configuration/v1/devices/{device_id}",
+    "steps": ["Send PATCH with headers Accept/Content-Type application/vnd.api+json", "Body data[] with id, type, device_model_id, service_point_id, device_protocol_id, params.device_user_id, params.vendor_device_id"],
+    "preconditions": [{ "needs": "existing-honeywell-home-device", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/update.dita", "locator": "Introduction", "quote": "You might want to update the parameters of the device." }] }],
+    "constraints": [{ "text": "The source also documents the legacy PATCH /api/v3/devices/{device_id} endpoint.", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/update.dita", "locator": "NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }],
+    "outcomes": [],
+    "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+  }],
+  "constraints": [],
+  "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
+  "open_questions": ["The CSV update method is included by conref from sinope/update.dita; no manual UI update steps are given in this topic."]
+}

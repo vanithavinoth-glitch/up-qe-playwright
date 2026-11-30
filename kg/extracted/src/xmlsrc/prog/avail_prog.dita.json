@@ -1,0 +1,55 @@
+{
+  "source": "src/xmlsrc/prog/avail_prog.dita",
+  "title": "Available program types",
+  "variants": { "ui": "unknown" },
+  "entities": [{
+    "id": "program",
+    "fields": [{
+      "name": "Program type",
+      "required": false,
+      "allowed_values": [
+        "DR - Behavioral Demand Response",
+        "DR - Critical Peak Pricing",
+        "DR - Direct Load Control",
+        "DR - Coincident Peak",
+        "DR - Peak Day Rebate",
+        "Peak Day Rebate & BDR",
+        "DR - Time of Use",
+        "Time of Use & Peak Day Rebate",
+        "DR - Gas Demand Response",
+        "VPP - Aggregate Bidding Capacity - Energy Storage",
+        "VPP - Direct Marketing - Renewables",
+        "DERMS - Aggregate Flexible Capacity - Energy Storage"
+      ]
+    }]
+  }],
+  "tasks": [],
+  "constraints": [
+    {
+      "text": "Behavioral Demand Response is a residential program; consumers voluntarily reduce consumption when notified by email, text, or IVR.",
+      "evidence": [{ "file": "src/xmlsrc/prog/avail_prog.dita", "locator": "Available program types > Behavioral Demand Response (BDR)", "quote": "a residential program in which energy consumers voluntarily reduce their consumption when notified by email, text, or IVR" }]
+    },
+    {
+      "text": "Critical Peak Pricing, Direct Load Control, and Peak Day Rebate can be residential or Commercial and Industrial (C&I) programs; Coincident Peak is a C&I program.",
+      "evidence": [{ "file": "src/xmlsrc/prog/avail_prog.dita", "locator": "Available program types > Coincident Peak", "quote": "A coincident Peak program is a C&I program that notifies energy consumers about the probability of a system-wide coincident peak" }]
+    },
+    {
+      "text": "For Coincident Peak programs, the program manager can configure coincident peak message templates and peak optimization methods in Flex.",
+      "evidence": [{ "file": "src/xmlsrc/prog/avail_prog.dita", "locator": "Available program types > Coincident Peak", "quote": "The program manager can configure relevant coincident peak message templates and peak optimization methods in Flex." }]
+    },
+    {
+      "text": "Aggregate Bidding Capacity generates a constant available 'up' flex (kW) from a user-input price per kW; the Flex planning optimizer suggests the capacity to bid.",
+      "evidence": [{ "file": "src/xmlsrc/prog/avail_prog.dita", "locator": "Available program types > Aggregate Bidding Capacity", "quote": "The Flex planning optimizer generates the suggested capacity to bid." }]
+    },
+    {
+      "text": "Aggregate Flexible Capacity returns available 'up' and 'down' flex as a time series (not constant) after first optimizing for local value streams.",
+      "evidence": [{ "file": "src/xmlsrc/prog/avail_prog.dita", "locator": "Available program types > Aggregate Flexible Capacity", "quote": "returns the available ‘up’ and ‘down’ flex as a time series (not constant) after first optimizing for local value streams" }]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic describes program type names as they appear \"in the Flex UI\" without distinguishing FlexPlus from classic; UI variant is tagged unknown.",
+    "A program type \"Aggregate Committed Capacity\" (VPP - Aggregate Committed Capacity - Energy Storage) is commented out in the DITA source; it is unclear whether it is currently offered."
+  ]
+}

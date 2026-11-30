@@ -1,0 +1,20 @@
+{
+  "source": "src/xmlsrc/devices/sonnenvpp/config.dita",
+  "title": "Additional configuration steps",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "sonnenvpp-cluster", "fields": [{ "name": "Dispatch_Control_Method", "required": true, "allowed_values": ["power_schedule_control"] }, { "name": "cluster_serial_id", "required": true, "format": "must match sonnenVPP network cluster ID" }] }],
+  "tasks": [
+    {
+      "id": "configure-sonnenvpp-cluster",
+      "name": "Configure sonnenVPP cluster for Flex dispatch",
+      "operates_on": ["sonnenvpp-cluster"], "creates": [],
+      "ui_path": "Set device custom attribute Dispatch_Control_Method",
+      "steps": ["Set Dispatch_Control_Method to power_schedule_control", "Ensure the cluster serial ID in Flex matches the sonnenVPP network; manually update Flex if the network ID changes"],
+      "preconditions": [],
+      "constraints": [{ "text": "The custom attribute enables the cluster to receive power signals from Flex.", "evidence": [{ "file": "src/xmlsrc/devices/sonnenvpp/config.dita", "locator": "Configuration steps", "quote": "This enables the cluster to receive power signals from Flex." }] }],
+      "outcomes": [], "api_ops": []
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [],
+  "open_questions": ["The topic does not specify where to edit the custom attribute in the UI."]
+}

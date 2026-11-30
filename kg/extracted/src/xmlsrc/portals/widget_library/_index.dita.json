@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/portals/widget_library/_index.dita",
+  "title": "Portal widget library",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "portal-widget", "fields": [] }, { "id": "residential-portal", "fields": [] }, { "id": "business-portal", "fields": [] }],
+  "tasks": [],
+  "constraints": [{ "text": "Unless a widget says otherwise, widgets accommodate single/dual fuel and AMI/non-AMI accounts and are mobile responsive.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/_index.dita", "locator": "Portal widget library", "quote": "All widgets are mobile responsive." }] }],
+  "outcomes": [], "api_ops": [],
+  "open_questions": [{ "question": "The availability matrix says Bill Forecast, Bill Compare, and Rate Advisor are also used by a Business Portal, but the parenthetical is malformed; confirm intended scope.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/_index.dita", "locator": "Widget availability matrix", "quote": "Residential Portal (also used by )Business Portal" }] }]
+}

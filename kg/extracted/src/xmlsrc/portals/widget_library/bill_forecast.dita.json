@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/portals/widget_library/bill_forecast.dita",
+  "title": "Bill Forecast widget",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "bill-forecast-widget", "fields": [{ "name": "account file", "required": true }, { "name": "service location file", "required": true }, { "name": "agreement file", "required": true }, { "name": "billing or interval data", "required": true, "format": "minimum 3 months; 9-12 months supports seasonality" }] }],
+  "tasks": [],
+  "constraints": [{ "text": "The widget is hidden for multiple active service agreements or unsupported rate structures, and renders a forecast only after at least seven days in the new billing cycle.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/bill_forecast.dita", "locator": "Basic considerations and limitations", "quote": "Widget will render a forecast after the User is at least 7 days into the new billing cycle." }] }],
+  "outcomes": [{ "text": "The widget estimates the upcoming bill and compares it with the previous bill period, updating when new usage data arrives.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/bill_forecast.dita", "locator": "Bill Forecast widget", "quote": "indicates whether the user is trending higher, lower, or similar to their previous bill." }] }], "api_ops": [],
+  "open_questions": [{ "question": "The topic describes the forecast display but no user interaction or navigation path.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/bill_forecast.dita", "locator": "What it looks like", "quote": "The widget shows a compact card displaying a projected bill total" }] }]
+}

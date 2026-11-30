@@ -1,0 +1,41 @@
+---
+title: "ADM-03 · Set preferred event-notification languages (FlexPlus UI)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+pre1["Prerequisite<br/>Available non-English languages are<br/>pre-configured in the tenant"]:::pre
+conf{"Desired languages preconfigured?"}:::dec
+ask["Request tenant language configuration<br/>Who configures this is unknown"]:::gap
+set["Set preferred event-notification languages<br/>in the FlexPlus admin UI"]:::ui
+scope["Preference scope unknown<br/>per user, program, notification type or tenant?"]:::gap
+d1{"Notification template workflow in scope?"}:::dec
+use["Use the configured languages when preparing<br/>event notification templates<br/>(relevant to EVT-01 and EVT-04)"]:::ref
+fin["Setting saved"]:::done
+chk["Outcome check<br/>Saved-state and delivered-message language<br/>assertions are undocumented"]:::gap
+noapi["API: none documented"]:::note
+q1["SME Q1: Who configures tenant languages? Which are available?"]:::q
+q2["SME Q2: Preference level: user, program, notification type or tenant?"]:::q
+q3["SME Q3: How to verify the language on a delivered notification?"]:::q
+start --> pre1 --> conf
+conf -->|No| ask --> conf
+conf -->|Yes| set --> scope --> d1
+d1 -->|Yes| use --> fin
+d1 -->|No| fin
+fin --> chk
+noapi -.- set
+q1 -.-> ask
+q2 -.-> scope
+q3 -.-> chk
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

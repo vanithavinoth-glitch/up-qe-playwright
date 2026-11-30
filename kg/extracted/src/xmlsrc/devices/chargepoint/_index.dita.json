@@ -1,0 +1,9 @@
+{
+  "source": "src/xmlsrc/devices/chargepoint/_index.dita",
+  "title": "ChargePoint",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "chargepoint-charger", "fields": [] }],
+  "tasks": [],
+  "constraints": [{ "text": "Each ChargePoint port is a separate Flex device; the listed use case is demand response with DR - Direct Load Control, enrolled through FlexSaver, Flex UI, CSV, or devices API.", "evidence": [{ "file": "src/xmlsrc/devices/chargepoint/_index.dita", "locator": "Overview", "quote": "each port of a ChargePoint charger as a unique device" }] }],
+  "outcomes": [], "api_ops": [], "open_questions": ["The overview says Flex UI but does not distinguish FlexPlus or classic."]
+}

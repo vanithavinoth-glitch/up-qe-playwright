@@ -1,0 +1,16 @@
+{
+  "source": "src/xmlsrc/devices/sinope/prereq.dita",
+  "title": "Prerequisites for Sinopé",
+  "variants": { "ui": "unknown" },
+  "entities": [],
+  "tasks": [],
+  "prerequisites": [
+    { "id": "neviweb-account-and-program-registration", "needs": "Each device owner created an account in the Neviweb by Sinopé app and registered with your program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/prereq.dita", "locator": "body", "quote": "each device owner created an account in the Neviweb by Sinopé app and registered with your program" }] }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "This is the only documented prerequisite; nothing is stated about obtaining vendor_identifier or program_participant_device_id values in advance (they appear in onboarding.dita)."
+  ]
+}

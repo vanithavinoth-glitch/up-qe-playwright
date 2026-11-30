@@ -1,0 +1,19 @@
+{
+  "source": "src/xmlsrc/devices/emersonsensi/_index.dita",
+  "title": "Emerson Sensi thermostats",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [] },
+    { "id": "program", "fields": [
+      { "name": "Compatible program types", "required": false, "allowed": ["DR - Direct Load Control"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Use case: demand response. Compatible program type: DR - Direct Load Control. Enrollment method: FlexSaver; the Flex UI, CSV files, or the devices API can also be used.", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/_index.dita", "locator": "Key details", "quote": "FlexSaver; you can also use the Flex UI, CSV files, or the devices API." }] },
+    { "text": "Residential and C&I customers subscribed to DR programs onboard Emerson Sensi thermostats via the FlexSaver portal; a utility administrator can add them directly to Flex.", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/_index.dita", "locator": "body", "quote": "As a utility administrator, you can, however, add the Emerson Sensi thermostats directly to Flex." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

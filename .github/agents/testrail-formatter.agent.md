@@ -12,7 +12,7 @@ You convert Playwright Markdown test plans (`specs/test-plan.md`) into structure
 ## Supported Operations
 
 ### Operation 1: `FORMAT`
-1. Read `specs/test-plan.md` and `.qa-memory/procedural/qa-standards.md`.
+1. Read `specs/test-plan.md` and `.qa-memory/procedural/qa-standards.md` and the product's `standards` file.
 2. Map every scenario into `.qa-memory/working/testrail-drafts.json` using this exact schema:
 ```json
 {

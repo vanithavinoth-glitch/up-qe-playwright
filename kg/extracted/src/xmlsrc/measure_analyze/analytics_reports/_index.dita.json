@@ -1,0 +1,12 @@
+{
+  "source": "src/xmlsrc/measure_analyze/analytics_reports/_index.dita",
+  "title": "Flex Analytics Reports",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "analytics-report", "fields": [] }],
+  "tasks": [
+    { "id": "access-flex-analytics-reports-flexplus", "name": "Access Flex Analytics reports", "operates_on": ["analytics-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Business Analytics", "steps": ["Open Reports", "Open Business Analytics", "Select a report"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "The selected analytics report opens.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/_index.dita", "locator": "Flex Analytics Reports", "quote": "in the Reports > Business Analytics section in the FlexPlus UI." }] }], "api_ops": [] },
+    { "id": "access-flex-analytics-reports-classic", "name": "Access Flex Analytics reports in classic Flex", "operates_on": ["analytics-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "Analytics", "steps": ["Open Analytics", "Select a report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] }
+  ],
+  "constraints": [{ "text": "Reports not relevant to an implementation may be disabled or unavailable in its environment.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/_index.dita", "locator": "Flex Analytics Reports", "quote": "Reports that aren't relevant for your Flex implementation are disabled." }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

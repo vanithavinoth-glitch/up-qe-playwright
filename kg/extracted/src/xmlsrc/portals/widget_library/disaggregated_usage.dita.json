@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/portals/widget_library/disaggregated_usage.dita",
+  "title": "Disaggregated Usage widget",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "disaggregated-usage-widget", "fields": [{ "name": "account file", "required": true }, { "name": "service location file", "required": true }, { "name": "historical billing data", "required": true, "format": "minimum 12 months" }, { "name": "interval data", "required": false }] }],
+  "tasks": [],
+  "constraints": [{ "text": "Categories and ordering are fixed; category values are shown as cost or percentage, not kWh. Interval data improves accuracy; the model falls back to home-characteristics estimates when unavailable.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/disaggregated_usage.dita", "locator": "Basic considerations and limitations", "quote": "Category definitions and ordering are fixed and not configurable." }] }],
+  "outcomes": [{ "text": "The widget estimates and charts household energy use by category, ordered from highest to lowest contribution.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/disaggregated_usage.dita", "locator": "What it looks like", "quote": "categories ordered from highest to lowest contribution." }] }], "api_ops": [],
+  "open_questions": [{ "question": "No customer interaction steps or navigation path are described for this widget.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/disaggregated_usage.dita", "locator": "Key functionality", "quote": "Supports cost or percentage-based display of category values." }] }]
+}

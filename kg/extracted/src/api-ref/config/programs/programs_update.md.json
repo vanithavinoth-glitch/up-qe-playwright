@@ -1,0 +1,29 @@
+{
+  "source": "src/api-ref/config/programs/programs_update.md",
+  "title": "Update a program",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "program", "fields": [
+    { "name": "id", "required": true }, { "name": "type", "required": true, "allowed": ["programs"] },
+    { "name": "name", "required": false }, { "name": "description", "required": false },
+    { "name": "program_description", "required": false }, { "name": "display_on_dashboard", "required": false, "allowed": [true, false] },
+    { "name": "display_on_engage", "required": false, "allowed": [true, false] }, { "name": "auto_assign_contacts_at_sp_device", "required": false, "allowed": [true, false] },
+    { "name": "device_model_filtering_enabled", "required": false, "allowed": [true, false] },
+    { "name": "allow_participant_account_contracts", "required": false, "allowed": [true, false] },
+    { "name": "allow_service_point_contracts", "required": false, "allowed": [true, false] },
+    { "name": "allow_device_contracts", "required": false, "allowed": [true, false] },
+    { "name": "eligible_device_models", "required": false }, { "name": "programs_compatibilities", "required": false },
+    { "name": "eligible_rate_classes", "required": false }, { "name": "enrollment_messaging_template_uid", "required": false },
+    { "name": "market_product_params", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "api-update-program",
+    "name": "Update a program using REST API",
+    "operates_on": ["program"], "creates": [],
+    "steps": ["PATCH /api/configuration/v1/programs/{program_id} with the program ID, type, and fields to update"],
+    "preconditions": [],
+    "constraints": [{ "text": "Program ID, program type, and program time zone cannot be updated.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Update a program", "quote": "The program ID, program type, and program time zone ... can't be updated." }] }],
+    "outcomes": [{ "text": "A successful update returns HTTP 201; invalid input or unprocessable entries return 406 or 422.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Response", "quote": "422| Failed because an entry could not be processed." }] }],
+    "api_ops": ["PATCH /api/configuration/v1/programs/{program_id}"]
+  }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

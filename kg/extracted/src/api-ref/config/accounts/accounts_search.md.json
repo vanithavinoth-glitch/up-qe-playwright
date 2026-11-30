@@ -1,0 +1,26 @@
+{
+  "source": "src/api-ref/config/accounts/accounts_search.md",
+  "title": "Search accounts",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "account-search", "fields": [
+    { "name": "id", "required": false, "rule": "Partial matches" },
+    { "name": "parent_account_id", "required": false, "rule": "Exact match; returns child accounts but not grandchildren" },
+    { "name": "account_name", "required": false, "rule": "Partial matches" },
+    { "name": "account_type", "required": false }, { "name": "street", "required": false },
+    { "name": "zip", "required": false }, { "name": "city", "required": false },
+    { "name": "state", "required": false }, { "name": "country", "required": false },
+    { "name": "contact_first_name", "required": false }, { "name": "contact_last_name", "required": false },
+    { "name": "contact_email", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "api-search-accounts",
+    "name": "Search accounts using REST API",
+    "operates_on": ["account"], "creates": [],
+    "steps": ["POST /api/configuration/v1/accounts/search with selected fields in search object"],
+    "preconditions": [],
+    "constraints": [{ "text": "parent_account_id must match exactly and searches only direct children; account ID/name support partial matching. Street matching uses geolocation.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body", "quote": "The search results include only child accounts (and not the grandchild nodes)" }] }],
+    "outcomes": [{ "text": "The API returns matching accounts in a paginated response.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Response", "quote": "As the response of this request is paginated" }] }],
+    "api_ops": ["POST /api/configuration/v1/accounts/search"]
+  }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": ["The request example includes account_type, while the prose list of searchable parameters omits it."]
+}

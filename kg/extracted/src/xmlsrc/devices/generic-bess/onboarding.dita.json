@@ -1,0 +1,52 @@
+{
+  "source": "src/xmlsrc/devices/generic-bess/onboarding.dita",
+  "title": "Add Generic BESS devices in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "generic-bess-device", "fields": [{ "name": "identifier", "required": true, "format": "unique device identifier" }, { "name": "service_point_id", "required": true, "format": "unique service point ID" }, { "name": "device_model_id", "required": true, "allowed_values": ["Generic BESS"] }, { "name": "device_protocol_id", "required": true, "allowed_values": ["generic_bess"] }, { "name": "device_uid", "required": true, "format": "unique device identifier on OEM platform; obtain from OEM representative" }, { "name": "oem", "required": false }, { "name": "remote_group_id", "required": false }, { "name": "controllable", "required": false, "allowed_values": [true, false] }, { "name": "plannable", "required": false, "allowed_values": [true, false] }, { "name": "locally_controlled", "required": false, "allowed_values": [true, false] }, { "name": "resume_default_control_lead_time_sec", "required": false, "format": "integer; set to 0" }, { "name": "reservation_control_lead_time_sec", "required": false, "format": "integer" }, { "name": "event_control_lead_time_sec", "required": false, "format": "integer" }, { "name": "marginal_cost", "required": false, "format": "number" }, { "name": "max_capacity_mwh", "required": false, "format": "number" }, { "name": "minimum_state_of_charge_pct", "required": false, "format": "percentage" }, { "name": "maximum_state_of_charge_pct", "required": false, "format": "percentage" }, { "name": "max_charge_rate_mw", "required": false, "format": "number" }, { "name": "max_discharge_rate_mw", "required": false, "format": "number" }, { "name": "charge_efficiency_ratio", "required": false, "format": "number" }, { "name": "discharge_efficiency_ratio", "required": false, "format": "number" }] },
+    { "id": "logical-smart-meter", "fields": [{ "name": "id", "required": true, "format": "<device_id>_smartmeter" }] },
+    { "id": "solar-pv-device", "fields": [{ "name": "id", "required": true, "format": "<device_id>_solar_pv" }] }
+  ],
+  "tasks": [
+    {
+      "id": "add-generic-bess-flexplus",
+      "name": "Add Generic BESS device in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["generic-bess-device"], "creates": ["generic-bess-device"],
+      "ui_path": "Resources > Devices > + > Add Device; alternatively Resources > Service Points > select service point > Devices > +",
+      "steps": ["Enter a unique identifier and service point ID", "Select Generic BESS; generic_bess is set automatically", "Expand Additional Params and enter the model parameters", "Submit"],
+      "preconditions": [{ "needs": "third-party-integrator-collaboration", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "Overview note", "quote": "involves some collaboration with a third-party integrator" }] }],
+      "constraints": [], "outcomes": [], "api_ops": []
+    },
+    {
+      "id": "add-generic-bess-classic",
+      "name": "Add Generic BESS device in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["generic-bess-device"], "creates": ["generic-bess-device"],
+      "ui_path": "Resources > Service Points > select service point > Devices > Add Devices > Add Devices",
+      "steps": ["Enter a unique device ID", "Select Generic BESS; generic_bess is set automatically", "Enter parameter values", "Save"],
+      "preconditions": [], "constraints": [], "outcomes": [], "api_ops": []
+    },
+    {
+      "id": "add-generic-bess-csv",
+      "name": "Add Generic BESS devices by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["generic-bess-device", "logical-smart-meter"], "creates": ["generic-bess-device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": ["Create a version:v3 CSV including smart-meter onboarding data", "Add rows for each Generic BESS device", "Choose the prepared file and upload it"],
+      "preconditions": [{ "needs": "generic-bess-is-child-behind-meter", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "CSV note", "quote": "must exist as a child device behind a meter" }] }],
+      "constraints": [{ "text": "For DR - Direct Load Control, skip the listed optimization and control parameters; several parameters are for non-DR flexibility management only.", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "DR parameter note", "quote": "Skip the following parameters while using the device for a DR-Direct Load Control program" }] }],
+      "outcomes": [], "api_ops": []
+    }
+  ],
+  "constraints": [
+    { "text": "When not used with a DR program, controllable/plannable/local-control settings and battery economics/capacity/rates/efficiency fields configure optimization behavior; integer lead times must be zero in specified non-controllable or remote-control cases.", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "Generic BESS parameters", "quote": "Only an integer value is accepted." }] },
+    { "text": "The active topic documents UI and CSV onboarding procedures; the devices API procedure appears inside an XML comment and is not treated as active user guidance.", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "Onboarding procedures", "quote": "Add Generic BESS devices by using the devices API" }] }
+  ],
+  "outcomes": [
+    { "text": "After subscription to a Flex program, Flex creates a logical smart meter with ID <device_id>_smartmeter as the Generic BESS parent on the same service point; do not create or delete it manually.", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "Smart meter for Generic BESS", "quote": "Flex automatically creates a logical smart meter device" }] },
+    { "text": "Flex automatically creates a Solar PV child with ID <device_id>_solar_pv; do not create it manually.", "evidence": [{ "file": "src/xmlsrc/devices/generic-bess/onboarding.dita", "locator": "Solar PV device for Generic BESS", "quote": "Flex automatically creates a Solar PV device" }] }
+  ],
+  "api_ops": [],
+  "open_questions": ["The overview short description mentions the devices API, but the apparent API procedure is commented out in the source."]
+}

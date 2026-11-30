@@ -1,0 +1,24 @@
+EVT-06 · Create and inspect an event through the REST API
+start(["Start"]):::start
+note0["Scope: REST API only<br/>Not parity with the FlexPlus scheduling wizard<br/>Not a complete event lifecycle"]:::note
+prep["Prepare CreateEvent request<br/>Required: utility_program_uid, start_time, end_time"]:::api
+amb["utility_program_uid mapping unresolved<br/>Is it the program identifier? Which earlier task produces it?"]:::gap
+create["POST /api/operations/v1/events<br/>Events V1 create"]:::api
+beh["Creation behavior unknown<br/>Publishes / dispatches immediately, or creates a scheduled event?"]:::gap
+d1{"Inspect how?"}:::dec
+list["GET /api/operations/v2/events<br/>Events V2 list"]:::api
+det["GET /api/operations/v2/events/{event_id}<br/>Events V2 details<br/>Requires event_id"]:::api
+rep["GET /api/operations/v2/events/{event_id}/report<br/>Optional report (see MM-03)"]:::api
+chk["Outcome check<br/>Success responses documented<br/>Lifecycle parity, dispatch timing and tenant enablement not established"]:::gap
+q1["SME Q1: Does utility_program_uid reference a program? Where does the identifier come from?"]:::q
+q2["SME Q2: Does API creation publish/dispatch immediately?"]:::q
+q3["SME Q3: Tenant permissions, API scopes and error responses?"]:::q
+start --> note0 --> prep --> amb --> create --> beh --> d1
+d1 -->|All events| list
+d1 -->|One event| det --> rep
+list --> chk
+det --> chk
+rep --> chk
+q1 -.-> amb
+q2 -.-> beh
+q3 -.-> create

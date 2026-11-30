@@ -1,0 +1,91 @@
+{
+  "source": "src/xmlsrc/devices/amazonsmart/onboarding.dita",
+  "title": "Add Amazon Smart Thermostat in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "device", "fields": [
+    { "name": "Identifier", "required": true, "rule": "Unique device identifier" },
+    { "name": "Service Point ID", "required": true },
+    { "name": "Device Model ID", "required": true, "allowed": ["Amazon"] },
+    { "name": "Device Protocol ID", "required": true, "default": "amazon" },
+    { "name": "vendor_device_id", "required": true, "rule": "ID provided by Amazon; contact Amazon representative for ID and format" },
+    { "name": "Plannable", "required": false, "rule": "Don't change the default setting" },
+    { "name": "Controllable", "required": false, "rule": "Don't change the default setting" }
+  ] }],
+  "tasks": [
+    {
+      "id": "add-amazon-smart-device-flexplus",
+      "name": "Add Amazon Smart Thermostat in FlexPlus",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device (or Resources > Service Points > <service point> > Devices > Add Device)",
+      "steps": ["Log on to the FlexPlus UI", "Open Add Device directly or via a service point's Devices tab", "Enter a unique Identifier and Service Point ID", "Select Amazon as Device Model ID; Device Protocol ID is set to amazon automatically", "Expand Additional Params", "Enter Vendor Device Id", "Keep Plannable and Controllable defaults", "Click Submit", "Repeat for each device"],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "vendor-device-id-from-amazon", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Vendor Device Id", "quote": "type the ID of the device provided by Amazon" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    },
+    {
+      "id": "add-amazon-smart-device-classic",
+      "name": "Add Amazon Smart Thermostat in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": ["Log on to the Flex UI", "Select a service point in Resources > Service Points", "In the Devices tab, click Add Devices > Add Devices", "Type a unique device identifier", "Select Amazon as device model; protocol is set to amazon", "Type Vendor Device Id", "Keep Plannable and Controllable defaults (false)", "Click Save", "Repeat for each device"],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Using the classic Flex UI", "quote": "select a service point to which you want to add an Amazon Smart Thermostat" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-amazon-smart-devices-csv",
+      "name": "Add Amazon Smart Thermostats by CSV upload",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": ["Create a CSV with header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_device_id", "Add one D_2/add row per enrolled device", "Log on to the classic Flex UI", "Go to Resources > Accounts > Manage > Import from CSV", "Choose the file and click Upload"],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Device data rows for Amazon Smart Thermostat", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [
+        { "text": "The CSV method is only applicable with the classic Flex UI.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Add Amazon Smart Thermostats by using a CSV file, note", "quote": "This method is only applicable when utilizing the classic Flex UI." }] },
+        { "text": "All eight CSV fields are marked required (Required? column: Y), including vendor_device_id.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Device data rows for Amazon Smart Thermostat, vendor_device_id row (Required?: Y)", "quote": "ID of the device provided by Amazon" }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Task 1 TIP", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-amazon-smart-devices-api",
+      "name": "Add Amazon Smart Thermostats by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": ["Send POST with headers Accept/Content-Type application/vnd.api+json", "Body data[] with id, type=devices, device_model_id=Amazon, service_point_id, device_protocol_id=amazon, params.vendor_device_id"],
+      "preconditions": [
+        { "needs": "vendor-device-id-from-amazon", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Request body parameters, vendor_device_id", "quote": "Specify the ID of the device provided by Amazon." }] }
+      ],
+      "constraints": [
+        { "text": "A legacy alternative exists: POST /api/v3/devices.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/onboarding.dita", "locator": "Add Amazon Smart Thermostat devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    }
+  ],
+  "constraints": [],
+  "outcomes": [], "api_ops": ["POST /api/configuration/v1/devices"],
+  "open_questions": [
+    "The device_model_id conflicts within the topic: the API parameter table says 'Amazon' but the API example uses 'Amazon Smart Thermostat'.",
+    "The CSV header in Task 1 lists protocol before vendor_device_id, but the example row orders vendor_device_id before protocol.",
+    "The CSV example omits the version:v3 line that other device topics (for example Honeywell Home) include; not stated whether it is needed.",
+    "Market Product and custom attribute steps are conrefs to _dita_resources/device_snippets.dita and are not expanded here."
+  ]
+}

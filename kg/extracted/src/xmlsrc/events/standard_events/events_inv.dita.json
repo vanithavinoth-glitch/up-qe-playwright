@@ -1,0 +1,56 @@
+{
+  "source": "src/xmlsrc/events/standard_events/events_inv.dita",
+  "title": "Manage events",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "event", "fields": [
+    { "name": "Event", "required": false }, { "name": "Program", "required": false },
+    { "name": "Day", "required": false }, { "name": "Time", "required": false },
+    { "name": "Dispatch Type", "required": false, "allowed_values": ["PROGRAM", "RESOURCE", "GROUP"] },
+    { "name": "Status", "required": false }, { "name": "Event Type", "required": false, "allowed_values": ["standard", "reference"] }
+  ] }],
+  "tasks": [
+    {
+      "id": "view-event-inventory",
+      "name": "View and export event inventory",
+      "operates_on": ["event"], "creates": [],
+      "ui_path": "Dashboard > DR Management > Events",
+      "steps": ["Open DR Management", "Select Events", "Browse, filter, sort, search, or page through the table", "Optionally click Download"],
+      "preconditions": [],
+      "constraints": [{ "text": "The inventory includes scheduled and past events; rows show event/program/time/dispatch/status/type and targeting/report/action tools.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Manage events > body", "quote": "track and manage all scheduled and past events" }] }],
+      "outcomes": [{ "text": "Events appear in a table; Download exports the list to CSV.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "View a list of events", "quote": "Click Download to export the list of events to a CSV file." }] }], "api_ops": []
+    },
+    {
+      "id": "modify-scheduled-event",
+      "name": "Modify a scheduled event",
+      "operates_on": ["event"], "creates": [],
+      "ui_path": "Dashboard > DR Management > Events > Action > Edit",
+      "steps": ["Locate the event", "Open the Action menu and select Edit", "Change supported event parameters", "Advance to Notifications and Summary", "Click OK"],
+      "preconditions": [{ "needs": "program constraints allow event rescheduling", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Modify scheduled events", "quote": "check program constraints to see whether event rescheduling is enabled" }] }],
+      "constraints": [{ "text": "Start time can be changed for IDLE and PENDING events; end time and notification times can be changed for IDLE, PENDING, and ACTIVE events. Message templates, dispatch type, and control strategy cannot be changed.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Modify scheduled events", "quote": "You can't change the notification message templates, dispatch type, and control strategy" }] }],
+      "outcomes": [{ "text": "Event changes take effect immediately, even before OK is clicked.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Modify scheduled events", "quote": "the changes take effect immediately, even before clicking OK" }] }], "api_ops": []
+    },
+    {
+      "id": "opt-out-resource-from-event",
+      "name": "Opt a resource out of an event",
+      "operates_on": ["event", "resource"], "creates": [],
+      "ui_path": "Dashboard > DR Management > Events > Targeted resources",
+      "steps": ["Open the targeted-resource count link", "Select the resource's opt-out control"],
+      "preconditions": [{ "needs": "event has targeted primary-subscription resources", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Resource opt-out", "quote": "The window lists all targeted resources that are subscribed to the program with primary subscriptions." }] }],
+      "constraints": [{ "text": "Opt-out removes the resource and underlying devices from the Flex event, but does not always remove it from the OEM app event.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Resource opt-out", "quote": "doesn't always automatically remove the resource from the corresponding event in the device OEM's app." }] }],
+      "outcomes": [{ "text": "The selected resource and its underlying devices are removed from the Flex event.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Resource opt-out", "quote": "This opt-out action removes the resource and any underlying devices from the Flex event." }] }], "api_ops": []
+    },
+    {
+      "id": "send-post-event-notification",
+      "name": "Send post-event notification",
+      "operates_on": ["event"], "creates": ["notification"],
+      "ui_path": "Dashboard > DR Management > Events > Action > Notification",
+      "steps": ["Locate a completed event", "Open Action > Notification", "Adjust notification time, template, and parameters", "Click Create"],
+      "preconditions": [{ "needs": "event is complete", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Send post-event notification", "quote": "after the completion of an event" }] }],
+      "constraints": [],
+      "outcomes": [{ "text": "A post-event notification is created with the configured parameters.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Send post-event notification", "quote": "adjust the notification time, template, and other parameters, and then click Create." }] }], "api_ops": []
+    }
+  ],
+  "constraints": [{ "text": "Program-level event reports are generated only after M&V calculations; notification reports show delivery status per recipient.", "evidence": [{ "file": "src/xmlsrc/events/standard_events/events_inv.dita", "locator": "Event reports", "quote": "The report is generated only after running the M&V calculations for the report." }] }],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["The topic lists cloning as an event action, but its Clone events subsection has no procedural content."]
+}

@@ -1,0 +1,44 @@
+MM-02 · Configure baseline profiles and recurring M&V / data-availability calculations
+start(["Start"]):::start
+note0["Scope: configuration only<br/>Does not guarantee meter data or completed calculations"]:::note
+s03["S-03 Program exists<br/>Baseline behavior depends on program type / configuration"]:::ref
+base["Open the program > Analytics Profiles > M&V<br/>Six default baseline profiles: High 8 of 10, Middle 8 of 10,<br/>Matching Day Pair, Preceding Base Point,<br/>Weather-Based Regression, Custom"]:::ui
+bp1["Create a new baseline profile<br/>(Add Profile, methodology, Submit)"]:::ui
+bp2["Modify a default profile<br/>Only a subset of parameters is editable"]:::ui
+bp3["Set a profile as primary (star icon)<br/>Primary is applied to all contracts by default"]:::ui
+bp4["Toggle status of a non-primary profile<br/>Future calculations exclude inactive profiles;<br/>past baselines remain on reports"]:::ui
+flag["Contract-baseline feature flag<br/>needed for per-contract baseline methods"]:::pre
+wbr["Weather-Based Regression<br/>not configurable on Flex pages;<br/>requires Uplight Flex Client Success"]:::pre
+conf["Documented conflicts (unresolved):<br/>High 8 of 10 vs default X = 10;<br/>evening-of window described as morning-of;<br/>'start icon' typo"]:::gap
+inp["Inputs described by sources<br/>Completed events<br/>Recurring verified meter data"]:::pre
+sched["Configure recurring M&V job schedule"]:::ui
+da["Configure recurring data-availability job schedule"]:::ui
+ov{"Do the two schedules overlap?"}:::dec
+fix["Adjust schedules<br/>Overlap is not allowed per the topic"]:::step
+saved["Recurring jobs configured"]:::done
+sep["Treat run completion and data readiness<br/>as two separate checks"]:::step
+chk["Outcome check for job runs<br/>No documented check or completion SLA per scheduled run"]:::gap
+nxt["Used by MM-03 Event results and EVT-05 reports"]:::ref
+noapi["API: none linked for these UI procedures"]:::note
+q1["SME Q1: Effective default X for High 8 of 10 — 8 or 10?"]:::q
+q2["SME Q2: Who enables the contract-baseline flag, and how is<br/>Weather-Based Regression activated?"]:::q
+q3["SME Q3: How are schedules validated against overlap and meter-data availability?"]:::q
+q4["SME Q4: Signals for successful, failed or delayed runs and timing bounds?"]:::q
+start --> note0 --> s03 --> base
+base --> bp1
+base --> bp2
+base --> bp3
+base --> bp4
+flag -.-> bp1
+wbr -.-> base
+conf -.- base
+bp3 --> inp
+bp4 --> inp
+inp --> sched --> da --> ov
+ov -->|Yes| fix --> ov
+ov -->|No| saved --> sep --> chk --> nxt
+noapi -.- base
+q1 -.-> conf
+q2 -.-> flag
+q3 -.-> ov
+q4 -.-> chk

@@ -1,0 +1,42 @@
+---
+title: "S-01 · Create the resource hierarchy"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+pre1["Prerequisite<br/>None documented<br/>Only Identifier is mandatory"]:::pre
+d1{"Create account via?"}:::dec
+ui1["FlexPlus UI<br/>Resources > Accounts > Add Account<br/>Enter Identifier, Submit"]:::ui
+api1["REST API<br/>POST /api/configuration/v1/accounts"]:::api
+acc["Account exists"]:::done
+pre2["Prerequisite<br/>An account must exist first<br/>'You must add an account before you can add a service point'"]:::pre
+d2{"Create service point via?"}:::dec
+ui2["FlexPlus UI<br/>Resources > Service Points<br/>Enter Identifier + Account Id, Submit"]:::ui
+api2["REST API<br/>POST /api/configuration/v1/service-points"]:::api
+sp["Service point exists"]:::done
+chk["Outcome check<br/>Verify in UI or returned API data<br/>NOT a documented test procedure"]:::gap
+nxt["Used by SET-02 Onboard a device<br/>Service point required before devices"]:::ref
+q1["SME Q1: Which API request fields are required beyond the route summary?"]:::q
+q2["SME Q2: Which tenant roles can create accounts / service points?"]:::q
+start --> pre1 --> d1
+d1 -->|UI| ui1 --> acc
+d1 -->|API| api1 --> acc
+acc --> pre2 --> d2
+d2 -->|UI| ui2 --> sp
+d2 -->|API| api2 --> sp
+sp --> chk --> nxt
+q1 -.-> api1
+q1 -.-> api2
+q2 -.-> d1
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

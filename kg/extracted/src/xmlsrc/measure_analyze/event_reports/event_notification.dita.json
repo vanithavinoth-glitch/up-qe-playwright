@@ -1,0 +1,8 @@
+{
+  "source": "src/xmlsrc/measure_analyze/event_reports/event_notification.dita",
+  "title": "Event notification report",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "event-notification-report", "fields": [] }, { "id": "event", "fields": [] }, { "id": "resource", "fields": [] }],
+  "tasks": [{ "id": "download-event-notification-report", "name": "Download event notifications", "operates_on": ["event-notification-report", "event"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Events > event Actions > Download CSV > Notifications", "steps": ["Open Reports > Events", "Locate an event", "Open its Actions menu and choose Download CSV", "Download Notifications"], "preconditions": [{ "needs": "event-selected", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/measure_analyze/event_reports/event_notification.dita", "locator": "To open the report", "quote": "In the events table, locate the event of your interest." }] }], "constraints": [], "outcomes": [{ "text": "A CSV lists notification method, contact, reason, status, last update, and time zone for each resource.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/event_reports/event_notification.dita", "locator": "Event notification report", "quote": "The report shows the following details for each resource:" }] }], "api_ops": [] }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

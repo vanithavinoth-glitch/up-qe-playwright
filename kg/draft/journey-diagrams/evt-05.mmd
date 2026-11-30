@@ -1,0 +1,55 @@
+---
+title: "EVT-05 · Manage scheduled and past events (FlexPlus UI)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+src["Events created by EVT-01 / EVT-02 / EVT-03 / EVT-04"]:::ref
+inv["Open Dashboard > DR Management > Events<br/>Browse, filter and search the event inventory"]:::ui
+exp["Optional: export inventory to CSV"]:::ui
+d1{"What do you want to do?"}:::dec
+subgraph MOD["Modify an event"]
+  m1["Check program constraints:<br/>is event rescheduling enabled?"]:::pre
+  m2["Edit supported fields<br/>Permitted fields vary by event stage"]:::ui
+  m3["Clone event<br/>Listed in source with NO procedure"]:::gap
+  m1 --> m2
+end
+subgraph NOT["Notifications"]
+  n1["Manage notifications and notification reports<br/>where event state permits"]:::ui
+  n2["Report readiness delay not documented"]:::gap
+  n1 --> n2
+end
+subgraph REP["Program-level event report"]
+  r0["MM-02 M&V calculations must have run<br/>Report is generated only after M&V"]:::ref
+  r1["Review the program-level event report"]:::ui
+  r0 --> r1
+end
+noapi["API: none for these UI steps<br/>API events are in EVT-06"]:::note
+chk["Outcome check<br/>Inventory rows and CSV export documented<br/>Stage timing not complete"]:::gap
+q1["SME Q1: Supported clone procedure?"]:::q
+q2["SME Q2: Editable stages and fields per event type, incl. PCD and battery?"]:::q
+q3["SME Q3: Expected notification-report readiness delay?"]:::q
+start --> src --> inv --> exp
+inv --> d1
+d1 -->|Edit or clone| m1
+d1 -->|Notifications| n1
+d1 -->|Report| r0
+m2 --> chk
+n2 --> chk
+r1 --> chk
+noapi -.- inv
+q1 -.-> m3
+q2 -.-> m2
+q3 -.-> n2
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

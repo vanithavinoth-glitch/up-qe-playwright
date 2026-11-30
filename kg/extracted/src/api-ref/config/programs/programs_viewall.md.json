@@ -1,0 +1,21 @@
+{
+  "source": "src/api-ref/config/programs/programs_viewall.md",
+  "title": "View all programs",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "program", "fields": [
+    { "name": "page[size]", "required": false, "default": 20, "rule": "Maximum 100 programs per page" },
+    { "name": "page[number]", "required": false, "default": 1 },
+    { "name": "sort", "required": false, "allowed": ["uid", "name", "utility_program_type"], "rule": "Prefix '-' for descending order" }
+  ] }],
+  "tasks": [{
+    "id": "api-list-programs",
+    "name": "View all programs using REST API",
+    "operates_on": ["program"], "creates": [],
+    "steps": ["GET /api/configuration/v1/programs with optional pagination and sort parameters"],
+    "preconditions": [],
+    "constraints": [{ "text": "The response is paginated; page size can be up to 100. The response includes program attributes and pagination links.", "evidence": [{ "file": "src/api-ref/config/programs/programs_viewall.md", "locator": "Request parameters", "quote": "You can view up to 100 programs on a page." }] }],
+    "outcomes": [{ "text": "A successful response returns program records, total_count, and links for self/first/prev/next/last pages.", "evidence": [{ "file": "src/api-ref/config/programs/programs_viewall.md", "locator": "Response body", "quote": "The following parameters are displayed at the end of each page under the links section" }] }],
+    "api_ops": ["GET /api/configuration/v1/programs"]
+  }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": ["The example URL uses sort=names, while the parameter documentation lists uid, name, or utility_program_type."]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "src/xmlsrc/measure_analyze/analytics_reports/ecobee.dita",
+  "title": "Ecobee Summary report",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "ecobee-report", "fields": [] }, { "id": "event", "fields": [] }, { "id": "device", "fields": [] }],
+  "tasks": [
+    { "id": "access-ecobee-report-flexplus", "name": "Access the Ecobee Summary report", "operates_on": ["ecobee-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Business Analytics > Legacy Reports > Ecobee Summary", "steps": ["Open Reports > Business Analytics", "Open Legacy Reports > Ecobee Summary"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "The Ecobee Summary report opens.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/ecobee.dita", "locator": "Accessing the report", "quote": "select Business Analytics" }] }], "api_ops": [] },
+    { "id": "access-ecobee-report-classic", "name": "Access the Ecobee Summary report in classic Flex", "operates_on": ["ecobee-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "Analytics > Legacy Reports > Ecobee Summary", "steps": ["Open Analytics", "Open Legacy Reports > Ecobee Summary"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "analyze-ecobee-report", "name": "Inspect and filter Ecobee report data", "operates_on": ["ecobee-report", "event", "device"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Ecobee Summary report", "steps": ["Hover over the graph to inspect temperature values", "Select graph data", "Choose Keep Only or Exclude", "Open View Data to inspect summary or full data"], "preconditions": [{ "needs": "one-event-and-one-device-at-a-time", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/ecobee.dita", "locator": "Ecobee Summary report", "quote": "view the report data for only one device and one event." }] }], "constraints": [], "outcomes": [{ "text": "The report shows event participation, event times, participating devices, and event temperature set-point; View Data exposes selected-time data.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/ecobee.dita", "locator": "Ecobee Summary report", "quote": "the details of the devices that participated in the event" }] }], "api_ops": [] }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [],
+  "open_questions": []
+}

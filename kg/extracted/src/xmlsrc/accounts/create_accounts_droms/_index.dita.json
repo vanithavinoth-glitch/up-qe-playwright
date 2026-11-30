@@ -1,0 +1,44 @@
+{
+  "source": "src/xmlsrc/accounts/create_accounts_droms/_index.dita",
+  "title": "Create accounts in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [{ "id": "account", "fields": [
+    { "name": "Account ID", "required": true, "rule": "Unique in tenant; maximum 255 characters; no spaces; only hyphen and underscore as special characters" },
+    { "name": "Account Name", "required": false }, { "name": "Parent Account", "required": false },
+    { "name": "Street/ZIP/City/State/Country", "required": false }, { "name": "Account Type", "required": false },
+    { "name": "Rate Class", "required": false }, { "name": "Medical/Segment/Special flags", "required": false },
+    { "name": "Custom attributes", "required": false }
+  ] }],
+  "tasks": [
+    {
+      "id": "create-account-classic",
+      "name": "Create an account in classic Flex",
+      "operates_on": [], "creates": ["account"],
+      "ui_path": "Resources > Manage > Add Account",
+      "steps": ["Open Resources", "Choose Manage > Add Account", "Enter unique Account ID and save", "Search for the account and open its overview", "Set optional account details and save field edits"],
+      "preconditions": [],
+      "constraints": [{ "text": "The user must supply the account ID; Flex does not generate it. An account must exist before its service points can be added; contacts can be added at any time.", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Create accounts > body and note", "quote": "Flex doesn't create IDs for you" }] }],
+      "outcomes": [{ "text": "The account is created and appears in search results; its Account Overview can then be edited.", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Create accounts > steps", "quote": "The account appears below the Search box." }] }], "api_ops": []
+    },
+    {
+      "id": "link-child-account-classic",
+      "name": "Link a child account to a parent account",
+      "operates_on": ["account"], "creates": [],
+      "ui_path": "Resources > Accounts > Account Overview > Parent Account",
+      "steps": ["Create all accounts first", "Open the child account", "Edit Parent Account", "Enter the parent Account ID and save"],
+      "preconditions": [{ "needs": "parent and child accounts exist; parent is created first", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Creating parent-child account relationships", "quote": "You must create the parent account before you can link child accounts to it." }] }],
+      "constraints": [{ "text": "Account hierarchies can have multiple parent-child levels.", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Creating parent-child account relationships", "quote": "Accounts can have multiple levels of parent > child relationships." }] }],
+      "outcomes": [{ "text": "Flex links the child account to the specified parent.", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Creating parent-child account relationships", "quote": "Flex links the child account to your designated parent account." }] }], "api_ops": []
+    },
+    {
+      "id": "subscribe-account-classic",
+      "name": "Establish or remove an account primary subscription",
+      "operates_on": ["account", "program"], "creates": ["subscription"],
+      "ui_path": "Programs > Program > Resources > Accounts",
+      "steps": ["Choose a program", "Open Resources and select Accounts", "Choose Unsubscribed or Subscribed", "Select an account and Subscribe or Unsubscribe"],
+      "preconditions": [{ "needs": "program accepts account-level subscriptions", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Establish a primary subscription to a program", "quote": "ensure the program is configured to accept subscriptions at an account level" }] }],
+      "constraints": [], "outcomes": [{ "text": "The selected account is subscribed to or unsubscribed from the program.", "evidence": [{ "file": "src/xmlsrc/accounts/create_accounts_droms/_index.dita", "locator": "Establish a primary subscription to a program", "quote": "select an account, and then click Subscribe" }] }], "api_ops": []
+    }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

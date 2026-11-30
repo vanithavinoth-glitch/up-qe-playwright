@@ -1,0 +1,36 @@
+{
+  "source": "src/api-ref/config/subscriptions/subscriptions_create.md",
+  "title": "Create subscriptions",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "subscription", "fields": [
+    { "name": "type", "required": true, "allowed": ["subscriptions"] },
+    { "name": "resource_id", "required": true },
+    { "name": "resource_type", "required": true, "allowed": ["accounts", "service_points", "devices"] },
+    { "name": "program_id", "required": true },
+    { "name": "subscription_type", "required": true, "allowed": ["Primary", "Secondary"] },
+    { "name": "start_date", "required": false },
+    { "name": "end_date", "required": false },
+    { "name": "parent_subscription_id", "required": "required for secondary; not required for primary" }
+  ] }],
+  "tasks": [{
+    "id": "api-create-subscription",
+    "name": "Create subscription using REST API",
+    "creates": ["subscription"],
+    "steps": ["POST /api/configuration/v1/subscriptions with subscription data"],
+    "preconditions": [
+      { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request body parameters", "quote": "The unique ID of a program." }] },
+      { "needs": "resource-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request body parameters", "quote": "The unique ID of the resource." }] }
+    ],
+    "constraints": [
+      { "text": "A request supports up to 1000 records.", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request", "quote": "You can add up to 1000 records with a single request." }] },
+      { "text": "Subscription start and end dates must fit within the direct parent resource's subscription range; end date must be later than start date.", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request body parameters", "quote": "The end date must be later than the start date." }] },
+      { "text": "Unspecified end date defaults to 2999-12-31 for primary subscriptions and to the direct parent's subscription end date for secondary subscriptions.", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "end_date", "quote": "the default value is set to 2999-12-31 if it's a primary subscription" }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/subscriptions"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

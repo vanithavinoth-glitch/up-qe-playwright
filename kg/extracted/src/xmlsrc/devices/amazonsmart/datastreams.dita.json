@@ -1,0 +1,23 @@
+{
+  "source": "src/xmlsrc/devices/amazonsmart/datastreams.dita",
+  "title": "Device data streams: Amazon Smart Thermostat",
+  "variants": { "ui": "unknown" },
+  "entities": [{
+    "id": "amazon-smart-telemetry-stream",
+    "fields": [
+      { "name": "Amazon_mac_id", "source": "MacId", "rule": "MAC ID of the thermostat" },
+      { "name": "occured_at", "source": "OccuredAt", "rule": "Date and time of a Flex event scheduled for the device" },
+      { "name": "Amazon_HeatSetpoint", "source": "HeatSetpoint" },
+      { "name": "Amazon_CoolSetpoint", "source": "CoolSetpoint" },
+      { "name": "Amazon_SystemSwitch", "source": "SystemSwitch" },
+      { "name": "Amazon_Units", "source": "Units", "rule": "Temperature unit (C or F)" }
+    ]
+  }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Flex queries these telemetry streams from the Amazon Smart Thermostat platform at regular intervals after onboarding and ingests them into its internal data repository.", "evidence": [{ "file": "src/xmlsrc/devices/amazonsmart/datastreams.dita", "locator": "Introduction", "quote": "Flex queries the following telemetry data streams for the device from the Amazon Smart Thermostat platform at regular intervals" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The 'Using device telemetry data' section pulls shared content by conref from concepts/telemetry.dita, not extracted here."]
+}

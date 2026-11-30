@@ -1,0 +1,12 @@
+{
+  "source": "src/xmlsrc/devices/openadr/dispatch/_index.dita",
+  "title": "Dispatching OpenADR devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "openadr-event", "fields": [] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Simple Signal uses levels 0 through 3; Price Signal associates values with time intervals.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/dispatch/_index.dita", "locator": "Overview", "quote": "configure different signal levels (0 through 3)" }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["The overview does not identify FlexPlus or classic UI."]
+}

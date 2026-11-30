@@ -1,0 +1,116 @@
+{
+  "source": "src/xmlsrc/devices/dev_avail.dita",
+  "title": "Configure device output bounds",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "device",
+      "fields": [
+        { "name": "Bound", "required": false, "allowed_values": ["Power", "Energy"] },
+        { "name": "Min", "required": false, "format": "kW (Power) or kWh (Energy)" },
+        { "name": "Max", "required": false, "format": "kW (Power) or kWh (Energy)" },
+        { "name": "Start Time", "required": false, "format": "start of custom time constraint window" },
+        { "name": "End Time", "required": false, "format": "end of custom time constraint window" }
+      ]
+    },
+    { "id": "market-product", "fields": [] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-device-output-bounds",
+      "name": "Configure device output bounds",
+      "operates_on": ["device", "market-product"],
+      "creates": [],
+      "ui_path": "FlexPlus UI > device > Availability tab",
+      "steps": [
+        "Navigate to the device of your choice in the FlexPlus UI",
+        "Go to the Availability tab",
+        "Select Daily, Weekly, or Time Constraint option",
+        "Select Power or Energy in the Bound menu",
+        "Specify minimum and maximum power or energy (per market product and/or Global section when market products apply; for Time Constraint also set Start Time and End Time)",
+        "Click Publish (Daily/Weekly) or Submit (Time Constraint)"
+      ],
+      "preconditions": [
+        {
+          "needs": "program-subscribed-to-device",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Introduction", "quote": "You can configure device output bounds only after a program subscribes to the device." }]
+        },
+        {
+          "needs": "device-exists-in-flexplus",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 1", "quote": "In the FlexPlus UI, navigate to the device of your choice." }]
+        },
+        {
+          "needs": "device-associated-with-market-products (only for market product-specific bounds)",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 2", "quote": "When a device is associated with market products, you can configure output bounds tied to each market product" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "This configuration is optional; skip it if there is no requirement to restrict device output in regular intervals.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Introduction", "quote": "This is an optional configuration. Ignore this section if you don't have the requirement to restrict your device's output in regular intervals." }]
+        },
+        {
+          "text": "Energy bounds can be set only for batteries, for example to keep operation within a SOC range.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Important note", "quote": "You can set energy bounds only for batteries." }]
+        },
+        {
+          "text": "Output bounds can be configured only via the FlexPlus UI or REST APIs.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Introduction", "quote": "You can configure device output bounds only by using the FlexPlus UI or REST APIs." }]
+        },
+        {
+          "text": "Output bounds defined for non-DER devices like thermostats and water heaters are ignored by DR programs.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Note", "quote": "defining output bounds for non-DER devices like thermostats and water heaters, they're ignored by DR programs" }]
+        },
+        {
+          "text": "Global bounds always restrict device plans and affect the flexibility calculation for all market products.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 2", "quote": "Global bounds always restrict device plans and affect the flexibility calculation for all market products." }]
+        },
+        {
+          "text": "Event-based market product bounds restrict plans when an event or reservation is scheduled with that product; frequency response product bounds only affect flexibility calculations.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 2", "quote": "For frequency response market products, bounds only affect flexibility calculations." }]
+        },
+        {
+          "text": "The global setting can be left empty while market product bounds are set; product-specific bounds are honored even when global bounds are more restrictive.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 3.3 (mkt-prod1)", "quote": "Flex honors the market product-specific output bounds even when the global output bounds for the device are set to more restrictive values." }]
+        },
+        {
+          "text": "If a device has no predefined bounds for the specific market product, Flex applies the device's global output bounds.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Output bounds and market products", "quote": "If the device doesn't have predefined output bounds for the specific market product, Flex applies the global output bounds" }]
+        },
+        {
+          "text": "For maintenance periods or downtime, set the min and max fields to 0.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 3.3 tip", "quote": "For maintenance period or downtime, set these fields to 0." }]
+        },
+        {
+          "text": "Bounds can take effect daily, weekly, or during a custom interval (Time Constraint); weekly entry supports a flood-fill option.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Step 2", "quote": "configure output bounds that can take effect daily, weekly, or during a custom interval" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "The Availability page presents the time-series graph of the configured bounds; select the Time Series option to view them.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "After step list", "quote": "To view the configured device output bounds, select the Time Series option on the Availability page." }]
+        },
+        {
+          "text": "Flex attempts to generate device power plans that honor the configured bounds so control signals don't exceed them.",
+          "evidence": [{ "file": "src/xmlsrc/devices/dev_avail.dita", "locator": "Introduction", "quote": "Flex attempts to generate plans to honor the bounds to ensure its control signals don't prompt the device to produce (or consume) beyond" }]
+        }
+      ],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic points to the power_constraints and energy_constraints sections of the Flex REST API Reference Guide but names no METHOD /path operations; api_ops left empty.",
+    "The example (battery_5, Day-Ahead VPP) illustrates bound application during events but gives no numeric defaults or validation rules for Min/Max fields.",
+    "UI media referenced: media/flexplus_devAvail_options.png, flexplus_devAvail_options_mkp.png, flexplus_devAvail_daily.png, flexplus_avail_bound.png, flexplus_devAvail_weekly.png, flexplus_devAvail_timeseries.png, flexplus_devAvailMkp_exmpAll.png."
+  ]
+}

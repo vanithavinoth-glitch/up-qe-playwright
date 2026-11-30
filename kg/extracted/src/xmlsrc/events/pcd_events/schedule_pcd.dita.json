@@ -1,0 +1,36 @@
+{
+  "source": "src/xmlsrc/events/pcd_events/schedule_pcd.dita",
+  "title": "Schedule PCD events",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    { "id": "pcd-event", "fields": [
+      { "name": "Event type", "required": true, "allowed_values": ["Predictive Capacity Dispatch"] },
+      { "name": "Start time", "required": true }, { "name": "End time", "required": true },
+      { "name": "Event reason", "required": false },
+      { "name": "Dispatch type", "required": true, "allowed_values": ["PROGRAM", "GROUP"] },
+      { "name": "Target capacity", "required": false, "format": "kW" }
+    ] },
+    { "id": "resource-group", "fields": [{ "name": "Selected groups", "required": false }] }
+  ],
+  "tasks": [{
+    "id": "schedule-pcd-event",
+    "name": "Schedule Predictive Capacity Dispatch event",
+    "operates_on": ["program", "resource-group"], "creates": ["pcd-event"],
+    "ui_path": "Dashboard > DR Management > Programs > Schedule Event",
+    "steps": ["Select a program and Schedule Event", "Continue without template", "Select Predictive Capacity Dispatch", "Set event times and optional reason", "Confirm draft", "Choose PROGRAM or eligible GROUP dispatch", "Choose capacity strategy", "Configure notifications", "Review Summary", "Publish"],
+    "preconditions": [
+      { "needs": "PCD capability enabled in the environment", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "Schedule PCD events > shortdesc", "quote": "If the PCD capability is enabled in your environment" }] },
+      { "needs": "selected program exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "Schedule PCD events > steps", "quote": "Select the required program" }] }
+    ],
+    "constraints": [
+      { "text": "PCD scheduling requires at least a six-hour buffer between scheduling time and event start; event templates are unsupported.", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "Configure event parameters and define resources", "quote": "Schedule PCD events at least six hours before the event start time." }] },
+      { "text": "Unsupported device types or OEMs are excluded from PCD optimization and dispatch; eligible groups must contain supported device types and active program subscriptions.", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "Resources screen", "quote": "those service points will be excluded from the optimization and dispatch." }] },
+      { "text": "PCD events can only be cancelled or rescheduled in IDLE state; after PENDING or ACTIVE they cannot be cancelled.", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "After scheduling", "quote": "PCD events can only be cancelled or rescheduled in the IDLE state." }] },
+      { "text": "The event-duration optimization setting has no UI controls and requires contacting the Uplight Account Manager to enable.", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "Event duration optimization", "quote": "Contact your Uplight Account Manager if you want to enable this setting." }] }
+    ],
+    "outcomes": [{ "text": "The Summary screen presents the event for review and Publish submits it.", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/schedule_pcd.dita", "locator": "Summary screen", "quote": "Review the details, and then click Publish." }] }],
+    "api_ops": []
+  }],
+  "constraints": [], "outcomes": [], "api_ops": [],
+  "open_questions": ["The source first instructs selecting Mandatory event if desired, then says to ignore that option because mandatory selection is unsupported for PCD events. The supported behavior is unclear."]
+}

@@ -1,0 +1,21 @@
+S-02 · Prepare Ecobee enrollment data (EcobeePlus only)
+start(["Start"]):::start
+pre1["Prerequisites<br/>Customer upgraded to Eco+<br/>Enrolled in provider Bring-Your-Own-Thermostat (BYOT) program"]:::pre
+d1{"Obtain enrollment records via?"}:::dec
+csv1["Client Success CSV"]:::ui
+csv2["OEM Cockpit CSV export"]:::ui
+rev["Review the enrollment file<br/>Compare customer details with CIS<br/>Resolve missing or mismatched information"]:::step
+note["Note: neither CSV route creates or enrolls a device"]:::note
+chk["Outcome check<br/>A reviewed file is the practical check<br/>No formal validation or required columns documented"]:::gap
+nxt["Used later by SET-02<br/>EcobeePlus onboarding"]:::ref
+noapi["API operation: none documented"]:::note
+q1["SME Q1: Mandatory file format, columns, freshness and validation rules?"]:::q
+q2["SME Q2: Does an admin need to provide the export or authorize OEM Cockpit access?"]:::q
+start --> pre1 --> d1
+d1 -->|Route A| csv1 --> rev
+d1 -->|Route B| csv2 --> rev
+rev --> note
+rev --> chk --> nxt
+noapi -.- d1
+q1 -.-> chk
+q2 -.-> d1

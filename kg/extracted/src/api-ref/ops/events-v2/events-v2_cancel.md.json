@@ -1,0 +1,20 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_cancel.md",
+  "title": "Cancel events",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "event", "fields": [{ "name": "event_id", "required": true }] }],
+  "tasks": [{
+    "id": "api-cancel-event-v2",
+    "name": "Cancel or delete event using REST API v2",
+    "operates_on": ["event"],
+    "steps": ["PATCH /api/operations/v2/events/{event_id}/cancel"],
+    "preconditions": [{ "needs": "event-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_cancel.md", "locator": "Request", "quote": "event_id is the unique ID of the event." }] }],
+    "constraints": [{ "text": "Active or pending events are canceled; idle events are deleted. Already canceled events can return 422.", "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_cancel.md", "locator": "Introduction", "quote": "The request cancels an active or pending request and deletes and idle request." }] }],
+    "outcomes": [],
+    "api_ops": ["PATCH /api/operations/v2/events/{event_id}/cancel"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

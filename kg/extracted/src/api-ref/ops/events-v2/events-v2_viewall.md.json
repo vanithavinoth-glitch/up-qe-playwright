@@ -1,0 +1,20 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_viewall.md",
+  "title": "View all events",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "event", "fields": [] }],
+  "tasks": [{
+    "id": "api-view-events-v2",
+    "name": "View all events using REST API v2",
+    "operates_on": ["event"],
+    "steps": ["GET /api/operations/v2/events", "Optionally set pagination or sort parameters"],
+    "preconditions": [],
+    "constraints": [{ "text": "Results are paginated; page size defaults to 20 and can be up to 100.", "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters", "quote": "You can view up to 100 devices on a page. Default: 20." }] }],
+    "outcomes": [{ "text": "The API returns paginated event data with event times, status, program, targeted groups, and related identifiers.", "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters", "quote": "The current status of the event." }] }],
+    "api_ops": ["GET /api/operations/v2/events"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

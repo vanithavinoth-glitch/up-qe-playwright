@@ -1,0 +1,34 @@
+{
+  "source": "src/xmlsrc/accounts/view_droms/_index.dita",
+  "title": "View accounts in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [{ "id": "account", "fields": [
+    { "name": "Account ID", "required": false }, { "name": "Account Name", "required": false },
+    { "name": "Parent Account", "required": false }, { "name": "Medical/Segment/Special flags", "required": false },
+    { "name": "Contacts", "required": false }
+  ] }],
+  "tasks": [
+    {
+      "id": "view-accounts-classic",
+      "name": "View accounts and account details in classic Flex",
+      "operates_on": ["account"], "creates": [],
+      "ui_path": "Resources > Accounts",
+      "steps": ["Display accounts as a list or map", "Select an account/resource ID to open its overview", "Navigate account details, contacts, service points, subscriptions, or historical data"],
+      "preconditions": [],
+      "constraints": [{ "text": "Medical, Segment, and Special flags are display-only; custom attributes are needed for grouping, targeting, or filtering special cases.", "evidence": [{ "file": "src/xmlsrc/accounts/view_droms/_index.dita", "locator": "Participant account attributes", "quote": "Flags are for display purposes only." }] }],
+      "outcomes": [{ "text": "The account overview and related resource information are displayed.", "evidence": [{ "file": "src/xmlsrc/accounts/view_droms/_index.dita", "locator": "Resource details", "quote": "The resource overview page opens." }] }], "api_ops": []
+    },
+    {
+      "id": "manage-account-contact-associations-classic",
+      "name": "Manage account contact associations in classic Flex",
+      "operates_on": ["account", "contact"], "creates": [],
+      "ui_path": "Account Overview > Contact Information",
+      "steps": ["Select a contact", "Set it as primary or remove it from the account", "Optionally add or edit a contact"],
+      "preconditions": [],
+      "constraints": [{ "text": "A contact email must be unique in Flex; notification delivery requires contract assignment and notification preferences, and Engage access requires selecting Engage access.", "evidence": [{ "file": "src/xmlsrc/accounts/view_droms/_index.dita", "locator": "Contact Information page", "quote": "Contact email addresses must be unique within Flex" }] }],
+      "outcomes": [{ "text": "Contact-account associations and primary-contact status are updated; changes are reflected in Engage when contact management is enabled.", "evidence": [{ "file": "src/xmlsrc/accounts/view_droms/_index.dita", "locator": "Contact Information page", "quote": "The Engage customer portal reflects changes made here" }] }], "api_ops": []
+    }
+  ],
+  "constraints": [{ "text": "Historical device graphs are limited to a maximum seven-day span; gas volumetric data is summed when chart data is grouped.", "evidence": [{ "file": "src/xmlsrc/accounts/view_droms/_index.dita", "locator": "Historical Device Data page and Data grouping", "quote": "The time span for the graph cannot exceed a week (seven days)." }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

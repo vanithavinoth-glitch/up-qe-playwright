@@ -1,0 +1,41 @@
+{
+  "source": "src/api-ref/config/accounts/accounts_create.md",
+  "title": "Create a new account",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "account", "fields": [
+    { "name": "id", "required": true },
+    { "name": "type", "required": true, "allowed": ["accounts"] },
+    { "name": "account_name", "required": false },
+    { "name": "account_type", "required": false, "allowed": ["Residential", "Industrial", "Commercial"] },
+    { "name": "parent_account_id", "required": false },
+    { "name": "last_move_in_date", "required": false, "rule": "ISO 8601 datetime" },
+    { "name": "street", "required": false },
+    { "name": "zip", "required": false },
+    { "name": "city", "required": false },
+    { "name": "state", "required": false },
+    { "name": "country", "required": false },
+    { "name": "first_name", "required": false },
+    { "name": "last_name", "required": false },
+    { "name": "email", "required": false },
+    { "name": "phone", "required": false },
+    { "name": "rate_class", "required": false },
+    { "name": "custom_attributes", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "api-create-account",
+    "name": "Create account using REST API",
+    "creates": ["account"],
+    "steps": ["POST /api/configuration/v1/accounts with account data"],
+    "preconditions": [],
+    "constraints": [
+      { "text": "A request can create up to 50 accounts; bulk requests are atomic and commit only if every object is valid.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_create.md", "locator": "Request body parameters and About request responses", "quote": "At a time, you can create up to 50 accounts." }] },
+      { "text": "This operation does not create contacts associated with the account.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_create.md", "locator": "Request body parameters", "quote": "This API doesn't create any contacts that are associated with the account." }] }
+    ],
+    "outcomes": [{ "text": "Successful response reports processed, success, failed, message, links, and errors.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_create.md", "locator": "Response body parameters", "quote": "Indicates whether the API request succeeded or not." }] }],
+    "api_ops": ["POST /api/configuration/v1/accounts"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

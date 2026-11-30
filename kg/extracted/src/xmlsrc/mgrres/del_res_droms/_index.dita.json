@@ -1,0 +1,18 @@
+{
+  "source": "src/xmlsrc/mgrres/del_res_droms/_index.dita",
+  "title": "Delete resources in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [{ "id": "resource", "fields": [{ "name": "Resource type", "required": true, "allowed_values": ["account", "service point", "device"] }] }],
+  "tasks": [{
+    "id": "delete-resource-classic",
+    "name": "Delete a resource in classic Flex",
+    "operates_on": ["resource"], "creates": [],
+    "ui_path": "Resources > Search > Resource > Delete",
+    "steps": ["Find the resource", "Verify its Subscriptions section is empty", "Verify related child resources never subscribed", "Search for the resource again", "Select it and click Delete"],
+    "preconditions": [{ "needs": "resource and all dependent resources have never subscribed to any program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/mgrres/del_res_droms/_index.dita", "locator": "Delete resources > step 3", "quote": "make sure that no programs are listed in the Subscriptions section" }] }],
+    "constraints": [{ "text": "Deletion includes all underlying resources in the resource hierarchy; do not delete if any related resource ever subscribed to a program.", "evidence": [{ "file": "src/xmlsrc/mgrres/del_res_droms/_index.dita", "locator": "Delete resources > steps 3-5", "quote": "This action deletes the resource, including all the other underlying resources in its resource hierarchy." }] }],
+    "outcomes": [{ "text": "The resource and its underlying resource hierarchy are deleted.", "evidence": [{ "file": "src/xmlsrc/mgrres/del_res_droms/_index.dita", "locator": "Delete resources > step 5", "quote": "This action deletes the resource, including all the other underlying resources" }] }],
+    "api_ops": []
+  }],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
+}

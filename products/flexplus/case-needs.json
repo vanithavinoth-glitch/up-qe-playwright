@@ -1,0 +1,17 @@
+{
+  "_about": "Per-test-case needs, consumed by scripts/case-brief.js. 'capabilities' are substrings matched against the first column of helper-catalog.md. 'docs' are KG files the agents should read for this case (paths only; do not load the whole KG). Add an entry for each new case; the memory-librarian BRIEF operation drafts it from the KG, a human confirms.",
+  "TC-01": {
+    "journeys": ["EVT-01", "S-01", "S-03", "S-04"],
+    "capabilities": ["Create a program", "Create account", "Create service point", "Create smart meter", "primary subscription", "Schedule an event", "Publish an event"],
+    "assertions": ["A1 scope resolves to the right resources", "A2 each resource dispatched exactly once", "B1 no notification sent", "F1 dispatch feedback present"],
+    "docs": ["kg/draft/tc-01-automation-plan.md", "kg/draft/tc-01-sme-questions.md"],
+    "open_items": ["Exactly-once needs a count view (SME)", "tc-01-automation-plan.md status is stale: DLC is offered and the scheduling path is known"]
+  },
+  "TC-03": {
+    "journeys": ["EVT-01", "EVT-05", "S-01", "S-03", "S-04"],
+    "capabilities": ["Create a program", "Create account", "Create service point", "Create smart meter", "primary subscription", "Schedule an event", "Publish an event", "N-icon", "notification CSV", "test mailbox", "Delete entities"],
+    "assertions": ["A1 enrolled accounts notified", "A2 notification content", "B1 outside account not notified (X_OUT)", "C1 no control signal (documented expectation, NOT VERIFIED in UI)", "D1 no dispatch feedback"],
+    "docs": ["kg/draft/tc-03-automation-plan.md", "kg/draft/tc-03-doc-findings.md", "kg/draft/tc-17-notification-trigger-matrix.md"],
+    "open_items": ["Program Minimum/Maximum Notification Window value on qe-test", "Mailbox variable names (names only)", "N vs S trigger conflict (TC-17)"]
+  }
+}

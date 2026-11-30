@@ -1,0 +1,35 @@
+{
+  "source": "src/xmlsrc/prog/flexplus/create_prog_fp.dita",
+  "title": "Create new programs in the FlexPlus UI",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "program", "fields": [
+    { "name": "Identifier", "required": true, "rule": "Unique; alphanumeric characters, hyphens, and underscores; no spaces" },
+    { "name": "Name", "required": true },
+    { "name": "Program Type", "required": true },
+    { "name": "Time Zone", "required": false },
+    { "name": "Program Description", "required": false },
+    { "name": "Program Overview", "required": false },
+    { "name": "Display On Engage", "required": false },
+    { "name": "Device Model Filtering Enabled", "required": false },
+    { "name": "Auto Assign Contacts at SP/Device", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "create-program",
+    "name": "Create program in FlexPlus",
+    "creates": ["program"],
+    "ui_path": "Programs > List > Add Program",
+    "steps": ["Open Programs > List", "Click the plus icon", "Enter Identifier, Name, Program Type, and other settings", "Click Submit"],
+    "preconditions": [],
+    "constraints": [
+      { "text": "The program identifier cannot contain spaces and allows alphanumeric characters, hyphens, and underscores.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/create_prog_fp.dita", "locator": "Create a new program > Identifier", "quote": "Program identifier can't contain spaces" }] },
+      { "text": "Device Model Filtering Enabled is selected even if the user does not explicitly select it during creation.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/create_prog_fp.dita", "locator": "Device Model Filtering Enabled", "quote": "The Device Model Filtering Enabled checkbox is selected even if you don't explicitly select the checkbox" }] },
+      { "text": "Program type affects available analytics and forecasting settings.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/create_prog_fp.dita", "locator": "Program types", "quote": "The selection of program types impacts the overall scheme of program configuration" }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/programs"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

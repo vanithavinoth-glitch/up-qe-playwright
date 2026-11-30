@@ -1,0 +1,12 @@
+{
+  "source": "src/xmlsrc/measure_analyze/analytics_reports/meter_data_summary.dita",
+  "title": "Meter Data Availability Summary",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "meter-data-availability-summary-report", "fields": [] }, { "id": "meter", "fields": [] }, { "id": "event", "fields": [] }],
+  "tasks": [
+    { "id": "access-meter-data-summary-flexplus", "name": "Access the Meter Data Availability Summary report", "operates_on": ["meter-data-availability-summary-report"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Reports > Business Analytics > Asset & Monitoring", "steps": ["Open Reports > Business Analytics", "Open Asset & Monitoring and select the report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "access-meter-data-summary-classic", "name": "Access the Meter Data Availability Summary report in classic Flex", "operates_on": ["meter-data-availability-summary-report"], "creates": [], "variants": { "ui": "classic" }, "ui_path": "Analytics > Asset & Monitoring", "steps": ["Open Analytics", "Open Asset & Monitoring and select the report"], "preconditions": [], "constraints": [], "outcomes": [], "api_ops": [] },
+    { "id": "filter-meter-data-summary", "name": "Filter historical and event-level meter availability data", "operates_on": ["meter-data-availability-summary-report", "meter", "event"], "creates": [], "variants": { "ui": "flexplus" }, "ui_path": "Meter Data Availability Summary report", "steps": ["Use Time Range and Date selectors for historical data", "Use Event Days and Event Identifier selectors for event-level data", "Clear filters when needed"], "preconditions": [], "constraints": [], "outcomes": [{ "text": "The report shows meter availability ranges and a tabular event-day view.", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/meter_data_summary.dita", "locator": "Using the report", "quote": "a tabular view of meter data availability on event days." }] }], "api_ops": [] }
+  ],
+  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": [{ "question": "The report's chart description leaves the population after 'for' unspecified; what population does it represent?", "evidence": [{ "file": "src/xmlsrc/measure_analyze/analytics_reports/meter_data_summary.dita", "locator": "Using the report", "quote": "each column represents the percentage range of meter data availability for ." }] }]
+}

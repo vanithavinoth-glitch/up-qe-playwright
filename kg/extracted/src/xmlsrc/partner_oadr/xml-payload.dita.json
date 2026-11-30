@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/partner_oadr/xml-payload.dita",
+  "title": "Sample payloads",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "openadr-payload-example", "fields": [{ "name": "payload type", "required": false, "allowed_values": ["oadrCreatePartyRegistration", "oadrCreatedPartyRegistration", "oadrRegisterReport", "oadrRegisteredReport", "oadrCreateReport", "oadrCreatedReport", "oadrUpdateReport usage", "oadrUpdateReport status"] }] }],
+  "tasks": [],
+  "constraints": [{ "text": "This topic provides sample payloads; sample values and XML elements are examples and are not identified as normative required fields.", "evidence": [{ "file": "src/xmlsrc/partner_oadr/xml-payload.dita", "locator": "Sample payloads", "quote": "This topic provides a list of sample OpennADR payloads." }] }],
+  "outcomes": [], "api_ops": [],
+  "open_questions": [{ "question": "Which elements and values in the samples are mandatory for a conforming VEN implementation? The topic does not define payload schemas or validation rules.", "evidence": [{ "file": "src/xmlsrc/partner_oadr/xml-payload.dita", "locator": "OadrCreatePartyRegistration", "quote": "VEN_ID_EXAMPLE" }] }]
+}

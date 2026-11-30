@@ -1,0 +1,10 @@
+{
+  "source": "src/xmlsrc/devices/chargepoint/datastreams.dita",
+  "title": "Device data streams: ChargePoint",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "chargepoint-device", "fields": [] }, { "id": "telemetry-stream", "fields": [] }],
+  "tasks": [],
+  "constraints": [{ "text": "Flex periodically queries and ingests mappings: energyConsumed to INTERVAL_ENERGY_ACTUAL (15-minute differential energy); peakPower to chargepoint_peakPower; sessionID to chargepoint_sessionID; portNumber to chargepoint_portNumber; stationID to chargepoint_stationID.", "evidence": [{ "file": "src/xmlsrc/devices/chargepoint/datastreams.dita", "locator": "Telemetry mapping table", "quote": "energyConsumed" }, { "file": "src/xmlsrc/devices/chargepoint/datastreams.dita", "locator": "Telemetry mapping table", "quote": "INTERVAL_ENERGY_ACTUAL" }, { "file": "src/xmlsrc/devices/chargepoint/datastreams.dita", "locator": "Telemetry ingestion", "quote": "at regular intervals, and then ingests the queried data" }] }],
+  "outcomes": [{ "text": "Flex uses some streams to control the device through events and visualizes a subset in Flex Analytics reports.", "evidence": [{ "file": "src/xmlsrc/devices/chargepoint/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex uses the information derived from some of these data streams to control the device through Flex events." }] }],
+  "api_ops": [], "open_questions": ["The source points to a shared telemetry-reading conref whose details are not repeated here."]
+}

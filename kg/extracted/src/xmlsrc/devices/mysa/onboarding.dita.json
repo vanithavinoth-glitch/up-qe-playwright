@@ -1,0 +1,134 @@
+{
+  "source": "src/xmlsrc/devices/mysa/onboarding.dita",
+  "title": "Add Mysa devices in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier", "required": true, "rule": "Unique device identifier; enables Flex to uniquely identify a device" },
+      { "name": "Service Point ID", "required": true, "rule": "Unique ID of the service point to which the device is added" },
+      { "name": "Device Model ID", "required": true, "allowed": ["Mysa"] },
+      { "name": "Device Protocol ID", "required": true, "default": "mysa", "rule": "Set automatically when Mysa is selected as model" },
+      { "name": "vendor_device_identifier", "required": true, "rule": "The unique Mysa device identifier" },
+      { "name": "refresh_token", "required": false, "rule": "Optional; may get automatically populated when managed via FlexSaver" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "add-mysa-device-flexplus",
+      "name": "Add Mysa device manually in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device, or Resources > Service Points > <service point> > Devices > Add Device",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Open Add Device directly from Resources > Devices, or via a service point's Devices tab",
+        "Type a unique Identifier",
+        "Type the Service Point ID (set automatically when adding via a service point; don't change it)",
+        "Select Mysa as Device Model ID; Device Protocol ID is automatically set to mysa",
+        "Leave Market Product empty unless the device is for a Flex market product (conref dr-device-mkt-prod)",
+        "Click Additional Params to expand model-specific parameters",
+        "Type the unique Mysa identifier in vendor_device_identifier",
+        "Optionally configure Custom Attributes if the section appears (conref fp-cust-attr)",
+        "Click Submit",
+        "Repeat for each Mysa device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "mysa-vendor-device-identifier", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Additional Params section", "quote": "In the vendor_device_identifier box, type the unique Mysa identifier." }] }
+      ],
+      "constraints": [
+        { "text": "When managed via FlexSaver, the optional refresh_token parameter may get automatically populated.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Additional Params section", "quote": "the optional refresh_token parameter may get automatically populated" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-mysa-device-classic",
+      "name": "Add Mysa device manually in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the Flex UI",
+        "In Resources > Service Points, select a service point",
+        "In the Devices tab, click Add Devices > Add Devices; the Create New Device window opens",
+        "Type the serial ID of the Mysa device",
+        "Select Mysa as device model; protocol is automatically set to mysa",
+        "Type the unique Mysa identifier in Vendor Device Identifier",
+        "Click Save",
+        "Repeat for each device with the correct vendor device ID"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Using the classic Flex UI, step 2", "quote": "select a service point to which you want to add Emerson Sensi" }] },
+        { "needs": "mysa-vendor-device-identifier", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Create New Device window", "quote": "In the Vendor Device Identifier box, type the unique Mysa identifier." }] }
+      ],
+      "constraints": [
+        { "text": "Specify the correct vendor device ID for each device.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Using the classic Flex UI, step 6", "quote": "Make sure to specify the correct vendor device ID for each device." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-mysa-devices-csv",
+      "name": "Add Mysa devices by CSV file",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "FlexPlus: Reports > CSV (drag and drop); classic: Resources > Accounts > Manage > Import from CSV (conref upload-device-csv)",
+      "steps": [
+        "Create a CSV file with header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_device_identifier",
+        "Add one D_2/add row per enrolled Mysa device (model Mysa, protocol mysa)",
+        "Upload via FlexPlus UI (Reports > CSV, drag and drop under Upload CSV) or classic Flex UI (Resources > Accounts > Manage > Import from CSV)"
+      ],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Device data rows for Mysa", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] },
+        { "needs": "mysa-vendor-device-identifier", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Device data rows for Mysa, vendor_device_identifier", "quote": "The unique Mysa device identifier." }] }
+      ],
+      "constraints": [
+        { "text": "All eight CSV fields are required; type is D_2, action is add (or edit to update).", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Device data rows for Mysa", "quote": "To add devices, specify add. To edit devices, specify edit." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Task 1: Prepare a CSV file, TIP", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-mysa-devices-api",
+      "name": "Add Mysa devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": [
+        "Send POST https://<flex_gateway_fqdn>/api/configuration/v1/devices",
+        "Use headers Accept/Content-Type application/json",
+        "Body: data with id, type=devices, attributes (device_model_id=Mysa, service_point_id, device_protocol_id=mysa, params.vendor_device_identifier)"
+      ],
+      "preconditions": [
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Add Mysa devices by using the devices API", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] },
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Request body parameters for Mysa, service_point_id", "quote": "Specify the unique ID of the service point in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [
+        { "text": "All request body parameters (id, type, device_model_id, service_point_id, device_protocol_id, vendor_device_identifier) are required.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Request body parameters for Mysa", "quote": "Specify the unique Mysa ID of the device." }] },
+        { "text": "A legacy alternative exists: POST /api/v3/devices.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Add Mysa devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices", "POST /api/v3/devices"]
+    }
+  ],
+  "constraints": [
+    { "text": "FlexSaver is the primary enrollment path; Flex seamlessly onboards additional Mysa devices paired with already onboarded Mysa devices.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "shortdesc", "quote": "Flex seamlessly onboards additional Mysa devices that are paired with already onboarded Mysa devices in Flex." }] }
+  ],
+  "outcomes": [],
+  "api_ops": ["POST /api/configuration/v1/devices"],
+  "conflicts": [
+    { "text": "The classic UI procedure says 'select a service point to which you want to add Emerson Sensi' inside the Mysa topic (copy-over error from the Emerson Sensi topic).", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Using the classic Flex UI, step 2", "quote": "select a service point to which you want to add Emerson Sensi" }] },
+    { "text": "The CSV example data row's service_identifier (AR103-B) differs from the field table example (AR103-S).", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Example (CSV)", "quote": "D_2,add,AR103,AR103-B,1234980,Mysa,mysa,1019200" }] },
+    { "text": "The Mysa devices API header uses application/json while comparable thermostat topics (e.g., Emerson Sensi, Sinopé) use application/vnd.api+json for the same endpoint.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/onboarding.dita", "locator": "Add Mysa devices by using the devices API, Header", "quote": "Accept application/json" }] }
+  ],
+  "open_questions": [
+    "The Mysa CSV Task 1 does not include the 'version:v3,,,' first line that sibling device CSV topics require; whether it's needed for Mysa is not stated.",
+    "The classic UI asks for the device's serial ID while FlexPlus/CSV/API use a free-form unique identifier; which is authoritative is not stated."
+  ]
+}

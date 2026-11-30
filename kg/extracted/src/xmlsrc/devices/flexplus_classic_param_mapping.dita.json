@@ -1,0 +1,862 @@
+{
+  "source": "src/xmlsrc/devices/flexplus_classic_param_mapping.dita",
+  "title": "Device parameter label mappings: FlexPlus and the classic Flex UI",
+  "variants": {
+    "ui": "unknown"
+  },
+  "entities": [
+    {
+      "id": "amazon-device",
+      "vendor_title": "Amazon Smart Thermostats",
+      "fields": [
+        {
+          "name": "Vendor Device ID",
+          "classic_label": "Vendor Device Id",
+          "description_conref": "amazonsmart/onboarding.dita#param_vendor_device_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "aquanta-device",
+      "vendor_title": "Aquanta water heaters",
+      "fields": [
+        {
+          "name": "pairing_code",
+          "classic_label": "Pairing Code",
+          "description_conref": "aquanta/onboarding.dita#param_pairing_code"
+        }
+      ]
+    },
+    {
+      "id": "chargepoint-device",
+      "vendor_title": "ChargePoint",
+      "fields": [
+        {
+          "name": "cpn_id",
+          "classic_label": "Cpn Id",
+          "description_conref": "chargepoint/onboarding.dita#param_cpn_id"
+        },
+        {
+          "name": "evse_id",
+          "classic_label": "Evse Id",
+          "description_conref": "chargepoint/onboarding.dita#param_evse_id"
+        },
+        {
+          "name": "port_number",
+          "classic_label": "Port Number",
+          "description_conref": "chargepoint/onboarding.dita#param_port_number"
+        }
+      ]
+    },
+    {
+      "id": "eaton-device",
+      "vendor_title": "Eaton LCR switches",
+      "fields": [
+        {
+          "name": "Vendor Device ID",
+          "classic_label": "Vendor Device Id",
+          "description_conref": "eaton/onboarding.dita#param_vendor_device_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "ecobee-device",
+      "vendor_title": "ecobee",
+      "fields": [
+        {
+          "name": "thermostat_serial_id",
+          "classic_label": "Thermostat Serial ID",
+          "description_conref": "ecobee/onboarding.dita#param_thermostat_serial_id"
+        },
+        {
+          "name": "Thermostat Group ID",
+          "classic_label": "Thermostat Group Id",
+          "description_conref": "ecobee/onboarding.dita#param_thermostat_group_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "emerson-sensi-device",
+      "vendor_title": "Emerson Sensi",
+      "fields": [
+        {
+          "name": "device_mac",
+          "classic_label": "MAC_Address",
+          "description_conref": "emersonsensi/onboarding.dita#param_device_mac"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "enphase-device",
+      "vendor_title": "Enphase",
+      "fields": [
+        {
+          "name": "enrollment_id",
+          "classic_label": "Enrollment Id",
+          "description_conref": "enphase/onboarding.dita#param_enrollment_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "enphase/onboarding.dita#param_plannable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "enphase/onboarding.dita#param_controllable"
+        },
+        {
+          "name": "Marginal Cost to Dispatch ($/MWh)",
+          "classic_label": "Marginal Cost to Dispatch ($/MWh)",
+          "description_conref": "enphase/onboarding.dita#param_marginal_cost"
+        },
+        {
+          "name": "Max Capacity (MWh)",
+          "classic_label": "Max Capacity MWh",
+          "description_conref": "enphase/onboarding.dita#param_max_capacity_mwh"
+        },
+        {
+          "name": "Minimum state of charge (%)",
+          "classic_label": "Minimum State Of Charge %",
+          "description_conref": "enphase/onboarding.dita#param_minimum_state_of_charge_pct"
+        },
+        {
+          "name": "Maximum state of charge (%)",
+          "classic_label": "Maximum State Of Charge %",
+          "description_conref": "enphase/onboarding.dita#param_maximum_state_of_charge_pct"
+        },
+        {
+          "name": "Max charge rate (MW)",
+          "classic_label": "Max Charge Rate MW",
+          "description_conref": "enphase/onboarding.dita#param_max_charge_rate_mw"
+        },
+        {
+          "name": "Max discharge rate (MW)",
+          "classic_label": "Max Discharge Rate MW",
+          "description_conref": "enphase/onboarding.dita#param_max_discharge_rate_mw"
+        },
+        {
+          "name": "Charge efficiency",
+          "classic_label": "Charge Efficiency Ratio",
+          "description_conref": "enphase/onboarding.dita#param_charge_efficiency_ratio"
+        },
+        {
+          "name": "Discharge efficiency",
+          "classic_label": "Discharge Efficiency Ratio",
+          "description_conref": "enphase/onboarding.dita#param_discharge_efficiency_ratio"
+        },
+        {
+          "name": "Default Control Mode",
+          "classic_label": "Charge Efficiency Ratio",
+          "description_conref": "enphase/onboarding.dita#param_locally_controlled"
+        },
+        {
+          "name": "Override Default Control Mode Before Event (sec)",
+          "classic_label": "Override Default Control Mode Before Event (sec)",
+          "description_conref": "enphase/onboarding.dita#param_event_control_lead_time_sec"
+        },
+        {
+          "name": "Resume Default Mode After Event (sec)",
+          "classic_label": "Resume Default Mode After Event (sec)",
+          "description_conref": "enphase/onboarding.dita#param_resume_default_control_lead_time_sec"
+        },
+        {
+          "name": "Reservation Control Lead Time (sec)",
+          "classic_label": "Reservation Control Lead Time (sec)",
+          "description_conref": "enphase/onboarding.dita#param_reservation_control_lead_time_sec"
+        }
+      ]
+    },
+    {
+      "id": "first-alert-device",
+      "vendor_title": "First Alert thermostats",
+      "fields": [
+        {
+          "name": "device_user_id",
+          "classic_label": "Device User Id",
+          "description_conref": "first_alert/onboarding.dita#param_device_user_id"
+        },
+        {
+          "name": "Vendor Device ID",
+          "classic_label": "Vendor Device Id",
+          "description_conref": "first_alert/onboarding.dita#param_vendor_device_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "franklinwh-device",
+      "vendor_title": "FranklinWH",
+      "fields": [
+        {
+          "name": "enrollment_id",
+          "classic_label": "Enrollment Id",
+          "description_conref": "franklinwh/onboarding.dita#param_enrollment_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "enphase/onboarding.dita#param_plannable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "enphase/onboarding.dita#param_controllable"
+        },
+        {
+          "name": "Marginal Cost to Dispatch ($/MWh)",
+          "classic_label": "Marginal Cost to Dispatch ($/MWh)",
+          "description_conref": "enphase/onboarding.dita#param_marginal_cost"
+        },
+        {
+          "name": "Max Capacity (MWh)",
+          "classic_label": "Max Capacity MWh",
+          "description_conref": "enphase/onboarding.dita#param_max_capacity_mwh"
+        },
+        {
+          "name": "Minimum state of charge (%)",
+          "classic_label": "Minimum State Of Charge %",
+          "description_conref": "enphase/onboarding.dita#param_minimum_state_of_charge_pct"
+        },
+        {
+          "name": "Maximum state of charge (%)",
+          "classic_label": "Maximum State Of Charge %",
+          "description_conref": "enphase/onboarding.dita#param_maximum_state_of_charge_pct"
+        },
+        {
+          "name": "Max charge rate (MW)",
+          "classic_label": "Max Charge Rate MW",
+          "description_conref": "enphase/onboarding.dita#param_max_charge_rate_mw"
+        },
+        {
+          "name": "Max discharge rate (MW)",
+          "classic_label": "Max Discharge Rate MW",
+          "description_conref": "enphase/onboarding.dita#param_max_discharge_rate_mw"
+        },
+        {
+          "name": "Charge efficiency",
+          "classic_label": "Charge Efficiency Ratio",
+          "description_conref": "enphase/onboarding.dita#param_charge_efficiency_ratio"
+        },
+        {
+          "name": "Discharge efficiency",
+          "classic_label": "Discharge Efficiency Ratio",
+          "description_conref": "enphase/onboarding.dita#param_discharge_efficiency_ratio"
+        },
+        {
+          "name": "Default Control Mode",
+          "classic_label": "Charge Efficiency Ratio",
+          "description_conref": "enphase/onboarding.dita#param_locally_controlled"
+        },
+        {
+          "name": "Override Default Control Mode Before Event (sec)",
+          "classic_label": "Override Default Control Mode Before Event (sec)",
+          "description_conref": "enphase/onboarding.dita#param_event_control_lead_time_sec"
+        },
+        {
+          "name": "Resume Default Mode After Event (sec)",
+          "classic_label": "Resume Default Mode After Event (sec)",
+          "description_conref": "enphase/onboarding.dita#param_resume_default_control_lead_time_sec"
+        },
+        {
+          "name": "Reservation Control Lead Time (sec)",
+          "classic_label": "Reservation Control Lead Time (sec)",
+          "description_conref": "enphase/onboarding.dita#param_reservation_control_lead_time_sec"
+        }
+      ]
+    },
+    {
+      "id": "googlenest-device",
+      "vendor_title": "Google Nest thermostats",
+      "fields": [
+        {
+          "name": "Remote Group ID",
+          "classic_label": "Remote Group Id",
+          "description_conref": "googlenest/onboarding.dita#param_remote_group_id"
+        },
+        {
+          "name": "Thermostat ID",
+          "classic_label": "Thermostat Id",
+          "description_conref": "googlenest/onboarding.dita#param_thermostat_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "honeywellhome-device",
+      "vendor_title": "Honeywell Home thermostats",
+      "fields": [
+        {
+          "name": "Device User ID",
+          "classic_label": "Device User Id",
+          "description_conref": "honeywellhome/onboarding.dita#param_device_user_id"
+        },
+        {
+          "name": "Vendor Device ID",
+          "classic_label": "Vendor Device Id",
+          "description_conref": "honeywellhome/onboarding.dita#param_vendor_device_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "honeywelltherm-device",
+      "vendor_title": "Honeywell TCC thermostats",
+      "fields": [
+        {
+          "name": "User ID",
+          "classic_label": "User Id",
+          "description_conref": "honeywelltherm/onboarding.dita#param_user_id"
+        },
+        {
+          "name": "Vendor Device ID",
+          "classic_label": "Vendor Device Id",
+          "description_conref": "honeywelltherm/onboarding.dita#param_vendor_device_id"
+        },
+        {
+          "name": "device_mac",
+          "classic_label": "MAC Address",
+          "description_conref": "honeywelltherm/onboarding.dita#param_device_mac"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "openadr-device",
+      "vendor_title": "OpenADR Simple Signal and Price Signal",
+      "fields": [
+        {
+          "name": "ven_id",
+          "classic_label": "VEN ID",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_ven_id"
+        },
+        {
+          "name": "Resource ID",
+          "classic_label": "Resource Id",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_resource_id"
+        },
+        {
+          "name": "openadr_oem",
+          "classic_label": "OEM",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_openadr_oem"
+        },
+        {
+          "name": "type_of_device",
+          "classic_label": "Type Of Device",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_type_of_device"
+        },
+        {
+          "name": "openadr_model_name",
+          "classic_label": "OpenADR Model Name",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_openadr_model_name"
+        },
+        {
+          "name": "Group ID",
+          "classic_label": "Group Id",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_group_id"
+        },
+        {
+          "name": "Group Name",
+          "classic_label": "Group Name",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_group_name"
+        },
+        {
+          "name": "party_id",
+          "classic_label": "Party Id",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_party_id"
+        },
+        {
+          "name": "transport_interface",
+          "classic_label": "Transport Interface",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_transport_interface"
+        },
+        {
+          "name": "service_location",
+          "classic_label": "Service Location",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_service_location"
+        },
+        {
+          "name": "service_delivery_point",
+          "classic_label": "Service Delivery Point",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_service_delivery_point"
+        },
+        {
+          "name": "service_area",
+          "classic_label": "Service Area",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_service_area"
+        },
+        {
+          "name": "pricing_node",
+          "classic_label": "Pricing Node",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_pricing_node"
+        },
+        {
+          "name": "meter_asset",
+          "classic_label": "Meter Asset",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_meter_asset"
+        },
+        {
+          "name": "end_device_asset",
+          "classic_label": "End Device Asset",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_end_device_asset"
+        },
+        {
+          "name": "aggregated_pricing_node",
+          "classic_label": "Aggregated Pricing Node",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_aggregated_pricing_node"
+        },
+        {
+          "name": "market_context",
+          "classic_label": "Market Context",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_market_context"
+        },
+        {
+          "name": "vendor_device_identifier",
+          "classic_label": "Vendor Device Identifier",
+          "description_conref": "openadr/on-boarding/simple_sig_ob.dita#param_vendor_device_identifier"
+        }
+      ]
+    },
+    {
+      "id": "optiwatt-device",
+      "vendor_title": "Optiwatt",
+      "fields": [
+        {
+          "name": "parent_enrollmenty_id",
+          "classic_label": "Parent Enrollment Id",
+          "description_conref": "optiwatt/update.dita#param_parent_enrollment_id"
+        },
+        {
+          "name": "device_enrollmenty_id",
+          "classic_label": "Device Enrollment Id",
+          "description_conref": "optiwatt/update.dita#param_device_enrollment_id"
+        },
+        {
+          "name": "ev_make",
+          "classic_label": "Ev Make",
+          "description_conref": "optiwatt/update.dita#param_ev_make"
+        },
+        {
+          "name": "ev_model",
+          "classic_label": "Ev Model",
+          "description_conref": "optiwatt/update.dita#param_ev_model"
+        },
+        {
+          "name": "ev_type",
+          "classic_label": "Ev Type",
+          "description_conref": "optiwatt/update.dita#param_ev_type"
+        },
+        {
+          "name": "ev_vin",
+          "classic_label": "Ev Vin",
+          "description_conref": "optiwatt/update.dita#param_ev_vin"
+        },
+        {
+          "name": "ev_rated_battery_capacity_kwh",
+          "classic_label": "Ev Rated Battery Capacity Kwh",
+          "description_conref": "optiwatt/update.dita#param_ev_rated_battery_capacity_kwh"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "rheem-device",
+      "vendor_title": "Rheem",
+      "fields": [
+        {
+          "name": "device_mac_address",
+          "classic_label": "Device Mac Address",
+          "description_conref": "rheem/onboarding.dita#param_device_mac_address"
+        },
+        {
+          "name": "Product Type",
+          "classic_label": "Product Type",
+          "description_conref": "rheem/onboarding.dita#param_product_type"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "sinope-device",
+      "vendor_title": "Sinopé",
+      "fields": [
+        {
+          "name": "Vendor ID",
+          "classic_label": "Vendor Device Identifier",
+          "description_conref": "sinope/onboarding.dita#param_vendor_identifier"
+        },
+        {
+          "name": "program_participant_device_id",
+          "classic_label": "Program Participant Device Id",
+          "description_conref": "sinope/onboarding.dita#param_program_participant_device_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    },
+    {
+      "id": "smart-meter-device",
+      "vendor_title": "Smart Meter",
+      "fields": [
+        {
+          "name": "Mac Address",
+          "classic_label": "MAC Address",
+          "description": "This parameter isn't used."
+        },
+        {
+          "name": "Net Import/Export Restriction (kW)",
+          "classic_label": "Net- Import / Export Restriction [kW]",
+          "description_conref": "meters/onboarding.dita#param_non_export_restriction"
+        }
+      ]
+    },
+    {
+      "id": "solaredge-pv-device",
+      "vendor_title": "SolarEdge inverter",
+      "fields": [
+        {
+          "name": "DER ID",
+          "classic_label": "Der Id",
+          "description_conref": "solaredge_pv/onboarding.dita#param_der_id"
+        },
+        {
+          "name": "DER Serial",
+          "classic_label": "Der Serial",
+          "description_conref": "solaredge_pv/onboarding.dita#param_der_serial"
+        },
+        {
+          "name": "Site ID",
+          "classic_label": "Site Id",
+          "description_conref": "solaredge_pv/onboarding.dita#param_site_id"
+        },
+        {
+          "name": "DER Type",
+          "classic_label": "Der Type",
+          "description_conref": "solaredge_pv/onboarding.dita#param_der_type"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "solaredge_pv/onboarding.dita#param_plannable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "solaredge_pv/onboarding.dita#param_controllable"
+        },
+        {
+          "name": "max_reactive_power_kvar",
+          "classic_label": "Max Reactive Power Kvar",
+          "description_conref": "solaredge_pv/onboarding.dita#param_max_reactive_power_kvar"
+        },
+        {
+          "name": "Number of Phases",
+          "classic_label": "Number Of Phases",
+          "description_conref": "solaredge_pv/onboarding.dita#param_number_of_phases"
+        },
+        {
+          "name": "max_apparent_power_kva",
+          "classic_label": "Max Apparent Power Kva",
+          "description_conref": "solaredge_pv/onboarding.dita#param_max_apparent_power_kva"
+        },
+        {
+          "name": "max_active_power_kw",
+          "classic_label": "Max Active Power Kw",
+          "description_conref": "solaredge_pv/onboarding.dita#param_max_active_power_kw"
+        },
+        {
+          "name": "Rated Power (kW)",
+          "classic_label": "Rated Power (kW)",
+          "description_conref": "solaredge_pv/onboarding.dita#param_rated_power_kw"
+        }
+      ]
+    },
+    {
+      "id": "tesla-powerwall-device",
+      "vendor_title": "Tesla Powerwall",
+      "fields": [
+        {
+          "name": "Site ID",
+          "classic_label": "Site Id",
+          "description_conref": "teslapowerwall/onboarding.dita#param_site_id"
+        },
+        {
+          "name": "Group ID",
+          "classic_label": "Group Id",
+          "description_conref": "teslapowerwall/onboarding.dita#param_group_id"
+        },
+        {
+          "name": "serial_id",
+          "classic_label": "Serial Id",
+          "description_conref": "teslapowerwall/onboarding.dita#param_serial_id"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "teslapowerwall/onboarding.dita#param_plannable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "teslapowerwall/onboarding.dita#param_controllable"
+        },
+        {
+          "name": "Marginal Cost to Dispatch ($/MWh)",
+          "classic_label": "Marginal Cost to Dispatch ($/MWh)",
+          "description_conref": "teslapowerwall/onboarding.dita#param_marginal_cost"
+        },
+        {
+          "name": "Max Capacity (MWh)",
+          "classic_label": "Max Capacity MWh",
+          "description_conref": "teslapowerwall/onboarding.dita#param_max_capacity_mwh"
+        },
+        {
+          "name": "Minimum state of charge (%)",
+          "classic_label": "Minimum State Of Charge %",
+          "description_conref": "teslapowerwall/onboarding.dita#param_minimum_state_of_charge_pct"
+        },
+        {
+          "name": "Maximum state of charge (%)",
+          "classic_label": "Maximum State Of Charge %",
+          "description_conref": "teslapowerwall/onboarding.dita#param_maximum_state_of_charge_pct"
+        },
+        {
+          "name": "Max charge rate (MW)",
+          "classic_label": "Max Charge Rate MW",
+          "description_conref": "teslapowerwall/onboarding.dita#param_max_charge_rate_mw"
+        },
+        {
+          "name": "Max discharge rate (MW)",
+          "classic_label": "Max Discharge Rate MW",
+          "description_conref": "teslapowerwall/onboarding.dita#param_max_discharge_rate_mw"
+        },
+        {
+          "name": "Charge efficiency",
+          "classic_label": "Charge Efficiency Ratio",
+          "description_conref": "teslapowerwall/onboarding.dita#param_charge_efficiency_ratio"
+        },
+        {
+          "name": "Discharge efficiency",
+          "classic_label": "Discharge Efficiency Ratio",
+          "description_conref": "teslapowerwall/onboarding.dita#param_discharge_efficiency_ratio"
+        },
+        {
+          "name": "Default Control Mode",
+          "classic_label": "Charge Efficiency Ratio",
+          "description_conref": "teslapowerwall/onboarding.dita#param_locally_controlled"
+        },
+        {
+          "name": "Override Default Control Mode Before Event (sec)",
+          "classic_label": "Override Default Control Mode Before Event (sec)",
+          "description_conref": "teslapowerwall/onboarding.dita#param_event_control_lead_time_sec"
+        },
+        {
+          "name": "Resume Default Mode After Event (sec)",
+          "classic_label": "Resume Default Mode After Event (sec)",
+          "description_conref": "teslapowerwall/onboarding.dita#param_resume_default_control_lead_time_sec"
+        },
+        {
+          "name": "Reservation Control Lead Time (sec)",
+          "classic_label": "Reservation Control Lead Time (sec)",
+          "description_conref": "teslapowerwall/onboarding.dita#param_reservation_control_lead_time_sec"
+        }
+      ]
+    },
+    {
+      "id": "wallbox-device",
+      "vendor_title": "Wallbox",
+      "fields": [
+        {
+          "name": "charger_id",
+          "classic_label": "Charger Id",
+          "description_conref": "wallbox/onboarding.dita#param_charger_id"
+        },
+        {
+          "name": "max_available_current_in_amps",
+          "classic_label": "Max Available Current In Amps",
+          "description_conref": "wallbox/onboarding.dita#param_max_available_current_in_amps"
+        },
+        {
+          "name": "charger_model",
+          "classic_label": "Charger Model",
+          "description_conref": "wallbox/onboarding.dita#param_charger_model"
+        },
+        {
+          "name": "charger_name",
+          "classic_label": "Charger Name",
+          "description_conref": "wallbox/onboarding.dita#param_charger_name"
+        },
+        {
+          "name": "phase",
+          "classic_label": "Phase",
+          "description_conref": "wallbox/onboarding.dita#param_phase"
+        },
+        {
+          "name": "charger_serial_number",
+          "classic_label": "Charger Serial Number",
+          "description_conref": "wallbox/onboarding.dita#param_charger_serial_number"
+        },
+        {
+          "name": "Plannable",
+          "classic_label": "Plannable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_plannable_nonsteerable"
+        },
+        {
+          "name": "Controllable",
+          "classic_label": "Controllable",
+          "description_conref": "../_dita_resources/device_snippets.dita#param_controllable_nonsteerable"
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "constraints": [
+    {
+      "text": "Each field's 'name' is the FlexPlus UI label and 'classic_label' is the classic Flex UI label; the tables map additional operational and identifying parameters per device type.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/devices/flexplus_classic_param_mapping.dita",
+          "locator": "Introduction",
+          "quote": "Tables below provide mappings between the FlexPlus and classic Flex UI labels of those additional operational and identifying parameters."
+        }
+      ]
+    },
+    {
+      "text": "For Enphase, FranklinWH, and Tesla Powerwall, the FlexPlus label 'Default Control Mode' is mapped to classic label 'Charge Efficiency Ratio', duplicating the Charge efficiency row's classic label; recorded as-is, unresolved.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/devices/flexplus_classic_param_mapping.dita",
+          "locator": "Enphase table, row Default Control Mode",
+          "quote": "Default Control Mode"
+        },
+        {
+          "file": "src/xmlsrc/devices/flexplus_classic_param_mapping.dita",
+          "locator": "Enphase table, row Default Control Mode, classic column",
+          "quote": "Charge Efficiency Ratio"
+        }
+      ]
+    },
+    {
+      "text": "For Smart Meter, the 'Mac Address' parameter isn't used.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/devices/flexplus_classic_param_mapping.dita",
+          "locator": "Smart Meter table, row Mac Address",
+          "quote": "This parameter isn't used."
+        }
+      ]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic covers both FlexPlus and classic Flex UI labels equally; the schema has no 'mixed' value, so variants.ui is set to unknown with this note.",
+    "Mappings for common parameters are pulled in via conref _index.dita#common-params and are not present in this file; only the per-device additional parameters are extracted here.",
+    "Parameter descriptions are conrefs to vendor onboarding topics (recorded as description_conref); their text is not in this file and was not extracted.",
+    "The root topic id is 'dev_avail', duplicating the topic id of dev_avail.dita; recorded as a source conflict, unresolved.",
+    "Optiwatt FlexPlus labels 'parent_enrollmenty_id' and 'device_enrollmenty_id' are recorded verbatim; the conref targets suggest 'enrollment' ('param_parent_enrollment_id'), a possible source typo, unresolved.",
+    "Sinopé maps FlexPlus 'Vendor ID' to classic 'Vendor Device Identifier'; whether this is the same parameter as other vendors' 'Vendor Device ID' is not documented."
+  ]
+}

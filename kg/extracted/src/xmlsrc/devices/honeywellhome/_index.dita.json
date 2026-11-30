@@ -1,0 +1,14 @@
+{
+  "source": "src/xmlsrc/devices/honeywellhome/_index.dita",
+  "title": "Honeywell Home",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "honeywell-home-thermostat", "fields": [] }],
+  "tasks": [],
+  "constraints": [
+    { "text": "Use case is Residential DR; the compatible program type is DR - Direct Load Control.", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/_index.dita", "locator": "Key details table, Compatible program types", "quote": "DR - Direct Load Control" }] },
+    { "text": "Enrollment is via FlexSaver; the Flex UI, CSV files, and devices API are alternatives for utility administrators.", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/_index.dita", "locator": "Key details", "quote": "FlexSaver; you can also use the Flex UI, CSV files, or the devices API." }] },
+    { "text": "Flex sends temperature offset values to Honeywell Home (Lyric) thermostats during event times.", "evidence": [{ "file": "src/xmlsrc/devices/honeywellhome/_index.dita", "locator": "Overview", "quote": "You can send temperature offset values to these thermostats during event times via Flex." }] }
+  ],
+  "outcomes": [], "api_ops": [],
+  "open_questions": ["The overview says Flex UI without distinguishing FlexPlus or classic."]
+}

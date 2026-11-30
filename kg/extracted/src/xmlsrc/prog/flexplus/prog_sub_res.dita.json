@@ -1,0 +1,34 @@
+{
+  "source": "src/xmlsrc/prog/flexplus/prog_sub_res.dita",
+  "title": "View and edit subscribed resources",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "subscription", "fields": [
+    { "name": "start date", "required": false },
+    { "name": "end date", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "view-program-subscriptions",
+    "name": "View subscribed resources",
+    "operates_on": ["program", "subscription"],
+    "ui_path": "Programs > Subscriptions",
+    "steps": ["Open Programs > Subscriptions", "Select a program", "Review subscribed resources by resource type", "Select a resource to view details"],
+    "preconditions": [{ "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/prog_sub_res.dita", "locator": "View subscriptions", "quote": "Use the Programs selector to choose a program of your choice." }] }],
+    "constraints": [],
+    "outcomes": [{ "text": "Primary and secondary subscribed resources appear in separate sections.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/prog_sub_res.dita", "locator": "View subscriptions", "quote": "All resources subscribed to the program via primary or secondary subscriptions appear in different sections." }] }],
+    "api_ops": ["GET /api/configuration/v1/subscriptions"]
+  }, {
+    "id": "edit-subscription-dates",
+    "name": "Edit subscription date range",
+    "operates_on": ["subscription"],
+    "ui_path": "Programs > Subscriptions > resource details > Edit",
+    "steps": ["Select a resource", "Click Edit", "Change dates using date selectors", "Click Update"],
+    "preconditions": [{ "needs": "subscription-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/prog_sub_res.dita", "locator": "Edit subscriptions", "quote": "Click on the resource you want to edit." }] }],
+    "constraints": [{ "text": "Use the calendar tool rather than manually typing dates.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/prog_sub_res.dita", "locator": "Edit subscriptions", "quote": "Use this tool instead of manually typing the date." }] }, { "text": "Unset sets the end date to Dec 31, 2999.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/prog_sub_res.dita", "locator": "Edit subscriptions", "quote": "change an end date value to Flex's default end date (Dec 31, 2999)." }] }],
+    "outcomes": [],
+    "api_ops": ["PATCH /api/configuration/v1/subscriptions"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

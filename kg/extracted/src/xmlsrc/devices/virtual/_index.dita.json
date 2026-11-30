@@ -1,0 +1,9 @@
+{
+  "source": "src/xmlsrc/devices/virtual/_index.dita",
+  "title": "Virtual devices",
+  "variants": { "ui": "unknown" },
+  "entities": [{ "id": "virtual-device", "fields": [] }, { "id": "flex-program", "fields": [] }],
+  "tasks": [],
+  "constraints": [{ "text": "A virtual device logically represents a Flex program and facilitates hierarchical dispatch of energy resources; supported program types are DERMS Energy Storage, DR Behavioral Demand Response, and DR Direct Load Control.", "evidence": [{ "file": "src/xmlsrc/devices/virtual/_index.dita", "locator": "Overview", "quote": "A virtual device is a logical representation of a Flex program." }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

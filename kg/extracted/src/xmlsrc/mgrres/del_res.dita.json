@@ -1,0 +1,21 @@
+{
+  "source": "src/xmlsrc/mgrres/del_res.dita",
+  "title": "Delete resources",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "resource", "fields": [] }],
+  "tasks": [{
+    "id": "delete-unsubscribed-resource",
+    "name": "Delete an unsubscribed resource",
+    "operates_on": ["resource"],
+    "ui_path": "Resources > resource type > Tree > Overview > Edit > Delete",
+    "steps": ["Search for the resource", "Open its Tree", "Verify it and each underlying resource have no subscriptions", "Open Overview > Edit", "Click Delete"],
+    "preconditions": [{ "needs": "resource-and-underlying-resources-have-no-subscriptions", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/mgrres/del_res.dita", "locator": "Delete a resource in the FlexPlus UI", "quote": "Make sure the tab displays No subscriptions found." }] }],
+    "constraints": [{ "text": "The procedure is intended for accidentally created resources that have never subscribed to programs; deletion of subscribed resources is discouraged.", "evidence": [{ "file": "src/xmlsrc/mgrres/del_res.dita", "locator": "Introduction", "quote": "delete the accidentally created resources that never subscribed to any programs." }] }],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

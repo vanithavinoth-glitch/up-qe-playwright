@@ -1,0 +1,9 @@
+{
+  "source": "src/xmlsrc/events/pcd_events/_index.dita",
+  "title": "Predictive Capacity Dispatch events in the FlexPlus UI",
+  "variants": { "ui": "flexplus" },
+  "entities": [{ "id": "pcd-event", "fields": [{ "name": "Supported device model", "required": true, "allowed_values": ["Google Nest", "Honeywell TCC", "Honeywell Home", "ecobee", "Sensi"] }] }],
+  "tasks": [],
+  "constraints": [{ "text": "PCD requires tenant-specific enablers and currently supports Google Nest, Honeywell TCC, Honeywell Home, ecobee, and Sensi devices.", "evidence": [{ "file": "src/xmlsrc/events/pcd_events/_index.dita", "locator": "Predictive Capacity Dispatch events > body", "quote": "This feature requires certain enablers to be configured" }] }],
+  "outcomes": [], "api_ops": [], "open_questions": []
+}

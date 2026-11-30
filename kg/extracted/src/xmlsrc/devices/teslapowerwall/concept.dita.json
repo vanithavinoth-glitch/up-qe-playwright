@@ -1,0 +1,21 @@
+{
+  "source": "src/xmlsrc/devices/teslapowerwall/concept.dita",
+  "title": "Prerequisites for Tesla Powerwall",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "tesla-powerwall-device", "fields": [{ "name": "site_id", "required": true, "format": "string; unique Tesla site ID" }, { "name": "group_id", "required": false, "format": "string; unique Tesla group ID" }] },
+    { "id": "tesla-site", "fields": [{ "name": "site_id", "required": true, "format": "unique ID" }] },
+    { "id": "tesla-group", "fields": [{ "name": "group_id", "required": true, "format": "unique ID; maximum 500 sites per group" }] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Every Tesla Powerwall device belongs to a site, and every site belongs to a group.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/concept.dita", "locator": "Tesla hierarchy", "quote": "Every Tesla Powerwall device belongs to a site. Each site has a unique site ID." }] },
+    { "text": "Tesla site ID is mandatory when adding a Powerwall device; group ID is optional.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/concept.dita", "locator": "Adding a device", "quote": "Tesla site ID is a mandatory parameter ... You can optionally specify the group ID." }] },
+    { "text": "Limit each Tesla group to 500 sites; create multiple groups if needed.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/concept.dita", "locator": "Guidelines", "quote": "Limit the number of sites in a group to 500." }] },
+    { "text": "Tesla groups are not Flex resource groups and are not automatically mapped to them.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/concept.dita", "locator": "Note", "quote": "A Tesla group isn't automatically mapped to any Flex resource groups." }] },
+    { "text": "Share Tesla group IDs with Uplight Flex Client Success at tenant creation and communicate topology changes.", "evidence": [{ "file": "src/xmlsrc/devices/teslapowerwall/concept.dita", "locator": "Guidelines", "quote": "share your Tesla group IDs with Uplight Flex Client Success" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": ["The source provides prerequisites but no UI workflow or FlexPlus/classic variant."]
+}

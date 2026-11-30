@@ -1,0 +1,36 @@
+{
+  "source": "src/api-ref/config/devices/devices_create.md",
+  "title": "Add a new device",
+  "variants": { "ui": "api" },
+  "entities": [{ "id": "device", "fields": [
+    { "name": "id", "required": true },
+    { "name": "type", "required": true, "allowed": ["devices"] },
+    { "name": "device_model_id", "required": true },
+    { "name": "service_point_id", "required": true },
+    { "name": "device_protocol_id", "required": true },
+    { "name": "mac_address", "required": false },
+    { "name": "parent_device_id", "required": false },
+    { "name": "non_export_restriction", "required": false },
+    { "name": "params", "required": false },
+    { "name": "custom_attributes", "required": false },
+    { "name": "heartbeat_params", "required": false }
+  ] }],
+  "tasks": [{
+    "id": "api-create-device",
+    "name": "Add device using REST API",
+    "operates_on": ["service-point"],
+    "creates": ["device"],
+    "steps": ["POST /api/configuration/v1/devices with device data"],
+    "preconditions": [{ "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/devices/devices_create.md", "locator": "Request parameters", "quote": "Unique ID of the service point where the device needs to be added." }] }],
+    "constraints": [
+      { "text": "A request can create up to 50 devices; bulk requests are atomic.", "evidence": [{ "file": "src/api-ref/config/devices/devices_create.md", "locator": "Request body", "quote": "At a time, you can create up to 50 devices." }] },
+      { "text": "params and heartbeat_params vary by device type; device-specific documentation defines params.", "evidence": [{ "file": "src/api-ref/config/devices/devices_create.md", "locator": "Request body note", "quote": "The params and heartbeat_params objects vary with the device type." }] }
+    ],
+    "outcomes": [],
+    "api_ops": ["POST /api/configuration/v1/devices"]
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

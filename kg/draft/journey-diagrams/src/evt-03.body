@@ -1,0 +1,31 @@
+EVT-03 · Schedule a battery charging or discharging event
+start(["Start"]):::start
+prog["Select the required program<br/>Must be DERMS - Aggregate Flexible Capacity - Energy Storage<br/>(S-03, S-04 for configured resources)"]:::pre
+sch["Schedule a Standard event<br/>WITHOUT a template"]:::ui
+time["Set event times"]:::ui
+tgt{"Dispatch type"}:::dec
+tp["PROGRAM"]:::step
+tr["RESOURCE"]:::step
+tg["GROUP<br/>Resources in the group need active program subscriptions"]:::pre
+act{"Battery action"}:::dec
+chg["Fully charge"]:::step
+dis["Fully discharge"]:::step
+rev["Review summary"]:::ui
+pub["Click Publish"]:::ui
+chk["Outcome check<br/>Final event stage, battery command acceptance and<br/>charge or discharge completion are undocumented"]:::gap
+noapi["API: none for this UI charge/discharge procedure<br/>Do not equate with EVT-06"]:::note
+nxt["Continue in EVT-05 Manage events"]:::ref
+q1["SME Q1: Supported battery models and program constraints per action?"]:::q
+q2["SME Q2: Telemetry or event state that confirms completion?"]:::q
+q3["SME Q3: Timing, safety or state-of-charge prerequisites missing from the topic?"]:::q
+start --> prog --> sch --> time --> tgt
+tgt --> tp --> act
+tgt --> tr --> act
+tgt --> tg --> act
+act --> chg --> rev
+act --> dis --> rev
+rev --> pub --> chk --> nxt
+noapi -.- sch
+q1 -.-> prog
+q2 -.-> chk
+q3 -.-> act
