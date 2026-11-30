@@ -58,8 +58,10 @@ async function appendToConfluence() {
     <h3>QA Run Audit: ${escapeHtml(activeRun.run_id)} (${escapeHtml(execReport.overall_status || activeRun.status)})</h3>
     <p><strong>Started:</strong> ${escapeHtml(activeRun.started_at)} | <strong>Inputs:</strong> ${(activeRun.inputs || []).map(escapeHtml).join(', ')}</p>
     <p><strong>Run Status:</strong> ${escapeHtml(activeRun.status)}</p>
-    <p><strong>Agents Executed:</strong> ${(activeRun.agents_executed || []).map(escapeHtml).join(' &rarr; ')}</p>
-    <p><strong>Execution Metrics:</strong> Total: ${execReport.total ?? 0} | Passed: ${execReport.passed ?? 0} | Failed: ${execReport.failed ?? 0}</p>
+    <p><strong>Agents Executed:</strong> ${(activeRun.agents_executed || [])
+      .map((a) => (typeof a === 'string' ? escapeHtml(a) : `${escapeHtml(a.agent)} (${escapeHtml(a.action)})`))
+      .join(' &rarr; ')}</p>
+    <p><strong>Execution Metrics:</strong> Total: ${execReport.total ?? 0} | Passed: ${execReport.passed ?? 0} | Failed: ${execReport.failed ?? 0} | Skipped: ${execReport.skipped ?? 0} | Duration: ${escapeHtml(activeRun.playwright_execution?.duration || 'n/a')}</p>
     <p><strong>Execution Failure Cause:</strong> ${escapeHtml(activeRun.playwright_execution?.failure_cause || 'Not recorded')}</p>
     <p><strong>Healing Attempts:</strong> ${activeRun.playwright_execution?.healing_attempts ?? 0}</p>
     <p><strong>Uploaded TestRail Cases (${activeRun.upload_outcome?.testrail_case_ids_created ?? 0}):</strong></p>

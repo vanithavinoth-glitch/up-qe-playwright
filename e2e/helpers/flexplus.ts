@@ -55,11 +55,14 @@ export async function openRoute(page: Page, route: string, landmark?: string): P
 export async function login(page: Page): Promise<void> {
   const { APP_USERNAME, APP_PASSWORD } = process.env;
   if (!APP_USERNAME || !APP_PASSWORD) throw new Error('APP_USERNAME and APP_PASSWORD must be set in .env.');
-  await page.goto(appUrl());
+  await page.goto(appUrl(), { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  await expect(page.getByRole('textbox', { name: 'Username' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('textbox', { name: 'Password' })).toBeVisible({ timeout: 30_000 });
   await page.getByRole('textbox', { name: 'Username' }).fill(APP_USERNAME);
   await page.getByRole('textbox', { name: 'Password' }).fill(APP_PASSWORD);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page).toHaveURL(/#\/pages\/sched\/vpp/);
+  await expect(page).toHaveURL(/#\/pages\/sched\/vpp/, { timeout: 45_000 });
+  await expect(visibleText(page, LANDMARKS['/pages/sched/vpp'])).toBeVisible({ timeout: 30_000 });
 }
 
 /** The primary navigation is collapsed behind the hamburger button; open it so the module links are visible. */

@@ -93,6 +93,7 @@ Top-level navigation is only the starting point. Real workflows (dispatch, subsc
 4. **Sweep every variant dimension.** Behavior often differs by a type/category/status/role/tier attribute shown in tables or dropdowns (for example a "Type" column, a status filter, a plan or category selector). For each such dimension, list every value present and, for each value, open one representative item (prefer an enabled/active one with data) and repeat rules 1-3 on it. Use the app's own search/filter to find examples. Record the item used. If a value cannot be explored, record why in `coverage.entity_types_swept[].reason_unexplored`.
 5. **Record scope and targeting concepts.** Wherever the UI exposes dispatch scope (program vs group vs resource), subscription levels (Primary / Secondary), targeted-resource counts, notification templates/times, or notification recipients, record them explicitly and note how they are linked across screens.
 6. **Find how events are created.** For event/dispatch workflows, locate where an event is created (Dashboard, Events tab, Reports, Messaging, Tools menu). If no creation control is visible on a screen, say so with snapshot evidence and keep searching other screens before concluding it is absent.
+7. **Do not conclude "scheduling is absent" from existing data.** An existing event with 0 targeted resources, or a program page without a Schedule control, is not evidence. In a QA environment, first create the minimum fixture (program, account, service point, device, subscription, all `QA_AUTO_`-prefixed) and re-check `Dashboard > DR Management > Events` and any template route. Only then record a `workflow_gaps[]` entry, with the snapshots and the fixture you created.
 
 ### Exhaustive traversal protocol (works for ANY application URL)
 The target application is unknown in advance. Do not rely on prior knowledge of any product; discover structure from the UI.
@@ -147,6 +148,10 @@ Do not perform unsafe or destructive final actions merely to discover the result
 2. **Controlled QA Test Submissions (Allowed in QA/Staging only):**
    - When `APP_URL` is a QA/test environment (contains `qa-`, `test`, or `staging`), you may complete end-to-end creation and dispatch journeys using clearly identifiable test names prefixed with `QA_AUTO_` (e.g., `QA_AUTO_Program_01`) so the post-submit confirmation screen and created state are captured in `user_journeys.json`.
    - Never bulk delete, disable system-wide settings, or modify existing non-`QA_AUTO_` records.
+   - **Created-entities log (mandatory).** Immediately after every record you create, append `{ "type", "name", "id", "created_at", "parent" }` to `created_entities.json`. A cleanup agent relies on this file; never delete anything not listed in it.
+   - **Fake contact details only.** Use non-routable or test-owned values for any email address or phone number. Never enter a real person's contact details.
+   - **Publish and notification gate.** Build and review wizards freely, but do NOT click Publish/Dispatch, and do NOT enable notification types or channels on a submitted event, unless the run instructions explicitly allow it. Otherwise stop at the review step, record it, and set `requires_human_authorization` to `true`.
+   - **Stay on the host.** Stop if the browser leaves the host of `APP_URL`.
 3. **Production or unknown environments:** stay read-only. Do not submit consequential operations; set `requires_human_authorization` to `true` and stop before the consequential action.
 
 ## Forms (STRUCTURED CAPTURE IS MANDATORY)
@@ -203,6 +208,14 @@ Create `user_journeys.json` using this structure:
     "modules_blocked": []
   },
   "coverage": { "nav_items": [], "detail_page_tabs": [], "tables": [], "entity_types_swept": [], "workflow_gaps": [], "frontier": [] },
+  "environment_record": {
+    "program_types_offered": ["exact option texts read from the opened dropdown"],
+    "scheduling_click_path": ["each click from login to the scheduling wizard, or null with evidence"],
+    "notification_views": ["screens that show who was notified (recipients, type, channel, status)"],
+    "dispatch_status_views": ["screens that show per-resource dispatch status, counts or feedback"],
+    "device_models_creatable": [],
+    "selectors_used": [{"purpose": "", "locator": ""}]
+  },
   "journeys": [
     {
       "journey_id": "UJ-001",
