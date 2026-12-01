@@ -18,16 +18,18 @@ You handle final audit reporting to Confluence and automated GitHub Pull Request
    - Read `.qa-memory/working/execution-report.json`.
    - Read `.qa-memory/working/case-coverage.json`. If `overall_status !== "PASSED"` OR `summary.failed > 0` OR `summary.not_implemented > 0` OR `summary.skipped > 0`, **STOP immediately**—do NOT create a GitHub PR. Report the counts instead. A partial suite must never be described as complete.
 
-3. **Create Branch, Commit & Raise GitHub PR:**
-   - Read `run_id` from `.qa-memory/working/active-run.json` and `GITHUB_REPO_OWNER` from `.env` (via shell `$GITHUB_REPO_OWNER` without printing secrets).
+3. **Commit to the run branch & raise or update the GitHub PR:**
+   - All runs of a product go on ONE branch: `pr_branch` in the product profile. **Never create a new branch per run or per case.** Read `run_id` from `.qa-memory/working/active-run.json` and `GITHUB_REPO_OWNER` from `.env` (via shell `$GITHUB_REPO_OWNER` without printing secrets).
+   - If `git branch --show-current` is not `pr_branch`, run `git checkout <pr_branch>` (working-tree changes carry over); if that fails, stop and ask the user. If `pr_branch` is missing, stop and ask.
    - Run via terminal:
      ```bash
-     git checkout -b qa-auto/<run_id>
      git add <each path in products/<product>/product.json pr_stage_paths that has changes>
-     git commit -m "test(qa): add automated Playwright suite for <run_id>"
-     git push -u origin qa-auto/<run_id>
-     gh pr create --title "QA Automation: <run_id>" --body "Automated Playwright tests generated, healed, verified, and logged to Confluence." --reviewer "\$GITHUB_REPO_OWNER"
+     git commit -m "test(qa): <case ids> automated Playwright test, <run_id>"
+     git push origin <pr_branch>
+     gh pr list --head <pr_branch> --state open   # if one is open, the push already updated it: report its URL
+     gh pr create --head <pr_branch> --title "QA Automation: <product> <case ids>" --body "Automated Playwright tests generated, healed, verified, and logged." --reviewer "\$GITHUB_REPO_OWNER"   # only if none is open
      ```
+   - If `gh` is not installed, push and give the user the GitHub compare link and a ready PR description instead of failing.
    - **Staging rule:** stage only the paths in `pr_stage_paths` of the product profile. For each path in `pr_stage_confirm_paths` that has changes, show `git diff --stat` to the user and stage it only if the user confirms it belongs to this case; an agent-rewritten file from an earlier run is not part of this case. Never stage anything in `pr_never_stage`. Never stage untracked files you did not create in this run: list them to the user instead.
    - Capture the created PR URL and record it in `.qa-memory/working/active-run.json`.
 

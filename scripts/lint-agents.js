@@ -22,6 +22,7 @@ for (const id of profiles()) {
   if (P.standards && fs.existsSync(P.standards) && !/Scheduling, timing and result-view/i.test(fs.readFileSync(P.standards, 'utf8'))) {
     bad++; console.error(`products/${id}: standards must have a "Scheduling, timing and result-view facts" section (agents read it before planning timed cases)`);
   }
+  if (!P.pr_branch || String(P.pr_branch).startsWith('<')) { bad++; console.error(`products/${id}: product.json needs "pr_branch" (the one branch all runs use)`); }
   for (const key of ['pr_stage_paths', 'pr_stage_confirm_paths', 'pr_never_stage']) {
     if (!Array.isArray(P[key])) { bad++; console.error(`products/${id}: product.json needs "${key}" (array)`); }
   }
