@@ -1,7 +1,7 @@
 {
  "version": "1.0",
- "scope": "All 17 confirmed FlexPlus catalog entries; proposals only",
- "coverage_note": "Based on partial extraction and catalog source review. This graph is not an exhaustive documentation or API inventory.",
+ "scope": "All 18 confirmed FlexPlus catalog entries; proposals only",
+ "coverage_note": "Based on partial extraction and catalog source review (stage 2e: devices 160/201 topics extracted; overall 270/460). This graph is not an exhaustive documentation or API inventory.",
  "nodes": [
   {
    "id": "S-01",
@@ -55,8 +55,9 @@
    "name": "Onboard a device under a service point",
    "status": "proposed",
    "variants": {
-    "ui": "EcobeePlus; Tesla Powerwall; Nest; Honeywell Home; Honeywell TCC; Amazon (Amazon Smart Thermostat)",
-    "api": "generic device creation; model-specific request bodies documented for the four stage-2b thermostat models"
+    "ui": "EcobeePlus; Tesla Powerwall; Nest; Honeywell Home; Honeywell TCC; Amazon (Amazon Smart Thermostat); Emerson Sensi; Sinope; Mysa; Trane; FranklinWH; Wallbox V1G; DER: Electric Vehicle Supply Equipment; Aquanta; Rheem; Eaton; First Alert",
+    "api": "generic device creation; model-specific request bodies documented for the stage-2b/2c thermostat models, the stage-2d JET Charge, Wallbox, NewMotion, and der-evse models, and the stage-2e Aquanta, Rheem, Eaton, and First Alert models",
+    "enrollment": "Smartcar (FlexSaver or Engage) and Optiwatt (FlexSaver) are enrollment-only paths; FlexSaver/Engage are not yet extracted"
    },
    "confidence": "low",
    "inferred_edge_count": 0
@@ -68,7 +69,8 @@
    "status": "proposed",
    "variants": {
     "ui": "FlexPlus UI; with or without template; PROGRAM, RESOURCE, GROUP",
-    "device_control_strategy": "EcobeePlus; Nest; Honeywell Home; Honeywell TCC; Amazon (stage 2b)"
+    "device_control_strategy": "EcobeePlus; Nest; Honeywell Home; Honeywell TCC; Amazon (stage 2b); Aquanta; Rheem; First Alert (stage 2e)",
+    "classic_only_not_in_scope": "Eaton dispatch is documented only in the classic UI (cycle period 30/15 min; event duration must divide into at least 2 full cycles or dispatch fails; criticality 0-255); FlexPlus dispatch not documented"
    },
    "confidence": "low",
    "inferred_edge_count": 2
@@ -1836,6 +1838,549 @@
     }
    ],
    "note": "Do not create these devices manually; deleting the smart meter breaks dispatch (EVT-03 constraint)."
+  },
+  {
+   "id": "S-05",
+   "type": "Journey",
+   "name": "Subscribe an EVSE and its auto-created submeter to a program (M&V architecture)",
+   "status": "proposed",
+   "variants": {
+    "ui": "unknown",
+    "device_models": "JET Charge; Wallbox V1G"
+   },
+   "confidence": "medium",
+   "inferred_edge_count": 0,
+   "note": "Shared sub-journey added in stage 2d. The subscription mechanism (UI path or API) is not documented in the source topics; only the high-level sequence is. Skip when the program is subscribed at account and service point level."
+  },
+  {
+   "id": "submeter-device",
+   "type": "Entity",
+   "name": "Auto-created logical submeter (<ID>_SubMeter)",
+   "status": "proposed",
+   "fields": [],
+   "note": "Logical smart meter auto-created by Flex a few minutes after an EVSE device subscribes to a DR program; named <JETChargeID>_SubMeter or <WallboxID>_SubMeter. Never create or delete it manually; deleting impacts M&V reports."
+  },
+  {
+   "id": "subscribe-evse-device-primary",
+   "type": "Task",
+   "name": "Subscribe the EVSE device to an existing DR program (device-level primary subscription)",
+   "status": "proposed",
+   "variants": {
+    "ui": "unknown"
+   },
+   "creates": [
+    "subscription",
+    "submeter-device"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/wallbox/onboarding.dita",
+     "locator": "Smart meter for Wallbox chargers",
+     "quote": "After you add a new Wallbox charger to Flex, follow these steps"
+    },
+    {
+     "file": "src/xmlsrc/devices/jetcharge/esse.dita",
+     "locator": "Step 1",
+     "quote": "Subscribe a JET Charge device to the Flex program."
+    }
+   ],
+   "note": "Conflict recorded: jetcharge/esse.dita step 3 outcome says the submeter ends with the primary subscription and the EVSE with secondary, while jetcharge/onboarding.dita and wallbox/_index.dita say the EVSE device subscribes directly with primary subscription. Not resolved."
+  },
+  {
+   "id": "subscribe-submeter-to-program",
+   "type": "Task",
+   "name": "Subscribe the auto-created <ID>_SubMeter to the same program",
+   "status": "proposed",
+   "variants": {
+    "ui": "unknown"
+   },
+   "creates": [
+    "subscription"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/esse.dita",
+     "locator": "Step 3",
+     "quote": "the submeter device gets subscribed to DR program directly with primary subscription"
+    },
+    {
+     "file": "src/xmlsrc/devices/wallbox/onboarding.dita",
+     "locator": "Smart meter steps, step 3",
+     "quote": "Configure the parent smart meter device to subscribe to the same program"
+    }
+   ],
+   "note": "Wait 'a few minutes' for Flex to create the submeter first; the duration is not documented."
+  },
+  {
+   "id": "check-submeter-created",
+   "type": "Check",
+   "name": "Auto-created <ID>_SubMeter appears on the same service point",
+   "status": "proposed",
+   "documented": true,
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/onboarding.dita",
+     "locator": "Smart meter for JET Charge devices",
+     "quote": "Flex automatically creates a logical smart meter device"
+    }
+   ]
+  },
+  {
+   "id": "onboard-wallbox",
+   "type": "Task",
+   "name": "Add Wallbox charger under service point (FlexPlus UI; model Wallbox V1G)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Wallbox V1G"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/wallbox/onboarding.dita",
+     "locator": "Additional Params, charger_id",
+     "quote": "type the ID of the device provided by the Wallbox charger customer"
+    }
+   ],
+   "note": "Only the V1G Chargers model is supported; don't select Wallbox V2G. Program architecture requires device-level primary subscription (wallbox/_index.dita). FlexSaver is the recommended enrollment method; the FlexSaver flow itself is not documented here."
+  },
+  {
+   "id": "onboard-jetcharge",
+   "type": "Task",
+   "name": "Add JET Charge device (devices API; FlexPlus UI procedure not documented)",
+   "status": "proposed",
+   "variants": {
+    "ui": "api",
+    "device_model": "JET Charge"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices",
+    "POST /api/v3/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/onboarding.dita",
+     "locator": "Add JET Charge by using the devices API",
+     "quote": "Obtain the basic authentication credentials from AutoGrid Customer Success."
+    }
+   ],
+   "note": "The manual-add procedure documents only the classic Flex UI (excluded); no FlexPlus UI procedure is documented. Flex treats each charger port as a unique device: a dual-port charger needs two devices (connector_id 1 and 2)."
+  },
+  {
+   "id": "onboard-newmotion",
+   "type": "Task",
+   "name": "Add NewMotion charger (devices API; FlexPlus UI procedure not documented)",
+   "status": "proposed",
+   "variants": {
+    "ui": "api",
+    "device_model": "NewMotion"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices",
+    "POST /api/v3/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/newmotion/onboarding.dita",
+     "locator": "Device data rows for NewMotion, charger_id",
+     "quote": "Obtain this ID from NewMotion."
+    }
+   ],
+   "note": "Manual add is classic-only (excluded). charger_id is the fully qualified charger serial number from NewMotion. No dispatch topic exists for NewMotion; no submeter section exists."
+  },
+  {
+   "id": "onboard-smartcar",
+   "type": "Task",
+   "name": "Onboard Smartcar EVs via FlexSaver or Engage enrollment",
+   "status": "proposed",
+   "variants": {
+    "ui": "unknown",
+    "device_model": "Smartcar"
+   },
+   "creates": [
+    "device"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/smartcars/onboarding.dita",
+     "locator": "shortdesc",
+     "quote": "Smartcar supports on-boarding EVs via FlexSaver or Engage enrollment."
+    }
+   ],
+   "note": "No manual Flex UI, CSV, or devices-API onboarding is documented for Smartcar. The FlexSaver and Engage sections are not yet extracted (flexsaver 0/7, engage 0/3)."
+  },
+  {
+   "id": "onboard-optiwatt",
+   "type": "Task",
+   "name": "Onboard Optiwatt EVs via FlexSaver enrollment",
+   "status": "proposed",
+   "variants": {
+    "ui": "unknown",
+    "device_model": "Optiwatt"
+   },
+   "creates": [
+    "device"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/optiwatt/onboarding.dita",
+     "locator": "shortdesc",
+     "quote": "Optiwatt supports on-boarding EVs via FlexSaver enrollment."
+    }
+   ],
+   "note": "FlexSaver is the only documented enrollment route; no manual UI, CSV, or devices-API onboarding is documented. The flexsaver folder is not yet extracted."
+  },
+  {
+   "id": "onboard-der-evse",
+   "type": "Task",
+   "name": "Add generic EVSE unit under service point (FlexPlus UI; model DER: Electric Vehicle Supply Equipment)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "DER: Electric Vehicle Supply Equipment"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices",
+    "POST /api/v3/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/der-evse/onboarding.dita",
+     "locator": "Additional Params, vendor_serial_id",
+     "quote": "specify the serial ID of the device provided by the device vendor"
+    }
+   ],
+   "note": "Protocol auto-set to Autogrid Message Bus. Only for EVSE units outside Flex-supported vendor networks (not ChargePoint, NewMotion, JET Charge). Dispatch works via the Flex Message Bus; no UI dispatch topic exists. Charging session data can be ingested via the ev-charging-sessions API (no METHOD /path documented)."
+  },
+  {
+   "id": "configure-wallbox-control-strategy",
+   "type": "Task",
+   "name": "Configure Wallbox Control Strategy (FlexPlus)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Wallbox V1G"
+   },
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/wallbox/dispatch.dita",
+     "locator": "shortdesc",
+     "quote": "Configure a dispatch strategy before dispatching Wallbox devices."
+    }
+   ],
+   "note": "Control Type: Start Charging, Stop Charging, or Charging Power Limit (1.44 to 9.6 kW; with the limit, the charger stops charging once the charge reaches it). The FlexPlus inputs are conref'd from the classic screen, so both UIs share identical fields."
+  },
+  {
+   "id": "jetcharge-uplight-validation",
+   "type": "Prerequisite",
+   "name": "Uplight confirmation of JET Charge validation received (Charger ID, owner email/phone, utility account ID)",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/prereq.dita",
+     "locator": "Validation bullet",
+     "quote": "Don't add the devices to Flex before Uplight’s confirmation."
+    }
+   ]
+  },
+  {
+   "id": "wallbox-prereqs",
+   "type": "Prerequisite",
+   "name": "Wallbox owner registered in the Wallbox app and signed up for a DR program; charger details obtained for direct-Flex onboarding",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/wallbox/prereq.dita",
+     "locator": "First bullet",
+     "quote": "Each Wallbox charger owner has a registered account in the Wallbox app and has signed up for a DR program."
+    }
+   ],
+   "note": "The six charger details (ID, max available current, model, name, phase, serial number) are needed only when onboarding directly via Flex instead of FlexSaver. Unit conflict recorded: prereq.dita says maximum available current 'in kW'; onboarding/datastreams use amps."
+  },
+  {
+   "id": "smartcar-prereqs",
+   "type": "Prerequisite",
+   "name": "Vehicle supports the 5 required Smartcar attributes; customers signed up for a DR program via Engage",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/smartcars/prereq.dita",
+     "locator": "Item 1",
+     "quote": "If these attributes aren't supported, Flex can't dispatch the vehicle."
+    },
+    {
+     "file": "src/xmlsrc/devices/smartcars/prereq.dita",
+     "locator": "Item 2",
+     "quote": "residential and C&I customers with EV have signed up for a DR program using Engage platform"
+    }
+   ],
+   "note": "Required attributes: EV Location, EV Battery SOC, EV Charging Status, EV Start & Stop Charge, Vehicle Attributes. The _index topic also names FlexSaver as a primary enrollment route; the prereq topic mentions only Engage."
+  },
+  {
+   "id": "optiwatt-prereqs",
+   "type": "Prerequisite",
+   "name": "Residential customers with EVs signed up for a DR program",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/optiwatt/prereq.dita",
+     "locator": "Item 1",
+     "quote": "Make sure that the residential customers with EV have signed up for a DR program."
+    }
+   ],
+   "note": "No sign-up platform is named and no required vehicle attributes are listed, unlike Smartcar."
+  },
+  {
+   "id": "newmotion-portal-registration",
+   "type": "Prerequisite",
+   "name": "NewMotion chargers registered on the my.newmotion.com portal",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/newmotion/prereq.dita",
+     "locator": "Body",
+     "quote": "owners of the NewMotion chargers) have registered their devices on the my.newmotion.com portal"
+    }
+   ]
+  },
+  {
+   "id": "der-evse-vendor-serial-id",
+   "type": "Prerequisite",
+   "name": "Vendor serial ID and charge/discharge rate limits of the generic EVSE unit available",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/der-evse/onboarding.dita",
+     "locator": "Additional Params, vendor_serial_id",
+     "quote": "specify the serial ID of the device provided by the device vendor"
+    }
+   ],
+   "note": "No prereq topic exists for der-evse; how the serial ID and MW rate limits are obtained is not documented."
+  },
+  {
+   "id": "onboard-aquanta",
+   "type": "Task",
+   "name": "Add Aquanta controller under service point (FlexPlus UI; model Aquanta)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Aquanta"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/aquanta/onboarding.dita",
+     "locator": "Additional Params section",
+     "quote": "In the pairing_code box, type the pairing code of the device."
+    }
+   ],
+   "note": "Stage 2e. Compatible program type: DR - Direct Load Control. Legacy POST /api/v3/devices alternative and PATCH update documented. FlexSaver is named the primary enrollment method in aquanta/_index.dita but its flow is not documented. No prereq topic exists."
+  },
+  {
+   "id": "onboard-rheem",
+   "type": "Task",
+   "name": "Add Rheem water heater under service point (FlexPlus UI; model Rheem)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Rheem"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/rheem/onboarding.dita",
+     "locator": "Additional Params section",
+     "quote": "type the MAC address of the device provided by Rheem"
+    }
+   ],
+   "note": "Stage 2e. product_type: Heat Pump Water Heater Gen 4, Heat Pump Water Heater Gen 5, or Electric Resistance Water Heater; leave Plannable and Controllable at defaults. Legacy POST /api/v3/devices alternative documented. Update is not documented (rheem/update.dita is 0 bytes). FlexSaver is named the primary enrollment method in rheem/_index.dita but its flow is not documented. 'Amazon Smart Thermostat' copy-over residue is recorded in gaps.md."
+  },
+  {
+   "id": "onboard-eaton",
+   "type": "Task",
+   "name": "Add Eaton LCR switch under service point (FlexPlus UI; model Eaton)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Eaton"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/eaton/onboarding.dita",
+     "locator": "Additional Params section",
+     "quote": "type the ID of the device provided by Eaton"
+    }
+   ],
+   "note": "Stage 2e. Vendor Device ID from an Eaton representative: 'at least 32 digits' in 8-4-4-4-12 UUID string format (conflict with 36-char hex UUID recorded in gaps.md). Legacy POST /api/v3/devices alternative and PATCH update documented. The classic CSV method is classic-only. FlexPlus dispatch is not documented (eaton/dispatch.dita is classic-only)."
+  },
+  {
+   "id": "onboard-firstalert",
+   "type": "Task",
+   "name": "Add First Alert thermostat under service point (FlexPlus UI; model First Alert)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "First Alert"
+   },
+   "creates": [
+    "device"
+   ],
+   "api_ops": [
+    "POST /api/configuration/v1/devices"
+   ],
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/first_alert/onboarding.dita",
+     "locator": "Additional Params section",
+     "quote": "type the First Alert device identifier of the device"
+    }
+   ],
+   "note": "Stage 2e. vendor_device_id required; device_user_id optional (N) in CSV/API tables but typed in both UI procedures (conflict in gaps.md). Legacy POST /api/v3/devices alternative documented. Update is not documented (first_alert/update.dita is 0 bytes). No prereq topic exists."
+  },
+  {
+   "id": "configure-aquanta-control-strategy",
+   "type": "Task",
+   "name": "Configure Aquanta Control Strategy (FlexPlus)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Aquanta"
+   },
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/aquanta/dispatch.dita",
+     "locator": "shortdesc",
+     "quote": "Configure a dispatch strategy before dispatching Aquanta controllers."
+    }
+   ],
+   "note": "Temperature Setpoint (degree Celsius; reduces heater temperature without turning it off; requires Turn Off Water Heater = False) or Turn Off Water Heater = True. Setpoint range not documented; screen position in FlexPlus navigation not stated. Classic Dispatch Strategy section excluded."
+  },
+  {
+   "id": "configure-rheem-event-template",
+   "type": "Task",
+   "name": "Configure Rheem event template (FlexPlus; Dashboards > DR Management)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "Rheem"
+   },
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/rheem/dispatch.dita",
+     "locator": "Set Point In Fahrenheit step",
+     "quote": "In the Set Point In Fahrenheit box, specify a set point value between 110 and 140."
+    }
+   ],
+   "note": "Full event-template flow via Dashboards > DR Management. Behavior outside 110-140 and setpoint direction not documented. Stated precondition: the program must have at least one subscribed Rheem device already. Classic Dispatch Strategy section excluded."
+  },
+  {
+   "id": "configure-firstalert-control-strategy",
+   "type": "Task",
+   "name": "Configure First Alert Control Strategy (FlexPlus)",
+   "status": "proposed",
+   "variants": {
+    "ui": "flexplus",
+    "device_model": "First Alert"
+   },
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/first_alert/dispatch.dita",
+     "locator": "shortdesc",
+     "quote": "Configure a dispatch strategy before dispatching First Alert devices."
+    },
+    {
+     "file": "src/xmlsrc/devices/first_alert/dispatch.dita",
+     "locator": "Constraint",
+     "quote": "schedule a new event only when no other events exist in the idle, pending, or active state"
+    }
+   ],
+   "note": "Mandatory Event Mode and Peak Period Offset -5 to +5; optional preconditioning offset -5 to +5, duration 1-180 min; randomization within 0-10 s. Constraint: one event at a time (none idle, pending, or active); consecutive-event interval is an unresolved conref (#residio-cons-event-gap). 'Honeywell can control the randomization' copy-over recorded in gaps.md. Classic Dispatch Strategy section excluded."
+  },
+  {
+   "id": "aquanta-pairing-code",
+   "type": "Prerequisite",
+   "name": "Aquanta controller pairing code available",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/aquanta/onboarding.dita",
+     "locator": "Device data rows for Aquanta, pairing_code",
+     "quote": "The pairing code of your Aquanta controller."
+    }
+   ],
+   "note": "No Aquanta prereq topic exists; how the pairing code is obtained and the FlexSaver enrollment flow are not documented."
+  },
+  {
+   "id": "rheem-mac-and-product-type",
+   "type": "Prerequisite",
+   "name": "Rheem device MAC address (provided by Rheem) and product_type known",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/rheem/onboarding.dita",
+     "locator": "Device data rows for Rheem, device_mac_address",
+     "quote": "The MAC address of the device."
+    }
+   ],
+   "note": "No Rheem prereq topic exists; how the MAC address is obtained and the FlexSaver enrollment flow are not documented."
+  },
+  {
+   "id": "eaton-prereqs",
+   "type": "Prerequisite",
+   "name": "Customers with Eaton LCR switches signed up for a DR program; vendor device ID obtained from an Eaton representative (direct-Flex onboarding, not FlexSaver)",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/eaton/prereq.dita",
+     "locator": "body",
+     "quote": "Obtain the vendor device ID from Eaton representative"
+    }
+   ],
+   "note": "Prereq says '(and not FlexSaver)' while eaton/_index.dita omits FlexSaver - conflict recorded in gaps.md, not resolved."
+  },
+  {
+   "id": "firstalert-vendor-device-id",
+   "type": "Prerequisite",
+   "name": "First Alert vendor_device_id (and optional device_user_id) available",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/first_alert/onboarding.dita",
+     "locator": "Device data rows for First Alert, vendor_device_id",
+     "quote": "The First Alert identifier of the device."
+    }
+   ],
+   "note": "No First Alert prereq topic exists; how the identifiers are obtained is not documented."
   }
  ],
  "edges": [
@@ -3908,6 +4453,466 @@
    "basis": "stated",
    "confidence": "high",
    "note": "Conditional branch: applies when the event targets this device model."
-  }
+  },
+  {
+   "from": "onboard-wallbox",
+   "to": "create-service-point",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/service_points/create_sps.dita",
+     "locator": "closing paragraph",
+     "quote": "you must add a service point before you can add devices"
+    }
+   ]
+  },
+  {
+   "from": "onboard-wallbox",
+   "to": "wallbox-prereqs",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/wallbox/prereq.dita",
+     "locator": "First bullet",
+     "quote": "Each Wallbox charger owner has a registered account in the Wallbox app and has signed up for a DR program."
+    }
+   ]
+  },
+  {
+   "from": "onboard-wallbox",
+   "to": "device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-wallbox",
+   "to": "check-device-created",
+   "type": "VERIFIED_BY",
+   "basis": "implied",
+   "confidence": "medium",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-wallbox",
+   "to": "SET-02",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 13
+  },
+  {
+   "from": "onboard-jetcharge",
+   "to": "create-service-point",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/service_points/create_sps.dita",
+     "locator": "closing paragraph",
+     "quote": "you must add a service point before you can add devices"
+    }
+   ]
+  },
+  {
+   "from": "onboard-jetcharge",
+   "to": "jetcharge-uplight-validation",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/prereq.dita",
+     "locator": "Validation bullet",
+     "quote": "Don't add the devices to Flex before Uplight’s confirmation."
+    }
+   ]
+  },
+  {
+   "from": "onboard-jetcharge",
+   "to": "device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-jetcharge",
+   "to": "check-device-created",
+   "type": "VERIFIED_BY",
+   "basis": "implied",
+   "confidence": "medium",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-jetcharge",
+   "to": "SET-02",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 14
+  },
+  {
+   "from": "onboard-newmotion",
+   "to": "create-service-point",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/service_points/create_sps.dita",
+     "locator": "closing paragraph",
+     "quote": "you must add a service point before you can add devices"
+    }
+   ]
+  },
+  {
+   "from": "onboard-newmotion",
+   "to": "newmotion-portal-registration",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/newmotion/prereq.dita",
+     "locator": "Body",
+     "quote": "owners of the NewMotion chargers) have registered their devices on the my.newmotion.com portal"
+    }
+   ]
+  },
+  {
+   "from": "onboard-newmotion",
+   "to": "device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-newmotion",
+   "to": "check-device-created",
+   "type": "VERIFIED_BY",
+   "basis": "implied",
+   "confidence": "medium",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-newmotion",
+   "to": "SET-02",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 15
+  },
+  {
+   "from": "onboard-smartcar",
+   "to": "smartcar-prereqs",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/smartcars/prereq.dita",
+     "locator": "Item 2",
+     "quote": "residential and C&I customers with EV have signed up for a DR program using Engage platform"
+    }
+   ]
+  },
+  {
+   "from": "onboard-smartcar",
+   "to": "device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "medium",
+   "status": "proposed",
+   "note": "Enrollment-only path; the device record creation itself is performed by FlexSaver/Engage, whose procedures are not yet extracted."
+  },
+  {
+   "from": "onboard-smartcar",
+   "to": "check-device-created",
+   "type": "VERIFIED_BY",
+   "basis": "implied",
+   "confidence": "low",
+   "status": "proposed",
+   "note": "Device-creation confirmation for enrollment-based onboarding is not documented."
+  },
+  {
+   "from": "onboard-smartcar",
+   "to": "SET-02",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 16
+  },
+  {
+   "from": "onboard-optiwatt",
+   "to": "optiwatt-prereqs",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/optiwatt/prereq.dita",
+     "locator": "Item 1",
+     "quote": "Make sure that the residential customers with EV have signed up for a DR program."
+    }
+   ]
+  },
+  {
+   "from": "onboard-optiwatt",
+   "to": "device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "medium",
+   "status": "proposed",
+   "note": "Enrollment-only path; the device record creation itself is performed by FlexSaver, whose procedure is not yet extracted."
+  },
+  {
+   "from": "onboard-optiwatt",
+   "to": "check-device-created",
+   "type": "VERIFIED_BY",
+   "basis": "implied",
+   "confidence": "low",
+   "status": "proposed",
+   "note": "Device-creation confirmation for enrollment-based onboarding is not documented."
+  },
+  {
+   "from": "onboard-optiwatt",
+   "to": "SET-02",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 17
+  },
+  {
+   "from": "onboard-der-evse",
+   "to": "create-service-point",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/service_points/create_sps.dita",
+     "locator": "closing paragraph",
+     "quote": "you must add a service point before you can add devices"
+    }
+   ]
+  },
+  {
+   "from": "onboard-der-evse",
+   "to": "der-evse-vendor-serial-id",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/der-evse/onboarding.dita",
+     "locator": "Additional Params, vendor_serial_id",
+     "quote": "specify the serial ID of the device provided by the device vendor"
+    }
+   ]
+  },
+  {
+   "from": "onboard-der-evse",
+   "to": "device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-der-evse",
+   "to": "check-device-created",
+   "type": "VERIFIED_BY",
+   "basis": "implied",
+   "confidence": "medium",
+   "status": "proposed"
+  },
+  {
+   "from": "onboard-der-evse",
+   "to": "SET-02",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 18
+  },
+  {
+   "from": "configure-wallbox-control-strategy",
+   "to": "EVT-01",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 11,
+   "note": "Conditional branch: applies when the event targets this device model."
+  },
+  {
+   "from": "subscribe-evse-device-primary",
+   "to": "S-05",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 1
+  },
+  {
+   "from": "subscribe-submeter-to-program",
+   "to": "S-05",
+   "type": "PART_OF",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "order": 2
+  },
+  {
+   "from": "subscribe-evse-device-primary",
+   "to": "device",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/wallbox/onboarding.dita",
+     "locator": "Smart meter for Wallbox chargers",
+     "quote": "After you add a new Wallbox charger to Flex, follow these steps"
+    }
+   ]
+  },
+  {
+   "from": "subscribe-evse-device-primary",
+   "to": "program",
+   "type": "REQUIRES",
+   "basis": "implied",
+   "confidence": "medium",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/onboarding.dita",
+     "locator": "Smart meter steps, step 1",
+     "quote": "subscribe to an existing DR program directly with primary subscription"
+    }
+   ]
+  },
+  {
+   "from": "subscribe-evse-device-primary",
+   "to": "subscription",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "note": "Conflict: which device ends with the primary subscription differs between jetcharge/esse.dita (submeter primary, EVSE secondary) and jetcharge/onboarding.dita and wallbox/_index.dita (EVSE primary). Recorded, not resolved."
+  },
+  {
+   "from": "subscribe-evse-device-primary",
+   "to": "submeter-device",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "note": "Flex auto-creates the submeter a few minutes after the subscription; don't create it manually."
+  },
+  {
+   "from": "subscribe-evse-device-primary",
+   "to": "check-submeter-created",
+   "type": "VERIFIED_BY",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "subscribe-submeter-to-program",
+   "to": "submeter-device",
+   "type": "REQUIRES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed",
+   "evidence": [
+    {
+     "file": "src/xmlsrc/devices/jetcharge/esse.dita",
+     "locator": "Step 2",
+     "quote": "Navigate to the automatically created submeter named <JETChargeID>_SubMeter"
+    }
+   ]
+  },
+  {
+   "from": "subscribe-submeter-to-program",
+   "to": "subscription",
+   "type": "CREATES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "SET-02",
+   "to": "S-05",
+   "type": "REUSES",
+   "basis": "stated",
+   "confidence": "high",
+   "status": "proposed"
+  },
+  {
+   "from": "S-03",
+   "to": "S-05",
+   "type": "REUSES",
+   "basis": "implied",
+   "confidence": "medium",
+   "status": "proposed"
+  },
+  {
+   "from": "S-05",
+   "to": "MM-02",
+   "type": "REUSES",
+   "basis": "stated",
+   "confidence": "medium",
+   "status": "proposed",
+   "note": "Following the architecture lets Flex generate an M&V report after an event with the EVSE device (jetcharge/esse.dita); the sources warn these reports can be inaccurate and not for financial settlement."
+  },
+  {"from": "onboard-aquanta", "to": "create-service-point", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/service_points/create_sps.dita", "locator": "closing paragraph", "quote": "you must add a service point before you can add devices"}]},
+  {"from": "onboard-aquanta", "to": "device", "type": "CREATES", "basis": "stated", "confidence": "high", "status": "proposed"},
+  {"from": "onboard-aquanta", "to": "check-device-created", "type": "VERIFIED_BY", "basis": "implied", "confidence": "medium", "status": "proposed"},
+  {"from": "onboard-aquanta", "to": "SET-02", "type": "PART_OF", "order": 19, "status": "proposed", "basis": "stated", "confidence": "high"},
+  {"from": "onboard-aquanta", "to": "aquanta-pairing-code", "type": "REQUIRES", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Device data rows for Aquanta, pairing_code", "quote": "The pairing code of your Aquanta controller."}]},
+  {"from": "onboard-rheem", "to": "create-service-point", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/service_points/create_sps.dita", "locator": "closing paragraph", "quote": "you must add a service point before you can add devices"}]},
+  {"from": "onboard-rheem", "to": "device", "type": "CREATES", "basis": "stated", "confidence": "high", "status": "proposed"},
+  {"from": "onboard-rheem", "to": "check-device-created", "type": "VERIFIED_BY", "basis": "implied", "confidence": "medium", "status": "proposed"},
+  {"from": "onboard-rheem", "to": "SET-02", "type": "PART_OF", "order": 20, "status": "proposed", "basis": "stated", "confidence": "high"},
+  {"from": "onboard-rheem", "to": "rheem-mac-and-product-type", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/devices/rheem/onboarding.dita", "locator": "Device data rows for Rheem, device_mac_address", "quote": "The MAC address of the device."}]},
+  {"from": "onboard-eaton", "to": "create-service-point", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/service_points/create_sps.dita", "locator": "closing paragraph", "quote": "you must add a service point before you can add devices"}]},
+  {"from": "onboard-eaton", "to": "device", "type": "CREATES", "basis": "stated", "confidence": "high", "status": "proposed"},
+  {"from": "onboard-eaton", "to": "check-device-created", "type": "VERIFIED_BY", "basis": "implied", "confidence": "medium", "status": "proposed"},
+  {"from": "onboard-eaton", "to": "SET-02", "type": "PART_OF", "order": 21, "status": "proposed", "basis": "stated", "confidence": "high"},
+  {"from": "onboard-eaton", "to": "eaton-prereqs", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/devices/eaton/prereq.dita", "locator": "body", "quote": "Obtain the vendor device ID from Eaton representative"}]},
+  {"from": "onboard-firstalert", "to": "create-service-point", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/service_points/create_sps.dita", "locator": "closing paragraph", "quote": "you must add a service point before you can add devices"}]},
+  {"from": "onboard-firstalert", "to": "device", "type": "CREATES", "basis": "stated", "confidence": "high", "status": "proposed"},
+  {"from": "onboard-firstalert", "to": "check-device-created", "type": "VERIFIED_BY", "basis": "implied", "confidence": "medium", "status": "proposed"},
+  {"from": "onboard-firstalert", "to": "SET-02", "type": "PART_OF", "order": 22, "status": "proposed", "basis": "stated", "confidence": "high"},
+  {"from": "onboard-firstalert", "to": "firstalert-vendor-device-id", "type": "REQUIRES", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/devices/first_alert/onboarding.dita", "locator": "Device data rows for First Alert, vendor_device_id", "quote": "The First Alert identifier of the device."}]},
+  {"from": "configure-aquanta-control-strategy", "to": "EVT-01", "type": "PART_OF", "order": 12, "status": "proposed", "basis": "stated", "confidence": "high", "note": "Conditional branch: applies when the event targets this device model."},
+  {"from": "configure-rheem-event-template", "to": "EVT-01", "type": "PART_OF", "order": 13, "status": "proposed", "basis": "stated", "confidence": "high", "note": "Conditional branch: applies when the event targets this device model."},
+  {"from": "configure-firstalert-control-strategy", "to": "EVT-01", "type": "PART_OF", "order": 14, "status": "proposed", "basis": "stated", "confidence": "high", "note": "Conditional branch: applies when the event targets this device model."},
+  {"from": "configure-rheem-event-template", "to": "S-04", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/devices/rheem/dispatch.dita", "locator": "precondition", "quote": "The program must have at least one subscribed Rheem device already."}], "note": "The selected program must already have at least one subscribed Rheem device (subscription is S-04)."}
  ]
 }

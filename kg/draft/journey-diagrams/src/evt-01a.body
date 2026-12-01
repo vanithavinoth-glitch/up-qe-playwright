@@ -1,0 +1,32 @@
+EVT-01a · Control strategy by thermostat model (FlexPlus UI)
+start(["From EVT-01 Schedule Event"]):::ref
+d1{"Device model?"}:::dec
+nest["Google Nest<br/>Peak offset -4.0 to 4.0 F; precondition offset -3.0 to 3.0 F; duration 1-180 min<br/>Wait 5 min after adding device; lead time max 168 h<br/>Nest group needs at least 10 thermostats"]:::pre
+crh["Critical Rush Hour: Mandatory, lead 40 min or more,<br/>no preconditioning; late cancel may count against daily quota"]:::pre
+hh["Honeywell Home and Amazon<br/>Event mode Cooling or Heating; peak offset -5 to +5<br/>Optional preconditioning; 0-10 s randomization"]:::pre
+tcc["Honeywell TCC<br/>No peak offset: event runs without changing temperature"]:::pre
+one["Honeywell and Amazon: schedule one event at a time<br/>Interval between events is a conref, value not documented"]:::gap
+sen["Emerson Sensi: unit default F; Peak Offset 1-9 mandatory<br/>Precondition offset 1-9 + duration 1-240 min<br/>If either missing, no preconditioning"]:::pre
+sin["Sinope: Enable Rampup / Recovery in 15 min intervals<br/>Precondition duration 30-180 min<br/>Schedule, update, cancel at least 150 min before start"]:::pre
+mys["Mysa: unit default C; mode Cooling or Heating mandatory<br/>Peak offset -10 to +10; precondition offset and 1-180 min<br/>Keep 30 min gap between schedule and cancel"]:::pre
+tra["Trane: optional precondition duration only<br/>No temperature offsets; range and default not documented"]:::gap
+fa["First Alert: unit default F; Event Mode Cooling or Heating mandatory<br/>Peak offset -5 to +5; precondition offset -5 to +5 default 0.0, duration 1-180 min<br/>Randomization 0-10 s optional; one event at a time"]:::pre
+fag["Event gap value not documented (conref)<br/>Doc says Honeywell controls randomization on First Alert: copy-over, gaps.md"]:::gap
+gap2["FlexPlus defaults for Sinope checkboxes and Mysa preconditioning<br/>not stated (classic states them); recorded in gaps.md"]:::gap
+amz["Conflict: Amazon FlexPlus list has no Precondition Duration field<br/>unlike classic; recorded, not resolved"]:::gap
+back["Continue EVT-01: target dispatch type, review, Publish"]:::ref
+start --> d1
+d1 -->|Nest| nest --> back
+nest -.- crh
+d1 -->|Honeywell Home, Amazon| hh --> back
+d1 -->|Honeywell TCC| tcc --> back
+hh -.- one
+hh -.- amz
+d1 -->|Sensi| sen --> back
+d1 -->|Sinope| sin --> back
+d1 -->|Mysa| mys --> back
+d1 -->|Trane| tra --> back
+d1 -->|First Alert| fa --> back
+fa -.- fag
+sin -.- gap2
+mys -.- gap2

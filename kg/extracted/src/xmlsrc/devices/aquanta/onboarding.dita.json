@@ -1,0 +1,121 @@
+{
+  "source": "src/xmlsrc/devices/aquanta/onboarding.dita",
+  "title": "Add Aquanta controllers in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier", "required": true, "rule": "Unique device identifier; enables Flex to uniquely identify a device" },
+      { "name": "Service Point ID", "required": true, "rule": "Unique ID of the service point to which the device is added; auto-set when adding via a service point" },
+      { "name": "Device Model ID", "required": true, "allowed": ["Aquanta"] },
+      { "name": "Device Protocol ID", "required": true, "default": "aquanta", "rule": "Set automatically when Aquanta is selected as model" },
+      { "name": "pairing_code", "required": true, "rule": "The pairing code of the Aquanta controller (example 8KQPWR)" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "add-aquanta-device-flexplus",
+      "name": "Add Aquanta controller manually in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device, or Resources > Service Points > <service point> > Devices > Add Device",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Open Add Device directly from Resources > Devices, or via a service point's Devices tab",
+        "Type a unique Identifier",
+        "Type the Service Point ID (set automatically when adding via a service point; don't change it)",
+        "Select Aquanta as Device Model ID; Device Protocol ID is automatically set to aquanta",
+        "Market Product selection (conref dr-device-mkt-prod)",
+        "Click Additional Params to expand model-specific parameters (conref fp-addl-params)",
+        "In the pairing_code box, type the pairing code of the device",
+        "Optionally configure Custom Attributes if the section appears (conref fp-cust-attr; service-point path only)",
+        "Click Submit",
+        "Repeat for each Aquanta device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "aquanta-pairing-code-available", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Additional Params section", "quote": "In the pairing_code box, type the pairing code of the device." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-aquanta-device-classic",
+      "name": "Add Aquanta controller manually in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": [],
+      "creates": ["device"],
+      "ui_path": "Devices tab > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the Flex UI",
+        "In the Devices tab, click Add Devices > Add Devices; the Create New Device window opens",
+        "Type a unique device ID",
+        "Select Aquanta as the device model; the Device Protocol field is automatically set to aquanta",
+        "Type the pairing code of your Aquanta controller in the Pairing Code box",
+        "Click Save",
+        "Go to the Devices tab and click the ID of the newly added controller; the Device ID: <device_id> page opens",
+        "Repeat for each Aquanta controller"
+      ],
+      "preconditions": [
+        { "needs": "aquanta-pairing-code-available", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Using the classic Flex UI", "quote": "Type the pairing code of your Aquanta controller in the Pairing Code box." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "The newly added controller appears in the Devices tab; clicking its ID opens the Device ID: <device_id> page.", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Using the classic Flex UI, step 5", "quote": "click the ID of the newly added Aquanta controller. The Device ID: <device_id> page opens." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "add-aquanta-devices-csv",
+      "name": "Add Aquanta controllers by CSV file",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "",
+      "steps": [
+        "Create a new CSV file in an editor",
+        "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,pairing_code",
+        "Add one row per enrolled Aquanta controller (type D_2, action add, model Aquanta, protocol aquanta)"
+      ],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Device data rows for Aquanta controllers", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] },
+        { "needs": "aquanta-pairing-code-available", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Device data rows, pairing_code", "quote": "The pairing code of your Aquanta controller." }] }
+      ],
+      "constraints": [
+        { "text": "All eight CSV fields are marked required (Y); type is D_2, action is add (or edit to update).", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Device data rows for Aquanta controllers", "quote": "To add devices, specify add. To edit devices, specify edit." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Task 1: Prepare a CSV file, TIP", "quote": "You can reuse the file with minimal modification for deleting devices, adding another device" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-aquanta-devices-api",
+      "name": "Add Aquanta controllers by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": [
+        "Send POST https://<flex_gateway_fqdn>/api/configuration/v1/devices",
+        "Use headers Accept: application/vnd.api+json and Content-Type: application/vnd.api+json",
+        "Body: data[] with id, type=devices, attributes (device_model_id=Aquanta, service_point_id, device_protocol_id=aquanta, params.pairing_code)"
+      ],
+      "preconditions": [
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Add Aquanta controllers by using the devices API", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] }
+      ],
+      "constraints": [
+        { "text": "All request body parameters (id, type, device_model_id, service_point_id, device_protocol_id, pairing_code) are marked required (Y).", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Request body parameters for Aquanta controllers", "quote": "The unique ID of the device." }] },
+        { "text": "Alternatively, the legacy request POST https://<fqdn>/api/v3/devices can be used.", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/onboarding.dita", "locator": "Add Aquanta controllers by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    }
+  ],
+  "open_questions": [
+    "CSV Task 1 steps do not instruct adding a version line, but the example begins with 'version:v3,,,,,,,,,' (known recurring version-header mismatch).",
+    "Unlike sibling vendor topics, this topic has no 'Task 2: Upload the CSV file' section; the upload procedure for the prepared CSV is not documented here.",
+    "The FlexPlus direct-add path omits the Custom Attributes step that the service-point path includes; not documented whether that is intentional.",
+    "Conref'd snippets not restated here: dr-device-mkt-prod, fp-addl-params, fp-cust-attr (_dita_resources/device_snippets.dita)."
+  ]
+}

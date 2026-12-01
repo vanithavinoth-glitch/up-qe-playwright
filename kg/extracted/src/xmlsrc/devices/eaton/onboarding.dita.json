@@ -1,0 +1,133 @@
+{
+  "source": "src/xmlsrc/devices/eaton/onboarding.dita",
+  "title": "Add Eaton LCR switches in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier", "required": true, "rule": "Unique device identifier; enables Flex to uniquely identify a device" },
+      { "name": "Service Point ID", "required": true, "rule": "Unique ID of the service point to which the device is added; auto-set when adding via a service point" },
+      { "name": "Device Model ID", "required": true, "allowed": ["Eaton"] },
+      { "name": "Device Protocol ID", "required": true, "default": "eaton", "rule": "Set automatically when Eaton is selected as model" },
+      { "name": "Vendor Device ID", "required": true, "rule": "ID provided by Eaton; at least 32 digits in Eaton's 8-4-4-4-12 UUID string format" },
+      { "name": "Plannable", "required": false, "default": "false", "rule": "Classic UI states false by default; don't change the default setting" },
+      { "name": "Controllable", "required": false, "default": "false", "rule": "Classic UI states false by default; don't change the default setting; conref nonsteerable-controllable: may be auto-set to true by FlexSaver enrollment" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "add-eaton-device-flexplus",
+      "name": "Add Eaton LCR switch manually in FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > Add Device, or Resources > Service Points > <service point> > Devices > Add Device",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Open Add Device directly from Resources > Devices, or via a service point's Devices tab",
+        "Type a unique Identifier",
+        "Type the Service Point ID (set automatically when adding via a service point; don't change it)",
+        "Select Eaton as Device Model ID; Device Protocol ID is automatically set to eaton",
+        "Market Product selection (conref dr-device-mkt-prod)",
+        "Click Additional Params to expand model-specific parameters (conref fp-addl-params)",
+        "In the Vendor Device ID box, type the ID provided by Eaton (at least 32 digits, 8-4-4-4-12 UUID format)",
+        "Don't change the Plannable and Controllable defaults",
+        "Optionally configure Custom Attributes if the section appears (conref fp-cust-attr)",
+        "Click Submit",
+        "Repeat for each Eaton device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Using the FlexPlus UI", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "eaton-vendor-device-id-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Additional Params, Vendor Device ID", "quote": "type the ID of the device provided by Eaton" }] }
+      ],
+      "constraints": [
+        { "text": "The vendor device ID must contain at least 32 digits and follow Eaton's 8-4-4-4-12 UUID string format; contact an Eaton representative for details.", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Additional Params, Vendor Device ID", "quote": "Ensure the ID contains at least 32 digits and follows Eaton's standard format for device IDs" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-eaton-device-classic",
+      "name": "Add Eaton LCR switch manually in classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the Flex UI",
+        "In the Resources tab, go to Service Points and select a service point; the Service ID: <service_ID> page opens",
+        "In the Devices tab, click Add Devices > Add Devices; the Create New Device window opens",
+        "Type a unique device identifier",
+        "Select Eaton as the device model; the Device Protocol field is automatically set to eaton",
+        "In the Vendor Device Id box, type the ID provided by Eaton (at least 32 digits, 8-4-4-4-12 UUID format)",
+        "Leave Plannable at its default (false)",
+        "Leave Controllable at its default (false)",
+        "Click Save",
+        "Repeat for each Eaton device"
+      ],
+      "preconditions": [
+        { "needs": "eaton-vendor-device-id-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "classic UI, Vendor Device Id", "quote": "type the ID of the device provided by Eaton" }] }
+      ],
+      "constraints": [
+        { "text": "In the classic UI, Plannable and Controllable are set to false by default and must not be changed.", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "classic UI, Plannable/Controllable", "quote": "The Plannable field is set to false by default. Don't change the default setting." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-eaton-devices-csv",
+      "name": "Add Eaton switches by CSV file",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Create a new CSV file in an editor",
+        "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_device_id",
+        "Add one D_2/add row per enrolled Eaton device (model Eaton, protocol eaton)",
+        "Log on to the Flex UI",
+        "Go to the Resources tab",
+        "Under the Accounts tab, click Manage > Import from CSV; the Upload File window opens",
+        "Click Choose File to select the prepared file, then click Upload"
+      ],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Device data rows for Eaton device", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] },
+        { "needs": "eaton-vendor-device-id-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Device data rows, vendor_device_id", "quote": "The ID of the device provided by Eaton." }] }
+      ],
+      "constraints": [
+        { "text": "The CSV method is only applicable when utilizing the classic Flex UI.", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Add Eaton switches by using a CSV file, NOTE", "quote": "This method is only applicable when utilizing the classic Flex UI." }] },
+        { "text": "All eight CSV fields are marked required (Y); type is D_2, action is add (or edit to update).", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Device data rows for Eaton device", "quote": "To add devices, specify add. To edit devices, specify edit." }] },
+        { "text": "Retain a copy of the CSV for reuse when deleting devices, adding devices, or updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Task 1: Prepare a CSV file, TIP", "quote": "You can reuse the file with minimal modification for deleting devices, adding another device" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-eaton-devices-api",
+      "name": "Add Eaton devices by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices",
+      "steps": [
+        "Send POST https://<flex_gateway_fqdn>/api/configuration/v1/devices",
+        "Use headers Accept: application/vnd.api+json and Content-Type: application/vnd.api+json",
+        "Body: data[] with id, type=devices, attributes (device_model_id=Eaton, service_point_id, device_protocol_id=eaton, params.vendor_device_id)"
+      ],
+      "preconditions": [
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Add Eaton devices by using the devices API", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] }
+      ],
+      "constraints": [
+        { "text": "All request body parameters (id, type, device_model_id, service_point_id, device_protocol_id, vendor_device_id) are marked required (Y).", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Request body parameters for Eaton device", "quote": "Specify the ID of the device provided by Eaton." }] },
+        { "text": "Alternatively, the legacy request POST https://<fqdn>/api/v3/devices can be used.", "evidence": [{ "file": "src/xmlsrc/devices/eaton/onboarding.dita", "locator": "Add Eaton devices by using the devices API, NOTE", "quote": "you can use the legacy Flex REST API request: POST https://<fqdn>/api/v3/devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices"]
+    }
+  ],
+  "open_questions": [
+    "CSV Task 1 steps do not instruct adding a version line, but the example begins with 'version:v3,,,' (known recurring version-header mismatch).",
+    "Example mismatch: the CSV field table examples use service 4_2_AST_sp and device AST1_dev, while the example codeblock uses 4_2_AST_sp1 and AST1_test_device_csv1; 'AST' identifiers look copied from an Amazon Smart Thermostat topic.",
+    "Controllable default: classic UI explicitly states false by default, while the conref'd nonsteerable-controllable snippet says FlexSaver enrollment can auto-set it to true, although this folder's _index does not list FlexSaver as an enrollment method; recorded, not resolved.",
+    "Vendor Device ID wording says 'at least 32 digits' but the format and example are a 36-character UUID with hexadecimal characters, not digits."
+  ]
+}

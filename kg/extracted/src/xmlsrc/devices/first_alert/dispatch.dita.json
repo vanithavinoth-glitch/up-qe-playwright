@@ -1,0 +1,73 @@
+{
+  "source": "src/xmlsrc/devices/first_alert/dispatch.dita",
+  "title": "Dispatching First Alert thermostats",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "control-strategy", "fields": [
+      { "name": "Unit", "required": false, "default": "F", "rule": "Set to F (Fahrenheit) by default" },
+      { "name": "Event Mode", "required": true, "allowed": ["Cooling (Summer)", "Heating (Winter)"] },
+      { "name": "Peak Period Offset", "required": true, "rule": "Value between -5 to +5; mandatory field" },
+      { "name": "Precondition Offset", "required": false, "default": "0.0", "rule": "Between -5 to +5; applies when preconditioning is enabled; defaults to 0.0 if not provided" },
+      { "name": "Enable Preconditioning", "required": false, "default": "False", "rule": "Classic UI states False by default" },
+      { "name": "Enable Randomization", "required": false, "default": "false", "rule": "When enabled, Flex dispatches devices randomly within 0 to 10 seconds; off by default" },
+      { "name": "Precondition Duration in Minutes", "required": false, "rule": "Between 1 to 180 when preconditioning is enabled; Flex calculates the remaining schedule time from it" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-firstalert-control-strategy-flexplus",
+      "name": "Configure First Alert control strategy in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Control Strategy screen",
+      "steps": [
+        "Leave Unit at its default F (Fahrenheit)",
+        "Select the Event Mode: Cooling (Summer) or Heating (Winter)",
+        "Set Peak Period Offset between -5 to +5 (mandatory)",
+        "Select Enable Preconditioning if you want preconditioning",
+        "If preconditioning is enabled, provide Precondition Offset between -5 to +5 (defaults to 0.0)",
+        "If preconditioning is enabled, provide Precondition Duration in Minutes between 1 to 180",
+        "Optionally select Enable Randomization to dispatch devices randomly within 0 to 10 seconds"
+      ],
+      "preconditions": [
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/first_alert/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching First Alert devices." }] }
+      ],
+      "constraints": [
+        { "text": "Flex doesn't support scheduling of multiple events for this device model; schedule a new event only when no other events exist in idle, pending, or active state.", "evidence": [{ "file": "src/xmlsrc/devices/first_alert/dispatch.dita", "locator": "body, NOTE", "quote": "schedule a new event only when no other events exist in the idle, pending, or active state" }] },
+        { "text": "If randomization is not enabled, Flex has no control on randomization; Honeywell can control the randomization in line with the server load.", "evidence": [{ "file": "src/xmlsrc/devices/first_alert/dispatch.dita", "locator": "Control Strategy, Enable Randomization", "quote": "Honeywell can control the randomization in line with the server load" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-firstalert-dispatch-strategy-classic",
+      "name": "Configure First Alert dispatch strategy in the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Dispatch Strategy screen",
+      "steps": [
+        "Select the Event Mode: Cooling (Summer) or Heating (Winter)",
+        "Leave Unit at its default F (Fahrenheit)",
+        "Set Enable Preconditioning to True to allow pre-condition offset and duration (False by default)",
+        "Optionally set Enable Randomization to true (false by default)",
+        "If Enable Preconditioning is True, provide Precondition Offset between -5 to +5 (defaults to 0.0)",
+        "If Enable Preconditioning is True, provide Precondition Duration in Minutes between 1 to 180",
+        "Set Peak Period Offset between -5 to +5 (mandatory)"
+      ],
+      "preconditions": [
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/first_alert/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching First Alert devices." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The dispatch intro is pulled by conref from _dita_resources/device_snippets.dita#dr-dispatch-intro and is not restated here.",
+    "The minimum-interval-between-consecutive-events section is conref'd from device_snippets.dita#residio-cons-event-gap ('Residio'); its specifics are not restated in this topic.",
+    "A First Alert topic states that 'Honeywell can control the randomization' — possible copy-over from a Honeywell topic, or shared Resideo/Honeywell platform behavior; recorded, not resolved.",
+    "Not documented: where the Control/Dispatch Strategy screen sits in navigation (event template vs event scheduling workflow)."
+  ]
+}

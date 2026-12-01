@@ -1,0 +1,28 @@
+{
+  "source": "src/xmlsrc/devices/rheem/datastreams.dita",
+  "title": "Device data streams: Rheem",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "telemetry-stream", "fields": [
+      { "name": "WATER_HEATER_LOWER_TANK_TEMPERATURE_IN_CELSIUS", "required": false, "rule": "From Rheem LOHTRTMP; lower tank temperature, stored in Celsius" },
+      { "name": "WATER_HEATER_UPPER_TANK_TEMPERATURE_IN_CELSIUS", "required": false, "rule": "From Rheem UPHTRTMP; upper tank temperature, stored in Celsius" },
+      { "name": "WATER_HEATER_INSTANTANEOUS_POWER_CONSUMPTION_IN_WATTS", "required": false, "rule": "From Rheem POWRWATT; instantaneous power consumption" },
+      { "name": "WATER_HEATER_TOTAL_ENERGY_CONSUMPTION_IN_KWH", "required": false, "rule": "From Rheem TOTALKWH; total energy consumed by the device" },
+      { "name": "WATER_HEATER_AMBIENT_TEMPERATURE_IN_CELSIUS", "required": false, "rule": "From Rheem AMBIENTT; ambient temperature, stored in Celsius" },
+      { "name": "WATER_HEATER_SETPOINT", "required": false, "rule": "From Rheem setPoint; temperature set-point of the device" },
+      { "name": "WATER_HEATER_MODE", "required": false, "rule": "From Rheem mode; mode of the device" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "After onboarding, Flex queries the Rheem platform at regular intervals and ingests the telemetry into Flex's internal data repository.", "evidence": [{ "file": "src/xmlsrc/devices/rheem/datastreams.dita", "locator": "body", "quote": "Flex queries the following telemetry data streams for the device from the Rheem platform at regular intervals" }] },
+    { "text": "Flex uses information derived from some of these data streams to control the device through Flex events, and visualizes a subset on Flex Analytics reports.", "evidence": [{ "file": "src/xmlsrc/devices/rheem/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex visualizes a subset of these data streams on Flex Analytics reports." }] },
+    { "text": "Contact Uplight Flex Client Success to build additional graphs and reports with these data streams.", "evidence": [{ "file": "src/xmlsrc/devices/rheem/datastreams.dita", "locator": "Using device telemetry data", "quote": "Contact Uplight Flex Client Success to build additional graphs and report with these data streams." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The 'Using device telemetry data' section conrefs concepts/telemetry.dita#read-telemetry; not restated here.",
+    "Not documented: which subset of streams appears on Flex Analytics reports."
+  ]
+}

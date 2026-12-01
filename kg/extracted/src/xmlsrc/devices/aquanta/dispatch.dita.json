@@ -1,0 +1,57 @@
+{
+  "source": "src/xmlsrc/devices/aquanta/dispatch.dita",
+  "title": "Dispatching Aquanta controllers",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "control-strategy", "fields": [
+      { "name": "Temperature Setpoint", "required": false, "rule": "In degree Celsius; used to achieve load reduction by reducing heater temperature without turning it off; requires Turn Off Water Heater set to False" },
+      { "name": "Turn Off Water Heater", "required": false, "allowed": ["True", "False"], "rule": "Set to True to turn off the water heater during the event" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-aquanta-control-strategy-flexplus",
+      "name": "Configure Aquanta control strategy in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Control Strategy screen",
+      "steps": [
+        "To reduce load by lowering the heater temperature without turning it off, type the temperature (degree Celsius) in Temperature Setpoint and set Turn Off Water Heater to False",
+        "To turn off the water heater during the event, set Turn Off Water Heater to True"
+      ],
+      "preconditions": [
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Aquanta controllers." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-aquanta-dispatch-strategy-classic",
+      "name": "Configure Aquanta dispatch strategy in the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Dispatch Strategy screen",
+      "steps": [
+        "To turn off the water heater during the event, set the Turnoff Water Heater option to true",
+        "To instead reduce load by lowering temperature, set Turn Off Water Heater to false and provide the temperature (degree Celsius) in the Temperature Setpoint box"
+      ],
+      "preconditions": [
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Aquanta controllers." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "An event dispatched with an Aquanta controller within the program maintains the specified temperature.", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/dispatch.dita", "locator": "Dispatch Strategy screen in the classic Flex UI", "quote": "An event dispatched with an Aquanta controller within the program will maintain the specified temperature." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The dispatch intro is pulled by conref from _dita_resources/device_snippets.dita#dr-dispatch-intro and is not restated here.",
+    "The topic does not state where the Control/Dispatch Strategy screen sits in navigation (event template vs event scheduling workflow).",
+    "The classic UI section names the option both 'Turnoff Water Heater' and 'Turn Off Water Heater'; the exact field label is ambiguous.",
+    "Not documented: allowed range or limits for Temperature Setpoint."
+  ]
+}

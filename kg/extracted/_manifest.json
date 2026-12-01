@@ -1971,6 +1971,154 @@
     }
    ],
    "parse_issues": []
+  },
+  {
+   "id": 47,
+   "status": "complete",
+   "scope": "stage 2 sub-stage 2e water heating / home devices, batch 1 (aquanta, rheem)",
+   "topics": [
+    {
+     "source": "src/xmlsrc/devices/aquanta/_index.dita",
+     "output": "src/xmlsrc/devices/aquanta/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:5e0ab47182255c4fce2691cee77e58327d2f870354f4cb16d33d829ec9e378ee"
+    },
+    {
+     "source": "src/xmlsrc/devices/aquanta/datastreams.dita",
+     "output": "src/xmlsrc/devices/aquanta/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:213803cfc0e5c1d05ec59d21b06099aee0928a71a52b32f1c2dfeeb797d3c74f"
+    },
+    {
+     "source": "src/xmlsrc/devices/aquanta/dispatch.dita",
+     "output": "src/xmlsrc/devices/aquanta/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:a37ae49c0dd53b3d59786c06d8d97a0a20b4ba946d1cb781f9cebabddb2076e4"
+    },
+    {
+     "source": "src/xmlsrc/devices/aquanta/onboarding.dita",
+     "output": "src/xmlsrc/devices/aquanta/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:19f17419c7bc01ac3fef60c47fe0513316747970f508f64cc10b21f0c3d94ddc"
+    },
+    {
+     "source": "src/xmlsrc/devices/aquanta/update.dita",
+     "output": "src/xmlsrc/devices/aquanta/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:fe2d29e0ca88955d8692cf6460ee826f0da6de6da1fe4551f163566e16fee1ca"
+    },
+    {
+     "source": "src/xmlsrc/devices/rheem/_index.dita",
+     "output": "src/xmlsrc/devices/rheem/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:a470cb42cac32441481515124ce8f31e326fc3da16ad6b3b8d768a4481653f68"
+    },
+    {
+     "source": "src/xmlsrc/devices/rheem/datastreams.dita",
+     "output": "src/xmlsrc/devices/rheem/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:eb6c3fbbd0e2711638b912de3c2647f18b0b6ad1608553f7a09552d6f59b64a8"
+    },
+    {
+     "source": "src/xmlsrc/devices/rheem/dispatch.dita",
+     "output": "src/xmlsrc/devices/rheem/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:3d487057422fd313e673ac473155c7fe222ea776db5bb44f2d219ab735c31537"
+    },
+    {
+     "source": "src/xmlsrc/devices/rheem/onboarding.dita",
+     "output": "src/xmlsrc/devices/rheem/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:5b1e57b3609415749eb6942feaad3206bcd6f8e2281c5e047ea967f28e9b2d93"
+    },
+    {
+     "source": "src/xmlsrc/devices/rheem/update.dita",
+     "output": "src/xmlsrc/devices/rheem/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "note": "source file is empty (0 bytes); output records the gap only"
+    }
+   ],
+   "parse_issues": [
+    {
+     "source": "src/xmlsrc/devices/rheem/update.dita",
+     "reason": "empty source file (0 bytes)"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "status": "complete",
+   "scope": "stage 2 sub-stage 2e water heating / home devices, batch 2 (eaton, first_alert)",
+   "topics": [
+    {
+     "source": "src/xmlsrc/devices/eaton/_index.dita",
+     "output": "src/xmlsrc/devices/eaton/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:902805e00d9ccdc62e69e9cbe319a397f16b86eab1ead61a0431a3132a1c6b92"
+    },
+    {
+     "source": "src/xmlsrc/devices/eaton/dispatch.dita",
+     "output": "src/xmlsrc/devices/eaton/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:df280053590b484535debc5777b71f8b4714839177bcc673a850d0f4afbe462e"
+    },
+    {
+     "source": "src/xmlsrc/devices/eaton/onboarding.dita",
+     "output": "src/xmlsrc/devices/eaton/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:1c13ed02d15c9db45df43c2d2435e56bc4b3af0ae3e066456c6ef81b21260a61"
+    },
+    {
+     "source": "src/xmlsrc/devices/eaton/prereq.dita",
+     "output": "src/xmlsrc/devices/eaton/prereq.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:a3a8d7af8e7bb034ca502048195cb1a099b7599153845c4ce58469e36f22a46f"
+    },
+    {
+     "source": "src/xmlsrc/devices/eaton/update.dita",
+     "output": "src/xmlsrc/devices/eaton/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:e3a28eafa46073c0872ebc86643ee1d1bc9d877bacbe5756efac19f63a52eb6a"
+    },
+    {
+     "source": "src/xmlsrc/devices/first_alert/_index.dita",
+     "output": "src/xmlsrc/devices/first_alert/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:54ed7ff494c4b7047a3cf47f8cd647a1ba5f6810ea4899351d893a5088910754"
+    },
+    {
+     "source": "src/xmlsrc/devices/first_alert/datastreams.dita",
+     "output": "src/xmlsrc/devices/first_alert/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:edbf0fa25bf47e30831a5de4f80ef7f78f8fc207e7d96d3966fc21b96ea3d89c"
+    },
+    {
+     "source": "src/xmlsrc/devices/first_alert/dispatch.dita",
+     "output": "src/xmlsrc/devices/first_alert/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:79e38e9f52a30a9d84cc765750efea4ef4a907d147390262196929a70880230e"
+    },
+    {
+     "source": "src/xmlsrc/devices/first_alert/onboarding.dita",
+     "output": "src/xmlsrc/devices/first_alert/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:2326d82cea298f261cfa8c67a9953c2566eb18e4e5b50c4030e54958b7132d3c"
+    },
+    {
+     "source": "src/xmlsrc/devices/first_alert/update.dita",
+     "output": "src/xmlsrc/devices/first_alert/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "note": "source file is empty (0 bytes); output records the gap only"
+    }
+   ],
+   "parse_issues": [
+    {
+     "source": "src/xmlsrc/devices/first_alert/update.dita",
+     "reason": "empty source file (0 bytes)"
+    }
+   ]
   }
  ],
  "coverage": {

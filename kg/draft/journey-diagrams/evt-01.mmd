@@ -13,6 +13,8 @@ d1{"Scheduling path?"}:::dec
 tpl["Use an existing event template"]:::ui
 notpl["Continue without a template"]:::ui
 cfg["Schedule Event: select program, event type and times,<br/>control strategy, notifications"]:::ui
+csd["Device-specific control strategy<br/>Thermostat models: EVT-01a<br/>EV charging models: EVT-01b<br/>Water heaters: EVT-01c"]:::ref
+q5["SME Q5: Event gap value, FlexPlus defaults for Sinope and Mysa checkboxes,<br/>and FlexPlus dispatch for classic-only EV models?"]:::q
 tgt{"Target dispatch type?"}:::dec
 tp["PROGRAM"]:::step
 tr["RESOURCE"]:::step
@@ -34,7 +36,7 @@ eco -->|Yes| s02 --> wait --> d1
 eco -->|No| d1
 d1 -->|With template| tpl --> cfg
 d1 -->|Without template| notpl --> cfg
-cfg --> tgt
+cfg --> csd --> tgt
 tgt --> tp --> rev
 tgt --> tr --> rev
 tgt --> tg --> rev
@@ -44,6 +46,7 @@ q1 -.-> chk
 q2 -.-> tg
 q3 -.-> wait
 q4 -.-> cfg
+q5 -.-> csd
 classDef start fill:#1e293b,stroke:#1e293b,color:#fff
 classDef step fill:#fff,stroke:#475569,color:#0f172a
 classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
