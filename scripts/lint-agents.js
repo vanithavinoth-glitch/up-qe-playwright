@@ -13,6 +13,19 @@ for (const id of profiles()) {
     .filter((t) => t && !String(t).startsWith('<')).forEach((t) => terms.add(t));
 }
 let bad = 0;
+for (const id of profiles()) {
+  const P = JSON.parse(fs.readFileSync(`products/${id}/product.json`, 'utf8'));
+  if (id.startsWith('_')) continue;
+  for (const key of ['standards', 'helper_catalog', 'lessons']) {
+    if (!P[key] || !fs.existsSync(P[key]) || fs.statSync(P[key]).size < 200) { bad++; console.error(`products/${id}: ${key} file missing or empty (${P[key]})`); }
+  }
+  if (P.standards && fs.existsSync(P.standards) && !/Scheduling, timing and result-view/i.test(fs.readFileSync(P.standards, 'utf8'))) {
+    bad++; console.error(`products/${id}: standards must have a "Scheduling, timing and result-view facts" section (agents read it before planning timed cases)`);
+  }
+  for (const key of ['pr_stage_paths', 'pr_stage_confirm_paths', 'pr_never_stage']) {
+    if (!Array.isArray(P[key])) { bad++; console.error(`products/${id}: product.json needs "${key}" (array)`); }
+  }
+}
 for (const f of fs.readdirSync('.github/agents').filter((n) => n.endsWith('.md'))) {
   fs.readFileSync(`.github/agents/${f}`, 'utf8').split('\n').forEach((line, i) => {
     for (const t of terms) {

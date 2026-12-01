@@ -12,6 +12,7 @@
     "test:flexplus": "playwright test --project=flexplus",
     "qa:preflight": "node scripts/preflight.js",
     "qa:brief": "node scripts/case-brief.js",
+    "qa:kg": "node scripts/kg.js",
     "qa:lint-agents": "node scripts/lint-agents.js"
   },
   "devDependencies": {

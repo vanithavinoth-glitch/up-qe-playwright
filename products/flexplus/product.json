@@ -7,17 +7,28 @@
     "app_url": "APP_URL",
     "username": "APP_USERNAME",
     "password": "APP_PASSWORD",
-    "test_mailbox": ["GMAIL_ID", "GMAIL_PSWD"]
+    "test_mailbox": [
+      "GMAIL_ID",
+      "GMAIL_PSWD"
+    ]
   },
-  "allowed_hosts": ["qa-test-flexkiosk.ks.autogridsystems.net"],
-  "forbidden_hosts": ["hk-prod01", "ca-prod01", "derms-prod01"],
+  "allowed_hosts": [
+    "qa-test-flexkiosk.ks.autogridsystems.net"
+  ],
+  "forbidden_hosts": [
+    "hk-prod01",
+    "ca-prod01",
+    "derms-prod01"
+  ],
   "playwright_project": "flexplus",
   "spec_dir": "e2e/flexplus",
   "helpers_dir": "e2e/helpers",
   "seed_spec": "e2e/seed.spec.ts",
   "data_prefix": "QA_AUTO_",
   "testrail_title_pattern": "^C\\d+ - ",
-  "retired_specs": ["e2e/flexplus-workflows.spec.ts"],
+  "retired_specs": [
+    "e2e/flexplus-workflows.spec.ts"
+  ],
   "standards": "products/flexplus/standards.md",
   "helper_catalog": "products/flexplus/helper-catalog.md",
   "case_needs": "products/flexplus/case-needs.json",
@@ -31,7 +42,57 @@
     "L2": "needs a connector, simulator or mock",
     "Out": "out of scope for this product"
   },
-  "stop_layers": ["L2", "Out"],
-  "run_env": { "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem" },
-  "product_terms": ["FlexPlus", "flexplus", "qe-test", "DROMS", "BDR", "DLC", "AFC", "autogrid", "kiosk", "Flex Platform"]
+  "stop_layers": [
+    "L2",
+    "Out"
+  ],
+  "run_env": {
+    "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem"
+  },
+  "pr_stage_paths": [
+    "e2e/",
+    "products/",
+    ".qa-memory/episodic/",
+    ".qa-memory/semantic/"
+  ],
+  "pr_stage_confirm_paths": [
+    "user_journeys.json",
+    "extracted_requirements.json",
+    "specs/",
+    "scripts/",
+    "playwright.config.ts",
+    "kg/"
+  ],
+  "pr_never_stage": [
+    ".env",
+    ".auth/",
+    "test-results/",
+    "playwright-report/",
+    ".qa-pipeline/logs/",
+    ".qa-pipeline/inputs/",
+    ".vscode/",
+    "evidence/"
+  ],
+  "shared_journeys": [
+    "S-01",
+    "S-03",
+    "S-04"
+  ],
+  "event_journeys": [
+    "EVT-01",
+    "EVT-05"
+  ],
+  "lessons": "products/flexplus/memory/lessons.md",
+  "product_terms": [
+    "FlexPlus",
+    "flexplus",
+    "qe-test",
+    "DROMS",
+    "BDR",
+    "DLC",
+    "AFC",
+    "autogrid",
+    "kiosk",
+    "Flex Platform"
+  ]
 }

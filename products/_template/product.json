@@ -40,6 +40,33 @@
   "run_env": {
     "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem"
   },
-  "product_terms": [],
-  "_about": "Copy this folder to products/<id>/, fill every <fill>, add standards.md, helper-catalog.md, case-needs.json, memory/. Env var NAMES only, never values."
+  "_about": "Copy this folder to products/<id>/, fill every <fill>, add standards.md, helper-catalog.md, case-needs.json, memory/. Env var NAMES only, never values.",
+  "pr_stage_paths": [
+    "e2e/",
+    "products/",
+    ".qa-memory/episodic/",
+    ".qa-memory/semantic/"
+  ],
+  "pr_stage_confirm_paths": [
+    "user_journeys.json",
+    "extracted_requirements.json",
+    "specs/",
+    "scripts/",
+    "playwright.config.ts",
+    "kg/"
+  ],
+  "pr_never_stage": [
+    ".env",
+    ".auth/",
+    "test-results/",
+    "playwright-report/",
+    ".qa-pipeline/logs/",
+    ".qa-pipeline/inputs/",
+    ".vscode/",
+    "evidence/"
+  ],
+  "shared_journeys": [],
+  "event_journeys": [],
+  "lessons": "<fill>",
+  "product_terms": []
 }
