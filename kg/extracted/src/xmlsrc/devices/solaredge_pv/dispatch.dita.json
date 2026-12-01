@@ -1,0 +1,71 @@
+{
+  "source": "src/xmlsrc/devices/solaredge_pv/dispatch.dita",
+  "title": "Dispatching SolarEdge inverter devices",
+  "variants": { "ui": "classic" },
+  "entities": [
+    { "id": "event-template", "fields": [
+      { "name": "Storage Control", "required": true, "rule": "DERMS - Aggregate Flexible Capacity - Energy Storage programs; types are described in the Scheduling events section (not restated)" },
+      { "name": "Without Import/Export Meter - Reduce to Power Percent", "required": false, "rule": "Use only if the site has a unidirectional production meter and no bidirectional import/export meter; percentage reduction of total nameplate capacity; 0 fully curtails production" },
+      { "name": "With Import/Export Meter - Site Export Power Limit (kW)", "required": false, "rule": "Use if the site has a bidirectional import/export meter; 0 stops exporting power to the grid during an event" },
+      { "name": "With Import/Export Meter - Allow Battery To Export", "required": false, "allowed": ["true", "false"], "rule": "Default true; requires a bidirectional import/export meter and an authorized storage device in the site" }
+    ] },
+    { "id": "program", "fields": [
+      { "name": "Program type", "required": true, "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage", "DR - Direct Load Control (DLC)"] }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "dispatch-solaredge-inverter-derms-classic",
+      "name": "Configure Storage Control in the default event template for a DERMS program (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event-template"],
+      "ui_path": "Program > Options > Event Templates > default event template",
+      "steps": [
+        "In the Flex UI, go to the program where SolarEdge inverters are subscribed, then Options > Event Templates",
+        "Click the default event template; the Create Event Template - <Program_Name> wizard opens",
+        "In the Storage Control field, make a selection",
+        "Click Next",
+        "In Save & Confirm, review the details and click Save"
+      ],
+      "preconditions": [
+        { "needs": "solaredge-inverters-subscribed-to-program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/dispatch.dita", "locator": "Dispatching with DERMS, step 1", "quote": "go to the program where SolarEdge inverters are subscribed" }] },
+        { "needs": "event-template-defines-dispatch-strategy-before-event", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/dispatch.dita", "locator": "body", "quote": "Before dispatching SolarEdge inverters with events, configure an event template to define the dispatch strategy." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "dispatch-solaredge-inverter-dlc-classic",
+      "name": "Configure Dispatch Strategy in the default event template for a DLC program (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event-template"],
+      "ui_path": "Program > Options > Event Templates > default event template > Dispatch Strategy - <Program_Name>",
+      "steps": [
+        "In the Flex UI, go to the program where SolarEdge inverters are subscribed, then Options > Event Templates",
+        "Click the default event template; the wizard opens",
+        "Click Next; the Dispatch Strategy - <Program_Name> screen appears",
+        "Specify Reduce to Power Percent (no import/export meter), Site Export Power Limit (kW) and/or Allow Battery To Export (with import/export meter)",
+        "Click Next",
+        "Click Save"
+      ],
+      "preconditions": [
+        { "needs": "solaredge-inverters-subscribed-to-program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/dispatch.dita", "locator": "Dispatching with DLC, step 1", "quote": "go to the program where SolarEdge inverters are subscribed" }] }
+      ],
+      "constraints": [
+        { "text": "Reduce to Power Percent applies only when the site has a unidirectional production meter and no bidirectional import/export meter.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/dispatch.dita", "locator": "Dispatching with DLC, step 4", "quote": "Use this field if your site has only a unidirectional production meter and doesn't have a bidirectional solar import/export meter." }] },
+        { "text": "Allow Battery To Export requires a bidirectional import/export meter and an authorized storage device in the site; default is true.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/dispatch.dita", "locator": "Dispatching with DLC, step 4", "quote": "By default, the field is set to true." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The topic does not name the classic UI explicitly; tagged classic because it uses the 'Flex UI' Create Event Template wizard and droms_* images (consistent with sibling classic dispatch topics). No FlexPlus dispatch procedure is documented.",
+    "The Storage Control options are not listed here; the topic refers to the Scheduling events section.",
+    "The DERMS-step image alt text reads 'SolarEdge PV dispatch schedule' while the step concerns Storage Control; recorded only.",
+    "The topic does not say how an event is created/published after the template is saved."
+  ]
+}

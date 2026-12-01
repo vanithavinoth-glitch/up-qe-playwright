@@ -37,6 +37,8 @@ The classic screens are listed under the catalog's Classic UI Exclusions. The Wa
 
 The Aquanta, Rheem, and First Alert branches are EVT-01 branches per the ecobee precedent, not new journeys.
 
+**Stage 2f update (2026-12-01, solar / DER / generation / metering) — no new branch.** None of the ten stage-2f folders documents a FlexPlus event-template control strategy, so no EVT-01 branch is added (contrast Aquanta, Rheem, First Alert). SolarEdge Inverter dispatch ([solaredge_pv/dispatch.dita](../../../documentation/src/xmlsrc/devices/solaredge_pv/dispatch.dita)) is classic-only (Storage Control for DERMS, Dispatch Strategy for DR - Direct Load Control; its Reduce to Power Percent and Allow Battery To Export fields are excluded) — FlexPlus dispatch **not documented**. Solar PV: "Flex doesn't offer any dispatch strategy settings in the event template for this device." ([solarpv/dispatch.dita](../../../documentation/src/xmlsrc/devices/solarpv/dispatch.dita)); behaviour depends on the `dispatch_control_method` custom attribute (see [SET-02](set-02-onboard-device.md) step 34). Generac and CHP describe behaviour only; Power Factors is monitoring-only; meters, DER: Battery Storage, DER: DLC have no dispatch topic; Enphase and SolarEdge Storage (fully charge / fully discharge) are noted on [EVT-03](evt-03-battery.md).
+
 ## Ordered steps
 
 1. Create/select a compatible DR program (S-03) and configure the required subscription/target resources (S-04 as applicable).

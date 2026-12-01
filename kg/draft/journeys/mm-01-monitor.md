@@ -2,6 +2,8 @@
 
 **Status:** proposed. **Variant:** FlexPlus UI; program, device, and service-point monitoring are distinct views, not model-specific dispatch paths. S-03 and S-04 are relevant only when selecting program membership.
 
+**Stage 2f note (2026-12-01).** [pfdrive/monitoring.dita](../../../documentation/src/xmlsrc/devices/pfdrive/monitoring.dita) states "Flex doesn't provide a mechanism to dispatch the Power Factors-managed devices." and, per its shortdesc, custom dashboards can be created in the Flex UI to view device status. Dashboards require the user to "contact AutoGrid Customer Success" and the UI hosting them is not stated. This is **not** added as an MM-01 step or edge: MM-01 covers the standard program, device and service-point views, and no source links these custom dashboards to them. Relation to MM-01 is **not established**; recorded for SME review.
+
 ## Ordered steps
 
 1. Open Monitoring and select the Program view; choose a program and time range, then review flexibility graphs/details/export.

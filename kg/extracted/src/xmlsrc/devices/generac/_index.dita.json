@@ -1,0 +1,20 @@
+{
+  "source": "src/xmlsrc/devices/generac/_index.dita",
+  "title": "Generac generators",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Device model", "required": true, "rule": "Generac device model; model name differs between onboarding table entries (see onboarding.dita)" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "The Generac device model is used to onboard Generac generators; the section covers adding and updating them.", "evidence": [{ "file": "src/xmlsrc/devices/generac/_index.dita", "locator": "shortdesc", "quote": "Use the Generac device model to onboard Generac generators to Flex." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic has no Key details table; use case, compatible program types and enrollment method are not documented here.",
+    "The shortdesc mentions only onboarding while the sibling dispatch topic describes dispatch; ui variant not stated, tagged unknown."
+  ]
+}

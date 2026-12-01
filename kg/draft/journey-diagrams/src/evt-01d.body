@@ -1,0 +1,26 @@
+EVT-01d · Devices with no FlexPlus control strategy documented (stages 2e-2f)
+start(["From EVT-01 Schedule Event"]):::ref
+d1{"Device model?"}:::dec
+eat["Eaton LCR: classic-only dispatch<br/>cycle-period rules fail the event if duration does not divide (see EVT-01c)"]:::gap
+sip["SolarEdge Inverter: classic-only<br/>Storage Control (DERMS) or Dispatch Strategy (DLC)"]:::gap
+spv["Solar PV: no dispatch strategy settings in the event template<br/>behaviour depends on dispatch_control_method (SET-02c, ADM-01)"]:::gap
+beh["Generac and CHP: behaviour described only<br/>marginal-cost ordering and ramp rates, no steps"]:::gap
+mon["Power Factors: monitoring only, no dispatch"]:::gap
+none["Smart meters, DER Battery Storage, DER DLC:<br/>no dispatch topic"]:::gap
+bat["Enphase and SolarEdge Storage:<br/>fully charge or fully discharge, see EVT-03"]:::ref
+back["Continue EVT-01 only if a model-specific strategy exists; otherwise FlexPlus dispatch is not documented"]:::note
+q["SME Q: How are these models dispatched from FlexPlus, and do the classic rules apply?"]:::q
+start --> d1
+d1 -->|Eaton| eat
+d1 -->|SolarEdge Inverter| sip
+d1 -->|Solar PV| spv
+d1 -->|Generac, CHP| beh
+d1 -->|Power Factors| mon
+d1 -->|Meter, DER Battery, DER DLC| none
+d1 -->|Enphase, SolarEdge Storage| bat
+eat -.- back
+sip -.- back
+spv -.- back
+q -.-> eat
+q -.-> sip
+q -.-> none

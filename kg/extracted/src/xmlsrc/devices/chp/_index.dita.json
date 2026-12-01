@@ -1,0 +1,20 @@
+{
+  "source": "src/xmlsrc/devices/chp/_index.dita",
+  "title": "CHP",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Device model", "required": true, "allowed": ["DER: CHP"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "The DER:CHP device model is used to onboard and dispatch combined heat and power units; the section covers adding and updating them.", "evidence": [{ "file": "src/xmlsrc/devices/chp/_index.dita", "locator": "shortdesc", "quote": "Use the DER:CHP device model to onboard and dispatch combined heat and power (CHP) units." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic has no Key details table (use case, compatible program types, enrollment method).",
+    "There is no prereq.dita in this folder; no vendor registration prerequisites are documented."
+  ]
+}

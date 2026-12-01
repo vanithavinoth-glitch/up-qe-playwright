@@ -1,0 +1,26 @@
+{
+  "source": "src/xmlsrc/devices/enphase/datastreams.dita",
+  "title": "Device data streams: Enphase",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "telemetry-stream", "fields": [
+      { "name": "GEN_POWER_ACTUAL (Battery output)", "required": false, "rule": "Battery output of the Enphase device" },
+      { "name": "GEN_POWER_ACTUAL (Solar PV output)", "required": false, "rule": "Power output of the associated solar PV device; associated with the auto-created solar PV system <device_id>_solar_pv" },
+      { "name": "SOE_ABS_ACTUAL (Battery SoC)", "required": false, "rule": "Absolute state of charge of the Enphase device" },
+      { "name": "LOAD_POWER_ACTUAL (Meter data)", "required": false, "rule": "Reading of the associated smart meter; associated with the auto-created smart meter <device_id>_smartmeter" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "After onboarding, Flex retrieves telemetry from the Enphase platform at regular intervals and ingests it into Flex's internal data repository.", "evidence": [{ "file": "src/xmlsrc/devices/enphase/datastreams.dita", "locator": "body", "quote": "Flex retrieves the following telemetry data streams for the device from the Enphase platform at regular intervals" }] },
+    { "text": "Flex uses information derived from some streams to control the device through Flex events, and visualizes a subset on Flex Analytics reports.", "evidence": [{ "file": "src/xmlsrc/devices/enphase/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex visualizes a subset of these data streams on Flex Analytics reports." }] },
+    { "text": "Additional graphs and reports are built by contacting Uplight Flex Customer Success.", "evidence": [{ "file": "src/xmlsrc/devices/enphase/datastreams.dita", "locator": "Using device telemetry data", "quote": "Contact Uplight Flex Customer Success to build additional graphs and report with these data streams." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "Two rows map to the same stream name GEN_POWER_ACTUAL (battery output and solar PV output), distinguished only by the associated device; recorded as written.",
+    "The 'Using device telemetry data' section is conref'd from concepts/telemetry.dita#read-telemetry and not restated.",
+    "Team naming differs across topics (Uplight Flex Customer Success here vs Flex Client Success elsewhere); recorded only."
+  ]
+}

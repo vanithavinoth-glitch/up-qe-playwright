@@ -1,0 +1,51 @@
+{
+  "source": "src/xmlsrc/devices/solarpv/update.dita",
+  "title": "Updating solar PV systems",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "id, type, device_model_id, service_point_id, device_protocol_id, params", "required": false, "rule": "Request body and parameter table are conref'd from onboarding/_index.dita (#request-body, #request-body-parameters, #header-row)" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-solarpv-device-api",
+      "name": "Update solar PV system by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+      "steps": [
+        "Send PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+        "Header and request body are conref'd from onboarding/_index.dita and not restated here"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added-in-flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/update.dita", "locator": "body", "quote": "update some parameters of the Solar PV devices that are already added in Flex" }] },
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/update.dita", "locator": "body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide for information about" }] }
+      ],
+      "constraints": [
+        { "text": "Legacy alternative: PATCH https://<fqdn>/api/v3/devices/device_id.", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/update.dita", "locator": "body, NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    },
+    {
+      "id": "update-solarpv-device-csv",
+      "name": "Update solar PV systems by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "",
+      "steps": ["CSV update procedure is conref'd from ../sinope/update.dita#update-csv and not restated here"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Broken or unusual conref: header, request body and parameters are conref'd from onboarding/_index.dita, but the folder contains onboarding.dita (whose topic id is _index) and no onboarding/ subfolder; recorded, not resolved.",
+    "The shortdesc mentions the Flex UI but no UI update procedure is documented.",
+    "Which parameters can be updated is not stated beyond 'some parameters'."
+  ]
+}

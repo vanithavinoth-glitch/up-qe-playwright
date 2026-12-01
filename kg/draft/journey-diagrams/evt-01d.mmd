@@ -1,0 +1,42 @@
+---
+title: "EVT-01d · Devices with no FlexPlus control strategy documented (stages 2e-2f)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["From EVT-01 Schedule Event"]):::ref
+d1{"Device model?"}:::dec
+eat["Eaton LCR: classic-only dispatch<br/>cycle-period rules fail the event if duration does not divide (see EVT-01c)"]:::gap
+sip["SolarEdge Inverter: classic-only<br/>Storage Control (DERMS) or Dispatch Strategy (DLC)"]:::gap
+spv["Solar PV: no dispatch strategy settings in the event template<br/>behaviour depends on dispatch_control_method (SET-02c, ADM-01)"]:::gap
+beh["Generac and CHP: behaviour described only<br/>marginal-cost ordering and ramp rates, no steps"]:::gap
+mon["Power Factors: monitoring only, no dispatch"]:::gap
+none["Smart meters, DER Battery Storage, DER DLC:<br/>no dispatch topic"]:::gap
+bat["Enphase and SolarEdge Storage:<br/>fully charge or fully discharge, see EVT-03"]:::ref
+back["Continue EVT-01 only if a model-specific strategy exists; otherwise FlexPlus dispatch is not documented"]:::note
+q["SME Q: How are these models dispatched from FlexPlus, and do the classic rules apply?"]:::q
+start --> d1
+d1 -->|Eaton| eat
+d1 -->|SolarEdge Inverter| sip
+d1 -->|Solar PV| spv
+d1 -->|Generac, CHP| beh
+d1 -->|Power Factors| mon
+d1 -->|Meter, DER Battery, DER DLC| none
+d1 -->|Enphase, SolarEdge Storage| bat
+eat -.- back
+sip -.- back
+spv -.- back
+q -.-> eat
+q -.-> sip
+q -.-> none
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

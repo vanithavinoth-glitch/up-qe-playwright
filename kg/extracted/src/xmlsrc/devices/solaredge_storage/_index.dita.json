@@ -1,0 +1,20 @@
+{
+  "source": "src/xmlsrc/devices/solaredge_storage/_index.dita",
+  "title": "SolarEdge storage",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Device model", "required": true, "allowed": ["SolarEdge Storage"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "The SolarEdge Storage device model is used to onboard and dispatch SolarEdge storage entities; the section covers adding and updating storage devices.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_storage/_index.dita", "locator": "shortdesc", "quote": "Use the SolarEdge Storage device model to onboard and dispatch SolarEdge storage entities." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic has no Key details table (use case, compatible program types, enrollment method); program type is only mentioned in dispatch.dita.",
+    "The topic does not state which UI variant applies; tagged unknown."
+  ]
+}

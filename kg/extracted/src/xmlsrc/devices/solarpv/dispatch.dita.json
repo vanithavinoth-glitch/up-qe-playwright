@@ -1,0 +1,63 @@
+{
+  "source": "src/xmlsrc/devices/solarpv/dispatch.dita",
+  "title": "Dispatching solar PV systems",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "dispatch-protocol", "fields": [
+      { "name": "Device protocol", "required": true, "allowed": ["Autogrid Message bus", "SCADA"] },
+      { "name": "Dispatch Control Method (dispatch_control_method) custom attribute", "required": false, "rule": "POWER_SCHEDULE_CONTROL for the Autogrid Message bus protocol; must not be set for SCADA" }
+    ] },
+    { "id": "program", "fields": [
+      { "name": "Compatible program type", "required": false, "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"] }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "dispatch-solarpv-autogrid-message-bus",
+      "name": "Dispatch solar PV through the Autogrid Message bus protocol",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device", "program"],
+      "creates": [],
+      "ui_path": "",
+      "steps": [
+        "Configure the device with the Autogrid Message bus protocol",
+        "Set the Dispatch Control Method custom attribute to POWER_SCHEDULE_CONTROL",
+        "When Flex successfully optimizes the program, dispatch messages appear on the to.<TENANT_ID>.dispatch topic of the Flex Message Bus (message format conref'd from amb/amb-consume.dita#dispatch-power-schedule)"
+      ],
+      "preconditions": [
+        { "needs": "device-protocol-autogrid-message-bus", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/dispatch.dita", "locator": "Autogrid Message bus protocol", "quote": "If the device is configured to use the Autogrid Message bus protocol" }] },
+        { "needs": "dispatch-control-method-set-to-POWER_SCHEDULE_CONTROL", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/dispatch.dita", "locator": "Autogrid Message bus protocol", "quote": "The message appears for a Solar PV device that has the Dispatch Control Method (dispatch_control_method) custom attribute set to POWER_SCHEDULE_CONTROL." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Messages appear on the to.<TENANT_ID>.dispatch topic of the Flex Message Bus when Flex successfully optimizes the program.", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/dispatch.dita", "locator": "Autogrid Message bus protocol", "quote": "when Flex successfully optimizes the program" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "dispatch-solarpv-scada",
+      "name": "Dispatch solar PV through the SCADA protocol",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device", "program"],
+      "creates": [],
+      "ui_path": "",
+      "steps": [
+        "Configure the device with the SCADA protocol",
+        "Verify the Dispatch Control Method custom attribute isn't set to any value",
+        "Flex sends set-points to the integrated SCADA software deployed with Flex; no Flex Message Bus messages are produced"
+      ],
+      "preconditions": [
+        { "needs": "device-protocol-scada", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/dispatch.dita", "locator": "SCADA protocol", "quote": "If the device is configured to use the SCADA protocol, Flex doesn't produce any messages on the Flex Message Bus." }] },
+        { "needs": "dispatch-control-method-not-set", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solarpv/dispatch.dita", "locator": "SCADA protocol", "quote": "verify that the Dispatch Control Method (dispatch_control_method) custom attribute isn't set to any values" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The topic contains no event-template or UI dispatch procedure (classic or FlexPlus); it states that Flex offers no dispatch strategy settings in the event template for this device and documents only protocol-level behaviour.",
+    "The dispatch-power-schedule message body is conref'd from ../../amb/amb-consume.dita and not restated.",
+    "The shortdesc names DERMS - Aggregate Flexible Capacity - Energy Storage; _index.dita also allows DR programs. Not reconciled here."
+  ]
+}
