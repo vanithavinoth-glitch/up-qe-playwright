@@ -1,0 +1,138 @@
+{
+  "source": "src/xmlsrc/devices/enphase/onboarding.dita",
+  "title": "Add Enphase devices in Flex",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier / device_identifier", "required": true, "rule": "Unique device identifier" },
+      { "name": "Service Point ID / service_identifier", "required": true, "rule": "Unique ID of the service point; automatically set (don't change) when adding via a service point; CSV also needs account_identifier" },
+      { "name": "Device Model ID / model", "required": true, "allowed": ["Enphase"] },
+      { "name": "Device Protocol ID / protocol", "required": true, "allowed": ["enphase"], "rule": "Set automatically when Enphase is selected" },
+      { "name": "enrollment_id", "required": true, "rule": "Enrollment ID of the device provided by Enphase; example 20112" },
+      { "name": "Controllable / controllable", "required": true, "rule": "true recommended: Flex sends control signals to the device" },
+      { "name": "Plannable / plannable", "required": true, "rule": "true recommended: Flex's optimizer includes the device in plans" },
+      { "name": "Marginal Cost to Dispatch ($/MWh) / marginal_cost", "required": false, "rule": "UI steps list it as required-style (no 'Optional'); CSV marks it N" },
+      { "name": "max_capacity_mwh", "required": false },
+      { "name": "minimum_state_of_charge_pct", "required": false },
+      { "name": "maximum_state_of_charge_pct", "required": false },
+      { "name": "max_charge_rate_mw", "required": false },
+      { "name": "max_discharge_rate_mw", "required": false },
+      { "name": "charge_efficiency_ratio", "required": false },
+      { "name": "discharge_efficiency_ratio", "required": false },
+      { "name": "Default Control Mode / locally_controlled", "required": false, "rule": "FlexPlus UI: selected = remote (Flex controls 24x7), unselected = events only; classic UI: true = remote, false = events only; CSV: locally_controlled false = Flex controls 24x7" },
+      { "name": "Override Default Control Mode Before Event (sec) / event_control_lead_time_sec", "required": false, "rule": "Integer; 0 if not controllable or control mode is remote" },
+      { "name": "Resume Default Mode After Event (sec) / resume_default_control_lead_time_sec", "required": false },
+      { "name": "Reservation Control Lead Time (sec) / reservation_control_lead_time_sec", "required": false, "rule": "Integer; 0 if controllable false or locally_controlled false (CSV)" },
+      { "name": "Market Product", "required": false, "rule": "FlexPlus UI only; conref device_snippets.dita#dr-device-mkt-prod" }
+    ] },
+    { "id": "smart-meter-device", "fields": [], "note": "Logical smart meter <device_id>_smartmeter auto-created by Flex after the Enphase device subscribes to a program" },
+    { "id": "solar-pv-device", "fields": [], "note": "Solar PV device <device_id>_solar_pv auto-created by Flex as child of the smart meter" }
+  ],
+  "tasks": [
+    {
+      "id": "add-enphase-device-flexplus",
+      "name": "Add Enphase device manually in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Devices > + (Add Device), or Resources > Service Points > <service point> > Devices > + (Add Device)",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Either click Resources > Devices and the plus icon, or open a service point from Resources > Service Points, go to its Devices tab and click the plus icon",
+        "Type a unique Identifier; type the Service Point ID (auto-set when added via a service point; don't change)",
+        "Select Enphase as Device Model ID; Device Protocol ID is set automatically",
+        "Set Market Product if applicable (conref device_snippets.dita#dr-device-mkt-prod)",
+        "Click Additional Params; type enrollment_id; select Plannable and Controllable (recommended); type Marginal Cost to Dispatch; optionally set capacity, SoC, rate, efficiency, control mode and lead-time fields",
+        "Optionally set custom attributes (via-service-point path only)",
+        "Click Submit",
+        "Repeat for each Enphase device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Using the FlexPlus UI, Add a device directly, Service Point ID", "quote": "type the unique ID of the service point to which you want to add the device" }] },
+        { "needs": "enphase-enrollment-id-obtained", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Additional Params, enrollment_id", "quote": "type the enrollment ID of the device provided by Enphase." }] }
+      ],
+      "constraints": [
+        { "text": "For the current release it is recommended that the Uplight Flex Customer Success representative performs onboarding.", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "NOTE", "quote": "it's recommended that your Uplight Flex Customer Success representative perform the onboarding procedure on your behalf." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-enphase-device-classic",
+      "name": "Add Enphase device manually in the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the Flex UI",
+        "In Resources > Service Points, select the service point",
+        "In the Devices tab, click Add Devices > Add Devices",
+        "Type a unique device identifier; select Enphase as model (protocol auto-set to enphase)",
+        "Type enrollment_id; set Plannable and Controllable to true (recommended); type Marginal Cost to Dispatch; optionally set capacity, SoC, rate, efficiency, control mode and lead-time fields",
+        "Click Save",
+        "Repeat for each device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Using the classic Flex UI, step 2", "quote": "select a service point to which you want to add an Enphase device" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-enphase-devices-csv",
+      "name": "Add Enphase devices by CSV upload (classic Flex UI or customer_data REST API)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Create a CSV file; first line version:v3,,,",
+        "Add a header row and one data row per Enphase device (type D_2, action add, account_identifier, service_identifier, device_identifier, model Enphase, protocol enphase, enrollment_id, controllable, plannable, optional fields)",
+        "Classic UI upload: Resources > Accounts > Manage > Import from CSV > Choose File > Upload",
+        "REST upload alternative: create a user with the Webservices role, then POST https://<fqdn>/api/v1/customer_data/accounts/csv with the file parameter"
+      ],
+      "preconditions": [
+        { "needs": "webservices-role-user-for-rest-upload", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Task 2, customer_data REST API", "quote": "Create a user in the Flex UI with the Webservices role." }] },
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Device data rows, service_identifier", "quote": "Specify the unique ID of the service point in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["POST /api/v1/customer_data/accounts/csv"]
+    },
+    {
+      "id": "enphase-auto-created-devices",
+      "name": "Flex auto-creates a logical smart meter and a Solar PV device for an Enphase device",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": ["smart-meter-device", "solar-pv-device"],
+      "ui_path": "",
+      "steps": [
+        "Subscribe the Enphase device to a Flex program",
+        "Flex creates <device_id>_smartmeter as parent device at the same service point",
+        "Flex creates a Solar PV device <device_id>_solar_pv as a child of the smart meter"
+      ],
+      "preconditions": [
+        { "needs": "enphase-device-subscribed-to-program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Smart meter for Enphase devices", "quote": "After an Enphase device is subscribed to a Flex program, Flex automatically creates a logical smart meter device." }] }
+      ],
+      "constraints": [
+        { "text": "Do not create the smart meter manually; deleting it impacts Flex's ability to dispatch the device.", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Smart meter for Enphase devices, NOTE", "quote": "Deleting this automatically created logical smart meter impacts the ability of Flex to successfully dispatch the device." }] },
+        { "text": "Do not create the Solar PV device yourself via UI, CSV or API.", "evidence": [{ "file": "src/xmlsrc/devices/enphase/onboarding.dita", "locator": "Solar PV device for Enphase, NOTE", "quote": "don't create a Solar PV device yourself by using the Flex UI, CSV file, or the devices API" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The intro lists 'Add Enphase devices by using the devices API' but the topic contains no devices-API section (no endpoint, headers or body); the API add procedure is not documented here.",
+    "Both a note and a closing paragraph state that Enphase onboarding is recommended to be performed by the Uplight Flex Customer Success / Client Success representative; the intro says devices can be added directly. Recorded, not resolved.",
+    "Label/description mismatch in UI steps (FlexPlus and classic): 'Minimum state of charge (%)' is described as the maximum capacity in MWh, 'Max Capacity (MWh)' as maximum state of charge, 'Min Capacity (MWh)' as minimum state of charge; recorded as written.",
+    "CSV example-vs-table mismatch: the example header uses serial_id (value 120112) whereas the table requires enrollment_id; the example row uses event_control_lead_time_sec 0 and reservation_control_lead_time_sec 0 versus table examples 7200 and 5; the CSV table type example is blank.",
+    "Controllable/Plannable: UI steps recommend selecting them but give no default; CSV marks both required. 'Default Control Mode' semantics are inverted between UI (true/selected = remote) and CSV (locally_controlled false = remote).",
+    "The classic Flex UI CSV upload uses 'Log on to the classic Flex UI'; the FlexPlus UI has no CSV upload documented here.",
+    "The CSV intro says 'Flex-standard CSV file'; the 'version:v3,,,' header is required. No devices-API media type is documented in this topic.",
+    "The topic includes a 'Marginal cost of dispatch' section conref'd from _dita_resources/marginal_cost.dita#gen_expl, not restated.",
+    "No FlexSaver or Engage enrollment is documented; Key details names only the Flex UI, CSV files, or the devices API."
+  ]
+}

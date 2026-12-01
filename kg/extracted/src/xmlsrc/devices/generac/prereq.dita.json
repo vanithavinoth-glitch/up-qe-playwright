@@ -1,0 +1,29 @@
+{
+  "source": "src/xmlsrc/devices/generac/prereq.dita",
+  "title": "Prerequisites for Generac generators",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "omnimetrix-monitor", "fields": [
+      { "name": "OmniMetrix monitor integration", "required": true, "rule": "Each Generac generator must be integrated with an OmniMetrix monitor" }
+    ] }
+  ],
+  "tasks": [{
+    "id": "meet-generac-prerequisites",
+    "name": "Ensure Generac generators are integrated with OmniMetrix monitors",
+    "operates_on": [],
+    "creates": [],
+    "ui_path": "",
+    "steps": ["Make sure each Generac generator to be added to Flex is integrated with an OmniMetrix monitor"],
+    "preconditions": [
+      { "needs": "generator-integrated-with-omnimetrix-monitor", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/generac/prereq.dita", "locator": "body", "quote": "You can use Generac generators with Flex only if the generators are integrated with OmniMetrix monitors." }] }
+    ],
+    "constraints": [],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "open_questions": [
+    "The topic spells the vendor 'OmniMetric' in the second sentence and ends with a stray backtick; recorded as written.",
+    "How the OmniMetrix integration is performed or verified is not documented; the onboarding topic mentions a pre-deployment integration scheme for device identifiers only.",
+    "No FlexSaver or Engage enrollment is mentioned."
+  ]
+}

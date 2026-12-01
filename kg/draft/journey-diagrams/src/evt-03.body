@@ -3,7 +3,10 @@ start(["Start"]):::start
 prog["Select the required program<br/>Must be DERMS - Aggregate Flexible Capacity - Energy Storage<br/>(S-03, S-04 for configured resources)"]:::pre
 fwh["FranklinWH: auto-created ID_smartmeter must not be deleted<br/>or dispatch fails (SET-02)"]:::pre
 evse["DER EVSE: this program type is recommended<br/>Message Bus dispatch; EVT-03 as dispatch path not documented"]:::gap
-nm3["Naming conflict: Aggregate Flexible Capacity vs<br/>Flexibility Capacity vs Flexibility Management<br/>three spellings, recorded in gaps.md"]:::gap
+nm3["Naming conflict: Aggregate Flexible Capacity vs<br/>Flexibility Capacity vs Flexibility Management<br/>three spellings across 2e-2f sources too, recorded in gaps.md"]:::gap
+enp["Enphase (stage 2f): dispatched through flexibility events like any storage asset<br/>only fully charge and fully discharge; no device-specific input forms<br/>FlexPlus screen is an image only, so this branch is inferred (low)"]:::gap
+sol["SolarEdge Storage: fully charge or discharge only<br/>no target power values; signals go to each logical storage entity"]:::pre
+dbat["DER Battery Storage: index says onboard and dispatch<br/>but no dispatch topic exists: EVT-03 applicability not documented"]:::gap
 sch["Schedule a Standard event<br/>WITHOUT a template"]:::ui
 time["Set event times"]:::ui
 tgt{"Dispatch type"}:::dec
@@ -24,6 +27,9 @@ q3["SME Q3: Timing, safety or state-of-charge prerequisites missing from the top
 fwh -.-> prog
 evse -.-> prog
 nm3 -.- prog
+enp -.-> prog
+sol -.-> prog
+dbat -.-> prog
 start --> prog --> sch --> time --> tgt
 tgt --> tp --> act
 tgt --> tr --> act

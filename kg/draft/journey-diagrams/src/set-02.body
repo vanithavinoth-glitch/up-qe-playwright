@@ -1,8 +1,9 @@
-SET-02 · Onboard a device under a service point (overview)
+SET-02 · Onboard a device under a service point (overview, stages 2a-2f)
 start(["Start"]):::start
 s01["S-01 Create account and service point<br/>Service point is required before any device"]:::ref
 d1{"Device family / path?"}:::dec
 th["Thermostats via FlexPlus UI<br/>EcobeePlus, Nest, Honeywell Home and TCC, Amazon,<br/>Emerson Sensi, Sinope, Mysa, Trane, First Alert<br/>Detail: SET-02a"]:::ref
+sd["Solar, DER and metering (stage 2f)<br/>FlexPlus UI: Enphase, Solar PV, Smart Meter<br/>API-only: SolarEdge PV and Storage, Generac, Power Factors Drive,<br/>CHP, DER DLC; DER Battery has an empty UI section<br/>Detail: SET-02c"]:::ref
 wh["Water heating and home devices via FlexPlus UI<br/>Aquanta, Rheem, Eaton LCR<br/>Detail: SET-02b"]:::ref
 bt["Batteries via FlexPlus UI<br/>Tesla Powerwall, FranklinWH<br/>Detail: SET-02b"]:::ref
 ev["EV charging via FlexPlus UI<br/>Wallbox V1G, DER EVSE<br/>Detail: SET-02b"]:::ref
@@ -18,6 +19,7 @@ start --> s01 --> d1
 d1 -->|Thermostat| th --> dev
 d1 -->|Battery| bt --> dev
 d1 -->|Water heater| wh --> dev
+d1 -->|Solar, DER, meter| sd --> dev
 d1 -->|EV UI| ev --> dev
 d1 -->|API| ap --> dev
 d1 -->|Enrollment| en --> dev

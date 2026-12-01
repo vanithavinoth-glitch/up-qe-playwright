@@ -1,0 +1,60 @@
+{
+  "source": "src/xmlsrc/devices/generac/update.dita",
+  "title": "Update Generac generators",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "id", "required": true },
+      { "name": "type", "required": true },
+      { "name": "device_model_id", "required": true },
+      { "name": "service_point_id", "required": false },
+      { "name": "device_protocol_id", "required": false },
+      { "name": "mac_addres", "required": false, "rule": "Spelled mac_addres in this topic's request body template" },
+      { "name": "params", "required": false, "rule": "unit_id, plannable, controllable, marginal_cost, max_capacity_mw, min_capacity_mw, dispatch_command, min_run_time_min, locally_controlled, max_starts_per_week, max_at_max_capacity_min, event_control_lead_time_sec, reservation_control_lead_time_sec, resume_default_control_lead_time_sec" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-generac-device-api",
+      "name": "Update Generac generator by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+      "steps": [
+        "Send PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+        "Headers: Accept: application/vnd.api+json; Content-Type: application/vnd.api+json",
+        "Body: data array with id, type, attributes (device_model_id, service_point_id, device_protocol_id, mac_addres, params)"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added-in-flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/generac/update.dita", "locator": "body", "quote": "You might want to update the following parameters of the devices are already added in Flex:" }] },
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/generac/update.dita", "locator": "body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide for information about" }] }
+      ],
+      "constraints": [
+        { "text": "Updatable items named: protocol parameters such as marginal_cost, and the device protocol.", "evidence": [{ "file": "src/xmlsrc/devices/generac/update.dita", "locator": "body list", "quote": "Protocol parameters such as marginal_cost" }] },
+        { "text": "Legacy alternative: PATCH https://<fqdn>/api/v3/devices/device_id.", "evidence": [{ "file": "src/xmlsrc/devices/generac/update.dita", "locator": "body, NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    },
+    {
+      "id": "update-generac-device-csv",
+      "name": "Update Generac generators by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "",
+      "steps": ["CSV update procedure is conref'd from ../sinope/update.dita#update-csv and not restated here"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The shortdesc mentions the Flex UI but no UI update procedure is documented.",
+    "Copy-over residue: the params description link points to #protocol-parameters-for-chp-devices (CHP) rather than a Generac anchor.",
+    "Example-vs-table mismatch: the update request body uses a data array and the field name mac_addres, whereas onboarding.dita uses a data object and mac_address.",
+    "The update body template lists dispatch_command as a param, which has no row in the onboarding parameter tables; recorded only."
+  ]
+}

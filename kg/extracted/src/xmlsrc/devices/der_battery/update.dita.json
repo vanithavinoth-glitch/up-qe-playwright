@@ -1,0 +1,58 @@
+{
+  "source": "src/xmlsrc/devices/der_battery/update.dita",
+  "title": "Update batteries",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "id", "required": true },
+      { "name": "type", "required": true },
+      { "name": "device_model_id", "required": true },
+      { "name": "service_point_id", "required": false },
+      { "name": "device_protocol_id", "required": false },
+      { "name": "mac_address", "required": false },
+      { "name": "params", "required": false, "rule": "device_ids, api_token, remote_group_id, plannable, controllable, marginal_cost, max_capacity_mwh, minimum_state_of_charge_pct, maximum_state_of_charge_pct, max_charge_rate_mw, max_discharge_rate_mw, charge_efficiency_ratio, discharge_efficiency_ratio, locally_controlled, event_control_lead_time_sec, resume_default_control_lead_time_sec, reservation_control_lead_time_sec" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-battery-device-api",
+      "name": "Update battery by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+      "steps": [
+        "Send PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+        "Headers: Accept: application/vnd.api+json; Content-Type: application/vnd.api+json",
+        "Body: data object with id, type, attributes (device_model_id, service_point_id, device_protocol_id, mac_address, params)"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added-in-flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/der_battery/update.dita", "locator": "body", "quote": "You might want to update the following parameters of the devices are already added in Flex:" }] },
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/der_battery/update.dita", "locator": "body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide for information about" }] }
+      ],
+      "constraints": [
+        { "text": "Updatable items named: protocol parameters such as marginal_cost, and the device protocol.", "evidence": [{ "file": "src/xmlsrc/devices/der_battery/update.dita", "locator": "body list", "quote": "Protocol parameters such as marginal_cost" }] },
+        { "text": "Legacy alternative: PATCH https://<fqdn>/api/v3/devices/device_id.", "evidence": [{ "file": "src/xmlsrc/devices/der_battery/update.dita", "locator": "body, NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    },
+    {
+      "id": "update-battery-device-csv",
+      "name": "Update batteries by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "",
+      "steps": ["CSV update procedure is conref'd from ../sinope/update.dita#update-csv and not restated here"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The shortdesc mentions the Flex UI but no UI update procedure is documented.",
+    "The update body is a data object with mac_address, whereas onboarding.dita's API body is a data array with mac_addres (sic); recorded, not resolved."
+  ]
+}

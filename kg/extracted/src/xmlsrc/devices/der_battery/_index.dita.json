@@ -1,0 +1,24 @@
+{
+  "source": "src/xmlsrc/devices/der_battery/_index.dita",
+  "title": "Battery storage",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Device model", "required": true, "allowed": ["DER: Battery Storage"] }
+    ] },
+    { "id": "program", "fields": [
+      { "name": "Compatible program types", "required": false, "allowed": ["DERMS - Aggregate Flexibility Capacity - Energy Storage"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Key details: use cases are battery charging or discharging, flexibility capacity delivery, and optimization (time-of-use energy shifting, wholesale energy cost optimization etc); each is compatible with DERMS - Aggregate Flexibility Capacity - Energy Storage programs; enrollment via the Flex UI, CSV files, or the devices API.", "evidence": [{ "file": "src/xmlsrc/devices/der_battery/_index.dita", "locator": "Key details", "quote": "Use the Flex UI, CSV files, or the devices API." }] },
+    { "text": "The DER: Battery Storage model is used to onboard and dispatch generic batteries.", "evidence": [{ "file": "src/xmlsrc/devices/der_battery/_index.dita", "locator": "shortdesc", "quote": "Use the DER: Battery Storage device model to onboard and dispatch generic batteries." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The shortdesc says the model is used to 'onboard and dispatch' batteries but this folder has no dispatch topic and no prereq topic; dispatch and prerequisites are not documented for DER: Battery Storage.",
+    "The program is written 'Aggregate Flexibility Capacity' (Flexibility) here; other topics use 'Flexible Capacity'. Recorded only."
+  ]
+}

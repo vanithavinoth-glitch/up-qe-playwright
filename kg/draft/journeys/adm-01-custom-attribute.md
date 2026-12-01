@@ -2,6 +2,8 @@
 
 **Status:** proposed. **Variant:** FlexPlus UI; attributes may apply to accounts, service points, or devices. Reuses S-01 and SET-02 only for the resource types being populated.
 
+**Stage 2f note (2026-12-01).** [solarpv/onboarding.dita](../../../documentation/src/xmlsrc/devices/solarpv/onboarding.dita) and [solarpv/dispatch.dita](../../../documentation/src/xmlsrc/devices/solarpv/dispatch.dita) name a device **custom attribute**, Dispatch Control Method (`dispatch_control_method`), that must be `POWER_SCHEDULE_CONTROL` for Autogrid Message bus devices or unset for SCADA ("Flex fails to produce any messages related to the dispatch of solar PV systems." if missing). The solarpv topics never link to the custom-attribute procedure or say where to create it, so the link to this journey is an **inferred, low-confidence** `REUSES` edge (SME to confirm). ADM-01's steps are unchanged.
+
 ## Ordered steps
 
 1. Create a custom attribute in the FlexPlus admin workflow.

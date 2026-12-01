@@ -1,0 +1,25 @@
+{
+  "source": "src/xmlsrc/devices/solaredge_storage/dispatch.dita",
+  "title": "Dispatching SolarEdge storage devices",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "program", "fields": [
+      { "name": "Compatible program type", "required": false, "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"] }
+    ] },
+    { "id": "event", "fields": [
+      { "name": "Control option", "required": false, "allowed": ["fully charge", "fully discharge"], "rule": "Target power values are not supported for SolarEdge events" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "SolarEdge storage can be dispatched with DERMS - Aggregate Flexible Capacity - Energy Storage programs.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_storage/dispatch.dita", "locator": "shortdesc", "quote": "You can dispatch SolarEdge storage devices with the DERMS - Aggregate Flexible Capacity - Energy Storage programs." }] },
+    { "text": "Events offer only fully charge or fully discharge; target power values are not supported.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_storage/dispatch.dita", "locator": "body", "quote": "Flex currently doesn't support specifying target power values with the SolarEdge events." }] },
+    { "text": "Control signals go to each logical storage entity, not to individual batteries.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_storage/dispatch.dita", "locator": "body", "quote": "Flex sends control signals to each logical storage entity and not to individual batteries." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "No dispatch procedure (event template, UI steps, or API) is documented in this topic; only constraints. It is therefore neither a classic nor a FlexPlus dispatch procedure; ui tagged unknown.",
+    "Unlike solaredge_pv/dispatch.dita there is no Storage Control / event template walkthrough for storage devices."
+  ]
+}

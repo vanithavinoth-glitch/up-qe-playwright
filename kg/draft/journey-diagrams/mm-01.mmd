@@ -27,7 +27,9 @@ subgraph SV["Service Point view"]
   s0 --> s2 --> s3
 end
 noapi["API: none documented for these UI views"]:::note
+pfd["Stage 2f: Power Factors custom dashboards (via AutoGrid Customer Success)<br/>relation to these views not established"]:::gap
 chk["Outcome check<br/>Data freshness, missing-data behavior and<br/>metric completeness not documented"]:::gap
+pfd -.- note0
 q1["SME Q1: Expected data freshness and latency per panel?"]:::q
 q2["SME Q2: Exact selectors and documented empty / error states?"]:::q
 q3["SME Q3: Does viewing require a subscription or only access rights?"]:::q

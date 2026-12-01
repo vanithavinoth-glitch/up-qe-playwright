@@ -1,0 +1,20 @@
+{
+  "source": "src/xmlsrc/devices/pfdrive/_index.dita",
+  "title": "Power Factors",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Device model", "required": true, "allowed": ["Power Factors"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "The Power Factors device model is used to onboard and monitor assets on the Power Factors Drive platform; Flex monitors renewable assets managed by Power Factors Drive.", "evidence": [{ "file": "src/xmlsrc/devices/pfdrive/_index.dita", "locator": "shortdesc", "quote": "Use the Power Factors device model to onboard and monitor assets on the Power Factors Drive platform." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic has no Key details table; compatible program types and enrollment method are not documented.",
+    "The UI variant is not stated; tagged unknown."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "source": "src/xmlsrc/devices/solaredge_pv/prereq.dita",
+  "title": "Prerequisites for SolarEdge inverters",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "solaredge-inverter-enrollment-data", "fields": [
+      { "name": "Serial number of the DER asset", "required": true },
+      { "name": "ID of the DER asset", "required": true },
+      { "name": "ID of the SolarEdge site", "required": true },
+      { "name": "Rated power of the DER asset", "required": true }
+    ] },
+    { "id": "program", "fields": [
+      { "name": "Program type", "required": true, "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage", "DR - Direct Load Control (DLC)"] }
+    ] }
+  ],
+  "tasks": [{
+    "id": "prepare-solaredge-inverter-prerequisites",
+    "name": "Meet SolarEdge inverter onboarding prerequisites",
+    "operates_on": [],
+    "creates": ["solaredge-inverter-enrollment-data"],
+    "ui_path": "",
+    "steps": [
+      "Obtain serial number, DER ID, SolarEdge site ID and rated power for each inverter",
+      "Contact your SolarEdge representative with DER IDs and site IDs to enable API access for the designated assets",
+      "Ask SolarEdge to set the siteExportPowerLimit parameter for each site to an appropriate value",
+      "Map a single SolarEdge site to a single Flex service point",
+      "Choose a program type: DERMS - Aggregate Flexible Capacity - Energy Storage, or DR - Direct Load Control (DLC)"
+    ],
+    "preconditions": [
+      { "needs": "solaredge-api-access-enabled-for-der-ids-and-site-ids", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/prereq.dita", "locator": "body", "quote": "contact your SolarEdge representative with DER IDs and site IDs to enable API access for the designated assets" }] },
+      { "needs": "solaredge-siteExportPowerLimit-set-per-site", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/prereq.dita", "locator": "body", "quote": "set the siteExportPowerLimit parameter for each site to an appropriate value" }] },
+      { "needs": "inverter-details-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/prereq.dita", "locator": "body", "quote": "Obtain the following details of each SolarEdge inverter that you want to add to Flex" }] }
+    ],
+    "constraints": [
+      { "text": "One SolarEdge site maps to one Flex service point; combining inverters or storage devices from different SolarEdge sites under one service point is not supported.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/prereq.dita", "locator": "NOTE", "quote": "Flex doesn’t support combining inverters or storage devices from different SolarEdge sites under one service point." }] },
+      { "text": "DERMS - Aggregate Flexible Capacity - Energy Storage program: uses Flex's optimization capability and flexibility delivery without curtailment.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/prereq.dita", "locator": "program choice list", "quote": "Use a DERMS - Aggregate Flexible Capacity - Energy Storage program to utilize Flex’s optimization capability and flexibility delivery without curtailment." }] },
+      { "text": "DR - Direct Load Control (DLC) program: adjusts inverter output to achieve solar curtailment.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/prereq.dita", "locator": "program choice list", "quote": "Use a DR - Direct Load Control (DLC) program to adjust inverter output and achieve solar curtailment based on specific inputs." }] }
+    ],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "open_questions": [
+    "The topic does not say how the siteExportPowerLimit value is chosen or where it is set on the SolarEdge side beyond asking the SolarEdge representative.",
+    "The topic does not mention FlexSaver or Engage enrollment; no non-manual enrollment path other than the Flex UI/CSV/API in onboarding.dita is documented for this folder."
+  ]
+}

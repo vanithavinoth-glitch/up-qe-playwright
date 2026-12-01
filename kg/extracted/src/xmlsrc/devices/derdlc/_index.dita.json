@@ -1,0 +1,26 @@
+{
+  "source": "src/xmlsrc/devices/derdlc/_index.dita",
+  "title": "DER: DLC",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Device model", "required": true, "allowed": ["DER: DLC"] }
+    ] },
+    { "id": "program", "fields": [
+      { "name": "Best-suited program type", "required": false, "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "DER: DLC lets you add any device that can produce, store, or consume power but offers no means to regulate its power.", "evidence": [{ "file": "src/xmlsrc/devices/derdlc/_index.dita", "locator": "shortdesc", "quote": "This model doesn't offer any means to regulate the power of the device." }] },
+    { "text": "Flex produces a message on the Flex Message Bus or SCADA as soon as an event is scheduled with a DER: DLC device.", "evidence": [{ "file": "src/xmlsrc/devices/derdlc/_index.dita", "locator": "shortdesc", "quote": "Flex produces a message on the Flex Message Bus or SCADA as soon as you schedule an event with a DER: DLC device." }] },
+    { "text": "Use the model when no load reduction or flexibility delivery is wanted but streaming messages should control relays and switches, with tailored integration.", "evidence": [{ "file": "src/xmlsrc/devices/derdlc/_index.dita", "locator": "body", "quote": "control relays and switches, with the help of tailored integration" }] },
+    { "text": "DERMS - Aggregate Flexible Capacity - Energy Storage programs are best suited for DER: DLC devices.", "evidence": [{ "file": "src/xmlsrc/devices/derdlc/_index.dita", "locator": "NOTE", "quote": "DERMS - Aggregate Flexible Capacity - Energy Storage programs are best suited for DER: DLC devices." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic has no Key details table; the dispatch mechanism (Flex Message Bus/SCADA message) is stated only at a high level and no dispatch procedure exists in this folder.",
+    "There is no prereq or dispatch topic in this folder."
+  ]
+}

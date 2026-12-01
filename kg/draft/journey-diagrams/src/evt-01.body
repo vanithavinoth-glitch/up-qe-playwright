@@ -9,7 +9,7 @@ d1{"Scheduling path?"}:::dec
 tpl["Use an existing event template"]:::ui
 notpl["Continue without a template"]:::ui
 cfg["Schedule Event: select program, event type and times,<br/>control strategy, notifications"]:::ui
-csd["Device-specific control strategy<br/>Thermostat models: EVT-01a<br/>EV charging models: EVT-01b<br/>Water heaters: EVT-01c"]:::ref
+csd["Device-specific control strategy<br/>Thermostat models: EVT-01a<br/>EV charging models: EVT-01b<br/>Water heaters: EVT-01c<br/>No FlexPlus strategy documented: EVT-01d"]:::ref
 q5["SME Q5: Event gap value, FlexPlus defaults for Sinope and Mysa checkboxes,<br/>and FlexPlus dispatch for classic-only EV models?"]:::q
 tgt{"Target dispatch type?"}:::dec
 tp["PROGRAM"]:::step

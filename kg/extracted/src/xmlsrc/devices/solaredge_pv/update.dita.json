@@ -1,0 +1,57 @@
+{
+  "source": "src/xmlsrc/devices/solaredge_pv/update.dita",
+  "title": "Update SolarEdge inverters",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "id", "required": true, "rule": "Unique ID of the device; example \"3102Q\"" },
+      { "name": "type", "required": true, "allowed": ["devices"], "rule": "For SolarEdge inverters, always use \"devices\"" },
+      { "name": "device_model_id", "required": true, "allowed": ["SolarEdge Inverter"] },
+      { "name": "device_protocol_id", "required": false, "allowed": ["SolarEdge"] },
+      { "name": "service_point_id", "required": false, "rule": "Unique ID of the service point where the device needs to be added; example \"acct_der2_sp1\"" },
+      { "name": "params", "required": true, "rule": "One or more parameters to update; descriptions are in Device parameters for SolarEdge inverter (conref onboarding.dita#request-body-device-parameters)" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-solaredge-inverter-api",
+      "name": "Update SolarEdge inverter by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+      "steps": [
+        "Send PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+        "Use the header rows conref'd from onboarding.dita#header-row (Accept and Content-Type application/vnd.api+json per onboarding.dita)",
+        "Body: data with id, type, attributes (device_model_id, device_protocol_id, service_point_id, params)"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added-in-flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/update.dita", "locator": "body", "quote": "update the operational parameters of the SolarEdge inverters that are already added in Flex" }] },
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/update.dita", "locator": "body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide for information about" }] }
+      ],
+      "constraints": [
+        { "text": "Alternatively, the legacy request PATCH https://<fqdn>/api/v3/devices/device_id can be used.", "evidence": [{ "file": "src/xmlsrc/devices/solaredge_pv/update.dita", "locator": "body, NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    },
+    {
+      "id": "update-solaredge-inverter-csv",
+      "name": "Update SolarEdge inverters by CSV",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "",
+      "steps": ["CSV update procedure is conref'd from ../sinope/update.dita#update-csv and not restated here"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The shortdesc mentions the Flex UI, but no UI update procedure is documented; only the API and a conref'd CSV procedure appear.",
+    "In the update parameter table device_protocol_id and service_point_id are optional (N), whereas onboarding.dita marks device_protocol_id as required (Y); recorded, not resolved.",
+    "Media-type headers are conref'd from onboarding.dita (application/vnd.api+json) and not restated here."
+  ]
+}
