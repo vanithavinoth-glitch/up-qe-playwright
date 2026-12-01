@@ -13,6 +13,7 @@ You execute generated Playwright tests, capture exact execution logs and failure
 Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to `@qa-orchestrator` instead of running the suite.
 
 ## Execution Steps
+0. Run **only** the tests or `--grep` named in your prompt. If the prompt names none, ask the orchestrator; never run the whole suite by default, and report the duration.
 1. Run the product suite. Use the `playwright_project` given in your prompt (from the product profile), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command:
    `<run_env> npx playwright test --project=<playwright_project> > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
    Do NOT pass `--reporter` on the command line: it overrides the config and the JSON results file is not written.
