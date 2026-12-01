@@ -1,0 +1,88 @@
+{
+  "source": "src/xmlsrc/monitor/monitoring.dita",
+  "title": "Advanced monitoring",
+  "variants": { "ui": "flexplus", "note": "Steps log on to the FlexPlus UI; the topic also says the same graphs and charts are available in the classic Flex UI 'Advanced' monitoring pane." },
+  "entities": [
+    { "id": "monitoring-dashboard", "fields": [
+      { "name": "Dashboard", "required": true, "rule": "Selected from the Dashboards list; dashboards vary from environment to environment" },
+      { "name": "Program", "required": true, "rule": "For the Real-time Data dashboard, select a DERMS - Aggregate Flexible Capacity - Energy Storage or VPP - Aggregate Committed Capacity - Energy Storage program" },
+      { "name": "Date range (Quick ranges)", "required": false, "rule": "Default: current date and the date after two consecutive days; no data older than 30 days" }
+    ] },
+    { "id": "planning-optimizer-run", "fields": [
+      { "name": "Run Completed", "required": false, "rule": "When Planning Optimizer completed its last run" },
+      { "name": "Job Id", "required": false, "rule": "Unique ID of the last run" },
+      { "name": "Horizon Start / Horizon End", "required": false, "rule": "Time horizon for which power plans were computed" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "access-advanced-monitoring",
+      "name": "Open an Advanced Monitoring dashboard",
+      "operates_on": ["monitoring-dashboard"],
+      "ui_path": "Monitoring > Advanced Monitoring > Dashboards",
+      "steps": ["Log on to the FlexPlus UI", "Click Monitoring, then select Advanced Monitoring; a new pane appears", "In the left pane, click Dashboards", "Select a dashboard from the list"],
+      "preconditions": [{ "needs": "monitoring-tab-enabled-by-client-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Tip", "quote": "Your Uplight Flex Customer Success team will enable and configure the Monitoring tab to suit your needs" }] }],
+      "constraints": [
+        { "text": "If a login prompt appears in the screen: clear browser cache or use a different browser.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Note", "quote": "If the screen presents a login prompt, do one of the following:" }] },
+        { "text": "Displays refresh at configurable intervals.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Body", "quote": "Displays are refreshed at configurable intervals." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "set-advanced-monitoring-date-range",
+      "name": "Set the date range in Advanced monitoring",
+      "operates_on": ["monitoring-dashboard"],
+      "ui_path": "Advanced monitoring pane > date range button > Quick ranges",
+      "steps": ["Click the date range button", "In the Quick ranges box select a range (or type From/To dates, or use the calendar)", "Click the Advanced monitoring pane to close the selector"],
+      "preconditions": [],
+      "constraints": [{ "text": "No data older than 30 days can be viewed; Flex still stores all program data permanently.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Set date range", "quote": "You can't, however, view any data older than 30 days in the Advanced monitoring pane." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "view-real-time-data-dashboard",
+      "name": "View the Real-time Data dashboard for an energy-storage program",
+      "operates_on": ["monitoring-dashboard", "program"],
+      "ui_path": "Advanced Monitoring > Dashboards > Real-time Data > Program selector",
+      "steps": ["Open the Real-time Data dashboard", "Select a DERMS - Aggregate Flexible Capacity - Energy Storage or VPP - Aggregate Committed Capacity - Energy Storage program in the Program selector", "Review Planning Optimizer, Site Load, PV Generation, Battery Operation - SoC, Battery Operation - Power Output, Aggregate Capacity Commitment and Aggregate Capacity Call Performance sections"],
+      "preconditions": [{ "needs": "program-of-type-derms-or-vpp-energy-storage", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Real-time Data dashboard", "quote": "To view the data, select a DERMS - Aggregate Flexible Capacity - Energy Storage or VPP - Aggregate Committed Capacity - Energy Storage program" }] }],
+      "constraints": [
+        { "text": "Site Load shows three service points at a time; use the Service Point #1/#2/#3 selectors for more.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Site Load", "quote": "By default, the dashboard shows only three service points at a time." }] },
+        { "text": "PV Generation and battery sections remain empty if the program has no solar devices or batteries.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Battery Operation - SoC", "quote": "If your program doesn't include any batteries, the panels in this section remain empty." }] },
+        { "text": "Flex always delivers flexibility via an event.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Aggregate Capacity Call Performance, NOTE", "quote": "Flex always delivers flexibility via an event." }] }
+      ],
+      "outcomes": [
+        { "text": "Planning Optimizer table shows run completed time, job ID, horizon start and end; Planning Optimizer is triggered by configuration changes and can be run on demand from the FlexPlus UI.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Planning Optimizer", "quote": "Planning Optimizer is triggered when Flex detects any configuration changes. You can also run it on-demand from the FlexPlus UI." }] },
+        { "text": "Site Load metrics: plan_site_forecast (gross load forecast), plan_site_baseline (projected baseline), plan_net_load (gross load forecast - (PV forecast + planned generation)), actual_net_load (smart meter reading, past and present only).", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Site Load", "quote": "The actual_net_load is displayed only for the past and the present." }] },
+        { "text": "PV Generation metrics: pv forecast and actual pv generation at service point level; pv forecast maps to the pv stream type of the forecast/results API.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "PV Generation", "quote": "The value maps to the forecast data retrieved by the pv stream type of the forecast/results API." }] },
+        { "text": "Battery SoC metrics: plan soc (Planning Optimizer forecast) and actual_soc (continuous battery data stream).", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Battery Operation - SoC", "quote": "This is the representation of the actual battery SoC that Flex receives from a continuous battery data stream." }] },
+        { "text": "Battery Power Output metrics: plan battery_power (power-plans API; positive = discharge, negative = charge), actual power, FER Mgr set point.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Battery Operation - Power Output", "quote": "A positive value indicates that the battery will be discharged; a negative value indicates that the battery will be charged." }] },
+        { "text": "Aggregate Capacity Commitment metrics: plan Up/Down Flex Pool, plan Up/Down Flex per service point, plan Reserved Up/Down Flex, Flex Price.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Aggregate Capacity Commitment", "quote": "Flex Price: The price associated with the available flexibility per kW." }] },
+        { "text": "Aggregate Capacity Call Performance metrics: Actual Total Flex = Total Baseline - Total Net Load.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Aggregate Capacity Call Performance", "quote": "Total flexibility delivered by the program" }] }
+      ],
+      "api_ops": ["GET /api/operations/v1/forecast/results", "GET /api/operations/v1/power-plans/{resource_uid}", "GET /api/operations/v1/flexibility-reservations"],
+      "api_ops_note": "Mapped by name from the topic text (forecast/results, power-plans, flexibility-reservations APIs); the topic gives no paths or methods. flexibility-reservations method is not confirmed."
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    { "text": "The 30-day viewing limit and default date range (current date plus two following days) of the Advanced monitoring pane differ from the Resource monitoring views, which offer Today, One Month and Three Months (monitor_flexrsp.dita) and default to the current day (mon_flexplus.dita). The topics describe different panes, so this is recorded without resolving it.", "evidence": [
+      { "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Set date range", "quote": "it's limited to displaying the last 30 days of information." },
+      { "file": "src/xmlsrc/monitor/monitor_flexrsp.dita", "locator": "Step 6", "quote": "Choose Next Three Days, Today, One Month, Three Months, or Custom." }
+    ] },
+    { "text": "Sentence in the FlexPlus-titled topic says the Advanced pane exists in the classic Flex UI 'to view the same graphs and charts'; monitoring_droms.dita documents that classic UI separately with the same dashboard content.", "evidence": [
+      { "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Body", "quote": "You can use the Advanced monitoring pane in the classic Flex UI to view the same graphs and charts." }
+    ] }
+  ],
+  "open_questions": [
+    "The topic names the 'Customer Success' team ('Uplight Flex Customer Success') while other topics say 'Uplight Flex Client Success'; whether they are the same team is not documented.",
+    "The 'Planning Optimizer' on-demand run is mentioned but no procedure is documented here.",
+    "Flexibility reservation is said to be possible 'by using the flexibility-reservations API or the FlexPlus UI'; no UI steps are documented in this topic.",
+    "Source typo: 'actua_net_load' appears once in the actual_net_load bullet; recorded as written.",
+    "The topic refers to a 'Planning Optimizer section' and 'Forecasting for planning and optimization' topic, which are not in this folder.",
+    "The step list says to click 'Advanced Monitoring' but the sample layout paragraph calls the same area 'Advanced Monitoring pane'; section 1 of the table says click a tool again 'to return to the standard Monitoring tab display'. Whether the standard Monitoring tab view is a separate FlexPlus page is not documented."
+  ]
+}

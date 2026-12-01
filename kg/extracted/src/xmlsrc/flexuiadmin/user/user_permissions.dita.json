@@ -1,0 +1,103 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/user/user_permissions.dita",
+  "title": "Flex user permissions",
+  "variants": { "ui": "unknown", "note": "Mixed topic. Role definitions are not tied to one UI. The 'Role-based access control in FlexPlus' procedure creates the user in the classic Flex UI and verifies access in the FlexPlus UI. Task-level variants are given below." },
+  "entities": [
+    { "id": "flex-user-role", "fields": [
+      { "name": "Role", "required": true, "allowed": ["Application Administrator", "Program manager", "Participant and device manager", "Event scheduler", "Notifications user", "Webservices user", "Read only", "Resource aggregator", "M&V administrator"], "rule": "More than one role may be assigned (create_users.dita); Read only cannot be combined with another role (create_users.dita)" }
+    ] },
+    { "id": "flex-user", "fields": [
+      { "name": "First name", "required": true, "rule": "Mandatory in the Create User window" },
+      { "name": "Last name", "required": true, "rule": "Mandatory in the Create User window" },
+      { "name": "Email", "required": true, "rule": "Mandatory in the Create User window" },
+      { "name": "User name", "required": true, "rule": "Mandatory in the Create User window" },
+      { "name": "Allowed Programs", "required": false, "rule": "Pane in the Create User window listing the programs the user can access in the FlexPlus UI" }
+    ] }
+  ],
+  "roles": [
+    { "role": "Application Administrator", "permissions": ["Modify application-level settings for locale, time zones, holidays, and currency", "Manage Flex users and their roles", "Add, edit, and delete programs, event templates, participants, participant groups, service points, and devices", "Define rate classes and add default rate plans", "Create, modify, and delete event reasons", "Create, modify, and delete custom attributes", "Examine system performance metrics, account, device and statistics", "Create custom attributes for resources (account, service point, and device) so that custom groupings can be formed as needed by assigning key/value pairs"] },
+    { "role": "Program manager", "permissions": ["Create, modify, and delete programs", "Edit program defaults and constraints", "Create, modify, and delete event templates"] },
+    { "role": "Participant and device manager", "permissions": ["Create, modify, and delete participant accounts, participant groupings, service points, devices", "Create custom attributes for resources (account, service point, and device) so that custom groupings can be formed as needed by assigning key/value pairs"] },
+    { "role": "Event scheduler", "permissions": ["Create, modify, delete, or cancel events"] },
+    { "role": "Notifications user", "permissions": ["Non-participant Flex user who can subscribe to Flex notifications only; receives all notifications participant contacts receive; cannot opt out of SMS or voice messages", "No: no Flex notifications at all", "All Notifications: all email, SMS and voice notifications sent", "Pre-event notifications only: usage features for existing email, SMS and voice notifications that precede an event, plus event cancellations"] },
+    { "role": "Webservices user", "permissions": ["Web services call access to and from third-party applications; can also access certain legacy Flex APIs such as accounts, devices, and customer_data"] },
+    { "role": "Read only", "permissions": ["Can view Flex application tabs, but can't edit or download any data"] },
+    { "role": "Resource aggregator", "permissions": ["Tasks only in the FlexPlus UI; limited tabs (Dashboard, Monitoring, Programs, Resources); can't log on to the classic Flex UI; always combine with program manager, event scheduler, or participant and device manager role"] },
+    { "role": "M&V administrator", "permissions": ["Can perform all the basic and advanced tasks in the M&V portal"] }
+  ],
+  "tasks": [
+    {
+      "id": "create-user-with-restricted-program-access",
+      "name": "Create a user with access limited to selected programs (role-based access control in FlexPlus)",
+      "variants": { "ui": "classic", "note": "Steps 1-7 use the classic Flex UI; the restriction takes effect in the FlexPlus UI." },
+      "creates": ["flex-user"],
+      "operates_on": ["flex-user-role"],
+      "ui_path": "Classic Flex UI > Welcome, <user name> > Users > Create New User > Create New User",
+      "steps": [
+        "Log on to the classic Flex UI as a system or application administrator",
+        "On the home page click Welcome, <user name>, then Users",
+        "Click Create New User > Create New User; the Create User window opens",
+        "Type at least First name, Last name, Email and User name",
+        "In Permissions select at least one of: Program manager, Application administrator, Read only",
+        "In the Allowed Programs pane ensure the relevant programs are selected",
+        "Click Save; Flex emails the user the password reset link"
+      ],
+      "preconditions": [
+        { "needs": "system-or-application-administrator-login", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Role-based access control in FlexPlus, step 1", "quote": "Log on to the classic Flex UI as a system or application administrator." }] },
+        { "needs": "programs-exist-to-select-in-allowed-programs", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Step 6", "quote": "In the Allowed Programs pane, ensure that the relevant programs are selected for this user." }] }
+      ],
+      "constraints": [
+        { "text": "Program restriction applies only within the FlexPlus UI; the user can still access all programs in the classic Flex UI.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Verify access to the FlexPlus UI", "quote": "The user can still access all the programs in the classic Flex UI." }] },
+        { "text": "A read-only user cannot schedule events in the FlexPlus UI.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Step 5", "quote": "The read-only user will not be able to schedule any events in the FlexPlus UI." }] }
+      ],
+      "outcomes": [{ "text": "The new user appears in the list of users and receives an automated email with the password reset link.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Step 7", "quote": "The new user appears in the list of users." }] }],
+      "api_ops": []
+    },
+    {
+      "id": "first-time-password-reset-workflow",
+      "name": "First-time password reset by the new user",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["flex-user"],
+      "ui_path": "Flex UI log-on page",
+      "steps": ["Receive the automated email with the Flex UI link, user name and auto-generated password", "Log on with the user name and auto-generated password", "Choose a new password in the form that appears"],
+      "preconditions": [{ "needs": "user-created", "basis": "implied", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "First-time password reset workflow, step 1", "quote": "Flex sends an automated email to the user with the Flex UI link, user name to log on, and the auto-generated password." }] }],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "verify-restricted-user-access-in-flexplus",
+      "name": "Verify the restricted user's program access in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["flex-user"],
+      "ui_path": "FlexPlus UI > Dashboard > Flexibility page",
+      "steps": ["Open the FlexPlus UI", "Log on with the new user's credentials", "Go to the Dashboard tab", "On the Flexibility page confirm only the selected programs appear"],
+      "preconditions": [
+        { "needs": "restricted-user-created-and-password-reset", "basis": "implied", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Verify access to the FlexPlus UI, step 2", "quote": "Log on to the UI by using the credentials of the user that you created" }] },
+        { "needs": "flexplus-ui-url-from-client-success", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Verify access to the FlexPlus UI, TIP", "quote": "Obtain the URL to open the FlexPlus from Uplight Flex Client Success." }] }
+      ],
+      "constraints": [],
+      "outcomes": [{ "text": "The Flexibility page shows only the programs selected for the user.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Verify access to the FlexPlus UI, step 4", "quote": "you can see only the programs that you selected for the user in the procedure above." }] }],
+      "api_ops": []
+    }
+  ],
+  "constraints": [
+    { "text": "FlexPlus full-access limitation (conref): all roles except read only and resource aggregator have full access to all actions in the FlexPlus UI.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "fp-limitation (conref'd by user_permissions.dita note)", "quote": "All users except those with the read only or resource aggregator roles have full access to all actions in the FlexPlus UI." }] },
+    { "text": "Any role can add, update and delete resources through Upload CSV in the FlexPlus UI (conref).", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "fp-limitation (conref'd)", "quote": "Users with any role can perform add, update, and delete (when applicable) operations on Flex resources" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    { "text": "Role descriptions limit each role to specific actions (e.g., only Application Administrator or Participant and device manager manage custom attributes), but the conref'd FlexPlus note says all roles except read only and resource aggregator have full access to all actions in the FlexPlus UI, and any role can change resources via Upload CSV. Relevant to ADM-01/ADM-02 permissions.", "evidence": [
+      { "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "locator": "Application Administrator", "quote": "Create, modify, and delete custom attributes" },
+      { "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "fp-limitation", "quote": "have full access to all actions in the FlexPlus UI." }
+    ]     }
+  ],
+  "open_questions": [
+    "Is 'Application Administrator' the same role as 'Flex administrator' (flexuiadmin/_index.dita) and 'system administrator' (RBAC step 1)? Not documented.",
+    "Which role(s) may create a custom attribute in the FlexPlus UI Settings (ADM-01): Application Administrator and Participant and device manager are named; the conref'd note says all roles except read only and resource aggregator have full FlexPlus access. Not resolved.",
+    "Which role(s) may enable/configure autogenerated groups (ADM-02) or set notification languages (ADM-03) is not documented here.",
+    "The Resource aggregator and M&V administrator roles are not selectable in the RBAC step list (Program manager, Application administrator, Read only); whether they are assigned elsewhere is not documented.",
+    "Allowed Programs: whether the pane applies to roles other than the three listed is not documented."
+  ]
+}

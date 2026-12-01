@@ -1,0 +1,44 @@
+{
+  "source": "src/xmlsrc/monitor/monitor_flexrsp.dita",
+  "title": "Monitor service point loads",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    { "id": "service-point-monitoring-graph", "fields": [
+      { "name": "Program", "required": true, "rule": "Selected from the Program drop-down list" },
+      { "name": "Market Product", "required": false, "rule": "Optional selector at the top of the page to narrow to programs configured with a specific market product" },
+      { "name": "Time range", "required": false, "allowed": ["Next Three Days", "Today", "One Month", "Three Months", "Custom"], "rule": "Default is the current day" }
+    ] }
+  ],
+  "tasks": [{
+    "id": "monitor-service-point-loads",
+    "name": "Monitor service point loads",
+    "operates_on": ["program", "service-point"],
+    "ui_path": "Monitoring > Resource > Service Points",
+    "steps": [
+      "Log on to the FlexPlus UI",
+      "Click Monitoring, then select Resource",
+      "Select the Service Points option at the top-right corner of the page",
+      "Use the Program drop-down list to select a program (optionally narrow with the Market Product selector)",
+      "Select a service point from the left pane",
+      "Optionally change the time range via the time selector (Select Range window) and click Set range",
+      "Optionally click the ellipsis icon and choose Details (table) or Export to CSV; click the ellipsis icon again and click Graph to go back"
+    ],
+    "preconditions": [{ "needs": "program-with-service-points", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/monitor/monitor_flexrsp.dita", "locator": "Step 4", "quote": "In the left pane, all the service points that belong to the selected program appear." }] }],
+    "constraints": [
+      { "text": "The real-time baseline on this graph differs from M&V baselines shown in the M&V portal and event reports; it is the aggregated real-time baseline load of the program's DER devices.", "evidence": [{ "file": "src/xmlsrc/monitor/monitor_flexrsp.dita", "locator": "Closing paragraph", "quote": "The real-time baseline shown on the graph is different from the M&V baselines" }] },
+      { "text": "A price forecast pane appears only if Wholesale Energy Cost Optimization is configured for the service point.", "evidence": [{ "file": "src/xmlsrc/monitor/monitor_flexrsp.dita", "locator": "Step 5", "quote": "If Wholesale Energy Cost Optimization is configured for the service point, an additional pane appears displaying the price forecast." }] }
+    ],
+    "outcomes": [{ "text": "Time-series graphs show real-time baseline, forecasted net load, forecasted gross load and DCM threshold (kW) for the current day.", "evidence": [{ "file": "src/xmlsrc/monitor/monitor_flexrsp.dita", "locator": "Step 5", "quote": "showing the real-time baseline, forecasted net load, forecasted gross load, and DCM threshold (all in kilowatts)" }] }],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic refers readers to a 'Forecasting for planning and optimization' topic for the baseline aggregation; that topic is not part of this folder and is not extracted here.",
+    "DCM is not defined in this topic; its expansion is not documented here.",
+    "The shortdesc says 'actual load and planned load', but the graphs listed are real-time baseline, forecasted net/gross load and DCM threshold; whether an 'actual load' series is shown is not stated.",
+    "Which roles can open the Monitoring > Resource view is not documented.",
+    "Source has a stray ')' in 'next to the Program drop-down list)' (step 6); recorded as written."
+  ]
+}

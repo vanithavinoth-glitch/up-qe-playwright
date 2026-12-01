@@ -19,20 +19,27 @@ end
 subgraph SV["Service Point view"]
   s0["Prerequisite: service point exists with data available<br/>(S-01)"]:::pre
   s2["Select a service point"]:::ui
-  s3["Review load and forecasts"]:::ui
+  s3["Review load and forecasts<br/>Monitoring &gt; Resource &gt; Service Points: pick a program<br/>(optional Market Product), then a service point<br/>Real-time baseline, forecasted net and gross load, DCM threshold (kW)"]:::ui
   s0 --> s2 --> s3
 end
+dr["Stage 3 optional per view: change date range<br/>click the date, choose One Month, Today or Custom, Set range<br/>Default is the current day<br/>Option sets differ between topics: conflict recorded"]:::ui
+adv["Stage 3 variant: Advanced Monitoring<br/>Monitoring &gt; Advanced Monitoring &gt; Dashboards &gt; Real-time Data<br/>Needs Monitoring tab enabled by Customer Success<br/>energy-storage program; no data older than 30 days"]:::ui
+bl["Real-time baseline is not an M&amp;V baseline<br/>RELATED_TO MM-02"]:::note
 noapi["API: none documented for these UI views"]:::note
 pfd["Stage 2f: Power Factors custom dashboards (via AutoGrid Customer Success)<br/>relation to these views not established"]:::gap
 chk["Outcome check<br/>Data freshness, missing-data behavior and<br/>metric completeness not documented"]:::gap
 pfd -.- note0
 q1["SME Q1: Expected data freshness and latency per panel?"]:::q
 q2["SME Q2: Exact selectors and documented empty / error states?"]:::q
-q3["SME Q3: Does viewing require a subscription or only access rights?"]:::q
+q3["SME Q3: Does viewing require a subscription or only access rights?<br/>Which roles can open Monitoring? What is DCM? Which date-range set is correct?"]:::q
 start --> open --> note0 --> d1
 d1 -->|Program| p0
 d1 -->|Device| d0
 d1 -->|Service Point| s0
+d1 -->|Advanced Monitoring| adv
+adv --> chk
+dr -.- open
+bl -.- s3
 p3 --> chk
 d3 --> chk
 s3 --> chk

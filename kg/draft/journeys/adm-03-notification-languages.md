@@ -2,6 +2,8 @@
 
 **Status:** proposed. **Variant:** FlexPlus UI; language choices must already be configured for the tenant. Notification-template use is downstream of this setting and may be relevant to EVT-01 or EVT-04.
 
+**Stage 3 note (2026-12-01).** [flexplusadmin/_index.dita](../../../documentation/src/xmlsrc/flexuiadmin/flexplusadmin/_index.dita) names "notification language preferences" as a FlexPlus administration task under Settings (profile name, top right); step 2 now starts there (edge `set-notification-language` REQUIRES `open-flexplus-settings`, stated/medium). Roles that may set it are not documented. **Not the same setting:** the Profile Locale page ([profile.dita](../../../documentation/src/xmlsrc/flexuiadmin/profile.dita), UI unknown) says locale sets the default language for Flex sessions. Open: whether locale, preferred time zone ([user_tz.dita](../../../documentation/src/xmlsrc/flexuiadmin/user/user_tz.dita)) and notification language interact is not documented.
+
 ## Ordered steps
 
 1. Confirm the desired languages are preconfigured for the tenant.

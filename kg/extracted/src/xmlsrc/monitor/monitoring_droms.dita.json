@@ -1,0 +1,72 @@
+{
+  "source": "src/xmlsrc/monitor/monitoring_droms.dita",
+  "title": "Using the Monitoring tab in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [
+    { "id": "monitoring-dashboard", "fields": [
+      { "name": "Dashboard", "required": true, "rule": "Selected from the Dashboards list; dashboards vary from environment to environment" },
+      { "name": "Program", "required": true, "rule": "For the Real-time Data dashboard, select a DERMS - Aggregate Flexible Capacity - Energy Storage or VPP - Aggregate Committed Capacity - Energy Storage program" },
+      { "name": "Date range (Quick ranges)", "required": false, "rule": "Default: current date and the date after two consecutive days; no data older than 30 days" }
+    ] },
+    { "id": "planning-optimizer-run", "fields": [
+      { "name": "Run Completed", "required": false, "rule": "When Planning Optimizer completed its last run" },
+      { "name": "Job Id", "required": false, "rule": "Unique ID of the last run" },
+      { "name": "Horizon Start / Horizon End", "required": false, "rule": "Time horizon for which power plans were computed" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "access-classic-monitoring-tab",
+      "name": "Open a dashboard in the classic Flex UI Monitoring tab",
+      "operates_on": ["monitoring-dashboard"],
+      "ui_path": "Monitoring > Open menu icon > Dashboards",
+      "steps": ["Log on to the classic Flex UI", "Click Monitoring", "Click the Open menu icon, then click Dashboards", "Select a dashboard from the list"],
+      "preconditions": [{ "needs": "monitoring-tab-enabled-by-client-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Tip", "quote": "Your Uplight Flex Customer Success team will enable and configure the Monitoring tab to suit your needs" }] }],
+      "constraints": [{ "text": "If a login prompt appears in the tab: clear browser cache or use a different browser.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Note", "quote": "If the screen within the tab presents a login prompt, do one of the following:" }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "set-classic-monitoring-date-range",
+      "name": "Set the date range in the classic Monitoring tab",
+      "operates_on": ["monitoring-dashboard"],
+      "ui_path": "Monitoring tab > date range button > Quick ranges",
+      "steps": ["Click the date range button", "In the Quick ranges box select a range (or type From/To dates, or use the calendar)", "Click the Monitoring tab to close the selector"],
+      "preconditions": [],
+      "constraints": [{ "text": "No data older than 30 days can be viewed; Flex still stores all program data permanently.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Set date range", "quote": "You can't, however, view any data older than 30 days in the Monitoring tab." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "view-real-time-data-dashboard-classic",
+      "name": "View the Real-time Data dashboard for an energy-storage program (classic UI)",
+      "operates_on": ["monitoring-dashboard", "program"],
+      "ui_path": "Monitoring > Dashboards > Real-time Data > Program selector",
+      "steps": ["Open the Real-time Data dashboard", "Select a DERMS - Aggregate Flexible Capacity - Energy Storage or VPP - Aggregate Committed Capacity - Energy Storage program in the Program selector", "Review Planning Optimizer, Site Load, PV Generation, Battery Operation - SoC, Battery Operation - Power Output, Aggregate Capacity Commitment and Aggregate Capacity Call Performance sections"],
+      "preconditions": [{ "needs": "program-of-type-derms-or-vpp-energy-storage", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Real-time Data dashboard", "quote": "To view the data, select a DERMS - Aggregate Flexible Capacity - Energy Storage or VPP - Aggregate Committed Capacity - Energy Storage program" }] }],
+      "constraints": [
+        { "text": "Site Load shows three service points at a time; use the service point selectors for more.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Site Load", "quote": "By default, the dashboard shows only three service points at a time." }] }
+      ],
+      "outcomes": [
+        { "text": "The section metrics (plan_site_forecast, plan_site_baseline, plan_net_load, actual_net_load, pv forecast, actual pv generation, plan soc, actual_soc, plan battery_power, actual power, FER Mgr set point, plan Up/Down Flex, Flex Price, Actual Total Flex, Total Baseline, Total Net Load) are the same as in monitoring.dita.", "evidence": [{ "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Aggregate Capacity Call Performance", "quote": "Total flexibility delivered by the program" }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    { "text": "monitoring.dita (FlexPlus) and monitoring_droms.dita (classic) are near-duplicates. Differences found by comparing the two files: shortdesc and prognum; the FlexPlus topic adds 'You can use the Advanced monitoring pane in the classic Flex UI...' and navigation 'Monitoring > Advanced Monitoring > Dashboards', while this topic uses 'Monitoring > Open menu > Dashboards'; UI labels 'Advanced monitoring pane' vs 'Monitoring tab'. Not resolved.", "evidence": [
+      { "file": "src/xmlsrc/monitor/monitoring_droms.dita", "locator": "Access steps", "quote": "Log on to the classic Flex UI." },
+      { "file": "src/xmlsrc/monitor/monitoring.dita", "locator": "Body", "quote": "You can use the Advanced monitoring pane in the classic Flex UI to view the same graphs and charts." }
+    ] }
+  ],
+  "open_questions": [
+    "Source typo: 'an Service Point # 3' in the Site Load text (monitoring.dita has 'and'); recorded as written.",
+    "'actua_net_load' typo also appears in this topic.",
+    "This topic's shortdesc says displays are refreshed at configurable intervals; the interval and where to configure it are not documented.",
+    "Classic path ('Monitoring > Open menu icon > Dashboards') versus FlexPlus path ('Monitoring > Advanced Monitoring > Dashboards'): whether both give identical dashboards is stated only as 'same graphs and charts' in monitoring.dita.",
+    "Per-metric semantics (sections Planning Optimizer through Aggregate Capacity Call Performance) match monitoring.dita; see that file's extraction for full outcome entries."
+  ]
+}

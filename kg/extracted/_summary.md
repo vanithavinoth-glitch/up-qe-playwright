@@ -2,7 +2,7 @@
 
 ## Status
 
-Extraction remains **partial, not complete**. The manifest now records 52 batches. There are 311 DITA topic outputs out of 460 topics (149 remaining; both figures filesystem-verified), comprising the 116 previously recorded outputs, 59 completed topics from stage-1 folders, 2 stage-2a device topics from batch 36, 23 stage-2b thermostat topics from batches 37-39 (`googlenest`, `honeywellhome`, `honeywelltherm`, `amazonsmart`), 17 stage-2c thermostat topics from batches 41-42 (`emersonsensi`, `sinope`, `mysa`, `trane`), 33 stage-2d EV-charging topics from batches 43-46 (`jetcharge`, `der-evse`, `wallbox`, `newmotion`, `smartcars`, `optiwatt`), and 20 stage-2e water-heating/home-device topics from batches 47-48 (`aquanta`, `rheem`, `eaton`, `first_alert`), and 41 stage-2f remaining device topics from batches 49-52 (`solaredge_pv`, `solaredge_storage`, `generac`, `pfdrive`, `enphase`, `solarpv`, `chp`, `der_battery`, `derdlc`, `meters`). Batch 40 was a repair batch: it re-extracted 3 earlier outputs that were malformed JSON (`franklinwh/onboarding`, `sonnenBatterie/update`, `teslapowerwall/update`); these replace broken files and do **not** increase totals. Additional extracted sources include 13 API Markdown topics, one release-notes file, and one API YAML specification; two legacy aggregate JSON files are not counted as source-topic outputs. The API YAML output preserves 96 path templates and includes 35 operation-level records. One DITA source was empty. No journey files were created.
+Extraction remains **partial, not complete**. The manifest now records 55 batches. There are 333 DITA topic outputs out of 460 topics (127 remaining; both figures filesystem-verified), comprising the 116 previously recorded outputs, 59 completed topics from stage-1 folders, 2 stage-2a device topics from batch 36, 23 stage-2b thermostat topics from batches 37-39 (`googlenest`, `honeywellhome`, `honeywelltherm`, `amazonsmart`), 17 stage-2c thermostat topics from batches 41-42 (`emersonsensi`, `sinope`, `mysa`, `trane`), 33 stage-2d EV-charging topics from batches 43-46 (`jetcharge`, `der-evse`, `wallbox`, `newmotion`, `smartcars`, `optiwatt`), and 20 stage-2e water-heating/home-device topics from batches 47-48 (`aquanta`, `rheem`, `eaton`, `first_alert`), and 41 stage-2f remaining device topics from batches 49-52 (`solaredge_pv`, `solaredge_storage`, `generac`, `pfdrive`, `enphase`, `solarpv`, `chp`, `der_battery`, `derdlc`, `meters`). Batch 40 was a repair batch: it re-extracted 3 earlier outputs that were malformed JSON (`franklinwh/onboarding`, `sonnenBatterie/update`, `teslapowerwall/update`); these replace broken files and do **not** increase totals. Additional extracted sources include 13 API Markdown topics, one release-notes file, and one API YAML specification; two legacy aggregate JSON files are not counted as source-topic outputs. The API YAML output preserves 96 path templates and includes 35 operation-level records. One DITA source was empty. No journey files were created.
 
 The API reference has 182 Markdown files, of which 13 have outputs and 169 remain. YAML operation extraction is partial: 35 operation records have been added, but the specification contains more methods and details than those records cover. Content hashes were populated on 2026-11-27 (stage 0): all 191 manifest topic entries carry a `sha256:` hash of the source file bytes (batch 35's five entries were hashed at extraction time), enabling unchanged-topic skipping in later stages. Batches 36-39 were also hashed at extraction time, so every manifest topic entry carries a hash. No topics have yet been skipped by hash.
 
@@ -56,6 +56,11 @@ The table above is the historical report for batches 1-25. Stage-1 batches 26-35
 | `devices` (stage 2d, EV charging) | 43-46 | 33 | 140/201 |
 | `devices` (stage 2e, water heating / home devices) | 47-48 | 20 | 160/201 |
 | `devices` (stage 2f, remaining devices: SolarEdge, Generac, Power Factors, Enphase, solar PV, CHP, DER battery, DER: DLC, meters) | 49-52 | 41 | 201/201 |
+| `flexuiadmin` (stage 3, overview/settings/profile) | 53 | 8 | 11/18 |
+| `flexuiadmin` (stage 3, time zones/system info/users) | 54 | 7 | 18/18 |
+| `monitor` (stage 3) | 55 | 7 | 9/9 |
+
+Stage 3 (batches 53-55, 22 topics; filesystem-verified: 333 of 460 outputs, `flexuiadmin` 18/18, `monitor` 9/9): batch 53 (8 topics; 10 entities, 19 tasks, 3 conflicts, 29 open questions), batch 54 (7 topics; 7 entities, 14 tasks, 7 conflicts, 25 open questions), batch 55 (7 topics; 10 entities, 11 tasks, 4 conflicts, 30 open questions). No `inferred` preconditions were used. UI tags: `classic` for `flexuiadmin/_index`, `access`, `setting/custatt`, `user/create_users` and `monitor/monitoring_droms`; `flexplus` for `flexplusadmin/_index`, `monitor/mon_flexplus`, `monitor_flexrsp`, `monitoring` and `view-loadshed-forecast`; `api` for `monitor/read-telemetry`; `unknown` for the remaining topics (the Settings, Profile, System info and Users pages name no UI; `user_permissions` and `monitor/_index` mix both UIs). Conflicts recorded (not resolved): tenant time-zone change limit (setting/_index vs timezones), password-history owner and policy (user/_index vs manage_users), role permission lists vs the FlexPlus full-access note (user_permissions vs `_dita_resources/security.dita`), classic Data Type/Applies-to differences vs custatt_fp, monitoring date-range option sets, and the duplicated monitoring/monitoring_droms topics. `view-loadshed-forecast.dita` conrefs use a relative path that does not resolve from `monitor/`; facts were taken from `xmlsrc/_dita_resources/load_shed_forecast.dita`.
 
 Stage-2b batches 37-39 processed 23 thermostat topics: batch 37 (`googlenest` 6 topics + `honeywellhome` 4 topics; 8 entities, 13 tasks, 0 inferred preconditions, 16 open questions), batch 38 (`honeywellhome` 2 + `honeywelltherm` 5 + `amazonsmart` 3; 6 entities, 12 tasks, 0 inferred, 13 open questions), and batch 39 (`amazonsmart` 3; 2 entities, 7 tasks, 0 inferred, 8 open questions). All classic Flex UI procedures are tagged `classic`; FlexPlus procedures are tagged `flexplus`; API procedures `api`; overview/prereq/datastreams topics that don't name a UI carry `unknown` at topic level.
 
@@ -90,12 +95,12 @@ Batch 34 extracted 6 tasks and recorded 8 open questions across its four topics;
 | `faq` | 0/3 |
 | `flex2020` | 0/24 |
 | `flexsaver` | 0/7 |
-| `flexuiadmin` | 3/18 |
+| `flexuiadmin` | 18/18 (complete; filesystem-verified) |
 | `grid-asset-req` | 0/1 |
 | `help-flex-saver` | 0/1 |
 | `measure_analyze` | 23/23 |
 | `mgrres` | 10/10 |
-| `monitor` | 2/9 |
+| `monitor` | 9/9 (complete; filesystem-verified) |
 | `partner_device_extn` | 4/4 |
 | `partner_oadr` | 2/2 |
 | `portals` | 12/12 |
@@ -105,7 +110,7 @@ Batch 34 extracted 6 tasks and recorded 8 open questions across its four topics;
 | `themes` | 0/0 |
 | `uploading` | 0/18 |
 | `upsuite_reports` | 13/13 |
-| **Grand total** | **311/460** (filesystem-verified count of `.dita.json` outputs, excluding the legacy `devices/ecobee.json` and `prog/flexplus.json` aggregates; the pre-stage-2d figure 200 was stale — it omitted the 17 stage-2c topics) |
+| **Grand total** | **333/460** (filesystem-verified count of `.dita.json` outputs, excluding the legacy `devices/ecobee.json` and `prog/flexplus.json` aggregates; the pre-stage-2d figure 200 was stale — it omitted the 17 stage-2c topics) |
 
 | Additional source | Extracted | Inventory | Remaining |
 |---|---:|---:|---:|
@@ -116,7 +121,7 @@ Batch 34 extracted 6 tasks and recorded 8 open questions across its four topics;
 | `api-ref/specification/flex_apis.yaml` | 96 paths retained; 35 operation records added | 96 paths | Remaining methods and operation details are not fully extracted |
 | `docs/release_notes.md` | 1 | 1 | 0 |
 
-Additional partial coverage: `xmlsrc/flexuiadmin` has 3 outputs, and `xmlsrc/monitor` has 2 outputs. Their total topic inventories were not counted.
+Stage 3 (batches 53-55, 22 topics) completed `flexuiadmin` (18/18) and `monitor` (9/9). Inventories were counted from the filesystem (`flexuiadmin` 18, `monitor` 9) and match the earlier inventory figures.
 
 ### Exact Program DITA Residuals
 
@@ -132,7 +137,7 @@ The following 27 program topics (all Classic/droms) remain without individual ou
 
 API Markdown residuals are all source files not represented by the 13 processed entries in the manifest: 94 under `src/api-ref/config/`, 71 under `src/api-ref/ops/`, and the four root files `src/api-ref/_index.md`, `src/api-ref/cover.md`, `src/api-ref/toc.md`, and `src/api-ref/overview.md`.
 
-The DITA inventory has 149 topics without outputs (filesystem-verified: 460 - 311): 0 device topics (devices 201/201), 27 program topics (all Classic/droms), and the remaining unprocessed areas shown as zero-output rows in the folder table. Stage-1 areas `measure_analyze`, `portals`, `upsuite_reports`, `partner_oadr`, and `partner_device_extn` are complete, and all non-droms `prog` topics now have outputs. Applicable `src/docs/**/*.md` files without DITA counterparts were not fully inventoried; only `src/docs/release_notes.md` was processed.
+The DITA inventory has 127 topics without outputs (filesystem-verified: 460 - 333): 0 device topics (devices 201/201), 27 program topics (all Classic/droms), and the remaining unprocessed areas shown as zero-output rows in the folder table. Stage-1 areas `measure_analyze`, `portals`, `upsuite_reports`, `partner_oadr`, and `partner_device_extn`, and stage-3 areas `flexuiadmin` and `monitor`, are complete, and all non-droms `prog` topics now have outputs. Applicable `src/docs/**/*.md` files without DITA counterparts were not fully inventoried; only `src/docs/release_notes.md` was processed.
 
 ## Validation And Gaps
 
