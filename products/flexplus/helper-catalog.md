@@ -8,21 +8,28 @@ Rule: before exploring the UI or writing any step in a spec, look here. If a hel
 | Open a route and wait for landmark | `openRoute` (`flexplus.ts`) | READY | |
 | Build a unique `QA_AUTO_` name | `qaName` (`flexplus.ts`) | READY | |
 | Assert texts visible | `expectTextsVisible`, `expectAnyVisible` (`flexplus.ts`) | READY | |
-| Create a program | `createProgram(page, label)` (`data.ts`) | READY, BDR only? | S-01. Confirm which program types it supports; add a `type` parameter for DLC/AFC |
+| Create a program | `createProgram(page, label, type?)` (`data.ts`) | READY | S-01. `type` is the exact Program type menu option (e.g. `'DR - Behavioral Demand Response'`); defaults to `'DR - Time of Use'` |
 | Record created entity | `recordCreated` (`data.ts`) | READY | Cleanup deletes only these |
 | Build app / route URL | `appUrl`, `routeUrl` (`flexplus.ts`) | READY | Prefer `openRoute` in specs |
 | Find visible text; open the nav | `visibleText`, `openNav` (`flexplus.ts`) | READY | |
 | Open a dialog; open Add program; fill the program form | `dialog`, `openAddProgram`, `fillProgram` (`data.ts`) | READY | Used by `createProgram` |
-| Create account + contact | none | MISSING | S-03. Contact email must be a unique test-mailbox address |
-| Create service point | none | MISSING | |
-| Create smart meter / device | none | MISSING | |
-| Create primary subscription | none | MISSING | S-04 |
-| Schedule an event (wizard, Continue without template) | none | MISSING | EVT-01. Parameters: program, scope, lead minutes, notification toggles |
-| Publish an event | none | MISSING | Gate: single event only |
-| Read the N-icon notification report | none | MISSING | EVT-05 |
-| Download and parse the notification CSV | none | MISSING | Reports > Events > Actions |
-| Poll the test mailbox | none | MISSING | Mailbox settings by variable name only |
+| Plus-address the test mailbox | `mailboxPlusAddress(tag)` (`data.ts`) | READY | Reads `GMAIL_ID` by variable name only; value never printed |
+| Set a program's eligible account types | `setProgramEligibleAccountTypes(page, programId, types)` (`data.ts`) | READY | S-01. Program Details > Subscription Rules > Edit > Select Types > Update. Verified live. Required before subscribing typed accounts: a new program designates none and returns HTTP 422 |
+| Create account + contact | `createAccountWithContact(page, { identifier, firstName, lastName, email, phone?, accountType? })` (`data.ts`) | READY | S-03. Contact email must be a unique test-mailbox address. `accountType` defaults to Residential; the program must allow it (see the row above) |
+| Create service point | `createServicePoint(page, { identifier, accountId })` (`data.ts`) | READY | Adapted from archive RUN-20261130-124700 |
+| Create smart meter / device | `createSmartMeterDevice(page, { identifier, servicePointId, macAddress, deviceModel? })` (`data.ts`) | READY | Defaults to model `'Smart Meter'` |
+| Create primary subscription | `subscribePrimaryAccounts(page, programId, accountIds)` (`data.ts`) | READY | S-04. Fresh program assumed (counter starts at 0); asserts the subscriptions API response |
+| Read program notification windows | `readProgramEventConstraints(page, programId)` (`data.ts`) | READY | Program Details > Constraints > Event; returns both row texts |
+| Schedule an event (wizard, Continue without template) | `scheduleEventWithNotification(page, programId)` (`data.ts`) | READY | EVT-01. Keeps the prefilled ~20-min lead (>15 min), answers `Create Draft Event?` with Yes, enables the `Notification` row, stops on Summary |
+| Publish an event | `publishEvent(page)` (`data.ts`) | READY | Gate: single event only; call from the wizard Summary step |
+| Add program to a page's 'Select programs' view filter | `addProgramToViewFilter(page, programId)` (`data.ts`) | READY | Needed on DR Management > Events and Reports > Events for fresh QA_AUTO programs |
+| Open the Events row for a program | `openDrEventsRow(page, programId)` (`data.ts`) | READY | DR Management > Events; fixes the view filter if needed |
+| Read the N-icon notification report | `openEventNotificationReport(page, eventRow)` (`data.ts`) | READY | EVT-05. Icon is `i.fa-circle-n` in the row (no accessible name) |
+| Download and parse the notification CSV | `openEventReportsDownloadDialog(page, eventId, programId)` (`data.ts`) | READY | Reports > Events > Actions > Download CSV; `Notifications` row `Download`. Row-count is informational (archive: header-only CSV) |
+| Open Dispatch feedback for an event | `openDispatchFeedback(page, eventId, programId)` (`data.ts`) | READY | Reports > Events > Actions > Feedback; reachable post-completion (D1) |
+| Guard against archived-run entities | `assertNotArchived(entities, manifestPath)` (`data.ts`) | READY | Throws if any identifier appears in an archived created_entities.json |
+| Poll the test mailbox | none | MISSING | No IMAP library installed; Gmail web login is not automated — mailbox arrival stays manual evidence (annotation names `GMAIL_ID` only) |
 | Cancel / delete an event | none | MISSING | Needed by TC-20, TC-21 |
-| Delete entities listed in qa-auto-records.json | none | MISSING | Cleanup |
+| Delete entities listed in qa-auto-records.json | `cleanupCreatedEntities(page, entities)` (`data.ts`) | READY (best-effort) | Deletes only the caller's in-memory list; entity types without a Delete UI are reported SKIPPED (archived cleanup.json precedent) |
 
 Update this table in the same change that adds or alters a helper.
