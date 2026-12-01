@@ -1,0 +1,37 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/profile.dita",
+  "title": "The Profile Subtab",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. It describes 'subtabs' and an 'Edit Settings button', matching the classic Flex Administrator page in access.dita, but that link is not stated here." },
+  "entities": [
+    { "id": "flex-user-profile", "fields": [
+      { "name": "First name", "required": false, "rule": "Editable on the First Name/Email page" },
+      { "name": "Last name", "required": false, "rule": "Editable on the First Name/Email page" },
+      { "name": "Email address", "required": false, "rule": "Editable on the First Name/Email page" },
+      { "name": "Locale", "required": false, "rule": "Selected from a drop-down list" },
+      { "name": "Password", "required": false, "rule": "Prompted for current password, then type and confirm new password" }
+    ] }
+  ],
+  "tasks": [{
+    "id": "edit-own-flex-user-profile",
+    "name": "View and edit your own profile (First Name/Email, Locale, Password)",
+    "operates_on": ["flex-user-profile"],
+    "ui_path": "Profile subtab > First Name/Email | Locale | Password",
+    "steps": ["Open the Profile subtab and choose a page: First Name/Email, Locale or Password", "Click Edit Settings in the upper right corner of the page", "Change the values (select locale from the drop-down list; for Password, enter current password, then type and confirm the new password)"],
+    "preconditions": [],
+    "constraints": [{
+      "text": "Locales are set up by Uplight Flex Client Success when it configures Flex; locale determines the default language for Flex sessions.",
+      "evidence": [{ "file": "src/xmlsrc/flexuiadmin/profile.dita", "locator": "Locale bullet", "quote": "Uplight Flex Client Success sets up locales when it configures Flex for your company's use." }]
+    }],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The Profile Locale page is described as 'the company locale in which you work', while setting/_index.dita describes a Settings > Locale page as 'the company locale, the country in which your company is domiciled'. Are these the same setting? Not documented.",
+    "A Save/Cancel step after Edit Settings is not documented in this topic.",
+    "Password requirements are not given here; see user/create_users.dita (default password requirements).",
+    "UI variant is unknown: confirm whether this page exists in the FlexPlus UI."
+  ]
+}

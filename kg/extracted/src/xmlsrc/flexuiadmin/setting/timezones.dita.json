@@ -1,0 +1,60 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/setting/timezones.dita",
+  "title": "Time Zones",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. It is in the Settings tab of the administration console described elsewhere in this folder as the classic Flex UI; it does not state classic or FlexPlus." },
+  "entities": [
+    { "id": "time-zone", "fields": [
+      { "name": "Time zone", "required": true, "rule": "Chosen from a drop-down list" },
+      { "name": "Primary time zone", "required": false, "rule": "Only one primary time zone; marked with a yellow star; fallback time zone for the entire Flex system" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "change-tenant-time-zone",
+      "name": "Change the tenant time zone (multiple time zones not enabled)",
+      "operates_on": ["time-zone"],
+      "ui_path": "Settings > Time Zone > Edit Settings > Add Time Zone window",
+      "steps": ["Click Edit Settings; the Add Time Zone window opens", "Choose a time zone from the drop-down list", "Click Next"],
+      "preconditions": [{ "needs": "multiple-time-zones-not-enabled", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Tenant time zone only", "quote": "If multiple time zones are not enabled for your Flex installation, Flex displays the tenant time zone on the time zone page" }] }],
+      "constraints": [{ "text": "The tenant time zone can be changed only once.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Tenant time zone only, CAUTION", "quote": "You can change the tenant time zone only once." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "set-up-multiple-time-zones",
+      "name": "Set up allowed time zones (multiple time zones enabled)",
+      "creates": ["time-zone"],
+      "operates_on": ["time-zone"],
+      "ui_path": "Settings tab > Add Time Zone > Add Time Zone",
+      "steps": ["Go to the Settings tab; the Add Time Zone button appears when multiple time zones are enabled", "Click Add Time Zone > Add Time Zone; the Add Time Zone window opens", "Choose a time zone from the drop-down list and click Next", "Repeat until all allowed time zones are added", "To change the primary time zone, tick the checkbox next to the time zone and click Set as Primary", "To delete, tick the checkbox in the row and click Delete"],
+      "preconditions": [
+        { "needs": "multiple-time-zones-enabled-by-client-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Body", "quote": "Uplight Flex Client Success can enable multiple time zone support." }] },
+        { "needs": "flex-administrator-role", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Multiple time zones", "quote": "Flex Administrators are the only users allowed to assign time zones." }] }
+      ],
+      "constraints": [
+        { "text": "Only add and delete; no edit function.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Multiple time zones", "quote": "You can only add and delete time zones. There is no edit function." }] },
+        { "text": "A time zone applied to a program, service point or Flex user cannot be deleted; a warning appears.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Multiple time zones", "quote": "You can delete only time zones that have not been applied to a program, service point, or Flex user." }] },
+        { "text": "Only one primary time zone.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Multiple time zones, step 4", "quote": "You can have only one primary time zone." }] },
+        { "text": "Tenant time zone remains the default for new programs until the Program Manager selects another.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Multiple time zones", "quote": "the time zone for that program defaults to the tenant time zone until the Program Manager selects a different one" }] },
+        { "text": "Other Flex users select only from the time zones the administrator allowed.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Body", "quote": "Other Flex users can select only from the time zones that your Flex administrator has allowed." }] }
+      ],
+      "outcomes": [{ "text": "The Time Zone list shows the selections; a yellow star marks the primary time zone.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Multiple time zones, step 4", "quote": "The yellow star indicates that Pacific Time is the primary time zone for your Flex installation." }] }],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    { "text": "Settings > Time Zone in setting/_index.dita describes viewing and changing tenant time zones without a limit; this topic says the tenant time zone can be changed only once.", "evidence": [
+      { "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Time Zone", "quote": "View and change tenant time zones in which Flex transacts your company's business." },
+      { "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Tenant time zone only, CAUTION", "quote": "You can change the tenant time zone only once." }
+    ] }
+  ],
+  "open_questions": [
+    "The multi-time-zone procedure says 'Go to the Settings tab' for the Add Time Zone button while the single-zone case refers to a 'time zone page'; whether these are the same page is not documented.",
+    "The tenant-time-zone Edit Settings flow ends with Next; what happens after Next (confirmation, save) is not documented.",
+    "Whether 'primary time zone' (multi-zone) and 'tenant time zone' are the same value is not stated explicitly beyond 'The tenant time zone remains the default when no other time zones have been selected'.",
+    "Setting a time zone at program and service-point level is only mentioned here; steps are not documented in this topic. Setting the user-level time zone is in user/user_tz.dita."
+  ]
+}

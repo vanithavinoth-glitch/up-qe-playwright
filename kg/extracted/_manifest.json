@@ -2393,12 +2393,165 @@
           "content_hash": "sha256:318d564b6ada3d383371ff71543f457fff021f3b0a536ec4abcf62d014e6e3cb"
         }
       ]
+    },
+    {
+      "id": 53,
+      "status": "complete",
+      "scope": "stage 3 flexuiadmin batch 1 (overview, access, profile, settings tab, custom attributes, device proxies, IVR)",
+      "topics": [
+        {
+          "source": "src/xmlsrc/flexuiadmin/_index.dita",
+          "output": "src/xmlsrc/flexuiadmin/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:354dc753e823512de381c5a5a7e0668b14e1b6fc20ba0698452d87af6e249895"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/access.dita",
+          "output": "src/xmlsrc/flexuiadmin/access.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c7a3ac2186ae76f1a5a7830b43466088a733919f33e9e390a88770bfc4f98fdc"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/flexplusadmin/_index.dita",
+          "output": "src/xmlsrc/flexuiadmin/flexplusadmin/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:9256df4fbd604a954a7cee3efefeaead9e0940e10d7f2ec2d92510b08b000bbc"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/profile.dita",
+          "output": "src/xmlsrc/flexuiadmin/profile.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5516099f8cb92815de39480701f74ed677917e93892029cdf85e7ade64b55acb"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/setting/_index.dita",
+          "output": "src/xmlsrc/flexuiadmin/setting/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:db4c2990528ed0358e5ea6c584a9fb10750dc472edc403e798f0f4605b5ea129"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/setting/custatt.dita",
+          "output": "src/xmlsrc/flexuiadmin/setting/custatt.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e4b98971c624c1ed3ccc1c64626c754e9030bc82a40cf2db850860c3d7ca6e17"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/setting/devproxy.dita",
+          "output": "src/xmlsrc/flexuiadmin/setting/devproxy.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:490a59d91ce3a515d7a2a46343f1e3db3efe537a15f62775af190d81a1595988"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/setting/ivr.dita",
+          "output": "src/xmlsrc/flexuiadmin/setting/ivr.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:6b7541dae2a2b5ba16f6a7ce12ffa374fdd12ae1bef064babdd88a4910619f5c"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "status": "complete",
+      "scope": "stage 3 flexuiadmin batch 2 (time zones, system info, users tab, user creation, user management, user permissions, user time zones)",
+      "topics": [
+        {
+          "source": "src/xmlsrc/flexuiadmin/setting/timezones.dita",
+          "output": "src/xmlsrc/flexuiadmin/setting/timezones.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:81930e22cd2cf6c9b3c52673e0aa6b13bb28dd3cc02002873cf42a4a5cdc0b48"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/system.dita",
+          "output": "src/xmlsrc/flexuiadmin/system.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:6be3a58e440702c0fc4b1ceab5a79ba8f327f8644fa5823d94e58140714c1139"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/user/_index.dita",
+          "output": "src/xmlsrc/flexuiadmin/user/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:989ecc159c6ce9f6e6744d47f6382b7c5e519ecd956e5349f91f9c79cf81cd1c"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/user/create_users.dita",
+          "output": "src/xmlsrc/flexuiadmin/user/create_users.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:0e68166236617d48d82c9c1a07f8385790dcfd793aecfc6e8a31a36abd5c95ec"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/user/manage_users.dita",
+          "output": "src/xmlsrc/flexuiadmin/user/manage_users.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ebddbf25d831dfd8e797476a362dafa4beee5039524ba55e9554fd94f7bfceea"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/user/user_permissions.dita",
+          "output": "src/xmlsrc/flexuiadmin/user/user_permissions.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:8c5bc4983489bcce03001b63d9ce0910d5b18e75ade6526c4729a1e86c75f716"
+        },
+        {
+          "source": "src/xmlsrc/flexuiadmin/user/user_tz.dita",
+          "output": "src/xmlsrc/flexuiadmin/user/user_tz.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5d1d551615278603a253adc30dbf20ae9a517a055a305cd2e967855880250033"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "status": "complete",
+      "scope": "stage 3 monitor batch (overview, FlexPlus monitoring tab, service-point loads, telemetry read, advanced monitoring FlexPlus and classic, load shed forecast)",
+      "topics": [
+        {
+          "source": "src/xmlsrc/monitor/_index.dita",
+          "output": "src/xmlsrc/monitor/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:35f3319c11ea301b070693681a9073cc6c02ba8f35c0ae68ec2930bd3461eb59"
+        },
+        {
+          "source": "src/xmlsrc/monitor/mon_flexplus.dita",
+          "output": "src/xmlsrc/monitor/mon_flexplus.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:4da3b9b3729fdb685204e5583481529c8e7f813ffdec2e9cdb8c9e3e8eb56353"
+        },
+        {
+          "source": "src/xmlsrc/monitor/monitor_flexrsp.dita",
+          "output": "src/xmlsrc/monitor/monitor_flexrsp.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ca7d90fb9382505376b3afe9d94011c36cbfef6f3e6871908707bab211bb5c95"
+        },
+        {
+          "source": "src/xmlsrc/monitor/monitoring.dita",
+          "output": "src/xmlsrc/monitor/monitoring.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:cbc76b3736105c8bfd1b31e0ddf79552731726463c272215fb0efa7528cf9179"
+        },
+        {
+          "source": "src/xmlsrc/monitor/monitoring_droms.dita",
+          "output": "src/xmlsrc/monitor/monitoring_droms.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:696cc413b2bdaf15211e756563da01fb2bdee98bb65d134204236a0baceb11c1"
+        },
+        {
+          "source": "src/xmlsrc/monitor/read-telemetry.dita",
+          "output": "src/xmlsrc/monitor/read-telemetry.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:69e9ee622e7679ee7a7b84222fa34fee2e928c7dea220504a4ae091ce7113145"
+        },
+        {
+          "source": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "output": "src/xmlsrc/monitor/view-loadshed-forecast.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:312e75ca67bd7c22cae29e84bd2c88c4987756b3da45666ab9f919d803bffc46"
+        }
+      ]
     }
   ],
   "coverage": {
     "dita_inventory": 460,
-    "dita_outputs": 311,
-    "dita_remaining": 149,
+    "dita_outputs": 333,
+    "dita_remaining": 127,
     "stage_1_folders": {
       "src/xmlsrc/measure_analyze": {
         "processed": 23,
@@ -2445,6 +2598,14 @@
       "src/xmlsrc/service_points": {
         "processed": 6,
         "total": 6
+      },
+      "src/xmlsrc/flexuiadmin": {
+        "processed": 18,
+        "total": 18
+      },
+      "src/xmlsrc/monitor": {
+        "processed": 9,
+        "total": 9
       }
     },
     "api_markdown": {

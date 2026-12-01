@@ -1,0 +1,20 @@
+S-06 · Read ingested device telemetry (Message Bus or telemetry REST API) · stage 3 addition
+start(["Start"]):::start
+pre["Prerequisite<br/>Telemetry already ingested into Flex<br/>How it is ingested is not documented here"]:::pre
+d1{"Which mechanism?"}:::dec
+mb["Subscribe to the Flex Message Bus topic<br/>to.TENANT_ID.telemetry"]:::api
+rest["Use the telemetry REST API<br/>GET /api/operations/v1/telemetry/{resource_uid}/<br/>mapped by name only, implied, low confidence"]:::api
+chk["Outcome check<br/>Not documented: format, authentication, export"]:::gap
+rel["Same two options repeated in Wallbox and Optiwatt datastreams topics<br/>at least 15 more conref concepts/telemetry.dita (not yet extracted)<br/>RELATED_TO SET-02"]:::ref
+noui["No UI procedure documented"]:::note
+q1["SME Q1: Is the REST path correct and how is it authenticated?"]:::q
+q2["SME Q2: Message Bus message format? Where is export documented?"]:::q
+q3["SME Q3: Keep as a sub-journey, or fold into SET-02 device onboarding notes?"]:::q
+start --> pre --> d1
+d1 -->|Message Bus| mb --> chk
+d1 -->|REST API| rest --> chk
+rel -.- pre
+noui -.- d1
+q1 -.-> rest
+q2 -.-> mb
+q3 -.-> rel

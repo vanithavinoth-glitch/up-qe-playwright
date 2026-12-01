@@ -1,0 +1,156 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/setting/_index.dita",
+  "title": "The Settings tab",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. Its parent flexuiadmin/_index.dita and sibling access.dita describe the classic Flex UI, and it refers to the Messaging tab and a Subscription Rules page, but this topic does not state classic or FlexPlus." },
+  "entities": [
+    { "id": "event-reason", "fields": [] },
+    { "id": "rate-class", "fields": [] },
+    { "id": "custom-attribute", "fields": [] },
+    { "id": "device-proxy", "fields": [] }
+  ],
+  "tasks": [
+    {
+      "id": "edit-utility-settings",
+      "name": "Edit company name and notification sender email (Settings > Utility)",
+      "ui_path": "Settings tab > Utility",
+      "steps": ["Open the Utility page", "Click Edit Settings to open the fields", "Edit the company name and the email address from which email notifications are sent"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [],
+      "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Utility", "quote": "Click the Edit Settings button to open the fields for modification." }]
+    },
+    {
+      "id": "change-currency",
+      "name": "Change the transaction currency (Settings > Currency)",
+      "ui_path": "Settings tab > Currency",
+      "steps": ["Open the Currency page", "Select a currency from the drop-down list"],
+      "preconditions": [{ "needs": "currency-choices-configured-by-client-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Currency", "quote": "Uplight Flex Client Success sets up currency choices for localizing regional deployments when it configures your Flex installation." }] }],
+      "constraints": [{ "text": "Changing the currency updates currency displays throughout the installation.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Currency", "quote": "Changing the currency setting updates currency displays throughout your Flex installation." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "change-tenant-time-zone-settings-overview",
+      "name": "View and change tenant time zone (Settings > Time Zone)",
+      "ui_path": "Settings tab > Time Zone",
+      "steps": ["Open the Time Zone page", "Select a time zone from the drop-down list of world time zones"],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Changing the tenant time zone affects measurement and verification continuity; do not change unless management or Client Success directs.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Time Zone", "quote": "Changes to this setting impact the continuity of measurement and verification" }] },
+        { "text": "Multi-time-zone support must be enabled by Uplight Flex Client Success.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Time Zone", "quote": "Uplight Flex Client Success can enable multi-time zone support for Flex customers that need to dispatch events across multiple time zones." }] }
+      ],
+      "outcomes": [],
+      "api_ops": [],
+      "see": "src/xmlsrc/flexuiadmin/setting/timezones.dita"
+    },
+    {
+      "id": "enable-ivr-for-templates-settings-overview",
+      "name": "Interactive Voice Response (Beta) setting",
+      "ui_path": "Settings tab > Interactive Voice Response",
+      "steps": ["Open the Interactive Voice Response page", "Once enabled, include IVR as a selection on the templates pages in the Messaging tab"],
+      "preconditions": [{ "needs": "ivr-enabled-by-client-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Interactive Voice Response (Beta)", "quote": "Your Uplight Flex Client Success representative must enable interactive voice response (IVR) capability for your company's voice notifications." }] }],
+      "constraints": [{ "text": "Selection is grayed out and shows 'Disabled' if IVR is not available.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Interactive Voice Response (Beta)", "quote": "This selection is grayed out, and displays \"Disabled\", if IVR capability is not available." }] }],
+      "outcomes": [],
+      "api_ops": [],
+      "see": "src/xmlsrc/flexuiadmin/setting/ivr.dita"
+    },
+    {
+      "id": "change-time-display",
+      "name": "Change time display format (Settings > Time Display)",
+      "ui_path": "Settings tab > Time Display",
+      "steps": ["Open the Time Display page", "Select a 12-hour or 24-hour display"],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [],
+      "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Time Display", "quote": "You can select a 12- (1:00 a.m., 1:00 p.m.) or 24- (1:00, 13:00) hour display." }]
+    },
+    {
+      "id": "change-company-locale",
+      "name": "View and update company locale (Settings > Locale)",
+      "ui_path": "Settings tab > Locale",
+      "steps": ["Open the Locale page", "Select the locale from the drop-down list"],
+      "preconditions": [{ "needs": "locale-configured-by-client-success", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Locale", "quote": "Uplight Flex Client Success sets up locales when it configures your Flex installation." }] }],
+      "constraints": [{ "text": "The locale determines the default language for Flex sessions.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Locale", "quote": "The locale determines the default language for Flex sessions." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "set-account-representative-email-defaults",
+      "name": "Set default email notification preferences for account representatives (Settings > Account Representative)",
+      "ui_path": "Settings tab > Account Representative",
+      "steps": ["Open the Account Representative page", "Select or deselect the checkbox next to each email type"],
+      "preconditions": [],
+      "constraints": [{ "text": "Account representative information is displayed at the bottom of the Account pages.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Account Representative", "quote": "Account representative information is displayed at the bottom of the Account pages." }] }],
+      "outcomes": [],
+      "api_ops": [],
+      "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Account Representative", "quote": "These settings determine which email notifications account representatives receive when events are scheduled for their participants' accounts." }]
+    },
+    {
+      "id": "manage-device-proxies-settings-overview",
+      "name": "Define and test device proxies (Settings > Device Proxies)",
+      "ui_path": "Settings tab > Device Proxies",
+      "operates_on": ["device-proxy"],
+      "steps": ["Open the Device Proxies page (see devproxy.dita for field-level steps)"],
+      "preconditions": [{ "needs": "guidance-from-client-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Device Proxies", "quote": "but only under the guidance of your Uplight Flex Client Success representative." }] }],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [],
+      "see": "src/xmlsrc/flexuiadmin/setting/devproxy.dita"
+    },
+    {
+      "id": "manage-custom-attributes-settings-overview",
+      "name": "Add, change or remove custom attributes (Settings > Custom Attributes)",
+      "ui_path": "Settings tab > Custom Attributes",
+      "operates_on": ["custom-attribute"],
+      "steps": ["Open the Custom Attributes page (see custatt.dita for field-level steps)"],
+      "preconditions": [],
+      "constraints": [{ "text": "Defined attributes appear on Flex pages and can be used to group resources for dispatch and reporting.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Custom Attributes", "quote": "The attributes you define appear on Flex pages and can be used to group resources for dispatch and reporting purposes." }] }],
+      "outcomes": [],
+      "api_ops": [],
+      "see": "src/xmlsrc/flexuiadmin/setting/custatt.dita"
+    },
+    {
+      "id": "manage-event-reasons",
+      "name": "Define event reasons (Settings > Event Reasons)",
+      "ui_path": "Settings tab > Event Reasons",
+      "creates": ["event-reason"],
+      "operates_on": ["event-reason"],
+      "steps": ["Open the Event Reasons page", "Add New: click Add New to open a blank Add New dialog box and define a reason", "Edit: click Edit next to a reason to open the Add New dialog box and change it", "Delete: click Delete next to a reason and confirm or cancel in the dialog box"],
+      "preconditions": [],
+      "constraints": [{ "text": "Event reasons created here appear in event templates and as a filter on the multi-program dispatch page.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Event Reasons", "quote": "Event reasons created here appear in the event templates and as a filter on the multi-program dispatch page." }] }],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "manage-rate-classes",
+      "name": "Define rate classes (Settings > Rate Classes)",
+      "ui_path": "Settings tab > Rate Classes",
+      "creates": ["rate-class"],
+      "operates_on": ["rate-class"],
+      "steps": ["Open the Rate Classes page", "Add a rate class, or delete an existing entry", "To change an entry, delete it and create a new one", "Associate rate classes with programs on the Subscription Rules page"],
+      "preconditions": [],
+      "constraints": [{ "text": "Only additions and deletions are allowed; existing entries cannot be edited.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Rate Classes", "quote": "The page allows only additions and deletions; you cannot edit an existing entry." }] }],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "Time Zone page here says tenant time zones can be changed with no limit stated; timezones.dita says 'You can change the tenant time zone only once.' See conflicts.",
+    "Currency symbols in the Currency bullet are missing from the source text ('for U.S. Dollars' has no symbol before it); the actual symbols are not documented.",
+    "Whether FlexPlus offers equivalents for these Settings pages (other than Custom Attributes, notification language and Auto-Generated Groups in flexplusadmin) is not documented.",
+    "Roles allowed to edit each Settings page are not documented in this topic (user_permissions.dita lists Application Administrator for locale, time zones, holidays, currency, rate classes, event reasons, custom attributes).",
+    "The Utility page text does not say which email types are sent from the configured address.",
+    "user_permissions.dita mentions holidays among Application Administrator settings, but no Holidays page is listed on this Settings tab."
+  ],
+  "conflicts": [
+    { "text": "Time Zone page here says tenant time zones can be viewed and changed (no limit stated); timezones.dita warns the tenant time zone can be changed only once.", "evidence": [
+      { "file": "src/xmlsrc/flexuiadmin/setting/_index.dita", "locator": "Time Zone", "quote": "View and change tenant time zones in which Flex transacts your company's business." },
+      { "file": "src/xmlsrc/flexuiadmin/setting/timezones.dita", "locator": "Tenant time zone only", "quote": "You can change the tenant time zone only once." }
+    ] }
+  ]
+}

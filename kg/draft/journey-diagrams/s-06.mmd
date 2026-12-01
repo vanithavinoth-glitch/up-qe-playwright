@@ -1,0 +1,36 @@
+---
+title: "S-06 · Read ingested device telemetry (Message Bus or telemetry REST API) · stage 3 addition"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+pre["Prerequisite<br/>Telemetry already ingested into Flex<br/>How it is ingested is not documented here"]:::pre
+d1{"Which mechanism?"}:::dec
+mb["Subscribe to the Flex Message Bus topic<br/>to.TENANT_ID.telemetry"]:::api
+rest["Use the telemetry REST API<br/>GET /api/operations/v1/telemetry/{resource_uid}/<br/>mapped by name only, implied, low confidence"]:::api
+chk["Outcome check<br/>Not documented: format, authentication, export"]:::gap
+rel["Same two options repeated in Wallbox and Optiwatt datastreams topics<br/>at least 15 more conref concepts/telemetry.dita (not yet extracted)<br/>RELATED_TO SET-02"]:::ref
+noui["No UI procedure documented"]:::note
+q1["SME Q1: Is the REST path correct and how is it authenticated?"]:::q
+q2["SME Q2: Message Bus message format? Where is export documented?"]:::q
+q3["SME Q3: Keep as a sub-journey, or fold into SET-02 device onboarding notes?"]:::q
+start --> pre --> d1
+d1 -->|Message Bus| mb --> chk
+d1 -->|REST API| rest --> chk
+rel -.- pre
+noui -.- d1
+q1 -.-> rest
+q2 -.-> mb
+q3 -.-> rel
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

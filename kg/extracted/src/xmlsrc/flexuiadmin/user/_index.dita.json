@@ -1,0 +1,37 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/user/_index.dita",
+  "title": "The Users tab",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. access.dita lists Users as a subtab of the classic Flex Administrator page; this topic does not state a UI." },
+  "entities": [
+    { "id": "flex-user", "fields": [] }
+  ],
+  "tasks": [
+    {
+      "id": "users-tab-overview",
+      "name": "Create and manage Flex users (Users tab overview)",
+      "creates": ["flex-user"],
+      "operates_on": ["flex-user"],
+      "ui_path": "Users tab",
+      "steps": ["Select the Users tab", "Create Flex users and assign roles, or manage existing users: reset password, update information, change permissions, delete"],
+      "preconditions": [],
+      "constraints": [{ "text": "Flex uses a password history policy; the number of recently used passwords disallowed can be configured by Uplight Client Support.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/user/_index.dita", "locator": "Flex's password history policy", "quote": "Uplight Client Support can now configure the number of recently used passwords that should be disallowed" }] }],
+      "outcomes": [],
+      "api_ops": [],
+      "see": ["src/xmlsrc/flexuiadmin/user/create_users.dita", "src/xmlsrc/flexuiadmin/user/manage_users.dita", "src/xmlsrc/flexuiadmin/user/user_permissions.dita", "src/xmlsrc/flexuiadmin/user/user_tz.dita"]
+    }
+  ],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    { "text": "Who configures the password-history count differs: 'Uplight Client Support' here versus 'Uplight Flex Client Success' in manage_users.dita. manage_users.dita also states a fixed policy of the last five passwords.", "evidence": [
+      { "file": "src/xmlsrc/flexuiadmin/user/_index.dita", "locator": "Flex's password history policy", "quote": "Uplight Client Support can now configure the number of recently used passwords" },
+      { "file": "src/xmlsrc/flexuiadmin/user/manage_users.dita", "locator": "Reset a Flex user's password", "quote": "Uplight Flex Client Success can now configure the number of recently used passwords" },
+      { "file": "src/xmlsrc/flexuiadmin/user/manage_users.dita", "locator": "Flex's password history policy", "quote": "prevents users from choosing a password that's the same as one of the last five passwords they have used." }
+    ] }
+  ],
+  "open_questions": [
+    "Overview only: required role for opening the Users tab is not documented here (see user_permissions.dita).",
+    "The default and allowed values of the configurable password-history count are not documented."
+  ]
+}

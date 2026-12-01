@@ -1,0 +1,29 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/system.dita",
+  "title": "System Info",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. access.dita lists System info as a subtab of the classic Flex Administrator page; this topic does not state a UI." },
+  "entities": [],
+  "tasks": [{
+    "id": "view-system-info",
+    "name": "View the read-only System Info page",
+    "ui_path": "Flex Administrator page > System info subtab",
+    "steps": ["Open the System info subtab", "Review the programs, resources, service points, devices and ESI counts, and the device-type list"],
+    "preconditions": [],
+    "constraints": [{ "text": "Read-only snapshot of the installation.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/system.dita", "locator": "Short description", "quote": "This read-only page displays a snapshot of your current Flex installation." }] }],
+    "outcomes": [
+      { "text": "Programs section lists program name, number of subscribed resources, events called this year, and date of most recent event (YYYY-MM-DD).", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/system.dita", "locator": "Programs", "quote": "Number of events called so far this year" }] },
+      { "text": "Resources totals: participant accounts, service points, installed devices; totals agree with the breakdowns.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/system.dita", "locator": "Resources", "quote": "These totals agree with the breakdowns provided below." }] },
+      { "text": "Service Points, Devices and Energy Service Interfaces each show active, inactive and combined totals.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/system.dita", "locator": "Service Points / Devices / Energy Service Interfaces", "quote": "Combined total number of service points" }] },
+      { "text": "A device-type list shows numbers installed per type and a grand total, without an active/inactive split.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/system.dita", "locator": "Final paragraph", "quote": "does not indicate how many are active or inactive in a given category." }] }
+    ],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The topic title is 'System Info' but the screenshot paragraph calls the page 'System Usage page'; whether these are the same page is not documented.",
+    "Which roles can view the page is not documented (user_permissions.dita lists 'Examine system performance metrics, account, device and statistics' for Application Administrator).",
+    "Whether a FlexPlus UI equivalent exists is not documented."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/setting/ivr.dita",
+  "title": "Interactive Voice Response",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. Its parent setting/_index.dita lists it on the Settings tab of the classic administration console." },
+  "entities": [
+    { "id": "ivr-availability-flag", "fields": [
+      { "name": "Client Success flag", "required": false, "rule": "Controlled by the Uplight Flex Client Success team; changing it requires contacting Uplight Client Support" },
+      { "name": "Administrator flag (Interactive Voice Response page)", "required": false, "rule": "Controlled by the Flex Administrator on the Interactive Voice Response page" }
+    ] }
+  ],
+  "tasks": [{
+    "id": "check-ivr-availability",
+    "name": "Check whether IVR is enabled",
+    "operates_on": ["ivr-availability-flag"],
+    "ui_path": "Settings > Interactive Voice Response",
+    "steps": ["Open the Interactive Voice Response page", "If the page shows Disabled, the Edit Settings button is deactivated; if it shows Enabled, Edit Settings is activated"],
+    "preconditions": [{
+      "needs": "ivr-flag-enabled-by-client-success",
+      "basis": "stated",
+      "confidence": "high",
+      "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/ivr.dita", "locator": "Body", "quote": "To change this flag, you must contact Uplight Client Support." }]
+    }],
+    "constraints": [
+      { "text": "IVR is a beta feature.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/ivr.dita", "locator": "Short description", "quote": "Interactive Voice Response is a beta feature." }] },
+      { "text": "Two flags control availability.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/ivr.dita", "locator": "Body", "quote": "Two flags control Flex Interactive Voice Response (IVR) availability." }] }
+    ],
+    "outcomes": [{ "text": "Enabled appears and Edit Settings is activated when the Client Success flag is true.", "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/ivr.dita", "locator": "Body", "quote": "Enabled appears on the Interactive Voice Response page, and the Edit Settings button is activated" }] }],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "What the administrator sets after clicking Edit Settings (the second flag) is not documented.",
+    "The topic refers both to 'Uplight Flex Client Success' and to 'Uplight Client Support' as the party controlling the first flag; whether these are the same team is not documented.",
+    "How IVR is then selected on the Messaging tab templates pages is documented only in setting/_index.dita, not here."
+  ]
+}

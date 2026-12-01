@@ -1,0 +1,47 @@
+{
+  "source": "src/xmlsrc/flexuiadmin/setting/devproxy.dita",
+  "title": "Device proxies",
+  "variants": { "ui": "unknown", "note": "The topic names no UI. Its parent (setting/_index.dita) lists Device Proxies on the Settings tab of the classic administration console, but this topic does not state a UI." },
+  "entities": [
+    { "id": "device-proxy", "fields": [
+      { "name": "Communication protocol tab", "required": false, "rule": "Left column lists protocols Flex currently communicates with, or supported in the past" },
+      { "name": "File name", "required": false, "rule": "Displayed in the right pane; editable" },
+      { "name": "Server URL", "required": false, "rule": "Displayed in the right pane; editable" },
+      { "name": "Server number", "required": false, "rule": "Displayed in the right pane; editable" },
+      { "name": "Access port", "required": false, "rule": "Displayed in the right pane; editable" },
+      { "name": "Params (name, Value)", "required": false, "rule": "Parameter name in the left field, parameter content in the Value field" }
+    ] }
+  ],
+  "tasks": [{
+    "id": "configure-and-test-device-proxy",
+    "name": "Edit a device proxy, add parameters and test",
+    "operates_on": ["device-proxy"],
+    "ui_path": "Settings > Device Proxies",
+    "steps": [
+      "Click a protocol tab in the left column",
+      "Click in any field in the right pane to edit it",
+      "Click the green check mark to save, or the red X to revert",
+      "Click the green + button in the Params pane to add parameters",
+      "Type the parameter name in the left field and the content in the Value field",
+      "Click Test to check that the selected protocol or new change works"
+    ],
+    "preconditions": [{
+      "needs": "directed-by-uplight-flex-client-success",
+      "basis": "stated",
+      "confidence": "high",
+      "evidence": [{ "file": "src/xmlsrc/flexuiadmin/setting/devproxy.dita", "locator": "CAUTION", "quote": "Do not change the settings given on this page unless directed to do so by Uplight Flex Client Success." }]
+    }],
+    "constraints": [],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The result of clicking Test (success/failure display) is not documented.",
+    "Which protocols are listed, and what 'file name', 'server number' and 'instance parameters' mean, is not documented.",
+    "Which roles can open Device Proxies is not documented.",
+    "Whether a FlexPlus UI equivalent exists is not documented."
+  ]
+}
