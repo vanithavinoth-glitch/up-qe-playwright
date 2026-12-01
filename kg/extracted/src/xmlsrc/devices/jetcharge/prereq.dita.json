@@ -1,0 +1,42 @@
+{
+  "source": "src/xmlsrc/devices/jetcharge/prereq.dita",
+  "title": "Prerequisites for JET Charge",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "jetcharge-enrollment-data", "fields": [
+      { "name": "Charger ID", "required": true },
+      { "name": "Email of the device owner", "required": true },
+      { "name": "Phone number of the device owner", "required": true },
+      { "name": "Utility account ID of the device owner", "required": true }
+    ] }
+  ],
+  "tasks": [{
+    "id": "complete-jetcharge-vendor-validation",
+    "name": "Provide device-owner details to Uplight and wait for JET Charge validation",
+    "operates_on": [],
+    "creates": ["jetcharge-enrollment-data"],
+    "ui_path": "",
+    "steps": [
+      "Provide Charger ID, owner email, owner phone number and utility account ID to Uplight before adding devices to Flex",
+      "Uplight shares the details with JET Charge for validation and verification",
+      "Wait for Uplight's confirmation before adding the devices to Flex",
+      "If validation fails due to information mismatch, update your records with the corrected information Uplight shares before adding devices",
+      "If JET Charge fails to validate a device, don't add it without confirming correct information from the device owner"
+    ],
+    "preconditions": [{
+      "needs": "uplight-validation-confirmation",
+      "basis": "stated",
+      "confidence": "high",
+      "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/prereq.dita", "locator": "Validation bullet", "quote": "Don't add the devices to Flex before Uplight’s confirmation." }]
+    }],
+    "constraints": [
+      { "text": "Uplight's FlexSaver portal can be used to collect all the listed details; configuring it requires contacting Uplight Client Support.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/prereq.dita", "locator": "NOTE", "quote": "To configure the FlexSaver portal, contact Uplight Client Support." }] },
+      { "text": "Flex treats each port of a JET Charge charger as a unique device; add one device in Flex per unique port.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/prereq.dita", "locator": "Final bullet", "quote": "Flex treats each port of a JET Charge charger as a unique device." }] }
+    ],
+    "outcomes": [
+      { "text": "Uplight sends a confirmation when JET Charge validation succeeds.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/prereq.dita", "locator": "Validation bullet", "quote": "If the validation succeeds, Uplight sends you the confirmation." }] }
+    ],
+    "api_ops": []
+  }],
+  "open_questions": []
+}

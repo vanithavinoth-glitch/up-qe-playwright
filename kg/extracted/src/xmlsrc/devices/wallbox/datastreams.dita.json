@@ -1,0 +1,31 @@
+{
+  "source": "src/xmlsrc/devices/wallbox/datastreams.dita",
+  "title": "Device data streams: Wallbox",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "wallbox-telemetry-stream", "fields": [
+      { "name": "session_charging_kWh", "source": "Charged Energy", "note": "Ingested for both the charger and the meter" },
+      { "name": "charge_session_duration", "source": "Charging Time", "note": "Ingested for both the charger and the meter" },
+      { "name": "maximum_charging_rate", "source": "Configured Power", "note": "Configured charger power limit" },
+      { "name": "instantaneous_power", "source": "Current Power", "note": "Current charging power" },
+      { "name": "session_discharging_kWh", "source": "Discharged Energy", "note": "Ingested for both the charger and the meter" },
+      { "name": "charging_session_start_time", "source": "Start Time", "note": "Ingested for both the charger and the meter" },
+      { "name": "charging_session_end_time", "source": "End Time", "note": "Ingested for both the charger and the meter" },
+      { "name": "instantaneous_time", "source": "Updated At", "note": "Ingested for both the charger and the meter" },
+      { "name": "max_available_current_in_amps", "source": "value", "note": "Maximum available current in amps" },
+      { "name": "charger_status", "source": "status", "note": "Current status of the charger" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Flex retrieves and stores these streams from each Wallbox charger and the associated meter that have subscribed to a program.", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/datastreams.dita", "locator": "shortdesc", "quote": "from each Wallbox charger and the associated meter that have subscribed to a program" }] }
+  ],
+  "outcomes": [
+    { "text": "Ingested telemetry can be read by subscribing to the from.<TENANT_ID>.telemetry topic of the Flex Message Bus or by querying the telemetry API.", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/datastreams.dita", "locator": "Using device telemetry data", "quote": "Subscribe to the to from.<TENANT_ID>.telemetry topic of the Flex Message Bus" }] },
+    { "text": "Flex uses information derived from some of these data streams to control the device through Flex events.", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex uses the information derived from some of these data streams to control the device through Flex events." }] }
+  ],
+  "api_ops": ["telemetry API (query ingested device telemetry data)"],
+  "open_questions": [
+    "Additional graphs and reports require contacting the Uplight Account Manager (other vendor topics say AutoGrid Customer Success); naming difference recorded."
+  ]
+}

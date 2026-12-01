@@ -1,0 +1,48 @@
+{
+  "source": "src/xmlsrc/devices/smartcars/dispatch.dita",
+  "title": "Dispatching Smartcar",
+  "variants": { "ui": "classic" },
+  "entities": [
+    { "id": "event-template", "fields": [
+      { "name": "Control Type", "required": true, "allowed": ["Start Charging", "Stop Charging", "SOC Curtailment"], "rule": "Start/Stop Charging for all supported EVs; SOC Curtailment only for EVs whose manufacturer supports control charge" },
+      { "name": "Upper Charge Limit in Percentage", "required": false, "rule": "For SOC Curtailment; range 50% to 90% of maximum EV capacity; default 50% if unspecified" }
+    ] }
+  ],
+  "tasks": [{
+    "id": "configure-smartcar-dispatch-strategy",
+    "name": "Configure event template dispatch strategy for Smartcar",
+    "operates_on": ["program", "event-template"],
+    "creates": [],
+    "ui_path": "<program> > Options > Event Templates > default event template > Dispatch Strategy",
+    "steps": [
+      "In the Flex UI, go to the program where you want to add the Smartcar, then Options > Event Templates",
+      "Click the default event template; the Create Event Template - <Program_Name> page opens",
+      "Adjust the times if required and click Next; make selections in the Target Groups section if it appears",
+      "Click Next; the Dispatch Strategy - <Program_Name> screen appears",
+      "Select the Control Type: Start Charging, Stop Charging, or SOC Curtailment",
+      "If SOC Curtailment, specify the Upper Charge Limit in Percentage (50-90%; default 50%)",
+      "Click Next",
+      "Click Save"
+    ],
+    "preconditions": [
+      { "needs": "controllable-set-to-true", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Body, paragraph 1", "quote": "it's essential to set the Smartcar device's Controllable parameter to true" }] },
+      { "needs": "ev-within-50m-of-home-coordinates", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Conditions before an event starts", "quote": "An EV targeted by an event must remain within a 50-meter radius of the defined home coordinates." }] },
+      { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Step 1", "quote": "go to the program where you want to add the Smartcar" }] }
+    ],
+    "constraints": [
+      { "text": "If Controllable is false, Flex only monitors EV status and sends no dispatch signals; the EV user gets an event notification and controls participation manually (behavioral DR).", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Body, paragraph 1", "quote": "the EV user receives an event notification and can manually control participation" }] },
+      { "text": "Controllable is automatically set to true by default for all enrolled Smartcar devices.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "NOTE", "quote": "The Controllable parameter is automatically set to true by default for all the enrolled Smartcar devices." }] },
+      { "text": "If the EV isn't plugged in or is away from home coordinates, no event action occurs for Start Charging, Stop Charging, or SOC Curtailment.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "EV status outcome list", "quote": "Start Charging: Event doesn't occur on this EV." }] },
+      { "text": "Plugged-in but not charging: Start Charging succeeds with action; Stop Charging succeeds without action; SOC Curtailment succeeds with action. Plugged-in and charging: Stop Charging and SOC Curtailment act; Start Charging succeeds without action. Plugged-in and fully charged: only SOC Curtailment acts.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "EV status outcome list", "quote": "SOC Curtailment: Event is successful, and an action is performed on EV." }] },
+      { "text": "Flex sends a Stop Charging signal only when the current SOC of the EV battery is 30% or above.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Dispatch Strategy, Stop Charging", "quote": "only when the current State of Charge (SOC) of the EV battery is 30% or above" }] },
+      { "text": "With Start Charging, if SOC remains below 30% at event end or after cancelation, Flex doesn't prompt the EV to stop charging.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Dispatch Strategy, Start Charging", "quote": "Flex doesn’t prompt the EV to stop charging" }] },
+      { "text": "During an SOC Curtailment event, a targeted EV charges up to the specified upper charge limit.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Upper Charge Limit in Percentage", "quote": "Flex lets a targeted EV get charged up to the specified upper charge limit" }] },
+      { "text": "An event may take effect on an EV with a delay of up to 5 minutes.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Final NOTE", "quote": "An event may take effect on an EV with a delay of up to 5 minutes." }] }
+    ],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "open_questions": [
+    "The dispatch NOTE says Controllable defaults to true for enrolled Smartcar devices, while most sibling device topics state a false default; recorded, not resolved."
+  ]
+}

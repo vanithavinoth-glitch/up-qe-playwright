@@ -52,7 +52,7 @@ FlexPlus only. DROMS is not covered; the workbook marks TC-03 FlexPlus & DROMS, 
 | 3. Plan | playwright-test-planner | Write the TC-03 section of `specs/test-plan.md` from this plan (sections 4-7) | Present to user |
 | 4. TestRail format | testrail-formatter | FORMAT, then the sequential approval gate. Titles carry the numeric TestRail ID | Human Approve / Edit / Skip |
 | 5. Readiness | spec-readiness-reviewer | Verdict must be READY, otherwise back to ui-explorer or add a helper in `e2e/helpers/data.ts` | `case-readiness.json` |
-| 6. Generate | playwright-test-generator | `e2e/flexplus/tc-03-bdr-dispatch.spec.ts`. Fixture creation, scheduling with a 20-minute lead, polling, assertions A1/A2/B1/C1/D1 and cleanup all live **in the spec** and in `e2e/helpers/` | `--list` smoke gate, then run the one spec |
+| 6. Write code | spec-writer (no browser) | `e2e/flexplus/tc-03-bdr-dispatch.spec.ts`. Fixture creation, scheduling with a 20-minute lead, polling, assertions A1/A2/B1/C1/D1 and cleanup all live **in the spec** and in `e2e/helpers/` | `--list` smoke gate, then run the one spec |
 | 7. Execute | test-runner-logger | Run the spec, log results | |
 | 8. Heal | playwright-test-healer | At most 2 cycles; never weaken `expect()` | `FAILED_NEEDS_REVIEW` pauses for the user |
 | 9. Report and PR | reporter-pr-agent | Audit log and a GitHub PR only if the run passed | Never claim success if a script fails |

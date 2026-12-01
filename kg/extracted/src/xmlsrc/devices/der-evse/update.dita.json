@@ -1,0 +1,32 @@
+{
+  "source": "src/xmlsrc/devices/der-evse/update.dita",
+  "title": "Update generic EVSE units",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [] }
+  ],
+  "tasks": [{
+    "id": "update-der-evse-api",
+    "name": "Update generic EVSE units by the devices API",
+    "variants": { "ui": "api" },
+    "operates_on": ["device"],
+    "creates": [],
+    "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+    "steps": [
+      "Run PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+      "Use headers Accept and Content-Type: application/vnd.api+json (conref from onboarding.dita#header-row)",
+      "Body: same request body as onboarding (conref onboarding.dita#request-body): data[] with id, type, attributes and params (vendor_serial_id, charge/discharge rates, plannable, controllable)"
+    ],
+    "preconditions": [
+      { "needs": "device-already-added", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/der-evse/update.dita", "locator": "Body", "quote": "update the operational parameters of the generic EVSE units that are already added in Flex" }] },
+      { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/der-evse/update.dita", "locator": "Body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] }
+    ],
+    "constraints": [],
+    "outcomes": [],
+    "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+  }],
+  "open_questions": [
+    "CSV update instructions are pulled by conref from sinope/update.dita#update-csv and are not restated in this topic.",
+    "The shortdesc mentions updating via the Flex UI, but no UI update procedure is documented in the topic body."
+  ]
+}

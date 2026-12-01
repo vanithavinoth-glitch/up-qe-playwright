@@ -1,0 +1,38 @@
+{
+  "source": "src/xmlsrc/devices/smartcars/datastreams.dita",
+  "title": "Device data streams: Smartcar",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "smartcar-telemetry-stream", "fields": [
+      { "name": "ev_latitude", "source": "latitude", "note": "Latitude of the EV" },
+      { "name": "ev_longitude", "source": "longitude", "note": "Longitude of the EV" },
+      { "name": "ev_battery_capacity", "source": "capacity", "note": "Capacity of the EV battery" },
+      { "name": "ev_state_of_charge", "source": "percentRemaining", "note": "Available state of charge of the EV battery in percentage" },
+      { "name": "ev_range", "source": "range", "note": "Estimated distance the EV can travel with its current state of charge" },
+      { "name": "ev_state_of_charge", "source": "isPluggedIn", "note": "Indicates whether a charging cable is currently plugged into the EV's charging port" },
+      { "name": "ev_charging_status", "source": "state", "note": "Whether the EV is charging, not charging, or fully charged" },
+      { "name": "state_of_charge_limit", "source": "limit", "note": "Tesla EVs only: SOC level at which the EV is considered fully charged" },
+      { "name": "instantaneous_current", "source": "amperage", "note": "Tesla EVs only: instantaneous current in amperes" },
+      { "name": "instantaneous_voltage", "source": "voltage", "note": "Tesla EVs only: instantaneous voltage in volts" },
+      { "name": "instantaneous_power", "source": "wattage", "note": "Tesla EVs only: instantaneous power in kW" },
+      { "name": "completion_time", "source": "time", "note": "Tesla EVs only: expected end time of the current charging session" },
+      { "name": "ev_make", "source": "make", "note": "The manufacturer of the EV" },
+      { "name": "ev_model", "source": "model", "note": "The model of the EV" },
+      { "name": "ev_year", "source": "year", "note": "The year of manufacture" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "After onboarding, Flex queries these telemetry streams from the Smartcar platform at regular intervals and ingests them into its internal data repository.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/datastreams.dita", "locator": "Introduction", "quote": "Flex queries the following telemetry data streams for the device from the Smartcar platform at regular intervals" }] },
+    { "text": "limit, amperage, voltage, wattage and time streams are available only for Tesla EVs.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/datastreams.dita", "locator": "Table", "quote": "(Available only for Tesla EVs)" }] }
+  ],
+  "outcomes": [
+    { "text": "Flex uses information derived from some of these data streams to control the device through Flex events, and visualizes a subset on Flex Analytics reports.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex visualizes a subset of these data streams on Flex Analytics reports." }] }
+  ],
+  "api_ops": [],
+  "open_questions": [
+    "Both percentRemaining and isPluggedIn map to the same Flex stream ev_state_of_charge in the table; likely a documentation error, recorded as a conflict within the topic.",
+    "The 'Using device telemetry data' section pulls shared content by conref from concepts/telemetry.dita#read-telemetry, not extracted here.",
+    "Additional graphs and reports require contacting Uplight Flex Client Success (other vendor topics say AutoGrid Customer Success)."
+  ]
+}

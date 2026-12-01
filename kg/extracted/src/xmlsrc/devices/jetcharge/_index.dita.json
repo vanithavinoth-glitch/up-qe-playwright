@@ -1,0 +1,18 @@
+{
+  "source": "src/xmlsrc/devices/jetcharge/_index.dita",
+  "title": "JET Charge",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [], "note": "JET Charge EV chargers (EVSE) modeled by the JET Charge device model" },
+    { "id": "event", "fields": [], "note": "Flex DR event specifying a maximum power limit a JET Charge device can draw from the grid" }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "DR - Direct Load Control programs are best suited for JET Charge devices.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/_index.dita", "locator": "NOTE", "quote": "DR - Direct Load Control programs are best suited for JET Charge devices." }] },
+    { "text": "During an event each participating device limits grid power consumption to the specified maximum power limit; remaining power can come from on-site battery or solar.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/_index.dita", "locator": "Body, paragraph 2", "quote": "each participating JET Charge device limits its grid power consumption to the specified power limit" }] },
+    { "text": "Flex DR events are positioned for EV charging sites with alternate sources (solar or battery) available to power the EVSE.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/_index.dita", "locator": "Body, paragraph 1", "quote": "ideal for EV charging sites where alternate sources—such as solar or battery—are available" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": []
+}

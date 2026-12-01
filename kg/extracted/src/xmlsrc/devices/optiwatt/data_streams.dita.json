@@ -1,0 +1,36 @@
+{
+  "source": "src/xmlsrc/devices/optiwatt/data_streams.dita",
+  "title": "Device data streams: Optiwatt",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "optiwatt-telemetry-stream", "fields": [
+      { "name": "EV_DEVICE_ID", "source": "device_enrollment_id" },
+      { "name": "EV_CHARGING_STATUS", "source": "status" },
+      { "name": "EV_HOME_CHARGE", "source": "home_charge" },
+      { "name": "timestamp_utc", "source": "timestamp" },
+      { "name": "EV_INSTANT_POWER_KW", "source": "power_kw" },
+      { "name": "EV_STATE_OF_CHARGE", "source": "state_of_charge_percent" },
+      { "name": "EV_RANGE", "source": "reported_range_miles" },
+      { "name": "EV_STATE_OF_CHARGE_LIMIT", "source": "charge_limit_percent" },
+      { "name": "EV_VIN", "source": "vin" },
+      { "name": "EV_MAKE", "source": "make" },
+      { "name": "EV_MODEL", "source": "model" },
+      { "name": "EV_VERIFICATION_STATE", "source": "verification_status" },
+      { "name": "EV_YEAR", "source": "year" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Flex retrieves and stores these streams from each Optiwatt-managed EV that has subscribed to a program.", "evidence": [{ "file": "src/xmlsrc/devices/optiwatt/data_streams.dita", "locator": "shortdesc", "quote": "from each Optiwatt-managed EV that has subscribed to a program" }] }
+  ],
+  "outcomes": [
+    { "text": "Ingested telemetry can be read by subscribing to the from.<TENANT_ID>.telemetry topic of the Flex Message Bus or by querying the telemetry API.", "evidence": [{ "file": "src/xmlsrc/devices/optiwatt/data_streams.dita", "locator": "Using device telemetry data", "quote": "Subscribe to the to from.<TENANT_ID>.telemetry topic of the Flex Message Bus" }] },
+    { "text": "Flex uses information derived from some of these data streams to control the device through Flex events.", "evidence": [{ "file": "src/xmlsrc/devices/optiwatt/data_streams.dita", "locator": "Using device telemetry data", "quote": "Flex uses the information derived from some of these data streams to control the device through Flex events." }] }
+  ],
+  "api_ops": ["telemetry API (query ingested device telemetry data)"],
+  "open_questions": [
+    "No per-stream descriptions are documented (the description column is absent from the table).",
+    "Additional graphs and reports require contacting Uplight Flex Client Success.",
+    "This topic is named data_streams.dita while sibling vendors use datastreams.dita."
+  ]
+}

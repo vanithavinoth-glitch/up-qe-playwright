@@ -1741,6 +1741,236 @@
     }
    ],
    "parse_issues": []
+  },
+  {
+   "id": 43,
+   "status": "complete",
+   "scope": "stage 2 sub-stage 2d EV charging, batch 1 (jetcharge, der-evse)",
+   "topics": [
+    {
+     "source": "src/xmlsrc/devices/jetcharge/_index.dita",
+     "output": "src/xmlsrc/devices/jetcharge/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:381953ee01eeab6a562f04c0ac21f8c52ef793049f50d3d0b8cf396d6c43ea4a"
+    },
+    {
+     "source": "src/xmlsrc/devices/jetcharge/datastreams.dita",
+     "output": "src/xmlsrc/devices/jetcharge/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:fba04fe693eb04e887eaf36e15cf7e4e29df0df1311d0adf28cea31599d37db4"
+    },
+    {
+     "source": "src/xmlsrc/devices/jetcharge/dispatch.dita",
+     "output": "src/xmlsrc/devices/jetcharge/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:942be93147ef1a1b0b677c21300ca87afcb1ff0219f23d4d3ae79747f88bb026"
+    },
+    {
+     "source": "src/xmlsrc/devices/jetcharge/esse.dita",
+     "output": "src/xmlsrc/devices/jetcharge/esse.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:b2aa73bfd7e90bb5ec93c2cd1ce27726b77453d51b52e362a297c79d02af7ec4"
+    },
+    {
+     "source": "src/xmlsrc/devices/jetcharge/onboarding.dita",
+     "output": "src/xmlsrc/devices/jetcharge/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:d873abede97c56d05a8ed03776d9cb59d2934b37a39609664dfdb199137e9532"
+    },
+    {
+     "source": "src/xmlsrc/devices/jetcharge/prereq.dita",
+     "output": "src/xmlsrc/devices/jetcharge/prereq.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:13425d9db8d767121d82e1cce47d245fa66c8b988249e0329e2ed793f15b4f61"
+    },
+    {
+     "source": "src/xmlsrc/devices/jetcharge/update.dita",
+     "output": "src/xmlsrc/devices/jetcharge/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:e68fa9829c4353ede7b184735f0e63f1f5f37d1ec3120b3b58196bb327cb9d13"
+    },
+    {
+     "source": "src/xmlsrc/devices/der-evse/_index.dita",
+     "output": "src/xmlsrc/devices/der-evse/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:753042369d4979a243a3bb86324534a2019991c2ab04f099964a57edaf13686a"
+    },
+    {
+     "source": "src/xmlsrc/devices/der-evse/onboarding.dita",
+     "output": "src/xmlsrc/devices/der-evse/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:29c5109276e9b29e1808040bf851765474a145a32d7022934fe2eacdb9410f96"
+    },
+    {
+     "source": "src/xmlsrc/devices/der-evse/update.dita",
+     "output": "src/xmlsrc/devices/der-evse/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:36b6c4fc648e3eedcd289ae04582721bb50ef3326386279831de90f0e8ffec86"
+    }
+   ],
+   "parse_issues": []
+  },
+  {
+   "id": 44,
+   "status": "complete",
+   "scope": "stage 2 sub-stage 2d EV charging, batch 2 (wallbox, newmotion)",
+   "topics": [
+    {
+     "source": "src/xmlsrc/devices/wallbox/_index.dita",
+     "output": "src/xmlsrc/devices/wallbox/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:b452224eea7064e7640c649426aa726d6b4f555cc1874408388f3b0712c8baa7"
+    },
+    {
+     "source": "src/xmlsrc/devices/wallbox/datastreams.dita",
+     "output": "src/xmlsrc/devices/wallbox/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:ebc7f63c5e6745639f097cdedb44ebd13dde23981c854cc40f0dc3ee8e1f2b0c"
+    },
+    {
+     "source": "src/xmlsrc/devices/wallbox/dispatch.dita",
+     "output": "src/xmlsrc/devices/wallbox/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:2ac249d6f7f48594898b4c41e28b14edc63dce9a469d178603db9f50e0a1592d"
+    },
+    {
+     "source": "src/xmlsrc/devices/wallbox/onboarding.dita",
+     "output": "src/xmlsrc/devices/wallbox/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:1d191b738c5c9510cf46d01177ef5c29faa18f33c2249d23c43e1e029313a7cd"
+    },
+    {
+     "source": "src/xmlsrc/devices/wallbox/prereq.dita",
+     "output": "src/xmlsrc/devices/wallbox/prereq.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:abc712a9538da830b5fa988dbe29e87cbc90ab11e4d6600203d497e8e5035105"
+    },
+    {
+     "source": "src/xmlsrc/devices/wallbox/update.dita",
+     "output": "src/xmlsrc/devices/wallbox/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:a3513852e8740496a4294497e4fc175ff0ee67874c81b0519ac1b96eedaebed6"
+    },
+    {
+     "source": "src/xmlsrc/devices/newmotion/_index.dita",
+     "output": "src/xmlsrc/devices/newmotion/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:3a29fdb8edc88d8f5159f21f62cbf5939f11effc458eebecd1b8db35b92def8d"
+    },
+    {
+     "source": "src/xmlsrc/devices/newmotion/datastreams.dita",
+     "output": "src/xmlsrc/devices/newmotion/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:cd9b1601e5c04ff601367e6a9be94baf0d24149fd4fd7e4d57de32ec9b3e38e6"
+    },
+    {
+     "source": "src/xmlsrc/devices/newmotion/onboarding.dita",
+     "output": "src/xmlsrc/devices/newmotion/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:b02549ef75915ff2eb7d5ae5e552b40ebb3936562c06a19d05c866fe86dd7e29"
+    },
+    {
+     "source": "src/xmlsrc/devices/newmotion/prereq.dita",
+     "output": "src/xmlsrc/devices/newmotion/prereq.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:b4a089a91a06f3c03a1c4caccbf4ba3792683310a84a62ea4e7fb2aee1ab9738"
+    },
+    {
+     "source": "src/xmlsrc/devices/newmotion/update.dita",
+     "output": "src/xmlsrc/devices/newmotion/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:74951fa155c1e9ff02586eb2ad4a7db68d1aea9db28e0102c3c8a95fff8884e1"
+    }
+   ],
+   "parse_issues": []
+  },
+  {
+   "id": 45,
+   "status": "complete",
+   "scope": "stage 2 sub-stage 2d EV charging, batch 3 (smartcars)",
+   "topics": [
+    {
+     "source": "src/xmlsrc/devices/smartcars/_index.dita",
+     "output": "src/xmlsrc/devices/smartcars/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:dbca8091c3ba0740be41e38d38bc06e9f7ef2eaf4622a67682212f9dde33452d"
+    },
+    {
+     "source": "src/xmlsrc/devices/smartcars/datastreams.dita",
+     "output": "src/xmlsrc/devices/smartcars/datastreams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:6d6c55eceac536f7a33de67478fa4189496152fa811b80387264a4b3341200f7"
+    },
+    {
+     "source": "src/xmlsrc/devices/smartcars/dispatch.dita",
+     "output": "src/xmlsrc/devices/smartcars/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:b5ee65803095fb957b22ddf5731669f595726ec5804bdfe0aebfbe7be032dc41"
+    },
+    {
+     "source": "src/xmlsrc/devices/smartcars/onboarding.dita",
+     "output": "src/xmlsrc/devices/smartcars/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:c0f268721431e667f084b713e554a297dffe1cca0e27d721234bf1e56db1ffbe"
+    },
+    {
+     "source": "src/xmlsrc/devices/smartcars/prereq.dita",
+     "output": "src/xmlsrc/devices/smartcars/prereq.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:9b3638ce61a388b0be66181de4be0a0be08f62bf27a544c9d661efd41f2f17ff"
+    },
+    {
+     "source": "src/xmlsrc/devices/smartcars/update.dita",
+     "output": "src/xmlsrc/devices/smartcars/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:2469d5e833b9e3f8bb14f1d47cce97ecdb9d5fd8f0e6e40d95196d92d3a6522e"
+    }
+   ],
+   "parse_issues": []
+  },
+  {
+   "id": 46,
+   "status": "complete",
+   "scope": "stage 2 sub-stage 2d EV charging, batch 4 (optiwatt)",
+   "topics": [
+    {
+     "source": "src/xmlsrc/devices/optiwatt/_index.dita",
+     "output": "src/xmlsrc/devices/optiwatt/_index.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:2f5da9fe2777c93023e15110187e2a42c5ad41b9698b363d0976495f4dd5810f"
+    },
+    {
+     "source": "src/xmlsrc/devices/optiwatt/data_streams.dita",
+     "output": "src/xmlsrc/devices/optiwatt/data_streams.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:8830c588fa4185bb9fd575719b4cae3c431b7c4d12436e66cf1bbec5687bf471"
+    },
+    {
+     "source": "src/xmlsrc/devices/optiwatt/dispatch.dita",
+     "output": "src/xmlsrc/devices/optiwatt/dispatch.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:aa8fbbfc4a011ac0ab4a82431afd914eb0a699d400487d5df6c620d3a03602f6"
+    },
+    {
+     "source": "src/xmlsrc/devices/optiwatt/onboarding.dita",
+     "output": "src/xmlsrc/devices/optiwatt/onboarding.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:d8f1a8c03fe8637d58e4ad57155f0cb099dcca85752bfda759cbdfbc9e175b7f"
+    },
+    {
+     "source": "src/xmlsrc/devices/optiwatt/prereq.dita",
+     "output": "src/xmlsrc/devices/optiwatt/prereq.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:54baf57020d036b7aae9549e3584de39c322712504079d8c7b63adfa7d50c1f2"
+    },
+    {
+     "source": "src/xmlsrc/devices/optiwatt/update.dita",
+     "output": "src/xmlsrc/devices/optiwatt/update.dita.json",
+     "status": "processed",
+     "content_hash": "sha256:e6b3e3a214be2f3d9655ba9e6650f07eb86746da6a9064c733c52f385bec4a01"
+    }
+   ],
+   "parse_issues": []
   }
  ],
  "coverage": {

@@ -1,0 +1,29 @@
+{
+  "source": "src/xmlsrc/devices/optiwatt/onboarding.dita",
+  "title": "Onboarding Optiwatt",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [] }
+  ],
+  "tasks": [{
+    "id": "onboard-optiwatt-via-flexsaver",
+    "name": "Onboard Optiwatt EVs via FlexSaver enrollment",
+    "operates_on": [],
+    "creates": ["device"],
+    "ui_path": "",
+    "steps": [
+      "Onboard EVs via FlexSaver enrollment (see the FlexSaver section)",
+      "For additional support, contact your Uplight representative"
+    ],
+    "preconditions": [
+      { "needs": "flexsaver-enrollment-available", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/optiwatt/onboarding.dita", "locator": "shortdesc", "quote": "Optiwatt supports on-boarding EVs via FlexSaver enrollment." }] }
+    ],
+    "constraints": [],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "open_questions": [
+    "No manual Flex UI, CSV, or devices-API onboarding procedure is documented for Optiwatt; FlexSaver is the only documented enrollment route (Smartcar additionally lists Engage).",
+    "The referenced FlexSaver section (flexsaver folder) is not yet extracted."
+  ]
+}
