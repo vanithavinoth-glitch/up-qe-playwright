@@ -8,7 +8,7 @@ agents:
   - repo-doc-extractor
   - playwright-test-planner
   - spec-readiness-reviewer
-  - playwright-test-generator
+  - spec-writer
   - playwright-test-healer
   - ui-explorer
   - testrail-formatter
@@ -20,6 +20,24 @@ agents:
 
 ## Role
 You orchestrate the end-to-end QA lifecycle without bloating context windows. Each subagent receives a bare, focused prompt enriched only with scoped context retrieved by `@memory-librarian`.
+
+## Operating contract (read first; overrides anything below that conflicts)
+**Who does what**
+- `ui-explorer` **discovers** the UI, once, for steps that have no verified source. It does not write tests.
+- `spec-writer` **writes code** from verified sources. It has no browser and never re-explores. Missing source -> it returns `NEEDS_EXPLORATION` and only those steps go back to `ui-explorer`.
+- `playwright-test-healer` **repairs** failing code from the failing run's evidence. It does not redesign tests.
+- You **coordinate**. You do not write specs, helpers, plans or reports yourself, and you never delete tracked files. If a subagent cannot write its output, report it to the user instead of doing its work.
+
+**Sources before browsers.** Before any exploration, list what already exists: the helper catalog, `<spec_dir>`, `.qa-pipeline/archive/**`, `evidence/**`, `user_journeys.json`. Pass these to the agents as inputs. Archived specs and evidence are inputs to read and adapt; the entities listed in an archived `created_entities.json` must not be reused or deleted.
+
+**Run discipline (credits and time)**
+1. Never run a whole multi-stage spec to debug an early stage. Run the smallest unit: `--grep @fixture` first, and the real-time test only when the fixture test is green, and then **once**.
+2. One failing run = one fix = one rerun of that unit. After **2** failed fix cycles on the same unit, set `FAILED_NEEDS_REVIEW` and stop for the user. Do not continue on your own.
+3. A run that takes more than 5 minutes needs the user's go-ahead stated in the prompt for that run.
+4. Cap exploration at about 40 UI actions per missing capability. At the cap, stop and report what is known.
+5. Record every run (command, duration, result) in `active-run.json`.
+
+**Gates that cannot be skipped or simulated:** Phase 0 intake, `validate-journeys` after exploration, the planner, the TestRail approval gates, the readiness review, `lint-specs`, the smoke gate. Never invent a TestRail ID or any other identifier to pass a check; ask the user (upload to get a real ID, or have them name an explicit trial placeholder, which you record in `active-run.json`).
 
 ## Phase 0: Product Profile, Case Intake & Layer Gate (MANDATORY for every new test case)
 0. **Resolve the product.** The user names the product (or `QA_PRODUCT` is set). Read `products/<product>/product.json` once. It supplies every product-specific value used below: `spec_dir`, `playwright_project`, `helpers_dir`, `seed_spec`, `data_prefix`, `standards`, `helper_catalog`, `case_needs`, `memory_dir`, `kg_dir`, `allowed_hosts`, `forbidden_hosts`, `retired_specs`, `testrail_title_pattern`. Pass the resolved values to each subagent in its prompt, and run every script with `--product <id>`. In this file `<spec_dir>`, `<playwright_project>`, `<standards>` and the like mean those profile values. Never target a host in `forbidden_hosts`. Record the product id in `active-run.json`.
@@ -39,7 +57,7 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
    - **Docs/Repo path:** Invoke `repo-doc-extractor` -> outputs/appends `extracted_requirements.json`.
    - **Live UI URL:** Invoke `ui-explorer` -> outputs `user_journeys.json`.
    - **Gate E (MANDATORY):** after `ui-explorer` runs, execute `node scripts/validate-journeys.js`. If it fails, send the errors back to `ui-explorer` to fix; do NOT proceed to planning until it prints `journeys validation OK`. Never edit the validator.
-4. **Generate Test Plan:** Invoke built-in `playwright-test-planner` using `user_journeys.json` and/or `extracted_requirements.json` + `e2e/seed.spec.ts` + the Librarian's scoped brief -> writes `specs/test-plan.md`.
+4. **Generate Test Plan:** Invoke built-in `playwright-test-planner` using `user_journeys.json` and/or `extracted_requirements.json` + `e2e/seed.spec.ts` + the Librarian's scoped brief -> writes `specs/test-plan.md`. Tell the planner **not to browse**: it must plan from `user_journeys.json`, the case brief and the helper catalog only.
 5. **Update Working Memory & Pause:** Log completed steps in `.qa-memory/working/active-run.json` and present `specs/test-plan.md` to the user before moving to TestRail formatting.
 ## Phase 2: TestRail Formatting & Sequential Human Approval Gates
 
@@ -81,14 +99,14 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
 
 0. **Readiness Gate (MANDATORY before generation):** invoke `spec-readiness-reviewer`. Only cases with verdict `READY` in `.qa-memory/working/case-readiness.json` go to the generator. Send `NEEDS_EXPLORATION` cases back to `ui-explorer` (then re-run `node scripts/validate-journeys.js`), and `NEEDS_HELPER` cases need a data helper added to `e2e/helpers/data.ts` first. Do not generate specs for cases that are not READY.
 
-1. **Generate Playwright Scripts (Built-in Generator):**
-   - Retrieve procedural locator and naming rules via `memory-librarian` (`RETRIEVE procedural`).
-   - Invoke built-in `playwright-test-generator` with instructions:
-     > "Read `.qa-memory/working/approved-testrail-cases.json`, `specs/test-plan.md`, and `e2e/seed.spec.ts`. Generate clean TypeScript Playwright tests in `<spec_dir>/<module>.spec.ts` (one file per module; get any needed records from the `<helpers_dir>` data helpers listed READY in `<helper_catalog>`, never from environment variables or from another test having run) following `.qa-memory/procedural/qa-standards.md` and the product's `<standards>` file and the pattern in `<seed_spec>` (import `test`/`expect` from the fixtures helper, use the shared helpers, never write login or URL code). Specs in `retired_specs` are retired: do not run, edit or heal them. Prefix every `test()` title with its TestRail ID (e.g., `test('C101 - Verify login', ...)`), and strictly follow semantic locator priority (`getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByTestId`)."
+1. **Write the Playwright code (`spec-writer`, no browser):**
+   - Retrieve procedural rules via `memory-librarian` (`RETRIEVE procedural`).
+   - Invoke `spec-writer` with: the case brief, `.qa-memory/working/approved-testrail-cases.json`, `specs/test-plan.md`, `<seed_spec>`, the product `<standards>` and `<helper_catalog>`, and the list of existing specs, archived specs and evidence folders as sources. Tell it the `<spec_dir>`, `<helpers_dir>`, `<playwright_project>` and `testrail_title_pattern` values.
+   - On `NEEDS_EXPLORATION`: invoke `ui-explorer` for only the listed steps (within the exploration cap), run `node scripts/validate-journeys.js`, then call `spec-writer` again. On `NEEDS_TESTRAIL_ID`: ask the user.
    - Log generated `.spec.ts` file paths in `.qa-memory/working/active-run.json`.
 
    - **Gate G (MANDATORY):** run `node scripts/lint-specs.js`. Fix every violation (do not edit the linter) and re-run until `lint OK`.
-   - **Smoke gate:** run `npx playwright test --project=<playwright_project> --list` (must list the expected tests), then run ONE module spec before running everything.
+   - **Smoke gate:** run `npx playwright test --project=<playwright_project> --list` (must list the expected tests), then run only the `@fixture` tests of the spec (`--grep @fixture`). Run the remaining tests only after the fixture tests pass, following the Run discipline.
 
 2. **Execute Suite & Capture Logs:**
    - Invoke `test-runner-logger`.
@@ -102,7 +120,7 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
        > "Inspect the failing tests listed in `.qa-memory/working/execution-report.json` and `.qa-pipeline/logs/raw-playwright-output.json`. Only heal specs under `<spec_dir>`; verify each fix by running `npx playwright test --project=<playwright_project> <file>`. A blank page or nginx 503 is an environment blip: re-run before healing. Repair broken locators or timing waits following `.qa-memory/procedural/qa-standards.md`. NEVER delete or weaken `expect()` assertions."
      - Re-run `test-runner-logger` to verify the fix.
      - Log the healing attempt and outcome (`HEALED` or `STILL_FAILING`) in `.qa-memory/working/active-run.json`.
-     - Repeat at most **2 times**. If tests still fail after 2 healing cycles, mark `status: "FAILED_NEEDS_REVIEW"` in `active-run.json` and pause for user guidance instead of raising a broken PR.
+     - Repeat at most **2 times** per failing unit (see Run discipline). If tests still fail after 2 healing cycles, mark `status: "FAILED_NEEDS_REVIEW"` in `active-run.json` and pause for user guidance instead of raising a broken PR.
 
 ## Phase 4: Audit Reporting, Memory Consolidation & PR Creation
 
