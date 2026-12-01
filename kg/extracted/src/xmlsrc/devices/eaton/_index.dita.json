@@ -1,0 +1,21 @@
+{
+  "source": "src/xmlsrc/devices/eaton/_index.dita",
+  "title": "Eaton LCR switch",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [] },
+    { "id": "program", "fields": [
+      { "name": "Compatible program types", "required": false, "allowed": ["DR - Direct Load Control"] }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "Use case: demand response. Compatible program type: DR - Direct Load Control. Enrollment method: the Flex UI, CSV files, or the devices API (no FlexSaver named, unlike aquanta/rheem).", "evidence": [{ "file": "src/xmlsrc/devices/eaton/_index.dita", "locator": "Key details", "quote": "Use the Flex UI, CSV files, or the devices API." }] },
+    { "text": "Flex currently supports only LCR switches, advanced load control switches specifically designed for demand response programs.", "evidence": [{ "file": "src/xmlsrc/devices/eaton/_index.dita", "locator": "body", "quote": "Flex currently supports only LCR switches, which are advanced load control switches specifically designed for demand response (DR) programs." }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "The key-details enrollment cell omits FlexSaver, but prereq.dita says 'If you want to use Flex to on-board Eaton LCR switches (and not FlexSaver)', implying a FlexSaver path exists; conflict recorded, not resolved."
+  ]
+}

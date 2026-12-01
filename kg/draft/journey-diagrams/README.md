@@ -24,8 +24,14 @@ For each diagram: **Approve / Needs changes / Reject**, plus answers to the red 
 | S-02 Ecobee enrollment data | s-02.png |
 | S-03 Create program | s-03.png |
 | S-04 Subscribe resources | s-04.png |
-| SET-02 Onboard device | set-02.png |
+| S-05 EVSE + SubMeter subscription | s-05.png |
+| SET-02 Onboard device (overview) | set-02.png |
+| SET-02a Thermostat onboarding | set-02a.png |
+| SET-02b Batteries, EV, API-only, enrollment-only | set-02b.png |
 | EVT-01 Standard DR event | evt-01.png |
+| EVT-01a Control strategy: thermostats | evt-01a.png |
+| EVT-01b Control strategy: EV charging | evt-01b.png |
+| EVT-01c Control strategy: water heaters | evt-01c.png |
 | EVT-02 PCD event | evt-02.png |
 | EVT-03 Battery event | evt-03.png |
 | EVT-04 Event portfolio | evt-04.png |

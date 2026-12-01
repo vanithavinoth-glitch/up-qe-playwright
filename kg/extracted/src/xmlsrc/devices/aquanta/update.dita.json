@@ -1,0 +1,38 @@
+{
+  "source": "src/xmlsrc/devices/aquanta/update.dita",
+  "title": "Updating Aquanta controllers",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "pairing_code", "required": false, "rule": "Updatable parameter for already-added Aquanta devices" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-aquanta-device-api",
+      "name": "Update Aquanta controller by devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id",
+      "steps": [
+        "Send PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id",
+        "Use headers Accept: application/vnd.api+json and Content-Type: application/vnd.api+json",
+        "Body: data[] with id, type, attributes (device_model_id, service_point_id, device_protocol_id, params.pairing_code)"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added-in-flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/update.dita", "locator": "body", "quote": "update the pairing_code parameter of the devices that are already added in Flex" }] },
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/update.dita", "locator": "body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] }
+      ],
+      "constraints": [
+        { "text": "Alternatively, the legacy request PATCH https://<fqdn>/api/v3/devices/device_id can be used.", "evidence": [{ "file": "src/xmlsrc/devices/aquanta/update.dita", "locator": "body, NOTE", "quote": "you can use the legacy Flex REST API request: PATCH https://<fqdn>/api/v3/devices/device_id" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"]
+    }
+  ],
+  "open_questions": [
+    "The shortdesc says updates can use the Flex UI, CSV files, or the devices API, but only the API procedure is documented; the CSV procedure is conref'd from sinope/update.dita#update-csv and no UI procedure is given.",
+    "Parameter descriptions are cross-referenced to 'Request body parameters for Aquanta controllers' in onboarding.dita, not restated here."
+  ]
+}

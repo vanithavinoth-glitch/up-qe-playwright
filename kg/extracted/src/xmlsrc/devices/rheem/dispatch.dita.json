@@ -1,0 +1,68 @@
+{
+  "source": "src/xmlsrc/devices/rheem/dispatch.dita",
+  "title": "Dispatching Rheem devices",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "event-template", "fields": [
+      { "name": "Set Point In Fahrenheit", "required": true, "rule": "Set point value between 110 and 140" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-rheem-event-template-flexplus",
+      "name": "Create event template with Rheem control strategy in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["event-template"],
+      "ui_path": "Dashboards > DR Management > Programs > Event Templates > + (plus icon)",
+      "steps": [
+        "In the FlexPlus UI, click Dashboards > DR Management, and then select Programs",
+        "Make sure the program where you want to add the Rheem devices is selected and visible in the list of programs",
+        "Click Event Templates, then click the plus (+) icon; the Select Program screen opens",
+        "Select a program and click Next (right arrow); the Create Template screen opens",
+        "Type the template name, select time parameters, and click Next; the Resources screen opens",
+        "Make a selection on the Resources screen and click Next; the Control Strategy screen opens",
+        "On the Control Strategy screen, select Rheem and turn on the Rheem toggle",
+        "In the Set Point In Fahrenheit box, specify a set point value between 110 and 140",
+        "Click Next; the Notifications screen opens",
+        "Make necessary selections on the Notifications screen and click Next; the Summary screen opens",
+        "Review the details on the Summary screen and click OK"
+      ],
+      "preconditions": [
+        { "needs": "event-template-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/rheem/dispatch.dita", "locator": "body", "quote": "Before dispatching Rheem devices with events, configure an event template to define the dispatch strategy." }] },
+        { "needs": "program-with-subscribed-rheem-device", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/rheem/dispatch.dita", "locator": "FlexPlus UI, step 4", "quote": "The program must have at least one subscribed Rheem device already." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "The Summary screen shows the configured template for review before confirming with OK.", "evidence": [{ "file": "src/xmlsrc/devices/rheem/dispatch.dita", "locator": "FlexPlus UI, step 10", "quote": "Review the details on the Summary screen, and then click OK." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "configure-rheem-dispatch-strategy-classic",
+      "name": "Configure Rheem dispatch strategy in the classic Flex UI event template",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event-template"],
+      "ui_path": "<program> > Options > Event Templates",
+      "steps": [
+        "In the classic Flex UI, go to the program where you want to add the Rheem devices, then go to Options > Event Templates",
+        "Click the default event template; the Create Event Template - <Program_Name> wizard opens",
+        "Provide the necessary details and click Next; the Dispatch Strategy - <Program_Name> screen appears",
+        "In Set Point In Fahrenheit, specify a set point value between 110 and 140",
+        "Click Next",
+        "Click Save"
+      ],
+      "preconditions": [
+        { "needs": "event-template-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/rheem/dispatch.dita", "locator": "body", "quote": "Before dispatching Rheem devices with events, configure an event template to define the dispatch strategy." }] },
+        { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/rheem/dispatch.dita", "locator": "Classic Flex UI, step 1", "quote": "go to the program where you want to add the Rheem devices" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Not documented: what happens outside the 110-140 set point range, or whether the set point raises or lowers heating during the event."
+  ]
+}

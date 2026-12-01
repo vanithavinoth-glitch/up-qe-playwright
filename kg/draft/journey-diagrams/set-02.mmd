@@ -1,49 +1,34 @@
 ---
-title: "SET-02 · Onboard a device under a service point"
+title: "SET-02 · Onboard a device under a service point (overview)"
 ---
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
 flowchart TD
 start(["Start"]):::start
 s01["S-01 Create account and service point<br/>Service point is required before any device"]:::ref
-d1{"Which path?"}:::dec
-subgraph EC["FlexPlus UI - EcobeePlus"]
-  s02["S-02 Prepare and review Ecobee enrollment data"]:::ref
-  e1["Resources > Devices > Add Device<br/>Select EcobeePlus"]:::ui
-  e2["Provide device details, Submit"]:::ui
-  s02 --> e1 --> e2
-end
-subgraph TS["FlexPlus UI - Tesla Powerwall"]
-  t0["Obtain Site Id from Tesla representative<br/>(required)"]:::pre
-  t1["Resources > Devices > Add Device<br/>Select Tesla Powerwall"]:::ui
-  t2{"Will the device be dispatched?"}:::dec
-  t3["Set Group Id (required for dispatch)"]:::step
-  t4["Group Id optional - may be left blank"]:::step
-  t5["Submit"]:::ui
-  t0 --> t1 --> t2
-  t2 -->|Yes| t3 --> t5
-  t2 -->|No| t4 --> t5
-end
-subgraph AP["REST API - generic device create"]
-  a1["POST /api/configuration/v1/devices"]:::api
-  a2["Model-specific setup completion NOT claimed<br/>Request fields and model constraints need confirmation"]:::gap
-  a1 --> a2
-end
+d1{"Device family / path?"}:::dec
+th["Thermostats via FlexPlus UI<br/>EcobeePlus, Nest, Honeywell Home and TCC, Amazon,<br/>Emerson Sensi, Sinope, Mysa, Trane, First Alert<br/>Detail: SET-02a"]:::ref
+wh["Water heating and home devices via FlexPlus UI<br/>Aquanta, Rheem, Eaton LCR<br/>Detail: SET-02b"]:::ref
+bt["Batteries via FlexPlus UI<br/>Tesla Powerwall, FranklinWH<br/>Detail: SET-02b"]:::ref
+ev["EV charging via FlexPlus UI<br/>Wallbox V1G, DER EVSE<br/>Detail: SET-02b"]:::ref
+ap["REST API only<br/>generic create, JET Charge, NewMotion<br/>Detail: SET-02b"]:::ref
+en["Enrollment only via FlexSaver or Engage<br/>Smartcar, Optiwatt (not yet extracted)<br/>Detail: SET-02b"]:::gap
+s05["S-05 EVSE + auto-created SubMeter subscription<br/>Wallbox and JET Charge, device-level only"]:::ref
 dev["Device record created"]:::done
-chk["Outcome check<br/>Enrollment readiness, connectivity and<br/>post-onboarding health state not uniformly documented"]:::gap
-nxt["Used by S-04 subscription, EVT-01 to EVT-03 dispatch, MM-01 device view"]:::ref
+chk["Outcome check<br/>Enrollment readiness, connectivity and post-onboarding<br/>health state not uniformly documented"]:::gap
+nxt["Used by S-04 / S-05 subscription, EVT-01 to EVT-03 dispatch, MM-01 device view"]:::ref
 q1["SME Q1: Tenant credentials, OEM approval and connectivity checks for real devices?"]:::q
-q2["SME Q2: Does the API support model-specific enrollment or only resource records?"]:::q
 q3["SME Q3: Expected device health state after onboarding and how long it takes?"]:::q
 start --> s01 --> d1
-d1 -->|EcobeePlus| s02
-d1 -->|Tesla Powerwall| t0
-d1 -->|API| a1
-e2 --> dev
-t5 --> dev
-a2 --> dev
+d1 -->|Thermostat| th --> dev
+d1 -->|Battery| bt --> dev
+d1 -->|Water heater| wh --> dev
+d1 -->|EV UI| ev --> dev
+d1 -->|API| ap --> dev
+d1 -->|Enrollment| en --> dev
+ev --> s05
+ap --> s05
 dev --> chk --> nxt
 q1 -.-> chk
-q2 -.-> a2
 q3 -.-> chk
 classDef start fill:#1e293b,stroke:#1e293b,color:#fff
 classDef step fill:#fff,stroke:#475569,color:#0f172a

@@ -1,0 +1,85 @@
+---
+title: "SET-02b · Onboard batteries, water heaters, EV chargers, API-only and enrollment-only models"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["From SET-02"]):::ref
+d1{"Family?"}:::dec
+subgraph BT["Batteries (FlexPlus UI)"]
+  tp0["Tesla Powerwall: Site Id from Tesla rep (required)"]:::pre
+  tp1{"Will the device be dispatched?"}:::dec
+  tp2["Set Group Id (required)"]:::step
+  tp3["Group Id optional"]:::step
+  fw["FranklinWH: enrollment_id from FranklinWH<br/>Customer Success recommended to onboard"]:::ui
+  fwo["After subscription Flex auto-creates ID_smartmeter and ID_solar_pv<br/>Never delete: breaks dispatch"]:::done
+  tp0 --> tp1
+  tp1 -->|Yes| tp2
+  tp1 -->|No| tp3
+  fw --> fwo
+end
+subgraph WH["Water heating and home devices (FlexPlus UI, stage 2e)"]
+  aq["Aquanta: pairing_code e.g. 8KQPWR<br/>FlexSaver is named primary but no flow documented"]:::ui
+  rh["Rheem: device_mac_address from Rheem + product_type<br/>Heat Pump Gen 4 / Gen 5 or Electric Resistance"]:::ui
+  et["Eaton LCR switch: Vendor Device ID from Eaton rep<br/>DR-program signup first (Flex, not FlexSaver)"]:::ui
+  whg["Gaps: Rheem update topic empty; Aquanta CSV has no upload section;<br/>Eaton ID digits vs hex conflict; Eaton FlexSaver contradiction"]:::gap
+  aq -.- whg
+  rh -.- whg
+  et -.- whg
+end
+subgraph EV["EV charging (FlexPlus UI)"]
+  wb["Wallbox V1G (not V2G): charger_id + max_available_current_in_amps<br/>FlexSaver recommended"]:::ui
+  de["DER: EVSE, unsupported vendors only<br/>vendor_serial_id + 4 MW rate limits<br/>Protocol auto-set to Message Bus"]:::ui
+end
+subgraph AP["REST API only (no FlexPlus UI procedure documented)"]
+  a1["POST /api/configuration/v1/devices<br/>generic create"]:::api
+  jc["JET Charge: device_identifier, vendor_device_id, connector_id<br/>One device per port; wait for Uplight validation"]:::api
+  nm["NewMotion: params.charger_id (charger serial)"]:::api
+  a2["Request fields and model constraints need confirmation"]:::gap
+  a1 --> a2
+end
+subgraph EN["Enrollment only (FlexSaver / Engage)"]
+  sc["Smartcar: 5 required vehicle attributes<br/>else Flex cannot dispatch"]:::gap
+  ow["Optiwatt: FlexSaver enrollment"]:::gap
+end
+s05["S-05 EVSE + SubMeter subscription"]:::ref
+dev["Device record created"]:::done
+q5["SME Q5: How do utilities get the Aquanta pairing code and Rheem MAC? What do FlexSaver enrollments for Aquanta and Rheem involve?"]:::q
+q4["SME Q4: FlexPlus UI procedure for JET Charge and NewMotion?"]:::q
+q2["SME Q2: Does the API support model-specific enrollment or only resource records?"]:::q
+start --> d1
+d1 -->|Battery| BT
+d1 -->|Water heater| WH
+d1 -->|EV UI| EV
+d1 -->|API| AP
+d1 -->|Enrollment| EN
+aq --> dev
+rh --> dev
+et --> dev
+tp2 --> dev
+tp3 --> dev
+fwo --> dev
+wb --> dev
+de --> dev
+a2 --> dev
+jc --> dev
+nm --> dev
+sc --> dev
+ow --> dev
+wb --> s05
+jc --> s05
+q4 -.-> jc
+q5 -.-> aq
+q5 -.-> rh
+q2 -.-> a2
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

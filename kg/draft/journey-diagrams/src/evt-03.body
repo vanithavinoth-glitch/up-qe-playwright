@@ -1,6 +1,9 @@
 EVT-03 · Schedule a battery charging or discharging event
 start(["Start"]):::start
 prog["Select the required program<br/>Must be DERMS - Aggregate Flexible Capacity - Energy Storage<br/>(S-03, S-04 for configured resources)"]:::pre
+fwh["FranklinWH: auto-created ID_smartmeter must not be deleted<br/>or dispatch fails (SET-02)"]:::pre
+evse["DER EVSE: this program type is recommended<br/>Message Bus dispatch; EVT-03 as dispatch path not documented"]:::gap
+nm3["Naming conflict: Aggregate Flexible Capacity vs<br/>Flexibility Capacity vs Flexibility Management<br/>three spellings, recorded in gaps.md"]:::gap
 sch["Schedule a Standard event<br/>WITHOUT a template"]:::ui
 time["Set event times"]:::ui
 tgt{"Dispatch type"}:::dec
@@ -18,6 +21,9 @@ nxt["Continue in EVT-05 Manage events"]:::ref
 q1["SME Q1: Supported battery models and program constraints per action?"]:::q
 q2["SME Q2: Telemetry or event state that confirms completion?"]:::q
 q3["SME Q3: Timing, safety or state-of-charge prerequisites missing from the topic?"]:::q
+fwh -.-> prog
+evse -.-> prog
+nm3 -.- prog
 start --> prog --> sch --> time --> tgt
 tgt --> tp --> act
 tgt --> tr --> act
