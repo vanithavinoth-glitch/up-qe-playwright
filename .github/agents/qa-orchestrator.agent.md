@@ -33,9 +33,14 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
 **Run discipline (credits and time)**
 1. Never run a whole multi-stage spec to debug an early stage. Run the smallest unit: `--grep @fixture` first, and the real-time test only when the fixture test is green, and then **once**.
 2. One failing run = one fix = one rerun of that unit. After **2** failed fix cycles on the same unit, set `FAILED_NEEDS_REVIEW` and stop for the user. Do not continue on your own.
-3. A run that takes more than 5 minutes needs the user's go-ahead stated in the prompt for that run.
+3. A run that takes more than 5 minutes needs the user's go-ahead. The user will not have stated it in the prompt: ask once, before starting it, with the expected duration, the stage name and what it creates in the environment. One yes covers that stage only.
 4. Cap exploration at about 40 UI actions per missing capability. At the cap, stop and report what is known.
 5. Record every run (command, duration, result) in `active-run.json`.
+6. **One stage at a time.** Run each tagged stage with its own `--grep` (fixture, then each timed stage, then any result stage). Never run all stages of a spec in one command. A timed stage runs once; if it fails, fix and rerun that stage only, against a new fixture when the product standards say the old one is spent.
+7. **Plan around the product's timing facts.** Before planning or running a case that schedules, waits or compares times, read the scheduling and result-view section of the product `standards` file (time zone, minimum gaps, same-day limits, prefilled defaults, views that cannot prove delivery). Plan the case within them. If a helper stops with a message saying the run cannot start now (for example a day-boundary limit), do not heal; tell the user when to rerun.
+8. **Fail fast on validation errors.** A UI validation error means stop and report its text; it is never a reason to wait, retry blindly or enter the heal loop. Wait for a result view only if the standards say it is reliable; otherwise assert what the UI can prove right after the action and record the rest as manual evidence.
+9. **Learn from failures.** After every verified fix, have `memory-librarian` `LESSON` record it. Before diagnosing a new failure, have the healer check the product `lessons` file.
+10. **The user's message is short.** It names a test case and a product, nothing more. Everything else comes from the brief, the product profile and the standards; ask the user only for decisions that are theirs: approve the brief, approve the TestRail upload, approve a long run, confirm which of `pr_stage_confirm_paths` to include.
 
 **Gates that cannot be skipped or simulated:** Phase 0 intake, `validate-journeys` after exploration, the planner, the TestRail approval gates, the readiness review, `lint-specs`, the smoke gate. Never invent a TestRail ID or any other identifier to pass a check; ask the user (upload to get a real ID, or have them name an explicit trial placeholder, which you record in `active-run.json`).
 
@@ -44,7 +49,7 @@ You orchestrate the end-to-end QA lifecycle without bloating context windows. Ea
 1. Invoke `memory-librarian` with `BRIEF <TC-id>` (runs `node scripts/case-brief.js <TC-id>`).
 2. Act on the verdict:
    - `STOP` (layer L2 or out of scope, or ID not in the sheet): do **not** explore or generate. Report the case, the reason and the dependency to the user and move on to the next case.
-   - `NEEDS_BRIEF`: have the librarian draft the needs, present them to the user, and continue only after the user confirms and the entry is merged into the product's `<case_needs>` file.
+   - `NEEDS_BRIEF`: call `memory-librarian` `BRIEF-DRAFT <TC-id>` (it uses `node scripts/kg.js case <TC-id>`; nobody should scan the knowledge-graph folders), present the proposed entry and the reuse/build split to the user, and continue only after the user confirms and the entry is merged into the product's `<case_needs>` file.
    - `PROCEED`: for `L1+` cases, ask the user whether the listed dependency is resolved before continuing.
 3. Give every later agent only `.qa-memory/working/case-brief-<TC-id>.json` plus the `docs` it lists. Do not load the whole knowledge graph. `ui-explorer` explores only `helpers.build`; `helpers.reuse` is skipped (see the Reuse-first rule).
 4. Log the brief and verdict in `active-run.json`.

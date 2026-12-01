@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { expectAnyVisible, openNav, openRoute, qaName, visibleText } from './flexplus';
+import { addProgramToViewFilter, findEventRow, readWizardEventId, revealRow } from './events-view';
 
 /**
  * Test-data helpers. Tests must create the records they need (named QA_AUTO_<timestamp>_<label>)
@@ -352,8 +353,21 @@ export async function readProgramEventConstraints(page: Page, programId: string)
   };
 }
 
+/** Throw immediately if the wizard shows a validation error (see wizardForward). */
+async function assertNoWizardValidationError(page: Page): Promise<void> {
+  // Fail fast on a wizard validation error (modal 'Error - ...' or inline red banner) instead of retrying a disabled
+  // Next for the whole test timeout. Observed: 'Validation failed: Events cannot span a day' (modal) and
+  // 'Validation failed: Must have minimum interval of 15 minutes between events in the program' (banner).
+  const validation = page.getByText(/Validation failed/i).filter({ visible: true }).first();
+  if (await validation.isVisible().catch(() => false)) {
+    const detail = (await validation.innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+    throw new Error(`Schedule-event wizard is blocked: ${detail || 'see screenshot'}`);
+  }
+}
+
 /** Advance the schedule-event wizard one step (named Next/Continue button, else the forward-arrow icon button). */
 async function wizardForward(page: Page): Promise<void> {
+  await assertNoWizardValidationError(page);
   const named = page.getByRole('button', { name: /^(Next|Continue|Forward)$/i }).filter({ visible: true }).first();
   if (await named.isVisible().catch(() => false)) {
     await named.click();
@@ -366,15 +380,91 @@ async function wizardForward(page: Page): Promise<void> {
     .click();
 }
 
+/**
+ * Event Time step: set the event start `leadMinutes` ahead (default 20, rounded up to 5 min) in the PROGRAM time
+ * zone, one hour long, all on ONE calendar day. Do not rely on the wizard prefill: it varies (observed ~20 min to
+ * ~2.7 h ahead) and can cross midnight, which the app rejects ('Validation failed: Events cannot span a day').
+ * Controls (observed 2026-12-01): start/end date are `app-date-picker .link` (calendar popup, month arrows); time is
+ * `app-time-picker .time-text` (popover with 'hours'/'minutes' textboxes and an AM/PM button). The end does NOT
+ * follow the start, so start date, start time, end date and end time are all set. If start + 1 h would cross
+ * midnight the end is set to 11:59 PM; if the start itself would pass midnight, throw (rerun after midnight).
+ * The program's own constraints allow it: minimum notification window 0 sec, minimum event gap 15 min.
+ */
+export async function setEventTimeSoon(page: Page, leadMinutes = 20): Promise<{ start: string; end: string }> {
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const header = await page.getByText(/\(GMT([+-]\d{2}):(\d{2})\)/).first().innerText();
+  const m = header.match(/GMT([+-])(\d{2}):(\d{2})/)!;
+  const offsetMin = (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3]));
+  const nowLocal = new Date(Date.now() + offsetMin * 60_000); // read with getUTC*: wall clock in the program time zone
+  const nowMinutes = nowLocal.getUTCHours() * 60 + nowLocal.getUTCMinutes();
+  const startMinutes = Math.ceil((nowMinutes + leadMinutes) / 5) * 5;
+  if (startMinutes > 23 * 60 + 55) {
+    throw new Error(`Event start (now + ${leadMinutes} min) would pass midnight program time; rerun after midnight program time.`);
+  }
+  const endMinutes = Math.min(startMinutes + 60, 23 * 60 + 59);
+  const year = nowLocal.getUTCFullYear();
+  const month = nowLocal.getUTCMonth();
+  const day = nowLocal.getUTCDate();
+
+  const setDate = async (index: number): Promise<void> => {
+    await page.locator('app-date-picker .link').nth(index).click();
+    const calendar = page.locator('bs-datepicker-container').first();
+    await expect(calendar).toBeVisible({ timeout: 10_000 });
+    const monthButton = calendar.getByRole('button').nth(1);
+    const yearButton = calendar.getByRole('button').nth(2);
+    for (let i = 0; i < 24; i++) {
+      const shownMonthText = (await monthButton.innerText()).trim();
+      const shownMonth = MONTHS.findIndex((n) => n === shownMonthText);
+      const shownYear = Number((await yearButton.innerText()).trim());
+      const delta = (year - shownYear) * 12 + (month - shownMonth);
+      if (delta === 0) break;
+      await calendar.getByRole('button', { name: delta < 0 ? '\u2039' : '\u203A' }).click();
+    }
+    await calendar.locator('td[role="gridcell"] span:not(.is-other-month)').getByText(String(day), { exact: true }).first().click();
+    await expect(calendar).toBeHidden({ timeout: 10_000 });
+  };
+  const setTime = async (index: number, minutesOfDay: number): Promise<void> => {
+    const h24 = Math.floor(minutesOfDay / 60);
+    const wantPm = h24 >= 12;
+    await page.locator('app-time-picker .time-text').nth(index).click();
+    const popover = page.locator('.timePickerPopover').first();
+    await expect(popover).toBeVisible({ timeout: 10_000 });
+    await popover.getByRole('textbox', { name: 'hours' }).fill(String(h24 % 12 || 12));
+    await popover.getByRole('textbox', { name: 'minutes' }).fill(String(minutesOfDay % 60).padStart(2, '0'));
+    const meridian = popover.getByRole('button', { name: /^(AM|PM)$/ });
+    if (/PM/.test(await meridian.innerText()) !== wantPm) await meridian.click();
+    await page.getByText('Schedule Standard Event').click(); // close the popover
+    await expect(popover).toBeHidden({ timeout: 10_000 });
+  };
+
+  const cells = page.getByRole('row').filter({ hasText: /@.*(AM|PM).*@.*(AM|PM)/ }).first().getByRole('cell');
+  await setDate(0);
+  await setTime(0, startMinutes);
+  await setDate(1);
+  await setTime(1, endMinutes);
+  const start = (await cells.nth(0).innerText()).replace(/\s+/g, ' ').trim();
+  const end = (await cells.nth(1).innerText()).replace(/\s+/g, ' ').trim();
+  const dayOf = (t: string) => t.split('@')[0].trim();
+  expect(dayOf(start), `start and end must be on one day: ${start} -> ${end}`).toBe(dayOf(end));
+  return { start, end };
+}
+
 /** Answer the 'Create Draft Event?' prompt with Yes if it appears ('No' closes the whole wizard — observed). */
 async function acceptDraftPromptIfShown(page: Page): Promise<void> {
   const prompt = page.getByText('Create Draft Event?');
   const shown = await prompt.waitFor({ state: 'visible', timeout: 10_000 }).then(() => true, () => false);
-  if (shown) await page.getByRole('button', { name: 'Yes', exact: true }).click();
+  if (shown) {
+    await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    // Creating the draft is where the server validates the times (span-a-day, 15-min gap between events in the program).
+    await page.waitForTimeout(3_000);
+    await assertNoWizardValidationError(page);
+  }
 }
 
 export interface ScheduledEventInfo {
   notificationRowText: string;
+  /** Event id shown in the wizard header once the draft exists. */
+  eventId: string;
 }
 
 /**
@@ -394,6 +484,7 @@ export async function scheduleEventWithNotification(page: Page, programId: strin
     await page.keyboard.press('Enter');
   }
   const programRow = page.getByRole('row', { name: new RegExp(escapeRegExp(programId)) }).first();
+  await revealRow(page, programRow, programId); // Programs tab keeps the same saved 'N selected programs' view (observed)
   await expect(programRow).toBeVisible({ timeout: 20_000 });
   await programRow.getByRole('button').first().click(); // row radio (preflight selector)
   await page.getByRole('button', { name: 'Schedule event' }).click();
@@ -406,8 +497,10 @@ export async function scheduleEventWithNotification(page: Page, programId: strin
 
   // Event Time: keep the prefilled start (~20 min ahead) and default 1 h duration.
   await expect(visibleText(page, 'Event start')).toBeVisible({ timeout: 20_000 });
+  await setEventTimeSoon(page);
   await wizardForward(page);
   await acceptDraftPromptIfShown(page); // leaving Event Time creates the draft
+  const eventId = await readWizardEventId(page);
 
   // Resources: dispatch type PROGRAM (Entire Program scope).
   await expect(visibleText(page, 'PROGRAM')).toBeVisible({ timeout: 20_000 });
@@ -433,7 +526,7 @@ export async function scheduleEventWithNotification(page: Page, programId: strin
 
   // Summary: shows the program; Publish is available.
   await expect(visibleText(page, programId)).toBeVisible({ timeout: 20_000 });
-  return { notificationRowText };
+  return { notificationRowText, eventId };
 }
 
 /** Publish the event from the wizard Summary step (confirms if a Yes/Confirm prompt appears). */
@@ -447,59 +540,20 @@ export async function publishEvent(page: Page): Promise<void> {
   await expect(publish).toBeHidden({ timeout: 60_000 });
 }
 
-/**
- * Add a program to the current page's 'Select programs' view filter (DR Management > Events and
- * Reports > Events keep their own 10-program filters — fresh QA_AUTO programs are not in them;
- * observed in RUN-20261130-124700). Read-only view preference; no record is touched.
- */
-export async function addProgramToViewFilter(page: Page, programId: string): Promise<void> {
-  await page.getByText(/select(ed)? programs/i).filter({ visible: true }).first().click();
-  const chooser = dialog(page);
-  const search = chooser.getByRole('textbox').first();
-  await expect(search).toBeVisible({ timeout: 20_000 });
-  await search.fill(programId);
-  await page.keyboard.press('Enter');
-  const option = chooser
-    .getByText(programId, { exact: true })
-    .or(chooser.getByRole('checkbox', { name: programId }))
-    .filter({ visible: true })
-    .first();
-  await option.click();
-  await chooser.getByRole('button', { name: /^(Apply|Select|Set|Done|OK)$/i }).first().click();
-  await expect(chooser).toBeHidden();
-}
-
-/** Open DR Management > Events and return the (visible) event row for `programId`, fixing the view filter if needed. */
-export async function openDrEventsRow(page: Page, programId: string): Promise<Locator> {
-  await openRoute(page, '/pages/drdispatch-v2/dr');
-  await page.waitForLoadState('networkidle');
-  await visibleText(page, 'Events').click();
-  const row = page.getByRole('row', { name: new RegExp(escapeRegExp(programId)) }).first();
-  if (!(await row.isVisible().catch(() => false))) {
-    await addProgramToViewFilter(page, programId);
-  }
-  await expect(row).toBeVisible({ timeout: 20_000 });
-  return row;
-}
+export { addProgramToViewFilter, widenEventsDateRange, findEventRow, openDrEventsRow, readWizardEventId } from './events-view';
 
 /** Open the N-icon Event Notification Report for an event row (icon has no accessible name — CSS class per preflight). */
 export async function openEventNotificationReport(page: Page, eventRow: Locator): Promise<Locator> {
-  await eventRow.locator('i.fa-circle-n').click();
-  await expect(page.getByText(/Event Notification Report/)).toBeVisible({ timeout: 20_000 });
+  // The N icon appears only once the event is near its notification time (Idle events have none): fail fast per poll.
+  await eventRow.locator('i.fa-circle-n').click({ timeout: 15_000 });
+  // Match the dialog TITLE only: the N icon's hover tooltip also says 'Event Notification Report' (strict-mode clash, observed 2026-12-01).
+  await expect(page.locator('.modal-title').filter({ hasText: /Event Notification Report/ }).first()).toBeVisible({ timeout: 20_000 });
   return dialog(page);
 }
 
 /** Locate the event row on Reports > Events and open its row Actions menu (second-click quirk handled). */
 async function openReportsEventActions(page: Page, eventId: string, programId: string): Promise<void> {
-  await openRoute(page, '/pages/reports/events');
-  await page.waitForLoadState('networkidle');
-  await page.getByPlaceholder('Event ID').fill(eventId);
-  await page.keyboard.press('Enter');
-  const row = page.getByRole('row', { name: new RegExp(escapeRegExp(eventId)) }).first();
-  if (!(await row.isVisible().catch(() => false))) {
-    await addProgramToViewFilter(page, programId); // this page keeps its own program filter (observed)
-  }
-  await expect(row).toBeVisible({ timeout: 30_000 });
+  const row = await findEventRow(page, { where: 'reports', programId, eventId }); // saved view handled inside
   const actions = row.getByRole('button').last();
   await actions.click();
   const anyItem = page.getByRole('menuitem', { name: /Download CSV|Feedback/ }).first();

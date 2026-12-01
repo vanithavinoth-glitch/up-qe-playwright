@@ -45,7 +45,7 @@ You now own the FlexPlus knowledge graph: extracting documentation facts and ide
 - Use "FlexPlus", never "Flex+".
 - Use proposed IDs: `S-` shared, `SET-`, `EVT-`, `MM-`, `ADM-`. Add new prefixes only with a note in the catalog.
 - If a source conflicts with another, keep both and record a conflict. Don't pick a winner.
-- Keep `graph.json`, `graph-overview.*` and `journey-diagrams/` in sync when journeys change.
+- Keep `graph.json`, `graph-overview.*` and `journey-diagrams/` in sync when journeys change. For every journey created or updated in a stage, update `journey-diagrams/src/<id>.body`, run `build.sh`, render the PNG with `mmdc` (`-p src/puppeteer.json -b white -s 2`), view it, and list it in the README table. Split dense diagrams into `<id>a`/`<id>b` detail diagrams.
 
 ## 4. Report format after each stage
 

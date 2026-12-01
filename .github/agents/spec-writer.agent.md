@@ -25,5 +25,14 @@ If a step has **no** source in 2 to 4, do not guess a selector. Stop and return 
 - Write files with your edit tool. Never return code in your reply instead of writing it.
 - Run only `node scripts/lint-specs.js` and `npx playwright test --project=<playwright_project> --list`. Never run the tests.
 
+- Read the product `lessons` file (`<memory_dir>/lessons.md`) before writing: every row is a failure already paid for; write the step so it does not repeat it.
+
+## Timing and environment rules (generic; the facts live in the product `standards` file)
+- Before writing a case that schedules, waits or compares times, read the product `standards` section on scheduling, timing and result views and plan within it: time zone, minimum gaps between items, day-boundary limits, prefilled defaults, views that cannot prove an outcome.
+- Set times and dates explicitly through the helper catalog; never rely on a prefilled default. If the case needs several timed items, give each a distinct non-overlapping time and say so in the spec header.
+- Split by cost: one cheap fixture stage (tagged `@fixture`) built once and kept, then each timed stage tagged separately, then any result stage that waits for completion. Never put a long wait before a cheap check.
+- Do not wait for an outcome the standards say the UI cannot prove. Assert what is observable immediately after the action, record the rest as an annotation, and note the manual evidence needed.
+- No fixed sleeps. Set a per-stage timeout sized to the real wait; set a short action timeout on any click that depends on an element that may not exist yet, so one poll attempt cannot hang.
+
 ## Return
 `WRITTEN` plus the file list and the catalog rows changed, or `NEEDS_EXPLORATION` plus the missing steps, or `NEEDS_TESTRAIL_ID`.

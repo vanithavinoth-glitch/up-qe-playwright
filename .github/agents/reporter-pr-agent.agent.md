@@ -23,11 +23,12 @@ You handle final audit reporting to Confluence and automated GitHub Pull Request
    - Run via terminal:
      ```bash
      git checkout -b qa-auto/<run_id>
-     git add e2e/ playwright.config.ts scripts/ specs/ user_journeys.json .qa-memory/episodic/ products/ .qa-memory/entity/ .qa-memory/semantic/
+     git add <each path in products/<product>/product.json pr_stage_paths that has changes>
      git commit -m "test(qa): add automated Playwright suite for <run_id>"
      git push -u origin qa-auto/<run_id>
      gh pr create --title "QA Automation: <run_id>" --body "Automated Playwright tests generated, healed, verified, and logged to Confluence." --reviewer "\$GITHUB_REPO_OWNER"
      ```
+   - **Staging rule:** stage only the paths in `pr_stage_paths` of the product profile. For each path in `pr_stage_confirm_paths` that has changes, show `git diff --stat` to the user and stage it only if the user confirms it belongs to this case; an agent-rewritten file from an earlier run is not part of this case. Never stage anything in `pr_never_stage`. Never stage untracked files you did not create in this run: list them to the user instead.
    - Capture the created PR URL and record it in `.qa-memory/working/active-run.json`.
 
 ## Safety
