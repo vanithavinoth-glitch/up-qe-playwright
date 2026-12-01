@@ -291,3 +291,147 @@ At the end of stage 2 (no `TC03_KEEP`): `cleanupCreatedEntities` deletes only th
 
 - Mailbox delivery is manual evidence (no IMAP tooling; Gmail web automation out of scope). SMS/voice delivery not assessed.
 - C1 cannot be proven from the UI; D1 not run this session — expected overall verdict for this session is **PASS WITH GAPS** (A1/A2/B1 automated PASS, C1 documented, D1 NOT VERIFIED).
+
+---
+
+# Test Plan — TC-08 DLC Event Dispatch Scope Resolution & Immutability (FlexPlus)
+
+- **TestRail:** C9082289 — "Verify that a FlexPlus event resolves its dispatch scope from its own
+  `resource_dispatch_type` for all three scope values, never consulting the program-level `target_dispatch`,
+  and that the resolved scope is immutable once the event is scheduled" (P0, DLC, L1, FlexPlus)
+- **Requirement sources:** brief `.qa-memory/working/case-brief-TC-08.json` (verdict PROCEED); journey
+  `.qa-memory/working/tc08-journey.json` (TC08-J1); `user_journeys.json` UJ-013 plus reusable journeys
+  S-01 / S-03 / S-04 / EVT-01 / EVT-05
+- **Environment:** FlexPlus `qe-test` only; forbidden hosts hk-prod01 / ca-prod01 / derms-prod01;
+  `QA_AUTO_` data only; never read or print credential values
+- **Spec (to implement):** `e2e/flexplus/event-dispatch-scope.spec.ts` — serial chain, staged
+  `@fixture` / `@scope-program` / `@scope-group` / `@scope-resource` / `@b1-crosscheck`, each stage runnable
+  alone via `--grep`. Seed pattern `e2e/seed.spec.ts`; `test`/`expect` from `../helpers/fixtures`; helpers per
+  `products/flexplus/helper-catalog.md`. Describe/test titles start **`C9082289 - `**
+- **Timing rules honored (products/flexplus/standards.md):** program time zone (Pacific), 15-min minimum
+  event gap *per program*, no midnight crossing (`setEventTimeSoon` throws — rerun, do not heal), avoid
+  09:30–13:30 IST for multi-event sessions; after any run that drafted/published an event, build a fresh fixture
+- **Wizard entry (verified 2026-12-01):** hamburger nav > Dashboard > **DR Management**
+  (`#/pages/drdispatch-v2/dr`) > select a program row > **Schedule event** (enabled only after row selection)
+
+## 1. Scope — what this plan honestly verifies
+
+| ID | Assertion | Automation status |
+|---|---|---|
+| A1 | Entire Program ⇒ event detail shows Dispatch type **PROGRAM**, # Targeted resources **4** (all subscribed) | READY — PROGRAM scope and detail fields verified live (UJ-013 steps 3, 8) |
+| A2 | Group Dispatch ⇒ Dispatch type **GROUP**, # Targeted resources **2** (group `G_IN` members); names checked if dialog lists them | **PENDING-EXPLORATION** (G1, G3) |
+| A3 | Individual Resources ⇒ Dispatch type **RESOURCE**, # Targeted resources **1**; names checked if dialog lists them | **PENDING-EXPLORATION** (G2) |
+| B1 | Event-level scope wins: one unchanged account/device fixture resolves three different scopes (counts **4 / 2 / 1**); program-level `target_dispatch` never consulted (O2 Dispatch-type check) | Partially READY — count triangulation automatic; `target_dispatch` proof **PENDING-EXPLORATION** (G4) |
+| C1 | Scope immutable once scheduled: change attempt finds the control read-only, absent, or rejected, and the dialog still shows the original Dispatch type + targeted count — asserted **BOTH after Create Draft AND after Publish** | READY for the detail-dialog path — published event MM1UZ dialog verified fully read-only (only control: Close ×); Draft dialog read-only supported by observed Draft event 1NVXJ0; residual edit paths gated by G6 |
+
+## 2. Readiness gate — PENDING-EXPLORATION items (explore ONLY these; ~40-action cap per O1)
+
+| Gate | Unverified UI fact | Blocks | Exploration task |
+|---|---|---|---|
+| G1 | Wizard Resources step **GROUP** selection control (never captured; detail showed only "Targeted group(s): None specified") | A2, helper H1 | Open wizard on a scratch program; capture the Resources-step dispatch-target controls and the group picker |
+| G2 | Wizard Resources step **RESOURCE** selection control ("Individual Resources" text seen near "Dispatch type:", no control captured) | A3, helper H1 | Same session as G1; capture the individual-resource picker and its selected state |
+| G3 | Group creation flow — `/#/pages/resources/groups` shows an **Add group** button (observed) but the form/member picker is uncaptured; unknown whether members need active program subscriptions (gaps.md line 10) | A2 fixture, helper H2 | Open Add group; capture form fields, member selection, save confirmation |
+| G4 | Program Details > Constraints > General **"Dispatch type"** editability (showed "None" on the BDR program) — O2 | B1 strength | If editable: set a conflicting value per program pre-scheduling and assert events ignore it (strong B1). If read-only: record "never consults `target_dispatch`" as manual/API evidence |
+| G5 | Event detail **"Targeted resources"** button was disabled in the captured state | name-listing sub-checks of A2/A3 (counts suffice) | If enabled on a targeted event, click and assert member/resource names |
+| G6 | Draft-event row actions in DR Management > Events (possible Edit affordance outside the read-only dialog) | C1 draft-stage completeness | Check the Draft event row's action menu/kebab for any edit path; attempt it if present |
+
+A stage whose gate is open runs its verified steps and reports the gated assertion **BLOCKED (PENDING-EXPLORATION)** — never a silent pass.
+
+## 3. Fixture (`@fixture`) — one unchanged resource set, one fresh program per scope value (O7)
+
+All identifiers `QA_AUTO_<ts>_TC08_*`, recorded via `recordCreated`, manifest
+`.qa-memory/working/tc08-fixture.json`; guarded by `assertNotArchived`. Run with `TC08_KEEP=1`; scope stages
+reuse via `TC08_REUSE=1`.
+
+1. **Programs (3):** `createProgram(page, label, 'DR - Direct Load Control')` →
+   `…_TC08_P_PROG`, `…_TC08_P_GRP`, `…_TC08_P_RES`. One fresh program per scope value avoids the
+   15-min-gap / overlap constraints and lets each stage rerun independently.
+2. **Eligibility:** `setProgramEligibleAccountTypes` on each program (a new program designates none → HTTP 422
+   on subscribe otherwise).
+3. **Accounts (4):** `createAccountWithContact` → `…_TC08_A1…A4`, unique `mailboxPlusAddress` emails
+   (referenced by name only; notification delivery is NOT under test here).
+4. **Service points (4) + smart meters (4):** `createServicePoint`, `createSmartMeterDevice`, one per account.
+5. **Subscriptions:** `subscribePrimaryAccounts(page, programId, [A1..A4])` for **each** of the 3 programs
+   → every program has exactly **4** subscribed resources.
+6. **Group `G_IN`** (`…_TC08_GRP`): resources of A1 + A2 only (**2** members) — helper H2,
+   **PENDING-EXPLORATION (G3)**.
+7. **Individual target:** A3's resource (**1**) — no creation step, selection happens in the wizard (G2).
+8. **O2 baseline (G4):** read Program Details > Constraints > General "Dispatch type" on all 3 programs and
+   annotate; if editable, set a deliberately conflicting value on each.
+
+**Expected counts under test: 4 (program) / 2 (group) / 1 (resource).**
+Fixture rebuild rule: any rerun after a draft/publish uses a fresh fixture (or a stage self-provisions a fresh
+`QA_AUTO_` DLC program + subscriptions when its manifest program already carries an event).
+
+## 4. Scope stages — identical skeleton, one per scope value
+
+Each stage (serial, independent via `--grep`, assumes fixture manifest present):
+
+1. Open DR Management (`openRoute(page, '/pages/drdispatch-v2/dr')`); select the stage's program row; assert
+   **Schedule event** becomes enabled; open the wizard (extend `scheduleEventWithNotification` with a
+   `dispatchTarget` parameter — do **not** duplicate wizard steps).
+2. `setEventTimeSoon` (explicit start/end, program time zone; fail fast on any "Validation failed" banner /
+   "Error -" modal per standards).
+3. Resources step — select the dispatch target (helper H1):
+   - `@scope-program`: Entire Program (verified).
+   - `@scope-group`: Group Dispatch + pick `G_IN` — **PENDING-EXPLORATION (G1)**.
+   - `@scope-resource`: Individual Resources + pick A3's resource — **PENDING-EXPLORATION (G2)**.
+   - *Negative sub-check (GROUP/RESOURCE, gated):* with no group/resource picked, Next is disabled or a
+     validation message appears; record the exact text.
+4. Answer "Create Draft Event?" Yes; `readWizardEventId(page)` (never parse list rows).
+5. **Draft detail read (helper H3):** `findEventRow` (program filter count verified, range "Next 3 Days") or
+   Program Details > Events; open the event dialog; assert Status=Draft, **Dispatch type**, **Targeted
+   group(s)**, **# Targeted resources** match the stage's expectation (A1/A2/A3 at Draft). If the "Targeted
+   resources" button is enabled (G5), assert listed names.
+6. **C1 @ Draft (helper H4):** in the dialog, assert the only interactive control is Close (×) — no edit
+   affordance for scope/targets; check the row action menu for edit paths (G6); re-open and assert Dispatch
+   type + count unchanged.
+7. **Publish:** `publishEvent(page)` from the wizard Summary (single event only).
+8. **Published detail read:** repeat step 5 against the published event (A1/A2/A3 at Published).
+9. **C1 @ Published:** repeat step 6 (precedent: MM1UZ dialog fully read-only). Any writable scope control, or
+   any change surviving a re-read, is an immediate **FAIL** with the dialog text captured.
+
+**Success criteria per stage:** dialog shows exactly the expected Dispatch type and count (4/2/1) at *both*
+Draft and Published, and both C1 attempts leave them unchanged. **Failure:** wrong type, wrong count, scope
+drawn from the program-level value, or any successful post-schedule edit.
+
+## 5. B1 cross-check (`@b1-crosscheck`)
+
+1. Re-read all three event dialogs from the manifest: assert the three distinct scopes **PROGRAM/4,
+   GROUP/2, RESOURCE/1** coexist against the one unchanged account/device fixture — the event's own
+   `resource_dispatch_type` resolved each.
+2. Re-read each program's Constraints "Dispatch type": if G4 made it conflicting, assert every event detail
+   still shows its wizard-chosen scope (program-level value demonstrably ignored); if read-only/"None",
+   annotate **"never consults target_dispatch: manual/API evidence"** — do not claim an automated pass.
+
+## 6. Stage summary, run commands, duration (basis: TC-03 actuals — fixture ~2 min; event stage ~17 min incl. ~10-min notification waits not needed here; post checks ~3 min)
+
+| Stage | Tag | Est. duration | Command (`npx playwright test --project=flexplus e2e/flexplus/event-dispatch-scope.spec.ts`) |
+|---|---|---|---|
+| 1. Fixture | `@fixture` | ~6 min (≈3× TC-03 fixture volume: 3 programs, 12 subscriptions, 1 group) | `TC08_KEEP=1 … --grep @fixture` |
+| 2. PROGRAM scope | `@scope-program` | ~10 min (17 − ~10 delivery wait + 3 post-check C1 reads); cap 17 | `TC08_REUSE=1 … --grep @scope-program` |
+| 3. GROUP scope | `@scope-group` | ~10 min, cap 17 — **gated G1/G3** | `TC08_REUSE=1 … --grep @scope-group` |
+| 4. RESOURCE scope | `@scope-resource` | ~10 min, cap 17 — **gated G2** | `TC08_REUSE=1 … --grep @scope-resource` |
+| 5. B1 cross-check | `@b1-crosscheck` | ~3 min (TC-03 post-check actual) | `TC08_REUSE=1 … --grep @b1-crosscheck` (no `TC08_KEEP` → cleanup) |
+
+Nominal total ~39 min; conservative ~60 min. Separate programs remove cross-stage 15-min-gap coupling, but
+events still budget start + 1 h of the Pacific day — schedule the session outside 09:30–13:30 IST.
+
+## 7. Cleanup
+
+At the end of `@b1-crosscheck` (no `TC08_KEEP`): `cleanupCreatedEntities` deletes only the in-memory tracked
+list, guarded by `assertNotArchived`. Events have no delete helper (catalog: Cancel/delete event MISSING) and
+entity types without a Delete UI are reported **SKIPPED**, never silently dropped; programs carrying events may
+be undeletable — report SKIPPED with reason.
+
+## 8. Known limits & expected verdict
+
+- GROUP/RESOURCE wizard controls (G1/G2) and group creation (G3) are unobserved: until explored, A2/A3 report
+  **BLOCKED (PENDING-EXPLORATION)**; a session running only `@fixture` + `@scope-program` yields A1 PASS,
+  C1 PASS (detail-dialog path), B1 partial, A2/A3 BLOCKED.
+- "Never consults `target_dispatch`" is only fully provable in-UI if the Constraints Dispatch type is editable
+  (G4); otherwise it stays manual/API evidence — report **PASS WITH GAPS**, not PASS.
+- C1 covers the observed UI surfaces (event detail dialog, row actions per G6); API-level mutation attempts are
+  out of scope for this UI plan.
+- Immutability precedent is strongest at Published (MM1UZ verified read-only); Draft relies on the observed
+  read-only Draft dialog (1NVXJ0) plus the G6 row-action sweep.

@@ -1,7 +1,7 @@
 ---
 name: memory-librarian
 description: Scoped Memory Librarian following Angie Jones's memory architecture. Retrieves minimal relevant context from .qa-memory/ and consolidates run outcomes into Semantic, Entity, Episodic, and Procedural memory.
-tools: ['read', 'edit', 'search']
+tools: ['read', 'edit', 'search', 'execute']
 ---
 
 # Memory Librarian Agent (`@memory-librarian`)
