@@ -1,41 +1,1241 @@
-[
-  {
-    "id": "REQ-001",
-    "source_file": "specs/flexplus-test-plan.md",
-    "feature": "Sign in and reach the application",
-    "type": "documented_flow",
-    "title": "Valid sign-in reaches the VPP dashboard",
-    "preconditions": "The configured APP_URL is reachable and the test account can sign in. Use only https://qa-test-flexkiosk.ks.autogridsystems.net and QA-only data. Store credentials in environment configuration, not in specs, reports, screenshots, or TestRail case text.",
-    "steps": "1. Navigate to APP_URL.\n2. Sign in with the configured QA account.",
-    "expected_results": "1. The FlexPlus sign-in page is displayed with Username, Password, and Log in controls.\n2. Authentication succeeds and the VPP dashboard loads.",
-    "roles": "Configured QA account (documented role details: unknown)",
-    "validations": "unknown",
-    "notes": "Exact dashboard URL, heading, or welcome element after successful sign-in: unknown (not specified in the document)."
-  },
-  {
-    "id": "REQ-002",
-    "source_file": "specs/flexplus-test-plan.md",
-    "feature": "Sign in and reach the application",
-    "type": "documented_flow",
-    "title": "Wrong password is denied and no authenticated view is exposed (user stays on sign-in page)",
-    "preconditions": "The configured APP_URL is reachable. The document specifies this is attempted in a later isolated test. Do not record credentials in test artifacts.",
-    "steps": "1. Navigate to APP_URL.\n2. Attempt sign-in with invalid credentials (incorrect password).",
-    "expected_results": "1. The FlexPlus sign-in page is displayed with Username, Password, and Log in controls.\n2. Access is denied with an actionable validation or authentication error; no authenticated view is exposed (the user remains on the sign-in page).",
-    "roles": "unknown",
-    "validations": "An actionable validation or authentication error is shown; exact error message text: unknown.",
-    "notes": "The document groups invalid and missing credentials under one step: 'Attempt invalid or missing credentials in a later isolated test.' Specific wrong-password error wording and any lockout behavior: unknown."
-  },
-  {
-    "id": "REQ-003",
-    "source_file": "specs/flexplus-test-plan.md",
-    "feature": "Sign in and reach the application",
-    "type": "documented_flow",
-    "title": "Empty/missing credentials are denied and no authenticated view is exposed (user stays on sign-in page)",
-    "preconditions": "The configured APP_URL is reachable. The document specifies this is attempted in a later isolated test. Do not record credentials in test artifacts.",
-    "steps": "1. Navigate to APP_URL.\n2. Attempt sign-in with missing credentials (empty Username and/or Password).",
-    "expected_results": "1. The FlexPlus sign-in page is displayed with Username, Password, and Log in controls.\n2. Access is denied with an actionable validation or authentication error; no authenticated view is exposed (the user remains on the sign-in page).",
-    "roles": "unknown",
-    "validations": "An actionable validation or authentication error is shown; exact required-field message text and whether the Log in control is disabled: unknown.",
-    "notes": "The document groups invalid and missing credentials under one step: 'Attempt invalid or missing credentials in a later isolated test.' Behavior differences between empty username, empty password, or both empty: unknown."
-  }
-]
+{
+  "source_file": "Flex Platform - Test Cases.xlsx",
+  "extracted_at": "2026-12-01",
+  "extractor": "scripts/parse_excel.py + openpyxl direct read",
+  "sheets_read": [
+    {
+      "sheet": "Unique_Test_Cases",
+      "rows_total": 60
+    }
+  ],
+  "total_test_cases": 47,
+  "notes": [
+    "Header row in sheet 'Unique_Test_Cases' is Excel row 3; data starts at row 4.",
+    "Source workbook has no explicit Preconditions, Expected Results, or Test Data columns; these are marked 'unknown'. Expected outcomes are embedded in the Given/When/Then text of 'test_steps'.",
+    "Rows without a Test ID value have case_id 'unknown' (present in source)."
+  ],
+  "test_cases": [
+    {
+      "case_id": "TC-01",
+      "title": "Verify event dispatch for a DLC program scheduled more than a day ahead with no notification configuration, across both the entire-program and group dispatch scopes, confirming every resource resolved at the primary subscription level is dispatched exactly once, no resource outside the targeted scope is dispatched, and no notification is sent\n\n\nThese are 2 use cases\n- Entire programs with relative template\n- Group dispatch with relative template\n\n[Note] Use any device model, because we are validating the dipatch to targeted resources. We are verifying the selected resources should only be targted.",
+      "module": "Scheduled Dispatch",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a DLC program scheduled more than a day ahead with no notification configuration, across both the entire-program and group dispatch scopes\n\nWhen an event dispatch is initiated\n\nThen every resource resolved at the primary subscription level is dispatched exactly once\n\nAnd no resource outside the targeted scope is dispatched\n\nAnd no notification is sent",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, us-prod04, ca-prod01, hk-prod01"
+      },
+      "tenants": "Ameren Missouri, CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power",
+      "tenant_count": "6",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 5
+      }
+    },
+    {
+      "case_id": "TC-02",
+      "title": "Verify event dispatch for a DERMS AFC Energy Storage program scheduled a day or more ahead, confirming batteries receive a discharge signal, measurement-only models(Smart meter) receive none, and the charge or discharge mode is recorded in the dispatch feedback report\n\nThese are 2 use cases \n- Entire programs with relative template\n- Group dispatch with relative template\n\n[Note] Use device models Solar edge, Enphase and Franklyn. Use the control strategies (charge/discharge)\nTemplated timing configurations are provided in column I.\nFor this dispatch connectors team should be consulted to provide overview of mocking telemetry which is needed for this dispatch",
+      "module": "Scheduled Dispatch",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a DERMS AFC Energy Storage program scheduled a day or more ahead\nWhen an event dispatch is initiated\nThen batteries receive a discharge signal\nAnd smart meter receive no dispatch signal\nAnd the charge or discharge mode and dispatch status is recorded in the dispatch feedback report",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 6
+      }
+    },
+    {
+      "case_id": "TC-03",
+      "title": "Verify event dispatch for a Behavioral DR program  confirming enrolled participant accounts are notified, no device control signal is issued, and no dispatch feedback is produced because smart meters are not connectors\n\n\n\n[Note] This is BDR and should be only for Smart meters\nCheck column H,I,J for configurations",
+      "module": "Scheduled Dispatch",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Given a Behavioral DR program with enrolled participant accounts\n\nWhen an event dispatch is initiated\n\nThen enrolled participant accounts are notified based on notification enabled. Verify the content based on template selected\n\nAnd no device control signal is issued for smart meters\n\nAnd no dispatch feedback is produced because smart meters are not connectors",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "BDR",
+        "dispatch_timing": "Future (Alliant Energy® Smart Hours - Iowa); same day (~5-6h lead time) (CLP Hong Kong); Future (day-ahead, >24h lead) (Hydro Ottawa GridFlex, San Jose Clean Energy)",
+        "creation_method": "Wizard and Template (Alliant Energy® Smart Hours - Iowa); Wizard or Template (CLP Hong Kong, Hydro Ottawa GridFlex, San Jose Clean Energy)",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS",
+        "environments": "hk-prod01, ca-prod01, derms-prod01"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, CLP Hong Kong, Hydro Ottawa GridFlex, San Jose Clean Energy",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 7
+      }
+    },
+    {
+      "case_id": "TC-04",
+      "title": "Verify event dispatch for a future event with notifications configured, covering both the full production-default trigger set(all notifications configured) and the partial trigger sets seen in production, confirming a notification is produced only when its trigger is enabled\nFull production -default trigger set- (event moved to pending, event moved to active , event cancel, event deleted, reschedule)\n\n- For DLC use (EcobeePlus, Emerson Sensi, Honeywell Home, Honeywell TCC, Nest, Smart Meter)\n-  AFC use (Enphase, FranklinWH, Tesla powerwall)\nFor this dispatch connectors team should be consulted to provide overview of mocking telemetry which is needed for this dispatch",
+      "module": "Scheduled Dispatch",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a future event with notifications configured \n\nWhen the event dispatch occurs\n\nThen a notification is produced only when its trigger is enabled",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards, San Jose Clean Energy, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, ca-prod01"
+      },
+      "tenants": "Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, San Jose Clean Energy, Sonoma Clean Power",
+      "tenant_count": "5",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 8
+      }
+    },
+    {
+      "case_id": "TC-05",
+      "title": "Verify event dispatch where the event is created within fifteen minutes of its start time, across all three dispatch scopes(program, individual and group), confirming the event bypasses the standard scheduling cycle without a minimum-lead-time validation error (for Resideo devices to verify the dispatch if minimum lead time is disabled)\n\n[Note] Use model Honeywell TCC, Amazon and First alert. For this use case minimum lead time configuration should be disabled via root user and then test it,.",
+      "module": "Immediate & Short-Lead Dispatch",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given an event created within fifteen minutes of its start time in FlexPlus\n\nWhen the event dispatch is initiated\n\nThen the event ignore the  minimum-lead-time and get successfully scheduled",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + BDR",
+        "dispatch_timing": "Immediate (<=15 min lead)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Avangrid UI/ Avangrid NY, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, ca-prod01"
+      },
+      "tenants": "Avangrid UI/ Avangrid NY, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 9
+      }
+    },
+    {
+      "case_id": "TC-06",
+      "title": "Verify event dispatch where the event is created between fifteen minutes and four hours before start, confirming no notification is scheduled in the past and any reminder lands between the notification time and the event start time\n[Puget Sound Energy note: should not allow system to dispatch with past dated notifications]",
+      "module": "Immediate & Short-Lead Dispatch",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Given A DR event is scheduled to start within the next  15 minutes to 4 hours\nNotifications are configured for the event.\n\nWhen The DR event is created and dispatched.\n\nThen The event is dispatched successfully.\nNo notification is scheduled for a time that has already passed.\nIf the configured notification time has not yet passed, the notification should be scheduled for a time after the event is created and before the event starts.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Emergency (short-lead, 15min-4h)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, ca-prod01"
+      },
+      "tenants": "Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 10
+      }
+    },
+    {
+      "case_id": "TC-07",
+      "title": "Verify event dispatch at both extremes of the production duration range, from events shorter than the notification lead time through to ten-hour events, confirming start and end signals stay inside the window and no duplicate dispatch is issued (CLP Hong Kong, El Paso Electric, Evergy, Hydro One myEnergy Rewards, Puget Sound Energy)\n[Ameren Missouri]: Verify event dispatch for a five-minute event shorter than the notification lead time, confirming both the start and end dispatch are delivered inside the event window, the end dispatch never precedes the start, and the event stays Active for the full duration before reaching Completed",
+      "module": "Immediate & Short-Lead Dispatch",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "[CLP Hong Kong, El Paso Electric, Evergy, Hydro One myEnergy Rewards, Puget Sound Energy]:\nGiven an event dispatch at extremes of the production duration range\nWhen the event is executed\nThen start and end signals stay inside the window\nAnd no duplicate dispatch is issued\n\n[Ameren Missouri]:\nGiven a five-minute event shorter than the notification lead time\nWhen an event dispatch is initiated\nThen both the start and end dispatch are delivered inside the event window\nAnd the end dispatch never precedes the start\nAnd the event stays Active for the full duration before reaching Completed",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Duration extremes (5min-10h window)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, CLP Hong Kong, El Paso Electric, Evergy, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "environments": "ca-prod01, us-prod04, derms-prod01, hk-prod01"
+      },
+      "tenants": "Ameren Missouri, CLP Hong Kong, El Paso Electric, Evergy, Hydro One myEnergy Rewards, Puget Sound Energy",
+      "tenant_count": "6",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 11
+      }
+    },
+    {
+      "case_id": "TC-08",
+      "title": "Verify that a FlexPlus event resolves its dispatch scope from its own resource_dispatch_type for all three scope values, never consulting the program-level target_dispatch, and that the resolved scope is immutable once the event is scheduled",
+      "module": "Dispatch Targeting & Resolution",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a FlexPlus event with any of the three scope values\nWhen the dispatch scope is resolved\nThen it resolves from its own resource_dispatch_type\nAnd it never consults the program-level target_dispatch\nAnd the resolved scope is immutable once the event is scheduled\n[Note: Blank in source for Ameren Missouri]",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01, us-prod04, ca-prod01"
+      },
+      "tenants": "Ameren Missouri, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, PSE&G, Puget Sound Energy",
+      "tenant_count": "7",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 12
+      }
+    },
+    {
+      "case_id": "TC-09",
+      "title": "Verify that a DROMS or legacy event resolves its dispatch scope from the program-level target_dispatch, resolving to either the entire program or a group dispatch, across all three program types",
+      "module": "Dispatch Targeting & Resolution",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a DROMS or legacy event across all three program types\nWhen the dispatch scope is resolved\nThen it resolves from the program-level target_dispatch\nAnd it resolves to either the entire program or a group dispatch",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC + BDR",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "DROMS (Avangrid UI/ Avangrid NY, CLP Hong Kong, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "hk-prod01, derms-prod01"
+      },
+      "tenants": "Avangrid UI/ Avangrid NY, CLP Hong Kong, Puget Sound Energy, Sonoma Clean Power",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 13
+      }
+    },
+    {
+      "case_id": "TC-10",
+      "title": "Verify that dispatch resolves down to the primary subscription resource type for each of the three types seen in production, confirming no resource is dispatched twice when it is subscribed at more than one level and that counts are reported per resource type\n(device at primary level in program1 and it'a parent account as primary level in program 2 compatible to program1)",
+      "module": "Dispatch Targeting & Resolution",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given an event dispatch for each of the three types seen in production\nWhen the dispatch is resolved\nThen it resolves down to the primary subscription resource type\nAnd no resource is dispatched twice when subscribed at more than one level\nAnd counts are reported per resource type",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC + BDR",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Eversource, Puget Sound Energy",
+      "tenant_count": "2",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 14
+      }
+    },
+    {
+      "case_id": "TC-12",
+      "title": "Verify dispatch when participants are removed from the program before the event start time, confirming removed participants are excluded from dispatch, from the reported counts and from the feedback report",
+      "module": "Event Lifecycle",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given participants are removed from the program before the event start time\nWhen the event is dispatched\nThen removed participants are excluded from dispatch\nAnd excluded from the reported counts\nAnd excluded from the feedback report",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Eversource",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 15
+      }
+    },
+    {
+      "case_id": "TC-13",
+      "title": "Verify that an event created from either a relative or a specific event template inherits its notification types, channels and triggers unchanged, and that the inheritance source is recorded on the event",
+      "module": "Notifications (CLP Hong Kong); Notifications & Opt-out (Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power)",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given an event created from either a relative or a specific event template\n\nWhen the event is created\n\nThen it inherits its notification types, channels and triggers unchanged\n\nAnd the inheritance source is recorded on the event",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead) (CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); Future (Puget Sound Energy)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, ca-prod01, hk-prod01"
+      },
+      "tenants": "CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power",
+      "tenant_count": "5",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 16
+      }
+    },
+    {
+      "case_id": "TC-14",
+      "title": "Verify that a notification configuration changed at scheduling diverges permanently from its template and is never re-synchronised by later template edits, including the case where the template configured no notifications at all",
+      "module": "Notifications & Opt-out",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a notification configuration changed at scheduling\nWhen later template edits occur\nThen the configuration diverges permanently from its template\nAnd is never re-synchronised by later template edits",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead) (Eversource, Hydro One myEnergy Rewards); Future (Puget Sound Energy)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, ca-prod01"
+      },
+      "tenants": "Eversource, Hydro One myEnergy Rewards, Puget Sound Energy",
+      "tenant_count": "3",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 17
+      }
+    },
+    {
+      "case_id": "TC-16",
+      "title": "Verify event dispatch where no notification types are configured and no channels are enabled, confirming the event still dispatches to every targeted resource and [Ameren Missouri: no notifications are sent / Puget Sound Energy: no notification job is ever enqueued]",
+      "module": "Notifications & Opt-out",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given an event where no notification types are configured and no channels are enabled\nWhen the event dispatch is initiated\nThen the event still dispatches to every targeted resource\nAnd [Ameren Missouri: no notifications are sent / Puget Sound Energy: no notification job is ever enqueued]",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, us-prod04"
+      },
+      "tenants": "Ameren Missouri, Puget Sound Energy",
+      "tenant_count": "2",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 18
+      }
+    },
+    {
+      "case_id": "TC-17",
+      "title": "Verify the trigger to notification mapping matrix across the start, end, cancel, reschedule and reminder lifecycle actions, confirming a notification is produced only when its corresponding trigger is enabled at scheduling (test for notification, reminder, start, cancel)",
+      "module": "Notifications & Opt-out",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Given an event is scheduled with specific notification triggers enabled (e.g., notification, reminder, start, cancel)\n\nWhen the event transitions through its lifecycle actions (start, end, cancel, reschedule, and reminder)\n\nThen a notification is produced only when its corresponding trigger was enabled at scheduling\n\nAnd no notification is produced if the corresponding trigger was not enabled",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "All"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, Ameren Missouri, BC Hydro, CLP Hong Kong, CORE Electric Cooperative, CPS Energy, Connexus Energy, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, Hydro Ottawa GridFlex, IID EnergyFlex Program, Jackson EMC, PSE&G, Pioneer Community Energy, Puget Sound Energy, SMUD, San Jose Clean Energy, Santeecooper, SmartFlex Rewards, Sonoma Clean Power, Avangrid UI/ Avangrid NY, evergyks",
+      "tenant_count": "24",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 19
+      }
+    },
+    {
+      "case_id": "TC-18",
+      "title": "Verify ad hoc notification delivery for an active event where the Ad hoc trigger is enabled, confirming scheduled notifications and the event dispatch state are left unaffected\n[CPS Energy note: Active - Added, Active - Removed, Pending - Added, Pending - Removed]\n[Ameren Missouri wording: \"...and scheduled and event dispatch state remains unaffected\"]",
+      "module": "Notifications & Opt-out",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given an active event where the Ad hoc notification trigger is enabled\n\nWhen an ad hoc notification is delivered\n\nThen scheduled notifications are left unaffected\n\nAnd the event dispatch state is left unaffected",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "All"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, Ameren Missouri, BC Hydro, CLP Hong Kong, CORE Electric Cooperative, CPS Energy, Connexus Energy, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, Hydro Ottawa GridFlex, IID EnergyFlex Program, Jackson EMC, PSE&G, Pioneer Community Energy, Puget Sound Energy, SMUD, San Jose Clean Energy, Santeecooper, SmartFlex Rewards, Sonoma Clean Power, Avangrid UI/ Avangrid NY, evergyks",
+      "tenant_count": "24",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 20
+      }
+    },
+    {
+      "case_id": "TC-19",
+      "title": "Verify opt-out outcome handling during an active event for confirmed, failed and invalid-format submissions on a program configured with opt-out notifications only, confirming no event lifecycle notification is sent",
+      "module": "Notifications & Opt-out",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given an active event on a program configured with opt-out notifications only\nWhen opt-out submissions are confirmed, failed or have invalid-format\nThen no event lifecycle notification is sent",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 21
+      }
+    },
+    {
+      "case_id": "TC-20",
+      "title": "Verify that an event deleted before dispatch produces no dispatch, withdraws all scheduled notifications and records its participation periods as removed, and that a replacement event for the same window results in exactly one dispatch (Eversource, Hydro One myEnergy Rewards)\n[Ameren Missouri]: Verify that an event deleted in IDLE state, do not send any enabled notifications, records its participation status as removed, and that a replacement event for the same window results in exactly one dispatch",
+      "module": "Event Lifecycle",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given an event deleted before dispatch\nWhen a replacement event for the same window is created\nThen the deleted event produces no dispatch\nAnd withdraws all scheduled notifications\nAnd records its participation periods as removed\nAnd the replacement event results in exactly one dispatch\n[Note: Blank in source for Ameren Missouri]",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "ca-prod01, derms-prod01, us-prod04"
+      },
+      "tenants": "Ameren Missouri, Eversource, Hydro One myEnergy Rewards",
+      "tenant_count": "3",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 22
+      }
+    },
+    {
+      "case_id": "TC-21",
+      "title": "Verify cancellation of a confirmed event at increasing proximity to the start time, from immediately after creation through to inside the ten-minute dispatch preparation window, confirming in-flight dispatch preparation is suppressed",
+      "module": "Event Lifecycle",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a confirmed event at increasing proximity to the start time\nWhen the event is cancelled\nThen in-flight dispatch preparation is suppressed",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (CLP Hong Kong, Eversource); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, hk-prod01"
+      },
+      "tenants": "CLP Hong Kong, Eversource, Puget Sound Energy",
+      "tenant_count": "3",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 23
+      }
+    },
+    {
+      "case_id": "TC-22",
+      "title": "Verify cancellation of an already active event mid-window, confirming a release signal reaches every dispatched resource and the recorded end time reflects the cancellation rather than the original end time",
+      "module": "Event Lifecycle",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Given an already active event mid-window\nWhen the event is cancelled\nThen a release signal reaches every dispatched resource\nAnd the recorded end time reflects the cancellation rather than the original end time",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Eversource, Puget Sound Energy",
+      "tenant_count": "2",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 24
+      }
+    },
+    {
+      "case_id": "TC-24",
+      "title": "Verify that rescheduling a future event before dispatch re-anchors every scheduled notification to the new start time and moves the dispatch, leaving nothing scheduled against the original start time",
+      "module": "Event Lifecycle",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Given a future event before dispatch\nWhen the event is rescheduled\nThen every scheduled notification is re-anchored to the new start time\nAnd the dispatch is moved\nAnd nothing is left scheduled against the original start time",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Eversource, Puget Sound Energy",
+      "tenant_count": "2",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 25
+      }
+    },
+    {
+      "case_id": "TC-25",
+      "title": "Verify resource add and remove during a pending or active event, confirming the correct resource lifecycle notification is produced for each of the four combinations and no resource receives a duplicate dispatch",
+      "module": "Event Lifecycle",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given a pending or active event\nWhen a resource is added or removed\nThen the correct resource lifecycle notification is produced for each of the four combinations\nAnd no resource receives a duplicate dispatch\n[Note: Blank in source for Alliant Energy® Smart Hours - Iowa, Ameren Missouri]",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "All"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, Ameren Missouri, BC Hydro, CLP Hong Kong, CORE Electric Cooperative, CPS Energy, Connexus Energy, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, Hydro Ottawa GridFlex, IID EnergyFlex Program, Jackson EMC, PSE&G, Pioneer Community Energy, Puget Sound Energy, SMUD, San Jose Clean Energy, Santeecooper, SmartFlex Rewards, Sonoma Clean Power, Avangrid UI/ Avangrid NY, evergyks",
+      "tenant_count": "24",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 26
+      }
+    },
+    {
+      "case_id": "TC-26",
+      "title": "Verify that an event in Scheduled/Upcoming status which has not reached its start time has produced no dispatch, records participation as scheduled and remains editable\n[Alliant Energy® Smart Hours - Iowa wording: \"Verify that an event in scheduled status produces no dispatch, records participation as scheduled and remains editable\"]",
+      "module": "Event Lifecycle",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given an event in Scheduled/Upcoming status which has not reached its start time\nWhen the event status is checked\nThen no dispatch has been produced\nAnd participation is recorded as scheduled\nAnd the event remains editable\n[Notes: Blank in source for Alliant Energy® Smart Hours - Iowa, Ameren Missouri; CPS Energy omits \"Then no dispatch has been produced\"]",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead) (All except Alliant Energy® Smart Hours - Iowa); Future (Alliant Energy® Smart Hours - Iowa)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "All"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, Ameren Missouri, BC Hydro, CLP Hong Kong, CORE Electric Cooperative, CPS Energy, Connexus Energy, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, Hydro Ottawa GridFlex, IID EnergyFlex Program, Jackson EMC, PSE&G, Pioneer Community Energy, Puget Sound Energy, SMUD, San Jose Clean Energy, Santeecooper, SmartFlex Rewards, Sonoma Clean Power, Avangrid UI/ Avangrid NY, evergyks",
+      "tenant_count": "24",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 27
+      }
+    },
+    {
+      "case_id": "TC-27",
+      "title": "Verify that equivalent events created on DROMS and FlexPlus for the same tenant and program read their dispatch scope from different fields yet resolve the same resource set and dispatch identically",
+      "module": "Platform & Isolation",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given equivalent events created on DROMS and FlexPlus for the same tenant and program\nWhen the dispatch scope is read\nThen they read from different fields\nAnd resolve the same resource set\nAnd dispatch identically",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus (Puget Sound Energy); FlexPlus & DROMS (San Jose Clean Energy)",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy, San Jose Clean Energy",
+      "tenant_count": "2",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 28
+      }
+    },
+    {
+      "case_id": "TC-28",
+      "title": "Verify that dispatch behaviour is independent of the principal that created the event, comparing service-account and named-tenant-user principals, given that FlexPlus creates events through a service account by default so the creation channel itself is not observable",
+      "module": "Platform & Isolation",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given an event created by either a service-account or named-tenant-user principal\nWhen the event is dispatched\nThen the dispatch behaviour is independent of the principal that created the event",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, CLP Hong Kong, Connexus Energy, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, us-prod04, ca-prod01, hk-prod01"
+      },
+      "tenants": "Ameren Missouri, CLP Hong Kong, Connexus Energy, Hydro One myEnergy Rewards, Puget Sound Energy",
+      "tenant_count": "5",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 29
+      }
+    },
+    {
+      "case_id": "TC-29",
+      "title": "Verify that all three program types dispatch correctly on both DROMS and FlexPlus using the correct primary subscription resource type and the signal profile appropriate to the program type",
+      "module": "Platform & Isolation",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Given an event for any of the three program types\nWhen the event is dispatched\nThen it dispatches correctly using the correct primary subscription resource type\nAnd uses the signal profile appropriate to the program type",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC + BDR",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Avangrid UI/ Avangrid NY, CLP Hong Kong, San Jose Clean Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, hk-prod01, ca-prod01"
+      },
+      "tenants": "Avangrid UI/ Avangrid NY, CLP Hong Kong, Puget Sound Energy, San Jose Clean Energy",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 30
+      }
+    },
+    {
+      "case_id": "TC-30",
+      "title": "Verify creation and publishing of a Predictive Capacity Dispatch parent event, confirming it carries no resources of its own, is published through the PCD resource calculator, and that every parent and child hierarchy rule is enforced",
+      "module": "Predictive Capacity Dispatch (PCD)",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "[Ameren Missouri]:\nGiven a Predictive Capacity Dispatch parent event is created\nWhen the event is published through the PCD resource calculator\nThen it carries no resources of its own\nAnd every parent and child hierarchy rule is enforced\n\n[El Paso Electric, Hydro One myEnergy Rewards, PSE&G]:\nGiven a Predictive Capacity Dispatch parent event\nWhen it is created and published\nThen it carries no resources of its own\nAnd it is published through the PCD resource calculator\nAnd every parent and child hierarchy rule is enforced",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC (Ameren Missouri); DLC (El Paso Electric, Hydro One myEnergy Rewards, PSE&G)",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch (parent scope only)",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus",
+        "environments": "us-prod04, ca-prod01"
+      },
+      "tenants": "Ameren Missouri, El Paso Electric, Hydro One myEnergy Rewards, PSE&G",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 31
+      }
+    },
+    {
+      "case_id": "TC-33",
+      "title": "Verify that PCD child events perform the actual resource dispatch nested inside the parent window, each targeting its own individually selected resource set, and that the parent feedback view aggregates all child feedback",
+      "module": "Predictive Capacity Dispatch (PCD)",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given PCD child events nested inside a parent window\nWhen the resource dispatch is performed\nThen each child targets its own individually selected resource set\nAnd the parent feedback view aggregates all child feedback",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Individual Resources (child scope only)",
+        "verifies_dispatch_feedback": "Yes (per child; parent aggregates)",
+        "platform": "FlexPlus",
+        "environments": "us-prod04"
+      },
+      "tenants": "El Paso Electric, PSE&G",
+      "tenant_count": "2",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 32
+      }
+    },
+    {
+      "case_id": "TC-34",
+      "title": "Verify that a dispatch never crosses an environment or tenant boundary in any of the four production environments, and that the feedback report is scoped to the dispatching tenant",
+      "module": "Platform & Isolation",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given an event dispatch in any of the four production environments\nWhen the dispatch occurs\nThen the dispatch never crosses an environment or tenant boundary\nAnd the feedback report is scoped to the dispatching tenant",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC + BDR",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, CLP Hong Kong, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, us-prod04, ca-prod01, hk-prod01"
+      },
+      "tenants": "Ameren Missouri, CLP Hong Kong, Hydro One myEnergy Rewards, Puget Sound Energy",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 33
+      }
+    },
+    {
+      "case_id": "TC-39",
+      "title": "Verify dispatch across the full production resource-count range, from a single targeted resource through to the largest production dispatch of 132,103 resources, confirming no dispatch is dropped and no batching optimisation suppresses a small set",
+      "module": "Scale & Concurrency",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a dispatch across the full production resource-count range\nWhen the dispatch is initiated\nThen no dispatch is dropped\nAnd no batching optimisation suppresses a small set\n[Note: Ameren Missouri specifies \"(from a single resource up to 132,103 resources)\" and omits \"And no batching optimisation suppresses a small set\"; CLP Hong Kong states \"Then no resource is dropped\" and omits \"And no batching optimisation suppresses a small set\"]",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "us-prod04, derms-prod01, hk-prod01, ca-prod01"
+      },
+      "tenants": "Ameren Missouri, CLP Hong Kong, El Paso Electric, Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, San Jose Clean Energy",
+      "tenant_count": "7",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 34
+      }
+    },
+    {
+      "case_id": "TC-41",
+      "title": "Verify concurrent events within the same program, covering overlapping windows, nested program and group scopes, and non-overlapping events on the same local calendar date, confirming shared resources are tracked against each event independently",
+      "module": "Scale & Concurrency",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a shared resource is required by multiple events, when the events have overlapping time windows, then the resource may participate only in the event that was scheduled first; when the events do not overlap, the resource may participate in both events independently.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, Eversource, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, us-prod04, ca-prod01"
+      },
+      "tenants": "Ameren Missouri, Eversource, Hydro One myEnergy Rewards, Puget Sound Energy",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 35
+      }
+    },
+    {
+      "case_id": "TC-42",
+      "title": "Verify a resource targeted by concurrent events in two different programs within the same tenant, confirming the stacking rule is applied deterministically and the resource is not left uncontrolled",
+      "module": "Scale & Concurrency",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given two concurrent events in different programs within the same tenant target the same resource, when the events are processed, then the event scheduled first should retain the resource, while the later event should not be assigned the resource, ensuring the resource is not left uncontrolled.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 36
+      }
+    },
+    {
+      "case_id": "TC-43",
+      "title": "Verify a single event dispatching to a mixed device fleet across all four fleet compositions seen in production - thermostat, battery and inverter, EV charging and water heater - confirming each vendor receives the signal translated to its own protocol",
+      "module": "Device Model Dispatch",
+      "priority": "P0",
+      "preconditions": "unknown",
+      "test_steps": "Given a single event targets a mixed device fleet containing thermostats, batteries and inverters, EV chargers, and water heaters, when the event is dispatched, then each vendor should receive the signal translated into its own supported protocol.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "environments": "ca-prod01, derms-prod01"
+      },
+      "tenants": "Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power",
+      "tenant_count": "4",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 37
+      }
+    },
+    {
+      "case_id": "TC-44",
+      "title": "Verify dispatch to a homogeneous single-model fleet for both high-volume models and the six rarest production models, confirming the correct adapter is invoked and no adapter for any other device model is called (All except Alliant Energy® Smart Hours - Iowa)\n[Alliant Energy® Smart Hours - Iowa]: Verify event dispatch happens correctly to each device model for a program having a combination of different device models.",
+      "module": "Device Model Dispatch",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "[All except Alliant Energy® Smart Hours - Iowa]:\nGiven a homogeneous single-model fleet for both high-volume models and the six rarest production models\nWhen a dispatch is initiated\nThen the correct adapter is invoked\nAnd no adapter for any other device model is called (Note: CPS Energy uses \"OEM\" instead of \"adapter\")\n\n[Alliant Energy® Smart Hours - Iowa]:\nGiven a program that has a combination of different device models\nWhen an event dispatch is initiated\nThen the event dispatch happens correctly to each respective device model\nand dispatch feedback report is the source of truth.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC (Alliant Energy® Smart Hours - Iowa); DLC + AFC + BDR (All except Alliant Energy® Smart Hours - Iowa)",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "All"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, Ameren Missouri, BC Hydro, CLP Hong Kong, CORE Electric Cooperative, CPS Energy, Connexus Energy, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, Hydro Ottawa GridFlex, IID EnergyFlex Program, Jackson EMC, PSE&G, Pioneer Community Energy, Puget Sound Energy, SMUD, San Jose Clean Energy, Santeecooper, SmartFlex Rewards, Sonoma Clean Power, Avangrid UI/ Avangrid NY, evergyks",
+      "tenant_count": "24",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 38
+      }
+    },
+    {
+      "case_id": "TC-45",
+      "title": "Verify partial adapter failure during a mixed-fleet dispatch using simulator-injected failures, confirming a single failing connector does not block the remaining models and that the feedback report distinguishes the failed connector from the successful ones (All except Alliant Energy® Smart Hours - Iowa)\n[Alliant Energy® Smart Hours - Iowa]: Verify event dispatch to a mixed device fleet where one vendor rejects the dispatch, confirming the remaining device models are still dispatched, the rejected resources are recorded as failed rather than participated, and the dispatch feedback report distinguishes the rejected connector from the successful ones",
+      "module": "Failure Handling",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "[All except Alliant Energy® Smart Hours - Iowa]:\nGiven a multiple device model dispatch using simulated failures\nWhen devices for one of the device model failed\nThen a single failing connector does not block the remaining models\nAnd the feedback report distinguishes the failed connector from the successful ones\n\n[Alliant Energy® Smart Hours - Iowa]:\nGiven an event dispatch to a mixed device fleet\nWhen one vendor rejects the dispatch\nThen the remaining device models are still dispatched\nAnd the rejected resources are recorded as failed rather than participated\nAnd the dispatch feedback report distinguishes the rejected connector from the successful ones",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "environments": "derms-prod01, ca-prod01"
+      },
+      "tenants": "Alliant Energy® Smart Hours - Iowa, Ameren Missouri, BC Hydro, CLP Hong Kong, CORE Electric Cooperative, CPS Energy, Connexus Energy, El Paso Electric, Evergy, Eversource, Hydro One myEnergy Rewards, Hydro Ottawa GridFlex, IID EnergyFlex Program, Jackson EMC, PSE&G, Pioneer Community Energy, Puget Sound Energy, SMUD, San Jose Clean Energy, Santeecooper, SmartFlex Rewards, Sonoma Clean Power, Avangrid UI/ Avangrid NY, evergyks",
+      "tenant_count": "24",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 39
+      }
+    },
+    {
+      "case_id": "TC-46",
+      "title": "Verify dispatch to OpenADR devices, confirming an event signal is published for each device but not via connectors",
+      "module": "Device Model Dispatch",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given an event targets OpenADR device, when the event is dispatched, then an event signal should be published to the device without going via connectors framework",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 40
+      }
+    },
+    {
+      "case_id": "TC-47",
+      "title": "Verify dispatch to storage paired with solar generation, confirming batteries discharge, solar is not curtailed unless configured, and smart meters are used for measurement only and produce no feedback",
+      "module": "Device Model Dispatch",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Given a dispatch to battery paired with solar PV\nWhen the dispatch is initiated\nThen batteries discharge\nAnd solar PV is not curtailed unless configured\nAnd smart meters are used for measurement only and produce no feedback",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 41
+      }
+    },
+    {
+      "case_id": "TC-48",
+      "title": "Verify dispatch to virtual devices",
+      "module": "Device Model Dispatch",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "unknown",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Puget Sound Energy",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 42
+      }
+    },
+    {
+      "case_id": "TC-49",
+      "title": "Handling of empty groups",
+      "module": "unknown",
+      "priority": "unknown",
+      "preconditions": "unknown",
+      "test_steps": "Given a BDR event configured with multiple groups, including a group that does not have any BDR enrollments(subscription)\n\nWhen the event is created and executed\n\nThen the event is created successfully\n\nAnd the event is successfully executed",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Groups",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "ca-prod01"
+      },
+      "tenants": "Hydro Ottawa GridFlex",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 43
+      }
+    },
+    {
+      "case_id": "TC-50",
+      "title": "OpenADR sending of pending events.",
+      "module": "OpenADR",
+      "priority": "unknown",
+      "preconditions": "unknown",
+      "test_steps": "Find one of the VEN that is subscribed to multiple programs (eg, ENEL).  Create an event  for next day for one of the programs.  Create another event for the second program for the next day (same day as previous one).  Examine the OpenADR payload. The payload should include both events and any other events that have not been completed.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program.",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "derms-prod01"
+      },
+      "tenants": "Eversource",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 44
+      }
+    },
+    {
+      "case_id": "TC-51",
+      "title": "Device  Level Report Verification",
+      "module": "unknown",
+      "priority": "unknown",
+      "preconditions": "unknown",
+      "test_steps": "Create a thermostat event. After completion of event download the ' Device Level Participation Report'.    Verify that none of the devices are showing 'Missing Data'  or 'DEVICE ERROR'.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program.",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "environments": "ca-prod01"
+      },
+      "tenants": "Hydro Ottawa GridFlex",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 45
+      }
+    },
+    {
+      "case_id": "unknown",
+      "title": "Verify that for mandatory events, opt out is blocked. And that Opt outs are reflected accurately in the device level report",
+      "module": "Event life cycle",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Mandatory event is scheduled. \nOpt outs is not allowed for mandatory events\nThe device level reporting should not show any Opt outs for this event type",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "unknown",
+        "dispatch_timing": "unknown",
+        "creation_method": "unknown",
+        "dispatch_scope": "unknown",
+        "verifies_dispatch_feedback": "unknown",
+        "platform": "unknown",
+        "environments": "unknown"
+      },
+      "tenants": "CORE Electric Cooperative",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 46
+      }
+    },
+    {
+      "case_id": "unknown",
+      "title": "Verify that an event is scheduled. Dispatch feedback works. Device level participation accounts across thermostat models (where applicable) have their opt out information displayed in the device level participation report. There is no discrepancy between the event participation report and device level participation report in terms of devices opted out. Opted out devices should not have M&V reports or show 0 value in their AMI based M&V. Applicable if the only behind the meter asset is the thermostat",
+      "module": "Event life cycle",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Thermostat Event is scheduled \ndevice opts out \nOpt out info is represented accurately in the device level reporting (where OEMs permit this)\nM&V should account for opt out info in the reporting. opted out devices should so zero load shed.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "unknown",
+        "dispatch_timing": "unknown",
+        "creation_method": "unknown",
+        "dispatch_scope": "unknown",
+        "verifies_dispatch_feedback": "unknown",
+        "platform": "unknown",
+        "environments": "unknown"
+      },
+      "tenants": "CORE Electric Cooperative",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 47
+      }
+    },
+    {
+      "case_id": "unknown",
+      "title": "Case 1: Passive event scheduled with no same-day conflict\n\n\n\nPassive dispatch (available only in DROMS UI, not Flex PLUS per product): Verify that Passive events (daily events) are triggers for Tesla devices that are enrolled as passive device  (auto Dispatch Group ID is not blank and maps to the Passive group Tesla created on their powerhub).. The Passive event will need to be cancelled when an active event is scheduled for that day since Active event takes priotity over Passive. \n\ncontext :  The Passive season  is daily dispatches on non-holiday weekdays from June 1st to August endAvangrid allows customers to be in either group. \nActive + Passive group - these devices have both Group ID and Auto dispatch group ID in the device params. The Group Id = Participating group Id provided by Tesla, The Auto dipsatch group ID = Passive group ID provided by Tesla. \nActive only group :  these devices have only the  Group ID in the device params. The Group Id = Participating group Id provided by Tesla, The Auto dipsatch group ID = LEFT BLANK (reference : https://uplightinc.atlassian.net/wiki/spaces/DCE/pages/9073917953/Implementation+Guide+-+Avangrid+UI+BESS+Overview+Initial+Launch#Passive-Component-of-legacy-program-(starting-Summer-2026))\n\n\nUse cases that need to be tested are documented here :  https://uplightinc.atlassian.net/wiki/spaces/APD/pages/9649750097/Tesla+Event+Scheduling+Summary+and+Use+Cases#Use-Cases",
+      "module": "unknown",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Passive event automatically scheduled in Droms UI\nPassive events only dispatches tesla devices where auto dispatch group Id is set to the value of the Passive group ID Tesla provided us with. \nPassive customers only are dispatched \nDiaspatch feedback and Event info represent Passive event.",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "unknown",
+        "dispatch_timing": "unknown",
+        "creation_method": "unknown",
+        "dispatch_scope": "unknown",
+        "verifies_dispatch_feedback": "unknown",
+        "platform": "unknown",
+        "environments": "unknown"
+      },
+      "tenants": "Avangrid UI",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 48
+      }
+    },
+    {
+      "case_id": "unknown",
+      "title": "Case 2: Passive scheduled first, then active scheduled for the same day and same devices\n\nPassive dispatch (available only in DROMS UI, not Flex PLUS per product):\ncontext : Avangrid allows customers to be in either group. \nActive + Passive group - these devices have both Group ID and Auto dispatch group ID in the device params. The Group Id = Participating group Id provided by Tesla, The Auto dipsatch group ID = Passive group ID provided by Tesla. \nActive only group :  these devices have only the  Group ID in the device params. The Group Id = Participating group Id provided by Tesla, The Auto dipsatch group ID = LEFT BLANK (reference : https://uplightinc.atlassian.net/wiki/spaces/DCE/pages/9073917953/Implementation+Guide+-+Avangrid+UI+BESS+Overview+Initial+Launch#Passive-Component-of-legacy-program-(starting-Summer-2026))\n\n\nUse cases that need to be tested are documented here :  https://uplightinc.atlassian.net/wiki/spaces/APD/pages/9649750097/Tesla+Event+Scheduling+Summary+and+Use+Cases#Use-Cases",
+      "module": "unknown",
+      "priority": "P1",
+      "preconditions": "unknown",
+      "test_steps": "Passive event automatically scheduled in Droms UI\nPassive events only dispatches tesla devices where auto dispatch group Id is set to the value of the Passive group ID Tesla provided us with. \nPassive customers only are dispatched \nActive event is scheduled . Dispatch feedback should be avaible, and customers who are in both groups (active + Passive) & (Active only) should be dipatch \nPassive event is cancelled. Dispatch feedback should reflect cancellation. \nAll Customers that have group ID should show participation/ dicharge",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "unknown",
+        "dispatch_timing": "unknown",
+        "creation_method": "unknown",
+        "dispatch_scope": "unknown",
+        "verifies_dispatch_feedback": "unknown",
+        "platform": "unknown",
+        "environments": "unknown"
+      },
+      "tenants": "Avangrid UI",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 49
+      }
+    },
+    {
+      "case_id": "unknown",
+      "title": "Case 3: Active scheduled first, then passive attempted for the same day and same devices\n\n\n\nPassive dispatch (available only in DROMS UI, not Flex PLUS per product):\ncontext : Avangrid allows customers to be in either group. \nActive + Passive group - these devices have both Group ID and Auto dispatch group ID in the device params. The Group Id = Participating group Id provided by Tesla, The Auto dipsatch group ID = Passive group ID provided by Tesla. \nActive only group :  these devices have only the  Group ID in the device params. The Group Id = Participating group Id provided by Tesla, The Auto dipsatch group ID = LEFT BLANK (reference : https://uplightinc.atlassian.net/wiki/spaces/DCE/pages/9073917953/Implementation+Guide+-+Avangrid+UI+BESS+Overview+Initial+Launch#Passive-Component-of-legacy-program-(starting-Summer-2026))\n\n\nUse cases that need to be tested are documented here :  https://uplightinc.atlassian.net/wiki/spaces/APD/pages/9649750097/Tesla+Event+Scheduling+Summary+and+Use+Cases#Use-Cases",
+      "module": "unknown",
+      "priority": "unknown",
+      "preconditions": "unknown",
+      "test_steps": "Active event scheduled in Droms UI/ Flex Plus UI before Passive event is created. \nPassive events doesnt get scheduled. See sub cases here \n\nCase 3a : https://uplightinc.atlassian.net/wiki/spaces/APD/pages/9649750097/Tesla+Event+Scheduling+Summary+and+Use+Cases#Case-3A%3A-Active-event-time-exactly-matches-passive-event-time\nCase 3 B :https://uplightinc.atlassian.net/wiki/spaces/APD/pages/9649750097/Tesla+Event+Scheduling+Summary+and+Use+Cases#Case-3B%3A-Active-event-exists-on-the-same-day%2C-but-passive-time-is-not-directly-overlapping-in-UI",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "unknown",
+        "dispatch_timing": "unknown",
+        "creation_method": "unknown",
+        "dispatch_scope": "unknown",
+        "verifies_dispatch_feedback": "unknown",
+        "platform": "unknown",
+        "environments": "unknown"
+      },
+      "tenants": "unknown",
+      "tenant_count": "0",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 50
+      }
+    },
+    {
+      "case_id": "TC-26",
+      "title": "Early start dispatch with DERAPI connectors (FranklinWH, Enphase) \nWhen we schedule an event in the AFC program, we issue setpoints for individual batteries. We sent 2 setpoints to the same battery. 1. When the event is schedule. 2. When th event starts. \n\nThe Solaredge OEM should apply the setpoint sent at the start of the event. The DERAPI connectors should send the updated setpoint 15 mins  prior to the event start as opposed to at start.",
+      "module": "Event Lifecycle",
+      "priority": "P2",
+      "preconditions": "unknown",
+      "test_steps": "Schedule an event. \nFlex plus/ Flex issues a setpoint based on the telemetry available ay the event schedule time.\nDispatch feedback is avaiable. \nFlexplus/Flex issues a second setpoint on event day. For DERAPI it should be sent 15 minutes prior to the start of the event. For solaredge it should be sent at the start of the event. \nfor all three device models, the updated setpoint sent by Flex at or just before event start time should be the rate the which the device dispatches\nVerify the discharge telemetry to confirm",
+      "expected_results": "unknown",
+      "test_data": "unknown",
+      "tags": {
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS",
+        "environments": "All"
+      },
+      "tenants": "Avangrid UI/ Avangrid NY",
+      "tenant_count": "1",
+      "source": {
+        "file": "Flex Platform - Test Cases.xlsx",
+        "sheet": "Unique_Test_Cases",
+        "row": 51
+      }
+    }
+  ]
+}
