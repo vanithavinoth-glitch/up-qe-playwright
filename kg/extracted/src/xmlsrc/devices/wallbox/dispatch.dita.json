@@ -1,0 +1,56 @@
+{
+  "source": "src/xmlsrc/devices/wallbox/dispatch.dita",
+  "title": "Dispatching Wallbox",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "control-strategy", "fields": [
+      { "name": "Control Type", "required": true, "allowed": ["Start Charging", "Stop Charging", "Charging Power Limit"] },
+      { "name": "Charging Power Limit in kW", "required": false, "rule": "Required only when Control Type is Charging Power Limit; value between 1.44 kW and 9.6 kW; ignored for Start/Stop Charging" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "configure-wallbox-control-strategy-flexplus",
+      "name": "Configure Wallbox control strategy in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Control Strategy screen",
+      "steps": [
+        "On the Control Strategy screen, select the Control Type (Start Charging, Stop Charging, or Charging Power Limit)",
+        "If Charging Power Limit is selected, specify the limit in kW between 1.44 and 9.6"
+      ],
+      "preconditions": [
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Wallbox devices." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-wallbox-dispatch-strategy-classic",
+      "name": "Configure Wallbox dispatch strategy in the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Dispatch Strategy screen",
+      "steps": [
+        "On the Dispatch Strategy screen, select the Control Type: Start Charging (start charge signal), Stop Charging (stop charge signal), or Charging Power Limit (charge until the limit, then stop)",
+        "If Charging Power Limit is selected, specify the limit in kW between 1.44 and 9.6; ignore the field otherwise"
+      ],
+      "preconditions": [
+        { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Wallbox devices." }] }
+      ],
+      "constraints": [
+        { "text": "With Charging Power Limit, once the charge reaches the limit the Wallbox charger stops charging the EV.", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/dispatch.dita", "locator": "Dispatch Strategy screen, Control Type", "quote": "Once the charge reaches the limit, the Wallbox charger stops charging EV." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The dispatch intro is pulled by conref from _dita_resources/device_snippets.dita#dr-dispatch-intro and is not restated here.",
+    "The FlexPlus Control Strategy inputs are conref'd from the classic Dispatch Strategy content (#wallbox_control_type), so both UIs share identical fields.",
+    "The topic does not state where the Control/Dispatch Strategy screen sits in navigation (e.g., event template vs event creation)."
+  ]
+}

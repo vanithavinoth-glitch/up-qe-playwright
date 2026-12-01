@@ -1,0 +1,72 @@
+{
+  "source": "src/xmlsrc/devices/smartcars/update.dita",
+  "title": "Updating Smartcar",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "vehicle_id", "required": false, "rule": "ID of the vehicle provided by the EV customer; AutoGrid recommends not updating it — a different vehicle ID may cause operational failure" },
+      { "name": "home_latitude", "required": false, "rule": "Geographic latitude of the location of the associated EV charger (doc example: 122.0929)" },
+      { "name": "home_longitude", "required": false, "rule": "Geographic longitude of the location of the associated EV charger (doc example: 37.4195)" },
+      { "name": "ev_make", "required": false, "rule": "EV manufacturer name, e.g. Ford, Jaguar, Land Rover, Tesla, Toyota, Volkswagen; see device matrix" },
+      { "name": "ev_model", "required": false, "rule": "EV model name; see device matrix" },
+      { "name": "ev_year", "required": false, "rule": "Year the car was manufactured" },
+      { "name": "ev_type", "required": false, "rule": "EV type supported by Flex (example: Light Duty EV Car)" },
+      { "name": "ev_battery_capacity", "required": false, "rule": "EV battery capacity" },
+      { "name": "refresh_token", "required": false, "rule": "Unique token number; AutoGrid recommends not updating it — a different token may cause operational failure" },
+      { "name": "controllable", "required": true, "rule": "true if the EV is dispatchable by Flex during an event; false only for monitoring without dispatch" }
+    ] }
+  ],
+  "tasks": [
+    {
+      "id": "update-smartcar-devices-csv",
+      "name": "Update Smartcar devices by CSV file",
+      "variants": { "ui": "classic" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Create a CSV file starting with version:v3,,,",
+        "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vehicle_id,home_latitude,home_longitude,ev_make,ev_model,ev_year,ev_type,ev_battery_capacity,refresh_token,controllable",
+        "Add one row per Smartcar device to update (type D_2, action edit, model Smartcar, protocol smartcar)",
+        "Log on to the Flex UI",
+        "Go to Resources > Accounts > Manage > Import from CSV",
+        "Click Choose File to select the prepared file, then click Upload"
+      ],
+      "preconditions": [
+        { "needs": "device-already-added", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/update.dita", "locator": "Update Smartcar by using a CSV file", "quote": "update the parameters for the devices that are already added in Flex" }] }
+      ],
+      "constraints": [
+        { "text": "type, action, account_identifier, service_identifier, device_identifier and controllable are required; model, protocol, vehicle_id, home coordinates, ev_* and refresh_token are optional.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/update.dita", "locator": "Device data rows for Smartcar", "quote": "To edit devices, specify edit." }] },
+        { "text": "Don't update vehicle_id or refresh_token; different values may cause operational failure.", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/update.dita", "locator": "Device data rows, vehicle_id", "quote": "AutoGrid recommends not to update vehicle ID. A different vehicle ID may cause operational failure." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "update-smartcar-devices-api",
+      "name": "Update Smartcar devices by the devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/{device_id} (or legacy PATCH /api/v3/devices/{device_id})",
+      "steps": [
+        "Run PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/{device_id}, or legacy PATCH https://<flex_fqdn>/api/v3/devices/{device_id}",
+        "Use basic authentication with the credentials of a Webservices user",
+        "Use headers Accept and Content-Type: application/vnd.api+json",
+        "Body: data[] with id, type=devices, attributes (device_model_id=Smartcar, service_point_id, device_protocol_id=smartcar, params: vehicle_id, home_latitude, home_longitude, ev_make, ev_model, ev_year, ev_type, ev_battery_capacity, controllable)"
+      ],
+      "preconditions": [
+        { "needs": "webservices-user", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/update.dita", "locator": "Update Smartcar by using devices API", "quote": "with the basic authentication method and the credentials of a Webservices user" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}", "PATCH /api/v3/devices/{device_id}"]
+    }
+  ],
+  "open_questions": [
+    "The CSV example row uses device_identifier JC_02_D002 — a JET Charge ID — and its header omits vehicle_id and refresh_token listed in step 3; likely copy-over errors from sibling topics.",
+    "The API example uses device_model_id 'Smartcars' and device_protocol_id 'smartcars', while the parameter table says 'Smartcar'/'smartcar'; conflict recorded, not resolved.",
+    "home_latitude example 122.0929 and home_longitude 37.4195 appear swapped (122 exceeds the latitude range); as documented, both CSV and API tables use these values.",
+    "No onboarding CSV exists for Smartcar (enrollment is via FlexSaver/Engage), yet this update topic describes a full standalone CSV; the source of initial values is not documented."
+  ]
+}

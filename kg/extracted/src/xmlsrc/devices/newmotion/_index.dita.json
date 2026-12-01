@@ -1,0 +1,18 @@
+{
+  "source": "src/xmlsrc/devices/newmotion/_index.dita",
+  "title": "NewMotion",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [], "note": "NewMotion chargers modeled by the NewMotion device model" }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "For demand response, DR - Direct Load Control is the compatible program type; enrollment is via the Flex UI, CSV files, or the devices API.", "evidence": [{ "file": "src/xmlsrc/devices/newmotion/_index.dita", "locator": "Key details", "quote": "DR - Direct Load Control" }] }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "Unlike Wallbox and JET Charge, no FlexSaver enrollment option is listed for NewMotion.",
+    "No dispatch topic exists in the newmotion folder; how NewMotion chargers are dispatched is not documented in this section."
+  ]
+}

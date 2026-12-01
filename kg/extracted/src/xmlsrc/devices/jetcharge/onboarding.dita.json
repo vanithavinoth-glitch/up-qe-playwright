@@ -1,0 +1,125 @@
+{
+  "source": "src/xmlsrc/devices/jetcharge/onboarding.dita",
+  "title": "Onboarding JET Charge",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [
+      { "name": "Identifier / device_identifier", "required": true, "rule": "Unique device identifier; follow the device-identifier scheme agreed during pre-deployment integration" },
+      { "name": "Device model", "required": true, "allowed": ["JET Charge"] },
+      { "name": "Device protocol", "required": true, "allowed": ["jetcharge"], "rule": "Set automatically when JET Charge is selected as model" },
+      { "name": "Vendor Device Id / vendor_device_id", "required": true, "rule": "ID of the device provided by JET Charge (the JET Charge customer)" },
+      { "name": "Connector Id / connector_id", "required": true, "rule": "1 for a single-port charger; for a dual-port charger add two devices with 1 and 2" },
+      { "name": "Plannable", "required": false, "rule": "false by default; don't change the default setting" },
+      { "name": "Controllable", "required": false, "rule": "false by default; don't change the default setting" }
+    ] },
+    { "id": "smart-meter-device", "fields": [], "note": "Logical smart meter <JET_Charge_ID>_SubMeter auto-created by Flex after the JET Charge device subscribes to a program" }
+  ],
+  "tasks": [
+    {
+      "id": "add-jetcharge-device-manually",
+      "name": "Add JET Charge device manually in the Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Service Points > <service point> > Devices > Add Devices > Add Devices",
+      "steps": [
+        "Log on to the Flex UI",
+        "In Resources > Service Points, select the service point to add the JET Charge device to",
+        "In the Devices tab, click Add Devices > Add Devices; the Create New Device window opens",
+        "Type a unique device identifier following the agreed identifier scheme",
+        "Select JET Charge as the device model; Device Protocol is automatically set to jetcharge",
+        "In Vendor Device Id, type the ID of the device provided by the JET Charge customer",
+        "In Connector Id, type 1 for a single-port charger; for a dual-port charger add two devices with 1 and 2",
+        "Don't change the Plannable and Controllable defaults (false)",
+        "Click Save",
+        "Repeat for each device, specifying the correct device ID for each JET Charge device"
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Add JET Charge manually, step 2", "quote": "select a service point to which you want to add a JET Charge device" }] },
+        { "needs": "device-identifier-scheme-agreed", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Create New Device window, identifier bullet", "quote": "a scheme of choosing device identifiers for JET Charge chargers, which you must follow" }] }
+      ],
+      "constraints": [
+        { "text": "Flex treats each port as a unique device: for a dual-port charger add two distinct devices (connector 1 and 2).", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Connector Id bullet", "quote": "For a dual-port charger, you must add two distinct devices to Flex." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-jetcharge-devices-csv",
+      "name": "Add JET Charge devices by CSV file",
+      "variants": { "ui": "classic" },
+      "operates_on": ["account", "service-point"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Create a CSV file starting with version:v3,,,",
+        "Add header: type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_device_id,connector_id",
+        "Add one row per enrolled JET Charge device (type D_2, action add, model JET Charge, protocol jetcharge)",
+        "Log on to the Flex UI",
+        "Go to Resources > Accounts > Manage > Import from CSV",
+        "Click Choose File to select the prepared file, then click Upload",
+        "Alternatively upload with POST https://<fqdn>/api/v1/customer_data/accounts/csv using a Webservices user and the file parameter"
+      ],
+      "preconditions": [
+        { "needs": "account-and-service-point-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Device data rows for JET Charge, account_identifier", "quote": "Specify the unique ID of the account in Flex to which you want to add the device." }] },
+        { "needs": "webservices-user-for-api-upload", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Task 2, customer_data REST API", "quote": "Create a user in the Flex UI with the Webservices role." }] }
+      ],
+      "constraints": [
+        { "text": "All nine CSV fields are required; action is add (or edit to update already-added devices).", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Device data rows for JET Charge, action", "quote": "To add devices, specify add.To edit devices, specify edit." }] },
+        { "text": "Retain a copy of the CSV; it can be reused for deleting devices, adding devices, and updating protocol parameters.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Task 1: Prepare a CSV file, NOTE", "quote": "You can reuse the file with minimal modification for deleting devices" }] }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/v1/customer_data/accounts/csv"]
+    },
+    {
+      "id": "add-jetcharge-devices-api",
+      "name": "Add JET Charge devices by the devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point"],
+      "creates": ["device"],
+      "ui_path": "POST /api/configuration/v1/devices (or legacy POST /api/v3/devices)",
+      "steps": [
+        "Send POST https://<flex_gateway_fqdn>/api/configuration/v1/devices with basic authentication (credentials from AutoGrid Customer Success), or legacy POST https://<flex_fqdn>/api/v3/devices with a Webservices user",
+        "Use headers Accept and Content-Type: application/vnd.api+json",
+        "Body: data[] with id, type=devices, attributes (device_model_id=JET Charge, service_point_id, device_protocol_id=jetcharge, params.device_identifier, params.vendor_device_id, params.connector_id)"
+      ],
+      "preconditions": [
+        { "needs": "api-credentials", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Add JET Charge by using the devices API", "quote": "Obtain the basic authentication credentials from AutoGrid Customer Success." }] },
+        { "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Request body parameters, service_point_id", "quote": "Specify the unique ID of the service point in Flex to which you want to add the device." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["POST /api/configuration/v1/devices", "POST /api/v3/devices"]
+    },
+    {
+      "id": "subscribe-jetcharge-and-submeter",
+      "name": "Subscribe JET Charge device and auto-created smart meter after adding",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device", "program"],
+      "creates": ["smart-meter-device"],
+      "ui_path": "",
+      "steps": [
+        "Configure the JET Charge device to subscribe to an existing DR program directly with primary subscription",
+        "Wait a few minutes until Flex automatically creates the smart meter (<JET_Charge_ID>_SubMeter)",
+        "Configure the parent smart meter device to subscribe to the same program"
+      ],
+      "preconditions": [
+        { "needs": "jetcharge-device-added", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Smart meter for JET Charge devices", "quote": "After you add a new JET Charge device to Flex, follow these steps" }] },
+        { "needs": "dr-program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Smart meter steps, step 1", "quote": "subscribe to an existing DR program directly with primary subscription" }] }
+      ],
+      "constraints": [
+        { "text": "Don't create the smart meter manually; wait for Flex to create it. Deleting it impacts M&V reports.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Smart meter NOTE", "quote": "Don't create a smart meter device yourself manually. Wait for Flex to create this device automatically." }] },
+        { "text": "These steps are required only for device-level subscription; skip them when the program is subscribed at account and service point level.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Smart meter final NOTE", "quote": "Skip these steps if the program is subscribed at account and service point level." }] },
+        { "text": "Energy data Flex receives from JET Charge is sometimes inadequate or inaccurate; don't use the resulting M&V reports for critical purposes such as financial settlement.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Smart meter NOTE 1", "quote": "AutoGrid recommends that you don't use these reports for any critical purposes such as financial settlement" }] }
+      ],
+      "outcomes": [
+        { "text": "Flex automatically creates a logical smart meter <JET_Charge_ID>_SubMeter as parent device on the same service point, used to store energy consumption data for M&V reports.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/onboarding.dita", "locator": "Smart meter for JET Charge devices", "quote": "Flex automatically creates a logical smart meter device" }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The manual-add procedure documents only the classic Flex UI (Create New Device window); no FlexPlus UI procedure is documented in this topic.",
+    "The topic does not document how long 'a few minutes' is before the submeter appears, beyond 'Wait for a few minutes'."
+  ]
+}

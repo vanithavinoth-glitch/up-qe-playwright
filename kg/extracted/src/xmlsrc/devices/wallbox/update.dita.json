@@ -1,0 +1,55 @@
+{
+  "source": "src/xmlsrc/devices/wallbox/update.dita",
+  "title": "Updating Wallbox",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "device", "fields": [] }
+  ],
+  "tasks": [
+    {
+      "id": "update-wallbox-devices-csv",
+      "name": "Update Wallbox devices by CSV file",
+      "variants": { "ui": "classic" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        "Obtain a copy of the original CSV file used for adding devices",
+        "Remove the rows for devices you don't want to update",
+        "In the row for the device to update, replace add with edit and modify fields such as vendor_identifier as necessary",
+        "Save the file",
+        "Upload the CSV to Flex following Task 2 of the onboarding topic (classic UI Import from CSV)"
+      ],
+      "preconditions": [
+        { "needs": "original-onboarding-csv-available", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/update.dita", "locator": "CSV steps, step 1", "quote": "Obtain a copy of the original CSV file that you used for adding devices." }] },
+        { "needs": "device-already-added", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/update.dita", "locator": "Body", "quote": "update the parameters of the devices that are already added in Flex" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "update-wallbox-devices-api",
+      "name": "Update Wallbox devices by the devices API",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "PATCH /api/configuration/v1/devices/device_id (or legacy PATCH /api/v3/devices/device_id)",
+      "steps": [
+        "Run PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id, or legacy PATCH https://<fqdn>/api/v3/devices/device_id",
+        "Use headers Accept and Content-Type: application/vnd.api+json (conref from onboarding.dita#header-row)",
+        "Body and parameters as in the onboarding request (conref onboarding.dita#request-body and #request-body-parameters)"
+      ],
+      "preconditions": [
+        { "needs": "api-gateway-and-authentication", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/wallbox/update.dita", "locator": "Body", "quote": "See the Prerequisites section of the Flex REST API Reference Guide" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}", "PATCH /api/v3/devices/{device_id}"]
+    }
+  ],
+  "open_questions": [
+    "The CSV update step says to modify 'vendor_identifier', but the Wallbox CSV has no vendor_identifier field (its vendor field is charger_id); likely copy-over from a sibling vendor topic (e.g., Sinopé).",
+    "The shortdesc omits the Flex UI as an update method; no UI update procedure is documented."
+  ]
+}

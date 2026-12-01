@@ -1,0 +1,35 @@
+{
+  "source": "src/xmlsrc/devices/jetcharge/datastreams.dita",
+  "title": "Device data streams: JET Charge",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "jetcharge-telemetry-stream", "fields": [
+      { "name": "startPowerMeterWh", "source": "startPowerMeterWh" },
+      { "name": "energyWh", "source": "energyWh" },
+      { "name": "l1VoltageV", "source": "l1VoltageV" },
+      { "name": "l2VoltageV", "source": "l2VoltageV" },
+      { "name": "l3VoltageV", "source": "l3VoltageV" },
+      { "name": "l1CurrentA", "source": "l1CurrentA" },
+      { "name": "l2CurrentA", "source": "l2CurrentA" },
+      { "name": "l3CurrentA", "source": "l3CurrentA" },
+      { "name": "totalActiveEnergyWh", "source": "totalActiveEnergyWh" },
+      { "name": "totalActivePowerW", "source": "totalActivePowerW" },
+      { "name": "totalReactiveEnergyWh", "source": "totalReactiveEnergyWh" },
+      { "name": "soc", "source": "soc" },
+      { "name": "frequency", "source": "frequency" },
+      { "name": "transactionId", "source": "transactionId" }
+    ] }
+  ],
+  "tasks": [],
+  "constraints": [
+    { "text": "After onboarding, Flex queries these telemetry streams from the JET Charge platform at regular intervals and ingests them into its internal data repository.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/datastreams.dita", "locator": "Introduction", "quote": "Flex queries the following telemetry data streams for the device from the JET Charge platform at regular intervals" }] }
+  ],
+  "outcomes": [
+    { "text": "Flex uses information derived from some of these data streams to control the device through Flex events.", "evidence": [{ "file": "src/xmlsrc/devices/jetcharge/datastreams.dita", "locator": "Using device telemetry data", "quote": "Flex uses the information derived from some of these data streams to control the device through Flex events." }] }
+  ],
+  "api_ops": [],
+  "open_questions": [
+    "The 'Using device telemetry data' section pulls shared content by conref from concepts/telemetry.dita#read-telemetry, not extracted here.",
+    "Additional graphs and reports with these streams require contacting AutoGrid Customer Success; no self-service path is documented."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "src/xmlsrc/devices/smartcars/prereq.dita",
+  "title": "Prerequisites for Smartcar",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    { "id": "smartcar-required-attributes", "fields": [
+      { "name": "EV Location", "required": true },
+      { "name": "EV Battery SOC", "required": true },
+      { "name": "EV Charging Status", "required": true },
+      { "name": "EV Start & Stop Charge", "required": true },
+      { "name": "Vehicle Attributes", "required": true }
+    ], "note": "Attributes a vehicle make/model must support to be compliant with the Smartcar device model" }
+  ],
+  "tasks": [{
+    "id": "verify-smartcar-prerequisites",
+    "name": "Verify Smartcar compliance and Engage sign-up",
+    "operates_on": [],
+    "creates": [],
+    "ui_path": "",
+    "steps": [
+      "Confirm the vehicle make and model supports EV Location, EV Battery SOC, EV Charging Status, EV Start & Stop Charge and Vehicle Attributes",
+      "Make sure residential and C&I customers with EVs have signed up for a DR program using the Engage platform",
+      "Check the Electric vehicles section of Supported devices and protocols for the list of supported EVs"
+    ],
+    "preconditions": [
+      { "needs": "vehicle-supports-required-smartcar-attributes", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/prereq.dita", "locator": "Item 1", "quote": "If these attributes aren't supported, Flex can't dispatch the vehicle." }] },
+      { "needs": "customers-signed-up-via-engage", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/smartcars/prereq.dita", "locator": "Item 2", "quote": "residential and C&I customers with EV have signed up for a DR program using Engage platform" }] }
+    ],
+    "constraints": [],
+    "outcomes": [],
+    "api_ops": []
+  }],
+  "open_questions": [
+    "The _index topic names FlexSaver as an alternative primary enrollment route, but this prerequisites topic mentions only Engage sign-up."
+  ]
+}
