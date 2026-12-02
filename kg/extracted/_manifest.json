@@ -2546,12 +2546,220 @@
           "content_hash": "sha256:312e75ca67bd7c22cae29e84bd2c88c4987756b3da45666ab9f919d803bffc46"
         }
       ]
+    },
+    {
+      "id": 56,
+      "status": "complete",
+      "scope": "stage 4 concepts batch (key concepts index, overview of capabilities, data model, DR/DER/VPP, optimization, telemetry, contract commitments, glossary); re-extracted fresh from DITA after an interrupted prior run left 8 unrecorded, unverified outputs",
+      "topics": [
+        {
+          "source": "src/xmlsrc/concepts/_index.dita",
+          "output": "src/xmlsrc/concepts/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:32dee3b437b0458fe79d0ca05e5b2109e613c6ba80b2330997461b304071cf5f"
+        },
+        {
+          "source": "src/xmlsrc/concepts/data_model.dita",
+          "output": "src/xmlsrc/concepts/data_model.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:88cf311d5615f6d437bced3e4c8bcbf218e77619dfe5386a6cb544975ad9c2a5"
+        },
+        {
+          "source": "src/xmlsrc/concepts/dr-der-vpp.dita",
+          "output": "src/xmlsrc/concepts/dr-der-vpp.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c567840f27ca2f788a4c9a3c3fe2aebf300f123405badf4005b99d178cbfb735"
+        },
+        {
+          "source": "src/xmlsrc/concepts/flex_commitments.dita",
+          "output": "src/xmlsrc/concepts/flex_commitments.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:332c09d9159c9d60d70bd04864fa5c0181dff05d462c352ad67aeeecd8a2f267"
+        },
+        {
+          "source": "src/xmlsrc/concepts/glossary.dita",
+          "output": "src/xmlsrc/concepts/glossary.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:99d0e264443d0755b663470fd3768d45e269dbf9b7fea7284b08ddd941f9dab7"
+        },
+        {
+          "source": "src/xmlsrc/concepts/optimization.dita",
+          "output": "src/xmlsrc/concepts/optimization.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:9f929e5aadc366f7fdef1f267256eb5f69068c019ee4ef8b2a12f01b678d4197"
+        },
+        {
+          "source": "src/xmlsrc/concepts/overview.dita",
+          "output": "src/xmlsrc/concepts/overview.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:29356907747468bcb6d194c1a6fe320723114bcd84b50d8350352a6cbc22438d"
+        },
+        {
+          "source": "src/xmlsrc/concepts/telemetry.dita",
+          "output": "src/xmlsrc/concepts/telemetry.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:685033391960af7a025dd8a7e9b8f797de5e0856c14b7f6a28c12d8215761a73"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "status": "complete",
+      "scope": "flexsaver (enrollment channel)",
+      "topics": [
+        {
+          "source": "src/xmlsrc/flexsaver/_index.dita.json",
+          "output": "src/xmlsrc/flexsaver/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:38c77f3db75cdb1d9182c5f2ca2153382629a6b9a874e8d71911557fe4796fd0"
+        },
+        {
+          "source": "src/xmlsrc/flexsaver/app-req/_index.dita.json",
+          "output": "src/xmlsrc/flexsaver/app-req/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:fe145637cd86c8b59ad8e5cc63e070cb8772b730fec3f5754afb65a5bc64aeb5"
+        },
+        {
+          "source": "src/xmlsrc/flexsaver/fsdevices.dita.json",
+          "output": "src/xmlsrc/flexsaver/fsdevices.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:b79cacec6b7c2b17699a64e5f78227cea335620d514ec88e053bc539ccc5bebd"
+        },
+        {
+          "source": "src/xmlsrc/flexsaver/incentives.dita.json",
+          "output": "src/xmlsrc/flexsaver/incentives.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:085c57e198f19897517b34a48cefda9bae0da1b2144df50ec4563be703d57bef"
+        },
+        {
+          "source": "src/xmlsrc/flexsaver/overview.dita.json",
+          "output": "src/xmlsrc/flexsaver/overview.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5d1778bcca0e7819f0113877768eed0ec7ef0e57f84110c0f64a2df3b082e9c7"
+        },
+        {
+          "source": "src/xmlsrc/flexsaver/requirements.dita.json",
+          "output": "src/xmlsrc/flexsaver/requirements.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:2d8fe1594b6ad94e275e2f86770b7a35e69f30f9f18a285c8ae51a9efb713f66"
+        },
+        {
+          "source": "src/xmlsrc/flexsaver/workflow.dita.json",
+          "output": "src/xmlsrc/flexsaver/workflow.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:17bf072b1a6a1bba81d8ba846c0ba470ac29f510f6d6e75ea727d0d95ca6afeb"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "status": "complete",
+      "scope": "amb + evse_data_streams",
+      "topics": [
+        {
+          "source": "src/xmlsrc/amb/_index.dita.json",
+          "output": "src/xmlsrc/amb/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:501650872ca8853b688200bbc99fe7b4c03e3e5392eaf84dce101742ac2018a2"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-consume.dita.json",
+          "output": "src/xmlsrc/amb/amb-consume.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e6292cf46be8b1dcff5bb2bdea5856c72f0a926ef9be32ac3b04f3883058b9c1"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-prereq.dita.json",
+          "output": "src/xmlsrc/amb/amb-prereq.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d95bd196e3f66ee8b3f4ec121f8cb76ed2a24220d8270b4a11652319ead022cb"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-prod-meter.dita.json",
+          "output": "src/xmlsrc/amb/amb-prod-meter.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:a1ba8e77a7140bcd2378a04a1fbe54cb127a673a7d0c2f2ad5bfce7313fa9c11"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-prod-tele.dita.json",
+          "output": "src/xmlsrc/amb/amb-prod-tele.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d99cf8922f33d1f45bc6190c6148ba4ef7b2385fa50f324f2f201718124e5261"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/_index.dita.json",
+          "output": "src/xmlsrc/evse_data_streams/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d5b077e0acfa160680a051393f51be16dea1b524c0df4b4a6ab3af4f533607fc"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/inst_data.dita.json",
+          "output": "src/xmlsrc/evse_data_streams/inst_data.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:28b8a8fa250c0a73b15b1c05b0603a34eacda7c5962a10d691e157981c06e43f"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/interval_data.dita.json",
+          "output": "src/xmlsrc/evse_data_streams/interval_data.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:063e2cb566c4d54f449b166c170b71bf3623a027fef726fd201f19265a6f8005"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/session_data.dita.json",
+          "output": "src/xmlsrc/evse_data_streams/session_data.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:7ae2004695c1e697a5f00936ed8792af45721181a0e59e9b90be50cfd56d4644"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "status": "complete",
+      "scope": "dr-mgmt + engage (enrollment channel)",
+      "topics": [
+        {
+          "source": "src/xmlsrc/dr-mgmt/_index.dita.json",
+          "output": "src/xmlsrc/dr-mgmt/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:550f681b270d0cb3d6dbeb95ede3885a382eab83650854ca6ba07e7d3b9db2fa"
+        },
+        {
+          "source": "src/xmlsrc/dr-mgmt/gs-bdr.dita.json",
+          "output": "src/xmlsrc/dr-mgmt/gs-bdr.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f9f62852a8e81c93310c2a8d21a68f3a604b105257c585a92566c83a56ef26be"
+        },
+        {
+          "source": "src/xmlsrc/dr-mgmt/gs-dlc.dita.json",
+          "output": "src/xmlsrc/dr-mgmt/gs-dlc.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:b759dbbd269e347b41c856547a807a62a1867090d7a5684be86f87f8efe82bd0"
+        },
+        {
+          "source": "src/xmlsrc/engage/_index.dita.json",
+          "output": "src/xmlsrc/engage/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ff38dae472b036e259411abd6fca905fcfb973dd73e5167a1c5672bee25a4bfd"
+        },
+        {
+          "source": "src/xmlsrc/engage/implement.dita.json",
+          "output": "src/xmlsrc/engage/implement.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:b609308d252027de4ab1ebe5ea6c6525fb780bacbc28ac340038b4bd4f98a6ce"
+        },
+        {
+          "source": "src/xmlsrc/engage/sso.dita.json",
+          "output": "src/xmlsrc/engage/sso.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e13bcefa05e0482cd530dde57360a7874c83590423cfd5c9081d23c9f3e62acb"
+        }
+      ]
     }
   ],
   "coverage": {
     "dita_inventory": 460,
-    "dita_outputs": 333,
-    "dita_remaining": 127,
+    "dita_outputs": 341,
+    "dita_remaining": 119,
     "stage_1_folders": {
       "src/xmlsrc/measure_analyze": {
         "processed": 23,
@@ -2665,7 +2873,6 @@
     },
     "unprocessed_xmlsrc_areas": [
       "amb",
-      "concepts",
       "dr-mgmt",
       "engage",
       "evse_data_streams",
@@ -2679,6 +2886,12 @@
       "uploading"
     ],
     "schema_validation": "kg-schema.md reviewed; no machine-readable validator available",
-    "documentation_written": false
+    "documentation_written": false,
+    "stage_4_folders": {
+      "src/xmlsrc/concepts": {
+        "processed": 8,
+        "total": 8
+      }
+    }
   }
 }

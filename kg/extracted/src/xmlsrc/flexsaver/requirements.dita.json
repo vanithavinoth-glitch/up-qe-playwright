@@ -1,0 +1,570 @@
+{
+  "source": "src/xmlsrc/flexsaver/requirements.dita",
+  "title": "Requirements",
+  "variants": {
+    "ui": "flexplus"
+  },
+  "entities": [
+    {
+      "name": "Flex Platform",
+      "type": "prerequisite_system",
+      "description": "Core system that must be set up before FlexSaver deployment",
+      "setup_requirement": "Must be set up for the specific tenant (classic Flex UI and FlexPlus UI)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Device Vendor Partnership",
+      "type": "entity",
+      "description": "Partnership with device vendor for DR program",
+      "requirement": "Device vendor's models must be supported by Flex",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "User Management Mechanism",
+      "type": "configuration",
+      "description": "Method for managing user authentication and access",
+      "supported_mechanisms": [
+        "FlexConnect (IdP-based SSO)",
+        "FlexSaver Lite"
+      ],
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "FlexConnect",
+      "type": "authentication_system",
+      "description": "IdP-based user management mechanism with Single Sign-On",
+      "mechanism": "Authenticates energy users through external Identity Provider (IdP)",
+      "features": [
+        "Single sign-on (SSO) experience",
+        "Users sign in without filling sign-up forms",
+        "External IdP brokers user access"
+      ],
+      "supported_standards": [
+        "OpenID Connect (OIDC)",
+        "Security Assertion Markup Language (SAML)"
+      ],
+      "source_quote": "FlexConnect is the mechanism FlexSaver authenticates energy users through an external Identity Provider (IdP).",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "OIDC (OpenID Connect)",
+      "type": "standard",
+      "description": "Authentication standard supported by FlexConnect",
+      "requirements_for_idp": [
+        "Must comply with OIDC standards",
+        "Must support authorization code flow",
+        "Must have authorization endpoint returning IdP sign-in page",
+        "Must allow scopes: profile, email, openid",
+        "Must return specific response details: sub, given_name, family_name, email, account_list"
+      ],
+      "note": "party_id parameter supports single or multiple accounts (UDP-assisted scheme only)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "SAML",
+      "type": "standard",
+      "description": "Authentication standard supported by FlexConnect",
+      "requirements_for_idp": [
+        "Must comply with SAML standard",
+        "SAML assertion must contain: Email, First name, Last name, Account list"
+      ],
+      "note": "party_id parameter supports single or multiple accounts (UDP-assisted scheme only)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "REST API (FlexConnect Requirement)",
+      "type": "api_requirement",
+      "description": "Utility-provided service for retrieving customer metadata",
+      "purpose": "Retrieve customer information and account hierarchy for FlexConnect",
+      "required_response_fields": [
+        {
+          "category": "Customer contact details",
+          "fields": [
+            "First name",
+            "Last name",
+            "Email address",
+            "Phone number (optional)"
+          ]
+        },
+        {
+          "category": "Customer account and service location details",
+          "fields": [
+            "Device ID (unique meter ID)",
+            "Note: Must support multiple meters per account"
+          ]
+        },
+        {
+          "category": "Service point details",
+          "fields": [
+            "Service point ID",
+            "Service address (street address, city, state, country, postal/zip code)",
+            "Note: Must support multiple service points per account"
+          ]
+        },
+        {
+          "category": "Customer account(s)",
+          "fields": [
+            "Account IDs (unique ID of each account associated with user)"
+          ]
+        }
+      ],
+      "hierarchical_structure": "account > service point > device",
+      "response_format": "JSON",
+      "source_quote": "You must provide Uplight with a REST API service to retrieve the following customer metadata as JSON response",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "API Response Parameter",
+      "type": "api_field",
+      "description": "Individual fields in FlexConnect API response",
+      "parameters": [
+        {
+          "name": "businessPartnerId",
+          "required": false,
+          "type": "string",
+          "description": "Unique identifier for the partner"
+        },
+        {
+          "name": "customerName",
+          "required": true,
+          "type": "string",
+          "description": "Full name of customer"
+        },
+        {
+          "name": "firstName",
+          "required": true,
+          "type": "string",
+          "description": "Customer's first name"
+        },
+        {
+          "name": "middleName",
+          "required": false,
+          "type": "string",
+          "description": "Customer's middle name"
+        },
+        {
+          "name": "lastName",
+          "required": true,
+          "type": "string",
+          "description": "Customer's last name"
+        },
+        {
+          "name": "emailAddress",
+          "required": true,
+          "type": "string",
+          "description": "Primary contact email"
+        },
+        {
+          "name": "phones",
+          "required": false,
+          "type": "array of objects",
+          "description": "Array of phone objects with type, number, extension"
+        },
+        {
+          "name": "accounts",
+          "required": true,
+          "type": "array",
+          "description": "Array of contract account objects"
+        },
+        {
+          "name": "startDate",
+          "required": false,
+          "type": "string (ISO 8601)",
+          "description": "Account activation date"
+        },
+        {
+          "name": "endDate",
+          "required": false,
+          "type": "string (ISO 8601)",
+          "description": "Account termination date"
+        },
+        {
+          "name": "isEligible",
+          "required": false,
+          "type": "boolean",
+          "description": "Overall eligibility indicator"
+        },
+        {
+          "name": "AccountType",
+          "required": true,
+          "type": "string",
+          "description": "Account classification (Residential, Commercial, Industrial, etc.)",
+          "examples": ["Residential", "Commercial", "Industrial"]
+        },
+        {
+          "name": "servicePoints",
+          "required": true,
+          "type": "array",
+          "description": "Array of service point objects linked to account"
+        },
+        {
+          "name": "premiseId",
+          "required": false,
+          "type": "string",
+          "description": "Unique identifier for the premise"
+        },
+        {
+          "name": "meterNumber",
+          "required": true,
+          "type": "string",
+          "description": "Physical identifier for the meter"
+        },
+        {
+          "name": "serviceType",
+          "required": false,
+          "type": "string",
+          "description": "Type of utility service provided"
+        },
+        {
+          "name": "eligibleCategories",
+          "required": false,
+          "type": "array",
+          "description": "List of categories the device qualifies for (e.g., thermostats)",
+          "examples": ["thermostats", "EVs", "water heaters"]
+        },
+        {
+          "name": "rejectionNotes",
+          "required": false,
+          "type": "string (max 512 characters)",
+          "description": "Details on why a device might be ineligible"
+        }
+      ],
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "FlexSaver Lite",
+      "type": "authentication_system",
+      "description": "Lightweight user management mechanism with less required user data",
+      "note": "Can support both password-based and SSO authentication",
+      "comparison_to_flexconnect": "Requires fewer user data points; fewer account verification assumptions",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "UDP-assisted Scheme",
+      "type": "account_verification_scheme",
+      "description": "Account verification using real-time Uplight Data Platform (UDP) data",
+      "mechanism": "Validates accounts using UDP; real-time verification",
+      "benefits": [
+        "Quick account validation",
+        "Users can enroll devices immediately",
+        "Users can participate in events without significant wait time"
+      ],
+      "note": "Recommended method for FlexSaver Lite",
+      "source_quote": "UDP-assisted scheme is the recommended method for account authorization. By using real-time data from the Uplight Data Platform (UDP), the system validates accounts relatively quickly.",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "External Data-driven Scheme",
+      "type": "account_verification_scheme",
+      "description": "Account verification using external data sources",
+      "usage_scenario": "When utility records aren't available in UDP or Flex environment isn't associated with UDP",
+      "mechanism": "Relies on external data sources and sometimes manual verification",
+      "user_impact": [
+        "Users may experience delay before fully enrolling devices",
+        "Users may experience delay before participating in events",
+        "In FlexSaver Lite: Users can enroll devices while account under review; dashboard shows pending status"
+      ],
+      "source_quote": "External data-driven scheme is used when utility records aren't available in UDP... relies on external data sources and, sometimes, manual verification processes",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "FlexSaver Lite: SSO Requirements",
+      "type": "configuration",
+      "description": "Requirements for implementing SSO with FlexSaver Lite",
+      "supported_protocols": [
+        "OIDC",
+        "SAML"
+      ],
+      "source_locator": "requirements.dita"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "Setup Flex Platform",
+      "actor": "utility/provider",
+      "description": "Configure Flex as prerequisite before FlexSaver rollout",
+      "ordered_steps": [
+        "Setup Flex for the specific tenant",
+        "Configure both classic Flex UI and FlexPlus UI"
+      ],
+      "note": "This is a prerequisite for FlexSaver deployment",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Verify Device Vendor Support",
+      "actor": "utility/provider",
+      "description": "Ensure device vendor models are supported by Flex",
+      "steps": [
+        "Identify desired device vendors",
+        "Verify device models are supported by Flex"
+      ],
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Implement FlexConnect (IdP-based SSO)",
+      "actor": "utility/provider",
+      "description": "Setup IdP-based authentication for FlexSaver",
+      "ordered_steps": [
+        "Select external Identity Provider (IdP)",
+        "Configure IdP to comply with OpenID Connect (OIDC) or SAML standards",
+        "Setup IdP authorization endpoint",
+        "Configure required scopes (profile, email, openid)",
+        "Develop utility REST API to retrieve customer metadata",
+        "Implement API to return required fields (customer contact, account, service point details)",
+        "Test API response format",
+        "Provide API endpoint to Uplight",
+        "Communicate with Uplight for FlexConnect integration"
+      ],
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Implement FlexConnect with OIDC",
+      "actor": "utility/provider",
+      "description": "Setup OIDC-based FlexConnect authentication",
+      "prerequisites": [
+        "IdP must comply with OIDC standards",
+        "IdP must support authorization code flow"
+      ],
+      "ordered_steps": [
+        "Setup IdP authorization endpoint",
+        "Configure scopes: profile, email, openid",
+        "Configure IdP to return: sub, given_name, family_name, email, account_list",
+        "Test OIDC flow",
+        "Provide IdP details to Uplight"
+      ],
+      "note": "party_id parameter can be used instead of account_list for UDP-assisted scheme (supports multiple accounts)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Implement FlexConnect with SAML",
+      "actor": "utility/provider",
+      "description": "Setup SAML-based FlexConnect authentication",
+      "prerequisites": [
+        "IdP must comply with SAML standard"
+      ],
+      "ordered_steps": [
+        "Configure SAML assertion",
+        "Configure IdP to include: Email, First name, Last name, Account list",
+        "Test SAML flow",
+        "Provide SAML details to Uplight"
+      ],
+      "note": "party_id parameter can be used instead of account_list for UDP-assisted scheme (supports multiple accounts)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Develop REST API for FlexConnect",
+      "actor": "utility/provider",
+      "description": "Create API endpoint to provide customer metadata",
+      "ordered_steps": [
+        "Design API schema to return customer contact details (first name, last name, email, phone)",
+        "Design API to return account and service location details (device IDs)",
+        "Design API to return service point details (service point ID, address)",
+        "Design API to return customer accounts list",
+        "Implement hierarchical structure: account > service point > device",
+        "Format response as JSON",
+        "Support multiple meters per account",
+        "Support multiple service points per account",
+        "Test API with sample data",
+        "Provide API endpoint to Uplight"
+      ],
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Implement FlexSaver Lite",
+      "actor": "utility/provider",
+      "description": "Setup lightweight user management for FlexSaver",
+      "ordered_steps": [
+        "Choose authentication method: password-based or SSO",
+        "If SSO: Configure OIDC or SAML",
+        "If manual registration: Configure registration form",
+        "Choose account verification scheme: UDP-assisted or external data-driven",
+        "If UDP-assisted: Ensure Uplight Data Platform access",
+        "If external data-driven: Prepare external data sources for verification",
+        "Communicate setup details to Uplight"
+      ],
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Implement FlexSaver Lite with SSO (OIDC)",
+      "actor": "utility/provider",
+      "description": "Setup OIDC-based SSO for FlexSaver Lite",
+      "prerequisites": [
+        "IdP must comply with OIDC standards",
+        "IdP must support authorization code flow"
+      ],
+      "ordered_steps": [
+        "Setup IdP authorization endpoint",
+        "Configure IdP to return: sub, given_name, family_name, email, account_list",
+        "Allow scopes: profile, email, openid",
+        "Test OIDC SSO flow",
+        "Choose account verification scheme (UDP-assisted or external data-driven)",
+        "Configure scheme-specific requirements",
+        "Provide IdP details and scheme to Uplight"
+      ],
+      "note": "party_id can be used instead of account_list (UDP-assisted scheme only)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Implement FlexSaver Lite with SSO (SAML)",
+      "actor": "utility/provider",
+      "description": "Setup SAML-based SSO for FlexSaver Lite",
+      "prerequisites": [
+        "IdP must comply with SAML standard"
+      ],
+      "ordered_steps": [
+        "Configure SAML assertion with: Email, First name, Last name, Account list",
+        "Test SAML SSO flow",
+        "Choose account verification scheme (UDP-assisted or external data-driven)",
+        "Configure scheme-specific requirements",
+        "Provide SAML details and scheme to Uplight"
+      ],
+      "note": "party_id can be used instead of account_list (UDP-assisted scheme only)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Setup UDP-assisted Account Verification",
+      "actor": "utility/provider",
+      "description": "Configure UDP-assisted scheme for account verification",
+      "ordered_steps": [
+        "Ensure access to Uplight Data Platform (UDP)",
+        "Verify Flex environment is associated with UDP",
+        "Test account validation process",
+        "Verify real-time validation works",
+        "Confirm users can enroll devices immediately"
+      ],
+      "note": "Recommended method for account verification",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "name": "Setup External Data-driven Account Verification",
+      "actor": "utility/provider",
+      "description": "Configure external data-driven scheme for account verification",
+      "ordered_steps": [
+        "Identify external data sources for account verification",
+        "Setup data source connections",
+        "Configure manual verification processes if needed",
+        "Test account verification workflow",
+        "Verify pending status displays correctly in dashboard during review"
+      ],
+      "note": "Used when UDP data unavailable or Flex not associated with UDP",
+      "source_locator": "requirements.dita"
+    }
+  ],
+  "preconditions": [
+    {
+      "task": "Implement FlexSaver",
+      "condition": "Flex must be set up for the specific tenant",
+      "type": "stated"
+    },
+    {
+      "task": "Support Device Vendor",
+      "condition": "Device vendor models must be supported by Flex",
+      "type": "stated"
+    },
+    {
+      "task": "Implement FlexConnect",
+      "condition": "External Identity Provider must be available",
+      "type": "implied"
+    },
+    {
+      "task": "Implement UDP-assisted Scheme",
+      "condition": "Uplight Data Platform must be available and Flex environment must be associated with UDP",
+      "type": "stated"
+    }
+  ],
+  "constraints": [
+    {
+      "entity": "FlexConnect",
+      "constraint": "Requires external Identity Provider (IdP) supporting OIDC or SAML",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "OIDC Support",
+      "constraint": "IdP must support OpenID Connect standards and authorization code flow",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "SAML Support",
+      "constraint": "IdP must comply with SAML standard",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "REST API Response",
+      "constraint": "Must include complete hierarchical structure (account > service point > device)",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "REST API Response",
+      "constraint": "Must support multiple meters per account",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "REST API Response",
+      "constraint": "Must support multiple service points per account",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "Account Type field",
+      "constraint": "Must be provided; required field in API response",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "UDP-assisted Scheme",
+      "constraint": "Only available if Flex environment is associated with Uplight Data Platform",
+      "type": "capability_constraint",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "External Data-driven Scheme",
+      "constraint": "May require manual verification; users experience delays in enrollment and event participation",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "FlexSaver Lite with External Data-driven Scheme",
+      "constraint": "Users can enroll devices while account under review; dashboard shows pending status",
+      "source_locator": "requirements.dita"
+    },
+    {
+      "entity": "party_id Parameter",
+      "constraint": "Only available for UDP-assisted scheme in FlexSaver Lite",
+      "type": "capability_constraint",
+      "source_locator": "requirements.dita"
+    }
+  ],
+  "outcomes": [
+    {
+      "task": "Implement FlexConnect",
+      "observable_state": "Users can authenticate via IdP and SSO; FlexSaver retrieves customer data via REST API"
+    },
+    {
+      "task": "Implement FlexSaver Lite with UDP-assisted Scheme",
+      "observable_state": "Users can register and immediately enroll devices; account instantly verified"
+    },
+    {
+      "task": "Implement FlexSaver Lite with External Data-driven Scheme",
+      "observable_state": "Users can register and enroll devices; account shows pending status until manual verification completes"
+    }
+  ],
+  "api_links": [
+    {
+      "api_name": "FlexConnect REST API",
+      "purpose": "Retrieve customer metadata",
+      "authentication": "IdP-mediated",
+      "response_format": "JSON",
+      "required_fields": "businessPartnerId, customerName, firstName, lastName, emailAddress, accounts, servicePoints, devices",
+      "source_locator": "requirements.dita"
+    }
+  ],
+  "open_questions": [
+    "What is the typical timeline for implementing FlexConnect vs FlexSaver Lite?",
+    "Are there utilities currently using both FlexConnect and FlexSaver Lite simultaneously?",
+    "What IdPs are most commonly used by utilities for FlexConnect?",
+    "What is the typical size/complexity of the customer metadata REST API?",
+    "How often does the API need to be called by FlexSaver?",
+    "Can the API response be cached, or must it be real-time?",
+    "What error handling is expected if the REST API is unavailable?",
+    "Can utilities mix UDP-assisted and external data-driven verification for different customer segments?",
+    "What monitoring/logging is available for account verification processes?",
+    "How long does external data-driven verification typically take?"
+  ]
+}

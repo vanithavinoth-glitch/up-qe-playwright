@@ -1,0 +1,46 @@
+{
+  "source_file": "amb-consume.dita",
+  "title": "Consume outgoing messages",
+  "shortdesc": "This section provides the message formats of outgoing messages that Flex sends to the Flex Message Bus.",
+  "entities": [
+    "meter",
+    "telemetry",
+    "consumption",
+    "production",
+    "device",
+    "Message Bus"
+  ],
+  "tasks": [
+    "Consume outgoing messages",
+    "Query telemetry data",
+    "Query meter data"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "Flex tenant provisioned",
+      "EVSE devices onboarded to Flex"
+    ],
+    "inferred": []
+  },
+  "constraints": [
+    "Topic-based message routing",
+    "Tenant-scoped access control"
+  ],
+  "data_formats": [],
+  "api_links": [
+    "Topic: to.<TENANT_ID>.telemetry (Consumer)",
+    "Topic: to.<TENANT_ID>.dispatch (Consumer)"
+  ],
+  "stream_types": [
+    "GEN_POWER_ACTUAL",
+    "LOAD_POWER_ACTUAL",
+    "SOE_ABS_ACTUAL",
+    "SET_POINT_CONF_ABS"
+  ],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [],
+  "raw_content_summary": "38786 characters of content extracted. Key topics: meter, telemetry, consumption"
+}

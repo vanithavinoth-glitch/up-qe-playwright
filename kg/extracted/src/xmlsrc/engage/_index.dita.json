@@ -1,0 +1,82 @@
+{
+  "source": "src/xmlsrc/engage/_index.dita",
+  "title": "Engage",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "engage-portal",
+      "fields": [
+        {
+          "name": "Portal type",
+          "required": true,
+          "allowed_values": ["residential", "commercial-and-industrial"],
+          "format": "Enum"
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "fields": []
+    }
+  ],
+  "tasks": [],
+  "constraints": [
+    {
+      "text": "Engage is a web-based portal for residential, commercial, and industrial (C&I) customers to participate in DR programs.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/engage/_index.dita",
+          "locator": "shortdesc",
+          "quote": "You can choose to design and enable the web-based Engage portal for your residential, commercial, and industrial customers."
+        }
+      ]
+    },
+    {
+      "text": "Engage portal is highly configurable in appearance and functionality.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/engage/_index.dita",
+          "locator": "body",
+          "quote": "The Engage portal is highly configurable in appearance and functionality."
+        }
+      ]
+    },
+    {
+      "text": "SSO capability available by integrating with third-party OpenID Connect or SAML-compliant authentication provider.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/engage/_index.dita",
+          "locator": "body",
+          "quote": "Engage can enable the single sign-on (SSO) capability by integrating with a third-party authentication provider compliant with OpenID Connect or SAML standard."
+        }
+      ]
+    },
+    {
+      "text": "For residential customers, Engage offers self-enrollment, real-time event alerts, and participation charts.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/engage/_index.dita",
+          "locator": "body > ul > li 1",
+          "quote": "For residential customers, Engage offers self-enrollment, real-time event alerts, and simple charts on user participation."
+        }
+      ]
+    },
+    {
+      "text": "For C&I customers, Engage enables enrollment, account management, and in-depth program participation reports.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/engage/_index.dita",
+          "locator": "body > ul > li 2",
+          "quote": "For C&I customers, Engage can enable enrollment, manage accounts, and review in-depth reports on program participation."
+        }
+      ]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "UI variant unknown: document does not specify FlexPlus vs classic Flex vs separate portal.",
+    "Whether customer success team configuration is required or optional.",
+    "What specific features are available for each of residential vs C&I portal types is not detailed in this overview."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "source_file": "session_data.dita",
+  "title": "Session data points",
+  "shortdesc": "This section lists all the data points that indicate the characteristics and performance of a charging session and associated telemetry data streams.",
+  "entities": [
+    "telemetry",
+    "device",
+    "EVSE",
+    "charging session"
+  ],
+  "tasks": [
+    "Query telemetry data"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "Flex tenant provisioned",
+      "EVSE devices onboarded to Flex",
+      "EVSE devices present"
+    ],
+    "inferred": []
+  },
+  "constraints": [],
+  "data_formats": [],
+  "api_links": [],
+  "stream_types": [
+    "EVSE_CHARGING_SESSION_ID",
+    "EVSE_LOCATION_ID",
+    "EVSE_LATITUDE",
+    "EVSE_LONGITUDE",
+    "EVSE_DEVICE_ID",
+    "EVSE_PORT_ID",
+    "EVSE_CHARGING_SESSION_START_TIME",
+    "EVSE_CHARGING_SESSION_END_TIME",
+    "EVSE_CHARGING_DURATION",
+    "EVSE_SESSION_START_TIME",
+    "EVSE_SESSION_END_TIME",
+    "EVSE_SESSION_CONNECTION_TIME",
+    "EVSE_CHARGING_STATUS",
+    "EVSE_SESSION_USAGE_KWH",
+    "EVSE_SESSION_AVERAGE_CURRENT",
+    "EVSE_SESSION_ENERGY_EXPORT_KWH",
+    "EVSE_SESSION_ENERGY_IMPORT_KWH",
+    "EVSE_SESSION_AVERAGE_POWER"
+  ],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [
+    "EVSE Operator"
+  ],
+  "raw_content_summary": "20313 characters of content extracted. Key topics: telemetry, device, EVSE"
+}

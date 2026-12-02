@@ -1,0 +1,16 @@
+{
+  "source": "src/xmlsrc/concepts/_index.dita",
+  "title": "Key concepts",
+  "variants": { "ui": "unknown", "note": "Section landing page; names no UI and describes no procedure." },
+  "entities": [],
+  "tasks": [],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "open_questions": [
+    "Topic body is a one-sentence pointer to the other Key concepts topics; no entities, tasks, preconditions or outcomes are documented here."
+  ],
+  "evidence_notes": [
+    { "file": "src/xmlsrc/concepts/_index.dita", "locator": "Body", "quote": "Read the topics in this section to understand essential concepts and key capabilities of Flex." }
+  ]
+}

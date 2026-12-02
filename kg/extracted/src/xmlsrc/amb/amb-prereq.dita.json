@@ -1,0 +1,37 @@
+{
+  "source_file": "amb-prereq.dita",
+  "title": "Prerequisites",
+  "shortdesc": "This section provides the prerequisite steps to connect to the Flex Message Bus.",
+  "entities": [
+    "meter",
+    "telemetry",
+    "Apache Kafka",
+    "Message Bus"
+  ],
+  "tasks": [
+    "Query telemetry data",
+    "Query meter data",
+    "Stream data to Flex"
+  ],
+  "preconditions": {
+    "stated": [
+      "Bootstrap broker list from Uplight Flex Customer Success",
+      "Install Kafka client",
+      "Configure TLS certificates and keys for secure communication"
+    ],
+    "implied": [],
+    "inferred": []
+  },
+  "constraints": [
+    "Topic-based message routing",
+    "Mutual TLS authentication required"
+  ],
+  "data_formats": [],
+  "api_links": [],
+  "stream_types": [],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [],
+  "raw_content_summary": "10487 characters of content extracted. Key topics: meter, telemetry, Apache Kafka"
+}

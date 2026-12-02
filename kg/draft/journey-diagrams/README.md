@@ -26,6 +26,7 @@ For each diagram: **Approve / Needs changes / Reject**, plus answers to the red 
 | S-04 Subscribe resources | s-04.png |
 | S-05 EVSE + SubMeter subscription | s-05.png |
 | S-06 Read ingested device telemetry (stage 3) | s-06.png |
+| S-07 Enroll a customer in FlexSaver (stage 4) | s-07.png |
 | SET-02 Onboard device (overview) | set-02.png |
 | SET-02a Thermostat onboarding | set-02a.png |
 | SET-02b Batteries, water heaters, EV, API-only, enrollment-only | set-02b.png |
