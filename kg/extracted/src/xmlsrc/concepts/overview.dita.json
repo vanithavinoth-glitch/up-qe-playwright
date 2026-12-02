@@ -1,0 +1,65 @@
+{
+  "source": "src/xmlsrc/concepts/overview.dita",
+  "title": "Overview of capabilities",
+  "variants": { "ui": "unknown", "note": "Conceptual overview; no UI is named and no procedure is given." },
+  "entities": [
+    {
+      "id": "flex-capability",
+      "fields": [
+        { "name": "Capability", "required": false, "allowed": ["Design", "Acquire", "Predict", "Plan", "Optimize", "Notify", "Dispatch", "Analyze"], "rule": "Eight 'Key capabilities' listed in the capability snapshot" }
+      ],
+      "note": "Capability list only; no procedure for any capability is documented in this topic.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/overview.dita", "locator": "Key capabilities", "quote": "Recruit participants to your DR program seamlessly by leveraging Uplight's customer engagement offerings, which are tightly integrated with Flex." }]
+    },
+    {
+      "id": "device-communication-scheme",
+      "fields": [
+        { "name": "Scheme", "required": false, "allowed": ["Flex Message Bus", "SCADA", "REST API-based grid asset connectivity", "Third-party networks (OEM-hosted)"], "rule": "Four ways Flex communicates with network-connected devices" },
+        { "name": "Flex Message Bus", "required": false, "rule": "Event streaming interface; JSON power-plan and on-off commands; consumer program on the site network receives them in real time; recommended for generic DERs such as batteries, solar PV systems and CHP" },
+        { "name": "SCADA", "required": false, "rule": "Third-party SCADA-integrated EMS over Modbus, MQTT, DNP3, OPC UA; needs edge internet gateways at sites and tailored integration developed by Uplight" },
+        { "name": "REST API-based grid asset connectivity", "required": false, "rule": "Site owner/operator must have REST API services available for Uplight to implement an integration scheme; needs additional development by Uplight" },
+        { "name": "Third-party networks", "required": false, "rule": "Flex relays commands over OEM-hosted secure networks; examples named: thermostats (Google Nest, Honeywell, ecobee), water heaters (Aquanta), EV chargers (ChargePoint, JET Charge, FLO)" }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/overview.dita", "locator": "How does Flex communicate with devices?", "quote": "Flex communicates with network-connected devices through a variety of schemes." }]
+    },
+    {
+      "id": "device-protocol",
+      "fields": [
+        { "name": "Device protocol", "required": false, "allowed": ["Autogrid Message Bus", "SCADA"], "rule": "Named device protocol values; 'A subset of available Flex device models' offer Autogrid Message Bus, and 'A variety of device models' offer SCADA" }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/overview.dita", "locator": "SCADA", "quote": "When you select the SCADA device protocol for a device in Flex, Flex's SCADA-integrated EMS brokers the communication between the physical device and Flex." }]
+    }
+  ],
+  "tasks": [],
+  "constraints": [
+    {
+      "text": "SCADA communication depends on edge internet gateways at the customer site and a tailored integration built by Uplight.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/overview.dita", "locator": "SCADA", "quote": "requires tailored integration developed by Uplight." }]
+    },
+    {
+      "text": "REST API-based grid asset connectivity requires additional Uplight development; the reader is told to contact the Uplight Account Manager.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/overview.dita", "locator": "REST API-based grid asset connectivity", "quote": "Contact your Uplight Account Manager for more information if you want to choose this scheme of communication." }]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    {
+      "type": "terminology-scope",
+      "term": "M&V",
+      "text": "This topic uses 'Measure and verify' as a broad capability ('load analysis, logging, auditing, and change management'). Earlier extracted M&V topics use M&V for a specific workflow: baseline profiles, M&V jobs/portal and events. Not contradictory; the two scopes are not reconciled in the docs. Earlier outputs left unchanged.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/overview.dita", "locator": "Use Flex to", "quote": "Streamline statistically rigorous processes for load analysis, logging, auditing, and change management." },
+        { "file": "src/xmlsrc/measure_analyze/mnv-reports/mnv.dita", "locator": "Earlier extracted output (measure_analyze/mnv-reports/mnv.dita.json)", "quote": "Only one M&V workflow per event can run at a time." }
+      ]
+    }
+  ],
+  "open_questions": [
+    "No procedure, UI path or API is documented for any listed capability; the topic is overview text only.",
+    "The Message Bus section calls the protocol 'Flex Message Bus' while the device-protocol value is named 'Autogrid Message Bus'; the topic does not say whether these are the same thing.",
+    "The topic does not say which device models offer which device protocol, or where in the UI the device protocol is selected.",
+    "'Acquire' says participant recruitment uses 'Uplight's customer engagement offerings' but does not name them (FlexSaver and Engage are documented elsewhere); the link is not stated here.",
+    "Third-party OEM examples (Google Nest, Honeywell, ecobee, Aquanta, ChargePoint, JET Charge, FLO) are examples only ('among many others'); the supported-vendor list is not given here.",
+    "The 'Overview of capabilities' text lists 'ancillary services' and 'connect DERs to energy markets' capabilities, but no corresponding topic is referenced."
+  ]
+}

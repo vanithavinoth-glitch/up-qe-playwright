@@ -1,0 +1,337 @@
+{
+  "source": "src/xmlsrc/engage/implement.dita",
+  "title": "Implementing Engage",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "account",
+      "fields": [
+        {
+          "name": "Account ID",
+          "required": true,
+          "allowed_values": [],
+          "format": "Any text"
+        }
+      ]
+    },
+    {
+      "id": "service-point",
+      "fields": []
+    },
+    {
+      "id": "energy-meter",
+      "fields": []
+    },
+    {
+      "id": "contact",
+      "fields": [
+        {
+          "name": "First name",
+          "required": true,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Last name",
+          "required": true,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Email",
+          "required": true,
+          "allowed_values": [],
+          "format": "Valid email address, must be unique within Flex environment"
+        },
+        {
+          "name": "Mobile phone",
+          "required": false,
+          "allowed_values": [],
+          "format": "Phone number"
+        },
+        {
+          "name": "Engage access",
+          "required": true,
+          "allowed_values": ["enabled", "disabled"],
+          "format": "Boolean"
+        }
+      ]
+    },
+    {
+      "id": "engage-user",
+      "fields": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "implement-engage-portal",
+      "name": "Implement Engage portal with custom branding and functionality",
+      "operates_on": [],
+      "creates": ["engage-portal"],
+      "ui_path": "Not specified in source; Engage deployment handled by Customer Success",
+      "steps": [
+        "Contact AutoGrid Customer Success to plan Engage portal deployment",
+        "Define branding guidelines and visual customization",
+        "Select widget suite for desired functionality",
+        "Configure portal to reflect company's online experience",
+        "Deploy portal for residential or C&I customers"
+      ],
+      "preconditions": [
+        {
+          "needs": "dr-programs-created",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Prerequisites > ol > li 1",
+              "quote": "Create DR programs in the Flex for your residential, commercial, and industrial customers to participate."
+            }
+          ]
+        },
+        {
+          "needs": "accounts-and-service-points-created",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Prerequisites > ol > li 2",
+              "quote": "Create necessary accounts and service points in the Flex for customers to participate."
+            }
+          ]
+        },
+        {
+          "needs": "energy-meter-at-each-service-point",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Prerequisites > ol > li 3",
+              "quote": "Add an energy meter at each service point in Flex."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "AutoGrid Customer Success team helps create the Engage portal deployment.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "shortdesc",
+              "quote": "AutoGrid's Customer Success team helps you create the Engage portal deployment."
+            }
+          ]
+        },
+        {
+          "text": "Portal can be customized to blend with company's online experience and branding guidelines.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "shortdesc",
+              "quote": "You can customize the style and appearance to suitably blend with your company's online experience."
+            }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-contact-individually",
+      "name": "Add a participant contact individually in Flex",
+      "operates_on": ["account"],
+      "creates": ["contact"],
+      "ui_path": "Resources > Accounts > Add New Contact",
+      "steps": [
+        "Log on to Flex UI as application administrator or system administrator",
+        "In Resources > Accounts tab, select an Account",
+        "Click Add New Contact",
+        "Type first name, last name",
+        "Type email address (optional)",
+        "Type mobile phone (optional)",
+        "Ensure Engage access option is selected",
+        "Click Save"
+      ],
+      "preconditions": [
+        {
+          "needs": "flex-account-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts individually > step 2",
+              "quote": "In the Resources > Accounts tab, select an Account where you want to add the contact."
+            }
+          ]
+        },
+        {
+          "needs": "admin-or-system-admin-role",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts individually > step 1",
+              "quote": "Log on to the Flex UI as an application administrator or a system administrator."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Each email address must be unique within Flex environment. Engage uses these addresses for sign-in.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts individually > step 4 > note",
+              "quote": "Each email address must be unique within your Flex environment. Engage uses these email addresses to sign in users."
+            }
+          ]
+        },
+        {
+          "text": "If Engage access option is not selected, the contact cannot access Engage.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts individually > step 4",
+              "quote": "Make sure the Engage access option is selected. If you don't select this option, the contact won't be able to access Engage."
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Contact record is saved and associated with the account.",
+          "documented": true,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts individually > step 4",
+              "quote": "Click Save to record the contact."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "add-contacts-bulk-csv",
+      "name": "Add participant contacts in bulk by uploading a CSV file",
+      "operates_on": ["account"],
+      "creates": ["contact"],
+      "ui_path": "Resources > Manage dropdown > Import from CSV",
+      "steps": [
+        "Create a CSV file with an editor",
+        "Add rows of data for each contact following Contact section format",
+        "Go to Resources tab on Flex UI home page",
+        "Click Manage dropdown list",
+        "Click Import from CSV",
+        "Upload the CSV file"
+      ],
+      "preconditions": [
+        {
+          "needs": "csv-file-formatted-correctly",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts by uploading a CSV file > step 1",
+              "quote": "Create a CSV file with an editor, and then add rows of data, one for each contact."
+            }
+          ]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "Contacts are added to the Flex accounts.",
+          "documented": false,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "Adding contacts by uploading a CSV file",
+              "quote": "Upload the CSV file by clicking on Import from CSV option from the Manage dropdown list."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "engage-user-sign-up",
+      "name": "Set up an Engage account as a new user",
+      "operates_on": [],
+      "creates": ["engage-user"],
+      "ui_path": "Engage Sign In screen > Set up an account",
+      "steps": [
+        "Launch the Engage home page",
+        "On Sign In screen, click Set up an account",
+        "New Set Up screen appears with configuration-dependent fields",
+        "Complete sign-up details based on your Engage instance configuration",
+        "Submit sign-up"
+      ],
+      "preconditions": [
+        {
+          "needs": "engage-portal-accessible",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "User sign-up procedure",
+              "quote": "To access the Engage portal, a new user needs to set up an Engage account first."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Required sign-up details depend on Engage instance configuration; AutoGrid Customer Success configures the Set Up screen fields.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "User sign-up procedure",
+              "quote": "The required sign-up details depend on your Engage instance configuration."
+            }
+          ]
+        },
+        {
+          "text": "Multiple sign-up screen types available: sign up with email or phone, zip code, address, or zip and address.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "User sign-up procedure",
+              "quote": "Sign up with email or phone, Sign up with zip code, Sign up with address, Sign up with zip and address."
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Engage account is created and user is logged in to Engage.",
+          "documented": false,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/engage/implement.dita",
+              "locator": "User sign-up procedure",
+              "quote": "To access the Engage portal, a new user needs to set up an Engage account first."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "UI variant unknown: document does not specify whether Engage implementation is part of FlexPlus or classic Flex UI.",
+    "What widget suite options are available for customization? Document says you can choose from a suite but does not list them.",
+    "Sign-up screen configuration details: document says fields depend on configuration but does not describe which field types are available.",
+    "Post-signup workflow: what happens after user completes sign-up? Do they have immediate access to Engage features?",
+    "ZIP code-based signup mentioned as optional case but not fully documented."
+  ]
+}

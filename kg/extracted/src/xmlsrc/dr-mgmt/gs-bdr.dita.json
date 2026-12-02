@@ -1,0 +1,286 @@
+{
+  "source": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+  "title": "Get started with a behavioral demand response program",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Identifier",
+          "required": true,
+          "allowed_values": [],
+          "format": "Alphanumeric, hyphens, underscores; no spaces"
+        },
+        {
+          "name": "Name",
+          "required": true,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Program Type",
+          "required": true,
+          "allowed_values": ["DR - Behavioral Demand Response"],
+          "format": "Enum"
+        },
+        {
+          "name": "Time Zone",
+          "required": true,
+          "allowed_values": [],
+          "format": "Selected from available zones"
+        },
+        {
+          "name": "Program Description",
+          "required": false,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Program Overview",
+          "required": false,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Display On Engage",
+          "required": false,
+          "allowed_values": ["yes", "no"],
+          "format": "Boolean"
+        },
+        {
+          "name": "Auto Assign Contacts at SP/Device",
+          "required": false,
+          "allowed_values": ["enabled", "disabled"],
+          "format": "Boolean"
+        }
+      ]
+    },
+    {
+      "id": "holiday",
+      "fields": [
+        {
+          "name": "Holiday name",
+          "required": true,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Holiday date",
+          "required": true,
+          "allowed_values": [],
+          "format": "Date"
+        },
+        {
+          "name": "Active",
+          "required": false,
+          "allowed_values": ["active", "inactive"],
+          "format": "Boolean"
+        }
+      ]
+    },
+    {
+      "id": "program-constraint",
+      "fields": [
+        {
+          "name": "Constraint type",
+          "required": true,
+          "allowed_values": ["General", "Subscription", "Dispatch"],
+          "format": "Enum"
+        }
+      ]
+    },
+    {
+      "id": "subscription-rule",
+      "fields": []
+    },
+    {
+      "id": "program-analysis",
+      "fields": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "create-bdr-program-flexplus",
+      "name": "Create a new behavioral demand response program in FlexPlus UI",
+      "operates_on": [],
+      "creates": ["program"],
+      "ui_path": "Programs > List > Add Program",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Programs > List",
+        "Click the plus (+) icon on the Programs page",
+        "In the Add Program window, enter Identifier (alphanumeric, hyphens, underscores; no spaces)",
+        "Enter Program Name",
+        "Select Program Type: DR - Behavioral Demand Response",
+        "Select Time Zone",
+        "Enter Program Description",
+        "Enter Program Overview",
+        "Configure Display On Engage field (optional)",
+        "Select Auto Assign Contacts at SP/Device option (optional)",
+        "Click Submit"
+      ],
+      "preconditions": [
+        {
+          "needs": "program-manager-or-admin-permission",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Check privileges",
+              "quote": "To create and configure programs in Flex, you need program manager or application administrator permission."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Some program parameters like dispatch granularity and event templates cannot be configured in FlexPlus Program Details; use DR Management dashboard for event-related parameters.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure program parameters > note",
+              "quote": "Some program parameters such as dispatch granularity and event templates can't be configured under Program Details in FlexPlus."
+            }
+          ]
+        },
+        {
+          "text": "Recommended to use classic Flex UI for DR management instead of FlexPlus UI.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "body > note",
+              "quote": "While some tasks can be performed by using the FlexPlus UI, it's recommended that the classic Flex UI be used for DR management."
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Program appears in the list of existing programs under the Programs tab",
+          "documented": true,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Create a new program > step 5",
+              "quote": "The program appears in the list of existing programs under the Programs tab."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "configure-holidays-bdr",
+      "name": "Configure holidays for a behavioral demand response program",
+      "operates_on": ["program"],
+      "creates": ["holiday"],
+      "ui_path": "Programs > Program Details > Holidays",
+      "steps": [
+        "In Program Details section, click Holidays",
+        "Click Regenerate to generate default holidays from Flex administration panel",
+        "To add additional holidays, click the add button",
+        "To edit an existing holiday, hover over the holiday row and click the pencil icon",
+        "In Edit Holiday window, change the day or name as needed",
+        "Use the Active checkbox to enable or disable the holiday"
+      ],
+      "preconditions": [
+        {
+          "needs": "program-created",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure holidays",
+              "quote": "In the Program Details section, click Holidays."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Default holiday configuration depends on Holidays and Country settings in Flex administration panel in classic Flex UI.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure holidays",
+              "quote": "The default holiday configuration for programs depend on configuration under Holidays and Country settings in Flex administration panel."
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "List of holidays appears in the Holidays pane for the program",
+          "documented": true,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure holidays",
+              "quote": "A list of holidays appears on the pane."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "configure-program-constraints-bdr",
+      "name": "Configure program constraints for a behavioral demand response program",
+      "operates_on": ["program"],
+      "creates": ["program-constraint"],
+      "ui_path": "Programs > Program Details > Program Constraints",
+      "steps": [
+        "In Program Details section, click Program Constraints",
+        "Click Edit to modify constraints",
+        "Configure General, Subscription, and Dispatch constraints as needed",
+        "Click Update to save changes"
+      ],
+      "preconditions": [
+        {
+          "needs": "program-created",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure program constraints",
+              "quote": "In the Program Details section, click Program Constraints to view or change constraints."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Program constraints limit how and when to schedule events for a program.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure program constraints",
+              "quote": "Program constraints limit how and when to schedule events for a program."
+            }
+          ]
+        },
+        {
+          "text": "If at least one validation check fails when saving changes, all changes are rejected.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+              "locator": "Configure program constraints > note",
+              "quote": "If at least one validation check fails, all changes are rejected by Flex."
+            }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Document states FlexPlus UI is available but classic Flex UI is recommended for DR management. BDR setup tasks documented for FlexPlus but actual variant marked classic due to explicit recommendation against FlexPlus.",
+    "What specific event-related parameters must be configured in the classic UI vs FlexPlus? The document only mentions this limitation exists.",
+    "Details of General, Subscription, and Dispatch constraint types are not documented beyond their category names."
+  ]
+}

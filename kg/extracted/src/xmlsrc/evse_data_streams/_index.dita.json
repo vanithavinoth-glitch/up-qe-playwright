@@ -1,0 +1,43 @@
+{
+  "source_file": "_index.dita",
+  "title": "EVSE data streams",
+  "shortdesc": "Flex offers a range of device models (like ChargePoint, NewMotion, and JET Charge) to enable EVSE owners to participate in DR programs. In addition to program setup and device on-boarding, a DR program for EVSE often depends on a set of telemetry data streams that indicate different characteristics of an EVSE unit. You can use this set of reserved data streams to ingest EVSE-specific telemetry data to Flex.",
+  "entities": [
+    "meter",
+    "telemetry",
+    "device",
+    "EVSE",
+    "charging session",
+    "Message Bus"
+  ],
+  "tasks": [
+    "Query telemetry data",
+    "Query meter data",
+    "Ingest EVSE data"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "Flex tenant provisioned",
+      "EVSE devices onboarded to Flex",
+      "EVSE devices present"
+    ],
+    "inferred": []
+  },
+  "constraints": [
+    "Topic-based message routing",
+    "Tenant-scoped access control"
+  ],
+  "data_formats": [],
+  "api_links": [
+    "Topic: from.<TENANT_ID>.telemetry (Producer)"
+  ],
+  "stream_types": [],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [
+    "EVSE Operator"
+  ],
+  "raw_content_summary": "3349 characters of content extracted. Key topics: meter, telemetry, device"
+}

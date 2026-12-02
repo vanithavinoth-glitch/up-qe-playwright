@@ -1,0 +1,38 @@
+{
+  "source_file": "interval_data.dita",
+  "title": "Interval data points",
+  "shortdesc": "This section lists all relevant interval data points and associated telemetry data streams.",
+  "entities": [
+    "telemetry",
+    "EVSE",
+    "charging session"
+  ],
+  "tasks": [
+    "Query telemetry data"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "Flex tenant provisioned",
+      "EVSE devices present"
+    ],
+    "inferred": []
+  },
+  "constraints": [],
+  "data_formats": [],
+  "api_links": [],
+  "stream_types": [
+    "EVSE_INTERVAL_START_TIME",
+    "EVSE_INTERVAL_END_TIME",
+    "EVSE_INTERVAL_USAGE_KWH",
+    "EVSE_INTERVAL_PEAK_POWER",
+    "EVSE_INTERVAL_AVERAGE_POWER"
+  ],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [
+    "EVSE Operator"
+  ],
+  "raw_content_summary": "5910 characters of content extracted. Key topics: telemetry, EVSE, charging session"
+}

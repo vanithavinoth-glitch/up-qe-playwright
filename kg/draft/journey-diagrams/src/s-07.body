@@ -1,0 +1,35 @@
+S-07 · Enroll a customer in FlexSaver · stage 4 addition
+start(["Start"]):::start
+subgraph PRE["Prerequisites (utility / provider actor)"]
+  p1["Flex Platform set up for the tenant"]:::pre
+  p2["Device vendor models supported in Flex<br/>15+ embedded, 8 link-out"]:::pre
+  p3["Identity: FlexConnect (OIDC / SAML) or FlexSaver Lite<br/>minimum viable path not stated"]:::pre
+  p4["Account verification scheme<br/>UDP-assisted or external data-driven"]:::pre
+  p1 --> p2 --> p3 --> p4
+end
+su["1 Sign up for FlexSaver<br/>zip, name, phone, email, password<br/>email verification code<br/>Result: account, service point, contact created in Flex"]:::ui
+link["2 Link utility account<br/>approve linking form on first log-on<br/>Result: account hierarchy transferred"]:::ui
+d1{"Enrollment path?"}:::dec
+dev["3 Enroll device<br/>Enroll link on home page, vendor options<br/>embedded or link-out workflow per model"]:::ui
+buy["5 Optional: purchase device in Marketplace<br/>auto-enrolled without customer action"]:::ui
+bdr["4 Enroll BDR program<br/>0 documented steps; outcome implied by name"]:::gap
+wal["6 Optional: My FlexSaver, My Wallet<br/>incentive balances, credits, redeem"]:::ui
+fin["Customer enrollment complete"]:::done
+noapi["API: none documented for the customer journey<br/>device enrollment may use POST /api/configuration/v1/devices (SET-02)"]:::note
+q1["SME Q1: Minimum viable path (FlexConnect OIDC, SAML or FlexSaver Lite)?"]:::q
+q2["SME Q2: All device variants as branches, or one page per model family?"]:::q
+q3["SME Q3: What are the UI steps for Enroll BDR Program?"]:::q
+q4["SME Q4: Does Marketplace purchase bypass or feed the Enroll Device step?"]:::q
+start --> p1
+p4 --> su --> link --> d1
+d1 -->|Standard| dev
+d1 -->|Purchase| buy --> dev
+dev --> bdr
+dev --> wal
+bdr --> fin
+wal --> fin
+noapi -.- dev
+q1 -.-> p3
+q2 -.-> dev
+q3 -.-> bdr
+q4 -.-> buy

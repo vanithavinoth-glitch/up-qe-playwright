@@ -1,0 +1,111 @@
+{
+  "source": "src/xmlsrc/concepts/glossary.dita",
+  "title": "Glossary",
+  "variants": { "ui": "unknown", "note": "Glossary; no UI is named. Source is a DITA-OT-preprocessed file (attributes such as xtrf/xtrc remain) with 15 entries under sections A, B, C, D, E, G and L only." },
+  "entities": [
+    {
+      "id": "flexsaver-enrollment-type",
+      "fields": [
+        { "name": "Embedded enrollment", "required": false, "rule": "FlexSaver's enrollment workflow uses the device vendor's authentication and authorization mechanism and walks the user through steps within the FlexSaver app; devices may appear in the user's FlexSaver console after some time due to verification lead time" },
+        { "name": "Link-out enrollment", "required": false, "rule": "FlexSaver redirects the user to the vendor's enrollment portal or app; the user follows vendor instructions to enroll the device to your program; enrolled devices appear in the FlexSaver app console only after successful enrollment in the vendor portal or app" }
+      ],
+      "note": "These are the only two FlexSaver enrollment types named ('One of the two enrollment types of FlexSaver'). Which vendors use which type is not stated in the glossary.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Embedded enrollment", "quote": "One of the two enrollment types of FlexSaver." },
+        { "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Link-out enrollment", "quote": "FlexSaver's enrollment workflow redirects the user to the vendor's enrollment portal or app." }
+      ]
+    },
+    {
+      "id": "contact",
+      "fields": [
+        { "name": "First name", "required": true },
+        { "name": "Last name", "required": true },
+        { "name": "Email address", "required": true },
+        { "name": "Phone number", "required": false },
+        { "name": "Mobile number", "required": false },
+        { "name": "Notification preferences", "required": false },
+        { "name": "Primary", "required": false, "rule": "An account can have multiple contacts provided that one is explicitly declared the primary contact" }
+      ],
+      "note": "Required/optional is inferred only from the wording: '(optional)' is stated for phone, mobile and notification preferences; first name, last name and email address are listed without 'optional'.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Contact", "quote": "A contact in Flex includes this participant's first name, last name, email address, (optional) phone number, (optional) mobile number" }]
+    },
+    {
+      "id": "contract",
+      "fields": [
+        { "name": "Commitment form", "required": false, "allowed": ["absolute energy reduction commitment", "fixed demand ceiling commitment"] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Contract", "quote": "Flex represents a contract in the form of an absolute energy reduction commitment or a fixed demand ceiling commitment." }]
+    },
+    {
+      "id": "grid-asset",
+      "fields": [
+        { "name": "Rated power", "required": false, "rule": "Higher than 100 kW" },
+        { "name": "Examples named", "required": false, "allowed": ["utility-scale energy storage", "solar PV systems", "wind turbines", "CHP", "controllable loads"] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Grid asset", "quote": "A grid asset is a controllable energy asset with rated power higher than 100 kW." }]
+    },
+    {
+      "id": "controllable-asset",
+      "fields": [
+        { "name": "Definition", "required": false, "rule": "Can be switched on or off remotely, but its power output can't be adjusted; example: industrial switch" }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Controllable asset", "quote": "A controllable asset is an energy asset that can be switched on or off remotely, but its power output can’t be adjusted." }]
+    },
+    {
+      "id": "glossary-term",
+      "fields": [
+        { "name": "Aggregator", "required": false, "rule": "Organization or individual that brings energy consumers together as a group to obtain better prices, service or other benefits; may act on behalf of Flex's customers" },
+        { "name": "Ancillary services", "required": false, "rule": "Services needed in addition to electric supply to deliver electricity and maintain reliability: automatic generation control, reserves, voltage support, black start" },
+        { "name": "Base load", "required": false, "rule": "Electricity usage that's constant through a specified time period; also the generating units that run 24 hours a day" },
+        { "name": "Capacity", "required": false, "rule": "Source text repeats the Base load definition and adds 'Generation that's available to ensure reliability' (see conflicts)" },
+        { "name": "Cogeneration", "required": false, "rule": "Use of fuel to produce electricity and another product, such as steam or hot water" },
+        { "name": "Coincident peak demand", "required": false, "rule": "The energy demand of a consumer group during the periods of peak demand" },
+        { "name": "Critical peak pricing", "required": false, "rule": "Utilities call critical events and raise the electricity price substantially in a specified period; two variants: predetermined time/duration, or varying with grid need" },
+        { "name": "Critical peak rebate", "required": false, "rule": "Price stays the same; consumer is refunded at a single predetermined value for reduction relative to expected consumption" },
+        { "name": "Demand charge", "required": false, "rule": "The portion of a rate that's based on the maximum demand recorded over a specified period of time" }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Demand charge", "quote": "The portion of a rate that's based on the maximum demand recorded over a specified period of time." }]
+    }
+  ],
+  "tasks": [],
+  "constraints": [],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    {
+      "type": "source-defect",
+      "term": "Capacity",
+      "text": "The 'Capacity' entry's first paragraph is the same text as 'Base load'. Recorded as found.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Base load", "quote": "Electricity usage that's constant through a specified time period." },
+        { "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Capacity", "quote": "Also: Generation that's available to ensure reliability" }
+      ]
+    },
+    {
+      "type": "internal-concepts-conflict",
+      "term": "contract",
+      "text": "Glossary: an agreement between a program and an event participant represented by a contact. flex_commitments.dita: a resource's participation in a program for a defined period. data_model.dita: associated with each program. Not reconciled.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Contract", "quote": "A contract is an agreement between a Flex program and an event participant represented by a contact." },
+        { "file": "src/xmlsrc/concepts/flex_commitments.dita", "locator": "About contracts", "quote": "A contract represents a resource’s participation in a program for a defined period" }
+      ]
+    },
+    {
+      "type": "earlier-usage-difference",
+      "term": "controllable",
+      "text": "Glossary: a 'controllable asset' can be switched on/off remotely but its output can't be adjusted. Earlier device topics use a per-device 'Controllable' parameter; for Smartcar, false means Flex only monitors and does not send event dispatch signals (set to true by default on enrolled devices). The glossary's on/off-only restriction is not mentioned there, and the two usages are not shown to be the same concept. Earlier outputs left unchanged.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/glossary.dita", "locator": "Controllable asset", "quote": "but its power output can’t be adjusted." },
+        { "file": "src/xmlsrc/devices/smartcars/dispatch.dita", "locator": "Earlier extracted output (devices/smartcars)", "quote": "The Controllable parameter is automatically set to true by default for all the enrolled Smartcar devices." }
+      ]
+    }
+  ],
+  "open_questions": [
+    "The glossary stops at 15 entries under A, B, C, D, E, G and L; it has no entries for program, service point, device, subscription, baseline, telemetry, M&V, DER, DR or VPP (the latter two are defined by conref in dr-der-vpp.dita). Those terms are not defined here.",
+    "Embedded vs link-out enrollment: the glossary does not say which vendors use which type, who performs the vendor-side steps, or how long the 'lead time required by the verification process' is.",
+    "Glossary Contact definition says contacts 'subscribe to a Flex program'; subscriptions are elsewhere defined for resources (data_model.dita) rather than contacts. Not reconciled.",
+    "The 'Capacity' entry duplicates the 'Base load' text; the intended definition is not documented.",
+    "The Grid asset entry gives a 100 kW threshold; whether this is enforced anywhere in the product is not documented here.",
+    "The Aggregator entry says aggregators 'may act on behalf of Flex's customers'; no Flex role or entity named 'aggregator' is described in the glossary."
+  ]
+}

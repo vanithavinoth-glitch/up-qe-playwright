@@ -1,0 +1,42 @@
+{
+  "source_file": "inst_data.dita",
+  "title": "Instantaneous data points",
+  "shortdesc": "This section lists all relevant instantaneous data points and associated telemetry data streams.",
+  "entities": [
+    "telemetry",
+    "EVSE",
+    "charging session"
+  ],
+  "tasks": [
+    "Query telemetry data"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "Flex tenant provisioned",
+      "EVSE devices present"
+    ],
+    "inferred": []
+  },
+  "constraints": [],
+  "data_formats": [],
+  "api_links": [],
+  "stream_types": [
+    "EVSE_TIMESTAMP_UTC",
+    "EVSE_INSTANT_VOLTAGE",
+    "EVSE_INSTANT_CURRENT",
+    "EVSE_INSTANT_POWER_KW",
+    "EV_STATE_OF_CHARGE",
+    "EV_RANGE",
+    "EV_PLUG_STATUS",
+    "EV_CHARGE_COMPLETION_TIME",
+    "EVSE_CHARGER_TYPE"
+  ],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [
+    "EVSE Operator"
+  ],
+  "raw_content_summary": "9840 characters of content extracted. Key topics: telemetry, EVSE, charging session"
+}

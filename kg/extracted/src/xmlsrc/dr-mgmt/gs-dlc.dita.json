@@ -1,0 +1,244 @@
+{
+  "source": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+  "title": "Get started with a direct load control program",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Identifier",
+          "required": true,
+          "allowed_values": [],
+          "format": "Alphanumeric, hyphens, underscores; no spaces"
+        },
+        {
+          "name": "Name",
+          "required": true,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Program Type",
+          "required": true,
+          "allowed_values": ["DR - Direct Load Control"],
+          "format": "Enum"
+        },
+        {
+          "name": "Time Zone",
+          "required": true,
+          "allowed_values": [],
+          "format": "Selected from available zones"
+        },
+        {
+          "name": "Program Description",
+          "required": false,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Program Overview",
+          "required": false,
+          "allowed_values": [],
+          "format": "Any text"
+        },
+        {
+          "name": "Display On Engage",
+          "required": false,
+          "allowed_values": ["yes", "no"],
+          "format": "Boolean"
+        },
+        {
+          "name": "Auto Assign Contacts at SP/Device",
+          "required": false,
+          "allowed_values": ["enabled", "disabled"],
+          "format": "Boolean"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "create-dlc-program-flexplus",
+      "name": "Create a new direct load control program in FlexPlus UI",
+      "operates_on": [],
+      "creates": ["program"],
+      "ui_path": "Programs > List > Add Program",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Programs > List",
+        "Click the plus (+) icon on the Programs page",
+        "In the Add Program window, enter Identifier (alphanumeric, hyphens, underscores; no spaces)",
+        "Enter Program Name",
+        "Select Program Type: DR - Direct Load Control",
+        "Select Time Zone",
+        "Enter Program Description",
+        "Enter Program Overview",
+        "Configure Display On Engage field (optional)",
+        "Select Auto Assign Contacts at SP/Device option (optional)",
+        "Click Submit"
+      ],
+      "preconditions": [
+        {
+          "needs": "program-manager-or-admin-permission",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Check privileges",
+              "quote": "To create and configure programs in Flex, you need program manager or application administrator permission."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Recommended to use classic Flex UI for DR management instead of FlexPlus UI.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "body > note",
+              "quote": "While some tasks can be performed by using the FlexPlus UI, it's recommended that the classic Flex UI be used for DR management."
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Program appears in the list of existing programs under the Programs tab",
+          "documented": true,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Create a new program > step 5",
+              "quote": "The program appears in the list of existing programs under the Programs tab."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "create-dlc-program-classic",
+      "name": "Create a new direct load control program in classic Flex UI",
+      "operates_on": [],
+      "creates": ["program"],
+      "ui_path": "Programs tab > Create New Program",
+      "steps": [
+        "In classic Flex UI, go to Programs tab",
+        "Click Create New Program",
+        "Type a program name in Specify Program Name box",
+        "Type a unique program UID in Specify Program UID box",
+        "Select DR - Direct Load Control program type from the drop-down list",
+        "Select a program to clone from the Select program to clone drop-down list (optional)",
+        "Click Save"
+      ],
+      "preconditions": [
+        {
+          "needs": "program-manager-or-admin-permission",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Check privileges",
+              "quote": "To create and configure programs in Flex, you need program manager or application administrator permission."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Program name and UID may contain only alphanumeric characters, hyphens, and underscores; no spaces.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Create a new program (classic) > step 3",
+              "quote": "Program name may contain only alphanumeric characters, hyphens (-), and underscores (_)."
+            }
+          ]
+        },
+        {
+          "text": "Program type cannot be changed after creation.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Create a new program (classic) > step 5 > note",
+              "quote": "Once you select a program type and create your new program, you can't change the program type."
+            }
+          ]
+        },
+        {
+          "text": "Cloning programs across program types is not supported.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Create a new program (classic) > step 6",
+              "quote": "Flex doesn't support cloning programs across program types."
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Program is created, Resources tab opens, and confirmation message displays: Program created. Now you can change the program options.",
+          "documented": true,
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Create a new program (classic) > step 7",
+              "quote": "Flex creates the program, opens the Resources tab, and displays: Program created. Now you can change the program options."
+            }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "configure-dlc-parameters",
+      "name": "Configure parameters for a direct load control program",
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Programs > Program Details or classic UI Resources tab",
+      "steps": [
+        "Navigate to the program in FlexPlus or classic Flex UI",
+        "View available parameter configuration tabs",
+        "Modify desired parameters"
+      ],
+      "preconditions": [
+        {
+          "needs": "dlc-program-created",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Configure program parameters",
+              "quote": "navigate to the program that you created in the previous procedure."
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Multiple configuration tabs present different parameters that can be configured to control how the program works.",
+          "evidence": [
+            {
+              "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+              "locator": "Configure program parameters",
+              "quote": "Multiple tabs under the program present a set of parameters that can be configured."
+            }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Document says FlexPlus UI is available but classic Flex UI is recommended for DR management. DLC setup tasks are documented for FlexPlus but variant marked classic due to recommendation.",
+    "What is the relationship between FlexPlus UI and classic UI program creation? Are the resulting programs interchangeable?",
+    "Post-cloning review steps mentioned but not detailed in the excerpt provided."
+  ]
+}

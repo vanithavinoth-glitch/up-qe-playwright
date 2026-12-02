@@ -1,0 +1,33 @@
+{
+  "source_file": "_index.dita",
+  "title": "Flex Message Bus",
+  "shortdesc": "The Flex Message Bus allows you to stream messages directly to and from Flex.",
+  "entities": [
+    "telemetry",
+    "device",
+    "Apache Kafka",
+    "Message Bus"
+  ],
+  "tasks": [
+    "Query telemetry data",
+    "Stream data to Flex"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "EVSE devices onboarded to Flex"
+    ],
+    "inferred": []
+  },
+  "constraints": [
+    "Topic-based message routing"
+  ],
+  "data_formats": [],
+  "api_links": [],
+  "stream_types": [],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [],
+  "raw_content_summary": "932 characters of content extracted. Key topics: telemetry, device, Apache Kafka"
+}

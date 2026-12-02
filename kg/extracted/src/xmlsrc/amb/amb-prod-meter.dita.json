@@ -1,0 +1,43 @@
+{
+  "source_file": "amb-prod-meter.dita",
+  "title": "Publish meter data",
+  "shortdesc": "You can send meter readings to Flex by publishing them as messages to the Flex Message Bus.",
+  "entities": [
+    "meter",
+    "telemetry",
+    "device",
+    "Message Bus"
+  ],
+  "tasks": [
+    "Publish/Send telemetry data",
+    "Query telemetry data",
+    "Query meter data"
+  ],
+  "preconditions": {
+    "stated": [],
+    "implied": [
+      "Flex tenant provisioned",
+      "EVSE devices onboarded to Flex"
+    ],
+    "inferred": []
+  },
+  "constraints": [
+    "Topic-based message routing",
+    "Tenant-scoped access control"
+  ],
+  "data_formats": [],
+  "api_links": [
+    "Topic: from.<TENANT_ID>.meterdata (Producer)"
+  ],
+  "stream_types": [
+    "CLEAN_KWH_STREAM",
+    "RAW_KWH_STREAM",
+    "TIMESTAMP_STREAM_TYPE",
+    "DURATION_SEC_STREAM_TYPE"
+  ],
+  "variants": {
+    "ui": "api"
+  },
+  "customer_types": [],
+  "raw_content_summary": "10705 characters of content extracted. Key topics: meter, telemetry, device"
+}

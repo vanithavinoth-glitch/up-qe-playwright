@@ -1,0 +1,69 @@
+{
+  "source": "src/xmlsrc/concepts/dr-der-vpp.dita",
+  "title": "DR, DERs, and VPP",
+  "variants": { "ui": "unknown", "note": "Conceptual topic; no UI is named and no procedure is given." },
+  "entities": [
+    {
+      "id": "demand-response",
+      "fields": [
+        { "name": "BDR program", "required": false, "rule": "Behavioral Demand Response: a specialized DR program where Flex sends notifications to users encouraging them to reduce energy consumption" },
+        { "name": "DLC program", "required": false, "rule": "Direct Load Control: a specialized DR program where Flex sends a load control signal to a device (for example, adjusting a thermostat's temperature set-point)" }
+      ],
+      "note": "The base definition of demand response is pulled in by conref from _dita_resources/glossterm.dita#dr-def.",
+      "evidence": [
+        { "file": "src/xmlsrc/_dita_resources/glossterm.dita", "locator": "dr-def (conref target)", "quote": "Demand response (DR) is a voluntary process aimed at reducing the demand for energy by regulating the energy usage of consumers." },
+        { "file": "src/xmlsrc/concepts/dr-der-vpp.dita", "locator": "Demand response", "quote": "A DLC program is a specialized DR program where Flex sends a load control signal to a device" }
+      ]
+    },
+    {
+      "id": "der",
+      "fields": [
+        { "name": "Definition", "required": false, "rule": "Any device that can generate an electric power output (positive or negative); includes batteries, CHPs, generators, inverters, solar PV; a relay-like DLC device can be modeled like a DER" },
+        { "name": "Flex role", "required": false, "rule": "For batteries and generators, Flex serves as a DERMS that can optimize power output for local value streams such as time of use arbitrage or demand charge management" }
+      ],
+      "note": "The definition is a conref to _dita_resources/glossterm.dita#der-def.",
+      "evidence": [
+        { "file": "src/xmlsrc/_dita_resources/glossterm.dita", "locator": "der-def (conref target)", "quote": "Any device that can generate an electric power output (positive or negative) is considered a distributed energy resource (DER)." },
+        { "file": "src/xmlsrc/concepts/dr-der-vpp.dita", "locator": "Distributed energy resources", "quote": "Flex can inform you about the available flexibility that can be dispatched, based on available capacity of an aggregated pool of DERs." }
+      ]
+    },
+    {
+      "id": "virtual-power-plant",
+      "fields": [
+        { "name": "Definition", "required": false, "rule": "Aggregated network of energy assets (DERs and DR assets) remotely operated to balance supply; dispatched in aggregate" },
+        { "name": "Uses named", "required": false, "rule": "Contain grid frequency fluctuations, bid capacity into wholesale markets, offer reserve capacity" }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/dr-der-vpp.dita", "locator": "Virtual power plants", "quote": "A VPP is an aggregated network of energy assets that can be remotely operated to balance the supply." }]
+    }
+  ],
+  "tasks": [],
+  "constraints": [
+    {
+      "text": "Flex distinguishes DR, DER and VPP resources by program type (type values not listed here; the text points to 'Programs').",
+      "evidence": [{ "file": "src/xmlsrc/concepts/dr-der-vpp.dita", "locator": "Using Flex as a common platform (note)", "quote": "Flex distinguishes between DR, DER, and VPP resources by program types." }]
+    },
+    {
+      "text": "A new asset needs to be connected to the platform only once; its parameters, meter data and telemetry are integrated once.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/dr-der-vpp.dita", "locator": "Using Flex as a common platform", "quote": "A new asset, say a behind-the-meter storage facility, can only be connected to the comprehensive platform once." }]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    {
+      "type": "internal-concepts-conflict",
+      "term": "program types",
+      "text": "See data_model.dita: that topic's 'Program types' are gas/electricity and Residential/C&I; this topic says DR, DER and VPP are distinguished by 'program types'. Not resolved.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/dr-der-vpp.dita", "locator": "Using Flex as a common platform (note)", "quote": "Flex distinguishes between DR, DER, and VPP resources by program types." },
+        { "file": "src/xmlsrc/concepts/data_model.dita", "locator": "Program types", "quote": "Both gas and electricity programs can be tailored for Residential or Commercial and Industrial (C&I) participants." }
+      ]
+    }
+  ],
+  "open_questions": [
+    "The note says 'For more information about program types, see Programs' but no such topic is linked in this file; the allowed program-type values (BDR, DLC, DER, VPP?) are not listed.",
+    "BDR and DLC are called 'specialized DR program[s]'; this topic does not say how a program is created as BDR, DLC, DER or VPP in the UI or API.",
+    "'Flex enables you to model a VPP' is described, but no VPP modeling procedure, entity or API is documented here.",
+    "The claim that a VPP uses 'artificial intelligence and machine learning' is descriptive only; no configurable fields are given."
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "source": "src/xmlsrc/flexsaver/workflow.dita",
+  "title": "Workflow for residential users",
+  "variants": {
+    "ui": "flexplus"
+  },
+  "entities": [
+    {
+      "name": "Residential Customer",
+      "type": "actor",
+      "description": "Energy consumer participating in DR program through FlexSaver",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Sign-up Process",
+      "type": "workflow",
+      "description": "Initial registration workflow for residential customer",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Security Verification Code",
+      "type": "entity",
+      "description": "Code sent to customer email to verify sign-up",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Account Creation Event",
+      "type": "event",
+      "description": "Triggers creation of new account, service point, and contact in Flex",
+      "trigger": "Customer sign-up",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Link Utility Account",
+      "type": "workflow",
+      "description": "Process to link customer's utility account with Flex",
+      "note": "Required for Green Button CMD deployments",
+      "triggered_on": "First log-on",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Green Button CMD API",
+      "type": "external_api",
+      "description": "API for secure customer data transfer between utility and FlexSaver",
+      "url": "https://www.greenbuttonalliance.org/about-cmd",
+      "purpose": "Establish secure private channel to transfer customer personal and meter data",
+      "note": "Prerequisite: availability of Green Button CMD API-compliant integration",
+      "source_quote": "Integration with your Green Button CMD API establishes a secure and private channel with FlexSaver",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Enroll Button",
+      "type": "ui_control",
+      "description": "Button to initiate device enrollment workflow",
+      "action": "Opens enrollment page with device vendor options",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Device Enrollment Workflow",
+      "type": "workflow",
+      "description": "Process for enrolling devices to DR program",
+      "note": "Facilitated by device vendor; embedded in FlexSaver for supported devices",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Multiple Device Vendor Workflows",
+      "type": "capability",
+      "description": "Support for multiple device vendor enrollment pathways on single page",
+      "example_vendors": [
+        "Thermostat vendors",
+        "EV charger vendors",
+        "EV vendors"
+      ],
+      "note": "Customized to accommodate vendors participating in utility DR program",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Supported Devices",
+      "type": "entity_list",
+      "description": "Devices that can be enrolled in FlexSaver",
+      "devices": [
+        "Emerson Sensi",
+        "Amazon Smart Thermostat",
+        "Honeywell thermostats (Total Comfort Connect)",
+        "Honeywell Home (Lyric®)",
+        "Google Nest",
+        "ecobee",
+        "ChargePoint",
+        "Tesla EV (telematics-enabled)",
+        "Ford EV (telematics-enabled)"
+      ],
+      "note": "Updated list from workflow documentation",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Behavioral Demand Response (BDR) Workflow",
+      "type": "workflow",
+      "description": "Optional workflow for BDR program without device requirements",
+      "note": "Can be added by Uplight to recruit customers for BDR programs",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Buy Devices Link",
+      "type": "ui_control",
+      "description": "Links customer to FlexSaver Marketplace",
+      "destination": "https://marketplace.autogridflexsaver.com/",
+      "purpose": "Purchase discounted smart devices",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "FlexSaver Marketplace",
+      "type": "external_service",
+      "description": "Third-party portal for purchasing smart devices",
+      "administrator": "TechniArt, Inc.",
+      "features": [
+        "Browse smart thermostats and EV chargers",
+        "Free shipping offers",
+        "Automatic enrollment of purchased devices to DR program"
+      ],
+      "source_quote": "FlexSaver Marketplace (administered by TechniArt, Inc.) is a portal where your customers can buy discounted smart devices",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "My FlexSaver Page",
+      "type": "ui_component",
+      "description": "Dashboard for viewing savings and rewards",
+      "sections": [
+        "My Wallet (savings and rewards)",
+        "Year selector",
+        "Total Earnings to Date",
+        "Total Savings to Date",
+        "Wallet Summary (incentive breakdown)"
+      ],
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Refer a Friend Button",
+      "type": "ui_control",
+      "description": "Button for customer to refer program to friends",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Data Transfer to Flex",
+      "type": "process",
+      "description": "Transfer of customer information from FlexSaver to Flex",
+      "timing": "Only after customer links utility account via Green Button CMD",
+      "source_quote": "Customer information is transferred to Flex only at this point.",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Customizable Buttons",
+      "type": "configuration",
+      "description": "Buttons that can be hidden or customized in FlexSaver",
+      "note": "Utilities can request Uplight to exclude any buttons from their instance",
+      "source_locator": "workflow.dita"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "Sign Up for FlexSaver",
+      "actor": "customer",
+      "description": "Initial registration for FlexSaver account",
+      "ordered_steps": [
+        "Launch FlexSaver app URL (from customer portal, mobile app, or standalone)",
+        "Fill out sign-up form with details:",
+        "  - Zip code",
+        "  - First name",
+        "  - Last name",
+        "  - Phone number",
+        "  - Email address",
+        "  - Password",
+        "Receive security verification code at email address",
+        "Enter verification code on sign-up page",
+        "Successfully signed up"
+      ],
+      "note": "Sign-up fields can be customized upon request",
+      "outcome": "Account, service point, and contact created in Flex",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Link Utility Account",
+      "actor": "customer",
+      "description": "Link customer's utility account with Flex on first log-on",
+      "ordered_steps": [
+        "Log in with email and password from sign-up",
+        "Upon first log-on, FlexSaver presents link utility account button",
+        "Click button to open data sharing form",
+        "Review data points that will be submitted to FlexSaver",
+        "Review terms, conditions, and privacy statements",
+        "If customer agrees: Click button to authorize data transfer",
+        "Green Button CMD API establishes secure channel",
+        "Customer personal and meter data transferred to Flex"
+      ],
+      "prerequisites": [
+        "Green Button CMD API-compliant integration must be available",
+        "Only required for Green Button CMD standard-based deployments"
+      ],
+      "timing": "First log-on after successful sign-up",
+      "outcome": "Utility account linked to Flex with customer data transferred",
+      "note": "User experience in this step is customizable",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Enroll Device",
+      "actor": "customer",
+      "description": "Enroll existing device to DR program",
+      "ordered_steps": [
+        "Log in to FlexSaver",
+        "Click Enroll link on home page",
+        "Review enrollment workflow page showing device vendor options",
+        "Select device vendor/type (e.g., thermostat, EV charger, EV)",
+        "Complete vendor-specific enrollment workflow",
+        "Device linked to customer's account"
+      ],
+      "note": "Each device vendor offers unique enrollment pathway; FlexSaver seamlessly embeds these workflows",
+      "customization": "Page customized to accommodate vendors participating in utility DR program",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Enroll BDR Program",
+      "actor": "customer",
+      "description": "Enroll in behavioral demand response program without device",
+      "note": "Optional workflow; can be added by Uplight to recruit customers for BDR programs",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Purchase Device",
+      "actor": "customer",
+      "description": "Purchase device from FlexSaver Marketplace",
+      "ordered_steps": [
+        "Log in to FlexSaver",
+        "Click Buy Devices link",
+        "Redirected to FlexSaver Marketplace",
+        "Browse catalog (smart thermostats, EV chargers)",
+        "Select device",
+        "Complete purchase",
+        "Take advantage of free shipping if available",
+        "Device automatically enrolled to DR program"
+      ],
+      "outcome": "Device purchased and automatically enrolled without customer action",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "View Wallet",
+      "actor": "customer",
+      "description": "View energy savings and earned rewards",
+      "ordered_steps": [
+        "Log in to FlexSaver",
+        "Click My FlexSaver link",
+        "Navigate to My Wallet section",
+        "Use year selector to view earnings/savings for chosen year",
+        "Review Total Earnings to Date (sum of sign-up, referral, participation bonuses)",
+        "Review Total Savings to Date (sum of energy savings)",
+        "Review Wallet Summary pane showing breakdown of incentives and bonuses"
+      ],
+      "source_locator": "workflow.dita"
+    },
+    {
+      "name": "Refer Friend",
+      "actor": "customer",
+      "description": "Refer friends/neighbors to DR program",
+      "ordered_steps": [
+        "Log in to FlexSaver",
+        "Click Refer a Friend button",
+        "Share referral information with friends/neighbors"
+      ],
+      "source_locator": "workflow.dita"
+    }
+  ],
+  "preconditions": [
+    {
+      "task": "Sign Up for FlexSaver",
+      "condition": "FlexSaver app URL must be accessible",
+      "type": "stated"
+    },
+    {
+      "task": "Link Utility Account",
+      "condition": "Green Button CMD API-compliant integration must be available (for Green Button CMD deployments)",
+      "type": "stated"
+    },
+    {
+      "task": "Enroll Device",
+      "condition": "Customer must have completed sign-up and account linking",
+      "type": "implied"
+    },
+    {
+      "task": "Enroll Device",
+      "condition": "Device must be on supported devices list",
+      "type": "implied"
+    },
+    {
+      "task": "Purchase Device",
+      "condition": "Device must be available in FlexSaver Marketplace",
+      "type": "implied"
+    }
+  ],
+  "constraints": [
+    {
+      "entity": "Sign-up Form Fields",
+      "constraint": "Can be customized upon request",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "Link Utility Account",
+      "constraint": "Only required for Green Button CMD standard-based deployments",
+      "type": "conditional_requirement",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "Data Transfer Timing",
+      "constraint": "Customer information transferred to Flex only after utility account linking",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "Device Enrollment",
+      "constraint": "Each device vendor requires separate login credentials (different from FlexSaver credentials)",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "Device Enrollment",
+      "constraint": "Workflow varies by vendor; customer prompted to log in with vendor-specific credentials",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "Marketplace Enrollment",
+      "constraint": "Devices purchased from Marketplace automatically enroll; no manual action required",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "BDR Program",
+      "constraint": "Only available if Uplight assists with workflow implementation",
+      "type": "capability_constraint",
+      "source_locator": "workflow.dita"
+    },
+    {
+      "entity": "Customizable Buttons",
+      "constraint": "Utilities can request Uplight to exclude any buttons from their instance",
+      "source_locator": "workflow.dita"
+    }
+  ],
+  "outcomes": [
+    {
+      "task": "Sign Up for FlexSaver",
+      "observable_state": "Customer account created; can log in to FlexSaver; presented with options (Dashboard, Enroll, Refer, Buy Devices, Profile)"
+    },
+    {
+      "task": "Link Utility Account",
+      "observable_state": "Utility account linked to Flex; customer personal and meter data available in Flex; customer can proceed with device enrollment"
+    },
+    {
+      "task": "Enroll Device",
+      "observable_state": "Device successfully linked to customer account; device appears in Enrolled Devices section"
+    },
+    {
+      "task": "Purchase Device",
+      "observable_state": "Device automatically enrolled to DR program; appears in Enrolled Devices section; customer can participate in events"
+    },
+    {
+      "task": "View Wallet",
+      "observable_state": "Customer sees savings and earnings for selected year; understands program participation value"
+    }
+  ],
+  "api_links": [
+    {
+      "api_name": "Green Button CMD API",
+      "purpose": "Establish secure channel for customer data transfer",
+      "url": "https://www.greenbuttonalliance.org/about-cmd",
+      "data_transferred": "Customer personal data and meter data",
+      "destination": "Flex platform",
+      "source_locator": "workflow.dita"
+    }
+  ],
+  "open_questions": [
+    "What is the typical time between sign-up and account fully active?",
+    "If customer declines to link utility account, can they still participate in certain program features?",
+    "What happens to customer data if the Green Button CMD API integration fails?",
+    "How often are sign-up form fields customizations requested?",
+    "What is the typical enrollment completion time for different device vendors?",
+    "Are there vendor-specific enrollment steps that differ significantly?",
+    "Can customers enroll the same device type multiple times (e.g., multiple thermostats)?",
+    "What is the typical time between device purchase and automatic enrollment?",
+    "Can customers modify or delete enrolled devices from My FlexSaver?",
+    "How is referral tracking implemented - is it automatic or customer-initiated?",
+    "What happens if customer links device to vendor account but it fails to sync to FlexSaver?",
+    "Can a single device be enrolled under multiple utility programs?"
+  ]
+}

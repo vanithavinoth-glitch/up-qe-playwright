@@ -1,0 +1,93 @@
+{
+  "source": "src/xmlsrc/flexsaver/_index.dita",
+  "title": "FlexSaver",
+  "variants": {
+    "ui": "flexplus"
+  },
+  "entities": [
+    {
+      "name": "FlexSaver",
+      "type": "application",
+      "description": "A multichannel app that helps energy consumers participate in utility demand response (DR) programs",
+      "capabilities": [
+        "Enroll existing devices to DR programs",
+        "Purchase new devices for onboarding to programs",
+        "Participate in DR events",
+        "Receive incentives",
+        "View energy savings",
+        "Refer friends and neighbors to programs"
+      ],
+      "note": "Acts as a simple and secure tool for consumers",
+      "source_quote": "FlexSaver is a multichannel app that helps energy consumers participate in their utility's demand response (DR) programs.",
+      "source_locator": "_index.dita"
+    },
+    {
+      "name": "Demand Response (DR) Program",
+      "type": "program",
+      "description": "Utility program where consumers enroll devices to participate in demand response events",
+      "source_quote": "Enroll their existing devices to the utility's DR program",
+      "source_locator": "_index.dita"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "Enroll Device to DR Program",
+      "actor": "consumer",
+      "description": "Consumer enrolls an existing device to the utility's DR program",
+      "source_locator": "_index.dita"
+    },
+    {
+      "name": "Purchase New Devices",
+      "actor": "consumer",
+      "description": "Consumer can purchase new devices that can be easily onboarded to the DR program",
+      "source_locator": "_index.dita"
+    },
+    {
+      "name": "Participate in DR Events",
+      "actor": "consumer",
+      "description": "Consumer participates in DR events through enrolled devices",
+      "source_locator": "_index.dita"
+    },
+    {
+      "name": "View Energy Savings",
+      "actor": "consumer",
+      "description": "Consumer views their energy savings achieved through program participation",
+      "source_locator": "_index.dita"
+    },
+    {
+      "name": "Refer Friends and Neighbors",
+      "actor": "consumer",
+      "description": "Consumer refers friends and neighbors to the DR program",
+      "source_locator": "_index.dita"
+    }
+  ],
+  "preconditions": [
+    {
+      "task": "Enroll Device to DR Program",
+      "condition": "Device must exist and be supported by FlexSaver",
+      "type": "implied"
+    },
+    {
+      "task": "Participate in DR Events",
+      "condition": "Device must be enrolled in the program",
+      "type": "implied"
+    }
+  ],
+  "constraints": [],
+  "outcomes": [
+    {
+      "task": "Participate in DR Events",
+      "observable_state": "Consumer receives incentives for event participation"
+    },
+    {
+      "task": "Enroll Device",
+      "observable_state": "Device successfully onboarded to DR program"
+    }
+  ],
+  "api_links": [],
+  "open_questions": [
+    "What specific device types are supported by FlexSaver?",
+    "What is the full enrollment workflow for consumers?",
+    "What incentive structures are supported?"
+  ]
+}

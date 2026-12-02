@@ -1,0 +1,143 @@
+{
+  "source": "src/xmlsrc/concepts/telemetry.dita",
+  "title": "Telemetry data",
+  "variants": { "ui": "unknown", "note": "Conceptual topic. The ingest/read mechanisms named are the Flex Message Bus and the telemetry REST API (tagged api on the tasks); no UI is named." },
+  "entities": [
+    {
+      "id": "telemetry-data-point",
+      "fields": [
+        { "name": "stream type", "required": true, "rule": "Every telemetry data point is associated with a stream type that defines the nature of the data stream" },
+        { "name": "time stamp", "required": true, "rule": "Each data point is associated with both a stream type and a time stamp; even non-varying data (for example an EVSE station ID) needs a time stamp" },
+        { "name": "resource (device identifier)", "required": true, "rule": "Telemetry cannot be ingested without specifying information about an associated resource, often a device" },
+        { "name": "value", "required": true, "rule": "The value of the reading" }
+      ],
+      "note": "The example given is a solar PV real-time power output point: time stamp, device identifier, stream type GEN_POWER_ACTUAL and the value. The telemetry API field names are not stated in this topic.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Telemetry data / Resource dependency", "quote": "You can't ingest telemetry data into Flex without specifying any information about an associated resource." }]
+    },
+    {
+      "id": "telemetry-stream",
+      "fields": [
+        { "name": "reserved stream types", "required": false, "rule": "Flex offers reserved stream types for specific telemetry data points that impact functionality; use them only for the prescribed data" },
+        { "name": "user-defined streams", "required": false, "rule": "Any data point can be ingested under any stream name of your choice; any number of streams" }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Telemetry streams", "quote": "incorrect data ingested under a reserved stream might lead to incorrect forecasting or unintended optimization." }]
+    },
+    {
+      "id": "reserved-telemetry-stream",
+      "fields": [
+        { "name": "LOAD_POWER_ACTUAL", "required": false, "format": "float, kW", "rule": "The power consumption measured by a meter or directly by the device." },
+        { "name": "GEN_POWER_ACTUAL", "required": false, "format": "float, kW", "rule": "The power production measured by a meter or directly by the device." },
+        { "name": "GEN_POWER_FORECAST", "required": false, "format": "float, kW", "rule": "The power production forecasted for a device" },
+        { "name": "LOAD_POWER_BASELINE", "required": false, "format": "float, kW", "rule": "The power consumption expected, based on a baseline calculation." },
+        { "name": "SYSTEM_LOAD_POWER_FORECAST", "required": false, "format": "float, MW", "rule": "The power consumption for a system (e.g. ISO or distribution grid)" },
+        { "name": "SOE_ABS_ACTUAL", "required": false, "format": "float, kWh", "rule": "Current energy state, in kWh, for any energy-containing device (battery state-of-charge, water heater energy content, etc.)" },
+        { "name": "SOE_PCT_ACTUAL", "required": false, "format": "float, pct", "rule": "Current energy state as a percentage of maximum storage capacity" },
+        { "name": "INTERVAL_ENERGY_ACTUAL", "required": false, "format": "float, kWh", "rule": "Standard measurement used to report meter readings within the AG Flex ecosystem; the description says it 'corresponds to a measured value of power'" },
+        { "name": "GEN_FLEX_ACTUAL", "required": false, "format": "float, kW", "rule": "The flex power delivered relative to a baseline." },
+        { "name": "SET_POINT_ABS", "required": false, "format": "float, kW", "rule": "The absolute target setpoint reported by an asset" },
+        { "name": "CLEAN_KWH_STREAM", "required": false, "format": "float, kWh", "rule": "Corresponds to device data usage." },
+        { "name": "RAW_KWH_STREAM", "required": false, "format": "float, kWh", "rule": "Corresponds to device data usage." },
+        { "name": "TIMESTAMP_STREAM_TYPE", "required": false, "format": "str, unit not applicable", "rule": "Corresponds to timestamp of device data usage." },
+        { "name": "DURATION_SEC_STREAM_TYPE", "required": false, "format": "int, s", "rule": "Corresponds to interval of device data usage." },
+        { "name": "MAX_CAPACITY_ACTUAL", "required": false, "format": "float, kWh", "rule": "Maximum storage capacity of an energy-containing device" },
+        { "name": "VOLTAGE_ACTUAL", "required": false, "format": "float, V", "rule": "The voltage measured by device at a given time." },
+        { "name": "AMPERAGE_ACTUAL", "required": false, "format": "float, A (per the resource file's own tb16); the telemetry topic conrefs tb15 (voltage)", "rule": "The current measured by device at a given time. See open question on the conref." },
+        { "name": "DISCHARGE_ENERGY", "required": false, "format": "float, kWh", "rule": "The amount of energy which was discharged during the measurement." },
+        { "name": "CHARGE_ENERGY", "required": false, "format": "float, kWh", "rule": "The amount of energy which was charged during the measurement" }
+      ],
+      "note": "19 reserved streams. Descriptions, data types and units come from the conref target src/xmlsrc/_dita_resources/telemetry-streams.dita (tb0-tb18); the concepts topic itself only lists the stream names.",
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/telemetry-streams.dita", "locator": "LOAD_POWER_ACTUAL (tb0)", "quote": "The power consumption measured by a meter or directly by the device." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ingest-telemetry-data",
+      "name": "Ingest telemetry data into Flex (Flex Message Bus or REST API)",
+      "variants": { "ui": "api" },
+      "operates_on": ["telemetry-data-point"],
+      "creates": ["telemetry-data-point"],
+      "ui_path": "Not applicable (no UI path documented)",
+      "steps": [
+        "Either stream telemetry data over the Flex Message Bus for Flex to ingest, or use the telemetry API to ingest it"
+      ],
+      "preconditions": [
+        {
+          "needs": "resource-exists-for-telemetry",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Resource dependency", "quote": "You can't ingest telemetry data into Flex without specifying any information about an associated resource." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Use reserved streams only for the prescribed data.",
+          "evidence": [{ "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Telemetry streams", "quote": "you must use the reserved streams to ingest only the prescribed data." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": ["POST /api/operations/v1/telemetry/"],
+      "api_ops_note": "Mapped by name only: the topic says 'use the telemetry API' without a path. Candidate from the existing flex_apis.yaml extraction; needs confirmation."
+    },
+    {
+      "id": "read-telemetry-data-concept",
+      "name": "Read telemetry data ingested into Flex (Flex Message Bus or REST API)",
+      "variants": { "ui": "api" },
+      "operates_on": ["telemetry-data-point"],
+      "creates": [],
+      "ui_path": "Not applicable (no UI path documented)",
+      "steps": [
+        "Either subscribe to the to.<TENANT_ID>.telemetry topic of the Flex Message Bus, or use the telemetry API to query the data"
+      ],
+      "preconditions": [
+        {
+          "needs": "telemetry-ingested-into-flex",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Reading telemetry data", "quote": "read telemetry data that has been ingested into Flex:" }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": ["GET /api/operations/v1/telemetry/{resource_uid}/"],
+      "api_ops_note": "Mapped by name only; same candidate as monitor/read-telemetry.dita."
+    }
+  ],
+  "constraints": [
+    {
+      "text": "Flex stores all telemetry in an internal repository and provides a way to view it stream by stream; every point is time series.",
+      "evidence": [{ "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Body", "quote": "All telemetry data points used by Flex are time series data." }]
+    }
+  ],
+  "outcomes": [],
+  "api_ops": [],
+  "conflicts": [
+    {
+      "type": "source-defect",
+      "term": "AMPERAGE_ACTUAL",
+      "text": "The AMPERAGE_ACTUAL stream topic conrefs telemetry-streams.dita#tb15, the VOLTAGE_ACTUAL block; the resource file defines AMPERAGE_ACTUAL separately as tb16, which no concepts topic references. As rendered, AMPERAGE_ACTUAL would show voltage text. Recorded, not resolved.",
+      "evidence": [
+        { "file": "src/xmlsrc/_dita_resources/telemetry-streams.dita", "locator": "AMPERAGE_ACTUAL (tb16)", "quote": "The current measured by device at a given time." },
+        { "file": "src/xmlsrc/_dita_resources/telemetry-streams.dita", "locator": "VOLTAGE_ACTUAL (tb15)", "quote": "The voltage measured by device at a given time." }
+      ]
+    },
+    {
+      "type": "earlier-usage-difference",
+      "term": "telemetry",
+      "text": "No contradiction found with earlier read-telemetry usage (both name the Message Bus topic and the telemetry API). Earlier device data-stream topics use many stream names that are not among the 19 reserved streams; this is permitted here ('any stream name of your choice'). Recorded as an observation only.",
+      "evidence": [
+        { "file": "src/xmlsrc/concepts/telemetry.dita", "locator": "Telemetry streams", "quote": "you can ingest any data point into Flex under any stream name of your choice" },
+        { "file": "src/xmlsrc/monitor/read-telemetry.dita", "locator": "Earlier extracted output (monitor/read-telemetry.dita.json)", "quote": "Use one of the following mechanisms to read telemetry data that has been ingested into Flex:" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "The topic says 'use the telemetry API' for ingestion and querying but gives no path, payload format, authentication or Message Bus ingestion topic; the REST mapping is by name only.",
+    "The ingestion topic for the Message Bus is not named (only the read topic to.<TENANT_ID>.telemetry is).",
+    "The INTERVAL_ENERGY_ACTUAL description says it 'corresponds to a measured value of power' but its unit is kWh (energy).",
+    "The AMPERAGE_ACTUAL conref points at the VOLTAGE_ACTUAL block (tb15); tb16 is unused. Also tb15 is referenced twice.",
+    "GEN_FLEX_ACTUAL, SET_POINT_ABS, CLEAN_KWH_STREAM and RAW_KWH_STREAM descriptions are terse ('corresponds to device data usage'); the difference between CLEAN and RAW is not documented.",
+    "It is not stated how a stream type is created/registered for user-defined streams, or whether units are validated for reserved streams.",
+    "The short description says telemetry comes from devices 'associated with Flex programs via subscriptions'; whether unsubscribed devices can receive telemetry is not stated.",
+    "'Some telemetry streams prove to be useful in generating reports and dashboards' does not say which streams feed which reports."
+  ]
+}
