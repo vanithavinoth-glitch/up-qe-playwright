@@ -69,5 +69,12 @@
   "event_journeys": [],
   "lessons": "<fill>",
   "pr_branch": "<fill>",
-  "product_terms": []
+  "product_terms": [],
+  "ui_routes": [
+    {
+      "name": "<fill>",
+      "route": "<fill>",
+      "ready": "<fill>"
+    }
+  ]
 }

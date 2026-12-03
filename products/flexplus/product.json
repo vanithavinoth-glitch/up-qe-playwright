@@ -95,5 +95,22 @@
     "autogrid",
     "kiosk",
     "Flex Platform"
+  ],
+  "ui_routes": [
+    {
+      "name": "DR Management (programs, events, schedule wizard entry)",
+      "route": "/pages/drdispatch-v2/dr",
+      "ready": "tabs Programs | Events | Event Templates; Schedule event enabled after a program row is selected"
+    },
+    {
+      "name": "Program Details (events list, constraints)",
+      "route": "/pages/programs/program_details/<programId>",
+      "ready": "tabs Overview | Subscriptions | Events | Constraints; published event rows open a read-only dialog"
+    },
+    {
+      "name": "Reports > Events",
+      "route": "/pages/reports/events",
+      "ready": "Event ID filter box"
+    }
   ]
 }
