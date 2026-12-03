@@ -1,380 +1,235 @@
 {
   "source": "src/api-ref/ops/plan_flex_reservation.md",
   "title": "flexibility-reservations",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-reservation",
-      "name": "flexibility-reservations",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PUT /api/operations/v1/flexibility-reservations",
-      "steps": [
-        "PUT /api/operations/v1/flexibility-reservations with request body"
-      ],
-      "parameters": [
-        {
-          "name": "reservation_uid",
-          "required": true,
-          "type": "string",
-          "description": "A unique ID for the reservation.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_uid",
-          "required": false,
-          "type": "string",
-          "description": "The unique ID of a market prooduct.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "pool_uid",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the DER program in which you want to reserve flexibility.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": true,
-          "type": "string",
-          "description": "The start time of the reservation interval in the Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": true,
-          "type": "string",
-          "description": "The end time of the reservation interval in the Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "max_duration_sec",
-          "required": false,
-          "type": "string",
-          "description": "The maximum length of the event (in seconds) to deliver the reserved flexibility.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "flex_up_kw",
-          "required": false,
-          "type": "string",
-          "description": "The measure of the *up* flexibility that you want to reserve, in kilowatts. Specify 0.0 if you do not want to reserve any *up* flexibility.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "flex_down_kw",
-          "required": false,
-          "type": "string",
-          "description": "The measure of the *down* flexibility that you want to reserve, in kilowatts. Always use the negative (-) sign while specifying this value. Specify 0.0 if you do not want to reserve any *down* flexibility.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "pool_uid",
-          "required": false,
-          "type": "string",
-          "description": "program_u012019",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "2020-10-17T14:36:50Z",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "2020-10-17T16:36:50Z",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "reservation_uid",
-          "required": false,
-          "type": "string",
-          "description": "reservation_01",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "pool_uid",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the DER program for which you want to view the reserved flexibility.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "The start time of the reservation window. Specify the value of this parameter in the Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "The end time of the reservation window. Specify the value of this parameter in the Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_uid",
-          "required": false,
-          "type": "string",
-          "description": "The unique identifier of a market product. If specified, the request shows only the reservations associated with the market product.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "include_default_reservations",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether or not to include the default flexibility reservation in the response. Possible values: `true` or `false`. Default: `false`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "reservation_uid",
-          "required": false,
-          "type": "string",
-          "description": "reservation_01",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 201: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/plan_flex_reservation.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Bad request (returned when the request is malformed, required fields are missing, or validations fail).",
-          "evidence": {
-            "file": "src/api-ref/ops/plan_flex_reservation.md",
-            "locator": "HTTP Response Code",
-            "quote": "Bad request (returned whe"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PUT /api/operations/v1/flexibility-reservations"
+      "id": "flexibility-reservation",
+      "fields": [
+        { "name": "reservation_uid", "required": true, "type": "string", "rule": "A unique ID for the reservation; must not change when updating.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row reservation_uid", "quote": "A unique ID for the reservation." }] },
+        { "name": "market_product_uid", "required": false, "type": "string", "rule": "The unique ID of a market product.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row market_product_uid", "quote": "The unique ID of a market prooduct." }] },
+        { "name": "pool_uid", "required": true, "type": "string", "rule": "The unique ID of the DER program in which flexibility is reserved.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row pool_uid", "quote": "The unique ID of the DER program in which you want to reserve flexibility." }] },
+        { "name": "start_utc", "required": true, "type": "datetime", "rule": "Start time of the reservation interval in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row start_utc", "quote": "The start time of the reservation interval in the Zulu format." }] },
+        { "name": "end_utc", "required": true, "type": "datetime", "rule": "End time of the reservation interval in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row end_utc", "quote": "The end time of the reservation interval in the Zulu format." }] },
+        { "name": "max_duration_sec", "required": false, "type": "int", "rule": "Maximum length of the event (seconds) to deliver the reserved flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row max_duration_sec", "quote": "The maximum length of the event (in seconds) to deliver the reserved flexibility." }] },
+        { "name": "flex_up_kw", "required": false, "type": "float", "rule": "Up flexibility to reserve, in kW; specify 0.0 for none. Either flex_up_kw or flex_down_kw (or both) must be specified.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > NOTE below request body parameters", "quote": "You must specify either flex_up_kw or flex_down_kw or both in the request body." }] },
+        { "name": "flex_down_kw", "required": false, "type": "float", "rule": "Down flexibility to reserve, in kW; always negative; specify 0.0 for none.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row flex_down_kw", "quote": "Always use the negative (-) sign while specifying this value." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "reservation_uid",
-      "required": true,
-      "type": "string",
-      "description": "A unique ID for the reservation.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "reserve-flexibilities",
+      "name": "Reserve flexibilities in a DER program (create or update a reservation tier)",
+      "api_path": "PUT /api/operations/v1/flexibility-reservations",
+      "operates_on": ["flexibility-reservation"],
+      "steps": [
+        "Send PUT to /api/operations/v1/flexibility-reservations on the Flex gateway with Accept and Content-Type set to application/json",
+        "Provide data items with reservation_uid, pool_uid, optional market_product_uid and reservation_intervals (start_utc, end_utc, max_duration_sec, flex_up_kw, flex_down_kw)",
+        "To update an existing reservation, change parameter values except reservation_uid and run the PUT request again"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Header", "quote": "application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Header", "quote": "Content-Type" }] },
+        { "name": "reservation_uid", "in": "body", "required": true, "type": "string", "description": "A unique ID for the reservation.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row reservation_uid", "quote": "A unique ID for the reservation." }] },
+        { "name": "market_product_uid", "in": "body", "required": false, "type": "string", "description": "The unique ID of a market product.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row market_product_uid", "quote": "The unique ID of a market prooduct." }] },
+        { "name": "pool_uid", "in": "body", "required": true, "type": "string", "description": "The unique ID of the DER program in which you want to reserve flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row pool_uid", "quote": "The unique ID of the DER program in which you want to reserve flexibility." }] },
+        { "name": "start_utc", "in": "body", "required": true, "type": "datetime", "description": "The start time of the reservation interval in the Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row start_utc", "quote": "The start time of the reservation interval in the Zulu format." }] },
+        { "name": "end_utc", "in": "body", "required": true, "type": "datetime", "description": "The end time of the reservation interval in the Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row end_utc", "quote": "The end time of the reservation interval in the Zulu format." }] },
+        { "name": "max_duration_sec", "in": "body", "required": false, "type": "int", "description": "The maximum length of the event (in seconds) to deliver the reserved flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row max_duration_sec", "quote": "The maximum length of the event (in seconds) to deliver the reserved flexibility." }] },
+        { "name": "flex_up_kw", "in": "body", "required": false, "type": "float", "description": "The up flexibility to reserve, in kilowatts. Specify 0.0 if you do not want to reserve any up flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row flex_up_kw", "quote": "Specify 0.0 if you do not want to reserve any up flexibility." }] },
+        { "name": "flex_down_kw", "in": "body", "required": false, "type": "float", "description": "The down flexibility to reserve, in kilowatts; always negative. Specify 0.0 for none.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row flex_down_kw", "quote": "Specify 0.0 if you do not want to reserve any down flexibility." }] }
+      ],
+      "preconditions": [
+        { "needs": "a DER program (pool_uid) exists in which flexibility is reserved", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Request body parameters, row pool_uid", "quote": "The unique ID of the DER program in which you want to reserve flexibility." }] },
+        { "needs": "with hierarchical dispatch, reservations are made on parent programs only", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > NOTE", "quote": "reserve flexibilities only on the parent programs" }] }
+      ],
+      "constraints": [
+        { "text": "Either flex_up_kw or flex_down_kw (or both) must be specified in the request body.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > NOTE below request body parameters", "quote": "You must specify either flex_up_kw or flex_down_kw or both in the request body." }] },
+        { "text": "Reservations made on child programs are automatically deleted by the Planning Optimizer.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > NOTE", "quote": "Reservations made on child programs are automatically deleted by the Planning Optimizer component of Flex." }] },
+        { "text": "The Planning Optimizer is automatically run when you create or update reservation tiers.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities", "quote": "The Planning Optimizer component is automatically run when you create or update flexibility reservation tiers." }] },
+        { "text": "When updating, reservation_uid must not be changed.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Updating an existing reservation tier, step 2", "quote": "Make sure the value of reservation_uid is not changed." }] },
+        { "text": "Flex will not charge batteries above their configured maximum state of charge.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Application with batteries", "quote": "Flex will not attempt to charge the batteries above their configured maximum state of charge." }] },
+        { "text": "The reservation interval is the interval within which a flexibility event must start to deliver the reserved flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities (after NOTE)", "quote": "is the interval within which a flexibility event must start to deliver the reserved flexibility." }] }
+      ],
+      "outcomes": [
+        { "code": "201", "meaning": "Successful.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Response, row 201", "quote": "Successful" }] },
+        { "code": "400", "meaning": "Bad request (malformed request, missing required fields, or failed validations).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities > Response, row 400", "quote": "Bad request (returned when the request is malformed, required fields are missing, or validations fail)." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities", "quote": "You can reserve flexibilities in a DER program by using the following PUT request:" }]
     },
     {
-      "name": "market_product_uid",
-      "required": false,
-      "type": "string",
-      "description": "The unique ID of a market prooduct.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "delete-reservation-interval",
+      "name": "Delete a flexibility reservation interval",
+      "api_path": "DELETE /api/operations/v1/flexibility-reservations?pool_uid={pool_uid}&start_utc={start_time}&end_utc={end_time}",
+      "operates_on": ["flexibility-reservation"],
+      "steps": [
+        "Send DELETE to /api/operations/v1/flexibility-reservations with pool_uid, start_utc and end_utc query parameters"
+      ],
+      "parameters": [
+        { "name": "pool_uid", "in": "query", "required": null, "type": "string", "description": "The unique ID of the DER program from which you want to delete the reserved flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval > Request parameters, row pool_uid", "quote": "The unique ID of the DER program from which you want to delete the reserved flexibility." }] },
+        { "name": "start_utc", "in": "query", "required": null, "type": "string", "description": "The start time of the reservation window, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval > Request parameters, row start_utc", "quote": "The start time of the reservation window. Specify the value of this parameter in the Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": null, "type": "string", "description": "The end time of the reservation window, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval > Request parameters, row end_utc", "quote": "The end time of the reservation window. Specify the value of this parameter in the Zulu format." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval > Header", "quote": "application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "a flexibility reservation interval exists in the DER program for the given window", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval", "quote": "You can delete a flexibility reservation interval by using the following DELETE request:" }] }
+      ],
+      "constraints": [
+        { "text": "The Planning Optimizer is automatically run when you delete a reservation interval.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval", "quote": "The Planning Optimizer component is automatically run when you delete a reservation interval." }] }
+      ],
+      "outcomes": [
+        { "code": "204", "meaning": "Successful.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval > Response, row 204", "quote": "Successful" }] },
+        { "code": "400", "meaning": "Bad request (malformed request, missing required fields, or failed validations).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval > Response, row 400", "quote": "Bad request (returned when the request is malformed, required fields are missing, or validations fail)." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a flexibility reservation interval", "quote": "You can delete a flexibility reservation interval by using the following DELETE request:" }]
     },
     {
-      "name": "pool_uid",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the DER program in which you want to reserve flexibility.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "delete-reservation-tier",
+      "name": "Delete a complete reservation tier",
+      "api_path": "DELETE /api/operations/v1/flexibility-reservations/{reservation_uid}",
+      "operates_on": ["flexibility-reservation"],
+      "steps": [
+        "Send DELETE to /api/operations/v1/flexibility-reservations/{reservation_uid}"
+      ],
+      "parameters": [
+        { "name": "reservation_uid", "in": "path", "required": null, "type": "string", "description": "The unique ID of the reservation window.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier > Request parameters, row reservation_uid", "quote": "The unique ID of the reservation window." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier > Header", "quote": "application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "a reservation tier with the given reservation_uid exists", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier", "quote": "You can delete a complete reservation tier—including all the intervals that belong to the tier—by using the following DELETE request:" }] }
+      ],
+      "constraints": [
+        { "text": "Deleting the tier deletes all intervals belonging to the tier.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier", "quote": "including all the intervals that belong to the tier" }] },
+        { "text": "The Planning Optimizer is automatically run when you delete a reservation tier.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier", "quote": "The Planning Optimizer component is automatically run when you delete a reservation tier." }] }
+      ],
+      "outcomes": [
+        { "code": "204", "meaning": "Successful.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier > Response, row 204", "quote": "Successful" }] },
+        { "code": "400", "meaning": "Bad request (malformed request, missing required fields, or failed validations).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier > Response, row 400", "quote": "Bad request (returned when the request is malformed, required fields are missing, or validations fail)." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Delete a complete reservation tier", "quote": "by using the following DELETE request:" }]
     },
     {
-      "name": "start_utc",
-      "required": true,
-      "type": "string",
-      "description": "The start time of the reservation interval in the Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-reservation-interval",
+      "name": "View a flexibility reservation interval",
+      "api_path": "GET /api/operations/v1/flexibility-reservations?pool_uid={pool_uid}&start_utc={start_time}&end_utc={end_time}",
+      "operates_on": ["flexibility-reservation"],
+      "steps": [
+        "Send GET to /api/operations/v1/flexibility-reservations with pool_uid and optional start_utc, end_utc, market_product_uid, include_default_reservations query parameters"
+      ],
+      "parameters": [
+        { "name": "pool_uid", "in": "query", "required": true, "type": "string", "description": "The unique ID of the DER program for which you want to view the reserved flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row pool_uid", "quote": "The unique ID of the DER program for which you want to view the reserved flexibility." }] },
+        { "name": "start_utc", "in": "query", "required": false, "type": "string", "description": "The start time of the reservation window, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row start_utc", "quote": "The start time of the reservation window. Specify the value of this parameter in the Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": false, "type": "string", "description": "The end time of the reservation window, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row end_utc", "quote": "The end time of the reservation window. Specify the value of this parameter in the Zulu format." }] },
+        { "name": "market_product_uid", "in": "query", "required": false, "type": "string", "description": "Unique identifier of a market product; if specified, only reservations associated with it are shown.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row market_product_uid", "quote": "If specified, the request shows only the reservations associated with the market product." }] },
+        { "name": "include_default_reservations", "in": "query", "required": false, "type": "boolean", "description": "Whether to include the default flexibility reservation in the response; true or false, default false.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row include_default_reservations", "quote": "Possible values: true or false. Default: false." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Header", "quote": "application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "a DER program (pool_uid) with reservations exists", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row pool_uid", "quote": "The unique ID of the DER program for which you want to view the reserved flexibility." }] }
+      ],
+      "constraints": [
+        { "text": "The default flexibility reservation is excluded unless include_default_reservations is true.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Query parameters, row include_default_reservations", "quote": "Determines whether or not to include the default flexibility reservation in the response." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Response, row 200", "quote": "Successful" }] },
+        { "code": "400", "meaning": "Bad request (malformed request, missing required fields, or failed validations).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval > Response, row 400", "quote": "Bad request (returned when the request is malformed, required fields are missing, or validations fail)." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a flexibility reservation interval", "quote": "You can view the details of a flexibility reservation interval by using the following GET request:" }]
     },
     {
-      "name": "end_utc",
-      "required": true,
-      "type": "string",
-      "description": "The end time of the reservation interval in the Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "max_duration_sec",
-      "required": false,
-      "type": "string",
-      "description": "The maximum length of the event (in seconds) to deliver the reserved flexibility.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "flex_up_kw",
-      "required": false,
-      "type": "string",
-      "description": "The measure of the *up* flexibility that you want to reserve, in kilowatts. Specify 0.0 if you do not want to reserve any *up* flexibility.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "flex_down_kw",
-      "required": false,
-      "type": "string",
-      "description": "The measure of the *down* flexibility that you want to reserve, in kilowatts. Always use the negative (-) sign while specifying this value. Specify 0.0 if you do not want to reserve any *down* flexibility.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "pool_uid",
-      "required": false,
-      "type": "string",
-      "description": "program_u012019",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "2020-10-17T14:36:50Z",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "2020-10-17T16:36:50Z",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "reservation_uid",
-      "required": false,
-      "type": "string",
-      "description": "reservation_01",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "pool_uid",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the DER program for which you want to view the reserved flexibility.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "The start time of the reservation window. Specify the value of this parameter in the Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "The end time of the reservation window. Specify the value of this parameter in the Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_uid",
-      "required": false,
-      "type": "string",
-      "description": "The unique identifier of a market product. If specified, the request shows only the reservations associated with the market product.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "include_default_reservations",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether or not to include the default flexibility reservation in the response. Possible values: `true` or `false`. Default: `false`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "reservation_uid",
-      "required": false,
-      "type": "string",
-      "description": "reservation_01",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-reservation-tier",
+      "name": "View a reservation tier",
+      "api_path": "GET /api/operations/v1/flexibility-reservations/{reservation_uid}",
+      "operates_on": ["flexibility-reservation"],
+      "steps": [
+        "Send GET to /api/operations/v1/flexibility-reservations/{reservation_uid}"
+      ],
+      "parameters": [
+        { "name": "reservation_uid", "in": "path", "required": null, "type": "string", "description": "The unique ID of the reservation window.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier > Request parameters, row reservation_uid", "quote": "The unique ID of the reservation window." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier > Header", "quote": "application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "a reservation tier with the given reservation_uid exists", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier", "quote": "You can view a complete reservation tier" }] }
+      ],
+      "constraints": [
+        { "text": "The view includes all intervals that belong to the tier.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier", "quote": "including all the intervals that belong to the tier" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier > Response, row 200", "quote": "Successful" }] },
+        { "code": "400", "meaning": "Bad request (malformed request, missing required fields, or failed validations).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier > Response, row 400", "quote": "Bad request (returned when the request is malformed, required fields are missing, or validations fail)." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "View a reservation tier", "quote": "by using the following GET request:" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"data\": [\n    {\n      \"reservation_uid\": string,\n      \"market_product_uid\": string,\n      \"pool_uid\": string,\n      \"reservation_intervals\": [\n        {\n          \"start_utc\": datetime,\n          \"end_utc\": datetime,\n          \"max_duration_sec\": int,\n          \"flex_up_kw\": float,\n          \"flex_down_kw\": float\n        }\n      ]\n    }\n  ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Typo in source: market_product_uid description says 'market prooduct'.",
+    "Naming: the DELETE/GET interval URLs use {start_time}/{end_time} placeholders while the parameter tables name them start_utc and end_utc.",
+    "Reserve flexibilities: reservation_uid is marked required Y but is described as unique ID; the PUT is used for both create and update, while the page says 'Reserve' and 'Updating an existing reservation tier' (no separate POST documented).",
+    "Required/optional status of the DELETE interval and DELETE/GET tier parameters is not documented (tables have no Required column).",
+    "flex_up_kw and flex_down_kw are both marked N in the table yet the NOTE says at least one must be specified.",
+    "Content-Type: application/json is documented as a header for DELETE and GET requests, which have no body; the page also warns 'check and make sure that the client program does not, by default, assign incorrect values to the keys'.",
+    "Example application text 'If [t1 = 11:00, t2 = 11:15, and x = 3600]' is an illustrative example, not a request example; no request body example is provided.",
+    "Both reservation_uid parameters are described as 'The unique ID of the reservation window' although the endpoint is a tier; wording appears copy-pasted.",
+    "Ordered call sequence: partially documented only as a before/after relationship: the page says reservations earmark flexibility 'before scheduling a flexibility event' and that the Planning Optimizer is run automatically on create/update/delete; no ordered sequence of Plan Flex calls (post threshold -> run optimizer -> get power plan) is documented."
+  ]
 }

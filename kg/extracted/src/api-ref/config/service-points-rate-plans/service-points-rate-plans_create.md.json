@@ -1,146 +1,65 @@
 {
   "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
   "title": "Create a service point - rate plan relationship",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-rate-plans-create",
-      "name": "Create a service point - rate plan relationship",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v2/service-point-rate-plans",
-      "steps": [
-        "POST /api/configuration/v2/service-point-rate-plans with request body"
-      ],
-      "parameters": [
-        {
-          "name": "type",
-          "required": true,
-          "type": "string",
-          "description": "Set this parameter to `service_point_rate_plans`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_point_id",
-          "required": true,
-          "type": "string",
-          "description": "Service point identifier.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "rate_plan_id",
-          "required": false,
-          "type": "string",
-          "description": "Rate plan identifier. You can use a single rate plan with multiple service points that are subscribed to the same program or distributed across multiple programs.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_date",
-          "required": false,
-          "type": "string",
-          "description": "Start date of the relationship. If no start date is specified, the  `start_date` is set to the next day by default.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        },
-        {
-          "limit": "HTTP 422: Failed because an entity could not be processed.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because an entity "
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v2/service-point-rate-plans"
+      "id": "service_point_rate_plan",
+      "fields": [
+        { "name": "type", "required": true, "type": "enum", "rule": "Set to service_point_rate_plans.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row type", "quote": "type|Y|Set this parameter to service_point_rate_plans." }] },
+        { "name": "service_point_id", "required": true, "type": "string", "rule": "Service point identifier.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row service_point_id", "quote": "service_point_id|Y|Service point identifier." }] },
+        { "name": "rate_plan_id", "required": false, "type": "string", "rule": "Rate plan identifier; one rate plan can be used with multiple service points subscribed to the same program or across programs.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row rate_plan_id", "quote": "rate_plan_id|N|Rate plan identifier." }] },
+        { "name": "start_date", "required": false, "type": "string", "rule": "Start date of the relationship; defaults to the next day if not specified.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row start_date", "quote": "If no start date is specified, the start_date is set to the next day by default." }] },
+        { "name": "end_date", "required": null, "type": "string", "rule": "Returned in the response example (9999-12-31); not described in the request table.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Response example", "quote": "\"end_date\": \"9999-12-31\"" }] },
+        { "name": "id", "required": null, "type": "string", "rule": "Relationship ID returned in the response example; not described in the request table.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Response example", "quote": "\"id\": \"2b8140a4-5e13-4148-9ffa-a3beecf3a2f3\"" }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "type",
-      "required": true,
-      "type": "string",
-      "description": "Set this parameter to `service_point_rate_plans`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_point_id",
-      "required": true,
-      "type": "string",
-      "description": "Service point identifier.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "rate_plan_id",
-      "required": false,
-      "type": "string",
-      "description": "Rate plan identifier. You can use a single rate plan with multiple service points that are subscribed to the same program or distributed across multiple programs.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_date",
-      "required": false,
-      "type": "string",
-      "description": "Start date of the relationship. If no start date is specified, the  `start_date` is set to the next day by default.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "create-service-point-rate-plan",
+      "name": "Create a service point - rate plan relationship",
+      "api_path": "POST /api/configuration/v2/service-point-rate-plans",
+      "steps": [
+        "Send a POST request to the service-point-rate-plans endpoint with Accept and Content-Type set to application/json",
+        "In data set type to service_point_rate_plans and in attributes set service_point_id, rate_plan_id and optionally start_date",
+        "Check for HTTP 200 and the returned relationship data"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "type", "in": "body", "required": true, "type": "enum", "description": "Set to service_point_rate_plans.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row type", "quote": "type|Y|Set this parameter to service_point_rate_plans." }] },
+        { "name": "service_point_id", "in": "body", "required": true, "type": "string", "description": "Service point identifier. Example ad-sp1.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row service_point_id", "quote": "service_point_id|Y|Service point identifier." }] },
+        { "name": "rate_plan_id", "in": "body", "required": false, "type": "string", "description": "Rate plan identifier. Example plan_1-142.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row rate_plan_id", "quote": "rate_plan_id|N|Rate plan identifier." }] },
+        { "name": "start_date", "in": "body", "required": false, "type": "string", "description": "Start date of the relationship; defaults to the next day. Example 2022-07-01.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row start_date", "quote": "start_date|N|Start date of the relationship." }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row service_point_id", "quote": "service_point_id|Y|Service point identifier." }] },
+        { "needs": "rate-plan-exists-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row rate_plan_id", "quote": "You can use a single rate plan with multiple service points" }] }
+      ],
+      "constraints": [
+        { "text": "type must be set to service_point_rate_plans.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row type", "quote": "Set this parameter to service_point_rate_plans." }] },
+        { "text": "If start_date is not specified it is set to the next day by default.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row start_date", "quote": "If no start date is specified, the start_date is set to the next day by default." }] },
+        { "text": "A single rate plan can be used with multiple service points subscribed to the same program or distributed across multiple programs.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request body parameters, row rate_plan_id", "quote": "subscribed to the same program or distributed across multiple programs" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response data returns the new relationship id, type and attributes including end_date.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": 422, "meaning": "Failed because an entity could not be processed.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Response, 422 row", "quote": "Failed because an entity could not be processed." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Intro", "quote": "You can create a new service point - rate plan relationship with POST requests." },
+        { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Request", "quote": "POST https://<flex_gateway_fqdn>/api/configuration/v2/service-point-rate-plans" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"data\": {\n    \"type\": enum,\n    \"attributes\": {\n      \"service_point_id\": string,\n      \"rate_plan_id\": string,\n      \"start_date\": string\n    }\n\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example",
-      "code": "{\n  \"data\": {\n    \"type\": \"service_point_rate_plans\",\n    \"attributes\": {\n      \"service_point_id\": \"ad-sp1\",\n      \"rate_plan_id\": \"plan_1-142\",\n      \"start_date\": \"2022-07-01\"\n    }\n\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response example",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"id\": \"2b8140a4-5e13-4148-9ffa-a3beecf3a2f3\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"ad-sp1\",\n            \"rate_plan_id\": \"plan_1-142b\",\n            \"start_date\": \"2022-07-01\",\n            \"end_date\": \"9999-12-31\"\n        }\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "rate_plan_id is marked optional (N) although the relationship links a service point to a rate plan; behavior when omitted is not documented.",
+    "Request example uses rate_plan_id 'plan_1-142' while the response example shows 'plan_1-142b'.",
+    "The path is /v2/service-point-rate-plans (singular 'service-point') while the folder and API name are service-points-rate-plans.",
+    "start_date format is shown only by example (2022-07-01); no format rule is documented. end_date and id appear in the response example but are not documented in a response table.",
+    "The skeleton shows 'type: enum' with no other allowed values documented.",
+    "No header Note about client programs on this page, and required status of headers is not documented.",
+    "Whether a service point can have overlapping or multiple active rate plans is not documented."
+  ]
 }

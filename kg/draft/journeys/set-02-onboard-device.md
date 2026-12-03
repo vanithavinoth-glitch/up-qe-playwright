@@ -103,6 +103,8 @@ This is not an onboarding step. After a program subscribes to a device, the opti
 
 **API operation:** `POST /api/configuration/v1/devices`.
 
+**Other device API operations (stage 5 redo, mapped by resource name, medium):** `POST /api/configuration/v1/devices/search`, `PATCH /api/configuration/v1/devices` (id in the body), `GET /api/configuration/v1/devices`, `GET` and `DELETE .../devices/{device_id}`, `PATCH .../devices/{device_id}/transfer`. No onboarding step or prerequisite change.
+
 **Outcome check:** Device creation is described by the UI topic/API success response, but enrollment readiness and model-specific connectivity checks are not uniformly documented. Flag those as undocumented. *Stage 2c exceptions:* for Mysa, an on-demand enrollment report from Uplight Client Support "shows the list of all onboarded devices with their user IDs and enrollment status" ([mysa/_index.dita](../../../documentation/src/xmlsrc/devices/mysa/_index.dita)), and after onboarding Flex ingests Mysa telemetry "at regular intervals" ([mysa/datastreams.dita](../../../documentation/src/xmlsrc/devices/mysa/datastreams.dita)); for FranklinWH, the auto-created `<device_id>_smartmeter` and `<device_id>_solar_pv` devices appearing after program subscription are a documented post-onboarding outcome ([franklinwh/onboarding.dita](../../../documentation/src/xmlsrc/devices/franklinwh/onboarding.dita)).
 
 ## Flow

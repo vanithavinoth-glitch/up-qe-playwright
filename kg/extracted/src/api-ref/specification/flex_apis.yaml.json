@@ -1,0 +1,5555 @@
+{
+ "source": "src/api-ref/specification/flex_apis.yaml",
+ "title": "Flex REST API Specification",
+ "openapi": "3.0.3",
+ "api_version": "4.29",
+ "variants": {
+  "ui": "api"
+ },
+ "extraction_method": "deterministic YAML parse (PyYAML); schema-level only, no examples; regenerated 2026-12-03 after the previous output was lost",
+ "counts": {
+  "paths": 96,
+  "operations": 138,
+  "cross_checked_in_both": 129,
+  "in_markdown_only": 29,
+  "in_spec_only": 9,
+  "markdown_operations": 158,
+  "cross_check_basis": "re-run 2026-12-03 against evidence-verified Markdown extraction"
+ },
+ "servers": [
+  {
+   "url": "https://{flex_gateway_fqdn}"
+  }
+ ],
+ "security_schemes": [
+  "basicAuth"
+ ],
+ "api_operations": [
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/accounts",
+   "operation_id": null,
+   "summary": "View all the existing accounts",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "AccountSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/accounts",
+   "operation_id": null,
+   "summary": "Create a new account",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successfully added new account.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/accounts",
+   "operation_id": null,
+   "summary": "Update an account",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successfully updated the account.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/accounts/{account_id}",
+   "operation_id": null,
+   "summary": "Get a specific account",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "AccountParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/accounts/{account_id}",
+   "operation_id": null,
+   "summary": "Delete an account",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "AccountParam"
+    },
+    {
+     "ref": "DeleteAllParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "Successful.",
+     "content": {}
+    },
+    "406": {
+     "description": "Failed because of incorrect header.",
+     "content": {}
+    },
+    "422": {
+     "description": "Failed because an entry could not be processed (for example, an account ID that does not exist in Flex).",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/accounts/search",
+   "operation_id": null,
+   "summary": "Search accounts",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "AccountSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successfully searched the list of accounts.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/accounts/{account_id}/events",
+   "operation_id": null,
+   "summary": "Find accounts in events",
+   "tags": [
+    "accounts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AccountParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/aggregate_participation_report/{event_id}",
+   "operation_id": null,
+   "summary": "View the aggregate participation report",
+   "tags": [
+    "aggregate_participation_report"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderCsvParam"
+    },
+    {
+     "name": "event_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful. Returns participation statistics of devices in a CSV format with the following fields: `oem` (device model name), `devices_targeted` (number of devices targeted by the event), `devices_peak_started`, `devices_opted_out` (number of opted-out devices), `devices_completed` (number of devices that completely participated in the event), `devices_error_encountered` (number of devices that encountered error), `device_opt_out_rate` (device opt out rate).",
+     "content": {
+      "text/csv": "string"
+     }
+    },
+    "400": {
+     "description": "Failed due to invalid input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts",
+   "operation_id": null,
+   "summary": "Create a new contact",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of contacts",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/contract_commitments",
+   "operation_id": null,
+   "summary": "View all contract commitments",
+   "tags": [
+    "contract_commitments"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ContractCommitQueryParam"
+    },
+    {
+     "ref": "ContractCommitSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The details of all contract commitments",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contract_commitments",
+   "operation_id": null,
+   "summary": "Create a new contract commitment",
+   "tags": [
+    "contract_commitments"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The details of the new contract commitment",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/contract_commitments/{contract_commitment_id}",
+   "operation_id": null,
+   "summary": "View a contract commitment",
+   "tags": [
+    "contract_commitments"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "name": "contract_commitment_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Contract commitment attributes",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/contract_commitments/{contract_commitment_id}",
+   "operation_id": null,
+   "summary": "Update contract commitments",
+   "tags": [
+    "contract_commitments"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "name": "contract_commitment_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The details of the updated contract commitments",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/contract_commitments/{contract_commitment_id}",
+   "operation_id": null,
+   "summary": "Delete a contract commitment",
+   "tags": [
+    "contract_commitments"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "name": "contract_commitment_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "Successful",
+     "content": {}
+    },
+    "406": {
+     "description": "Failed because of incorrect header",
+     "content": {}
+    },
+    "422": {
+     "description": "Failed because of an entry could not be processed",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/contacts/{contact_id}",
+   "operation_id": null,
+   "summary": "Update contacts",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of contacts",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/contacts/{contact_id}/primary_contact",
+   "operation_id": null,
+   "summary": "Update the primary contact of an account",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "account_id",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "Successful.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/{contact_id}/create_link",
+   "operation_id": null,
+   "summary": "Link a contact with one or more accounts",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/contacts/{contact_id}/unlink",
+   "operation_id": null,
+   "summary": "Unlink a contact from one or more accounts",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/{contact_id}/unlink_contract_contact",
+   "operation_id": null,
+   "summary": "Unlink a contract from a contact",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/contacts/{contact_id}/unlink_contract_contact",
+   "operation_id": null,
+   "summary": "Unlink a contract from a contact",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/search",
+   "operation_id": null,
+   "summary": "Search contacts",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of contacts",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/{contact_id}/link_contract_contact",
+   "operation_id": null,
+   "summary": "Link a contact with a contract",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/{contact_id}/contract_contacts/search",
+   "operation_id": null,
+   "summary": "Search contacts associated with a contract",
+   "tags": [
+    "contacts"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "contact_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/holidays",
+   "operation_id": null,
+   "summary": "View a list of holidays",
+   "tags": [
+    "holidays"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "HolidaySortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of holidays",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/holidays",
+   "operation_id": null,
+   "summary": "Create a new holiday",
+   "tags": [
+    "holidays"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The new holiday",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/devices",
+   "operation_id": null,
+   "summary": "View all devices",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "DeviceSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of devices",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/devices",
+   "operation_id": null,
+   "summary": "Add a new device",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/devices",
+   "operation_id": null,
+   "summary": "Update a device",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The updated device",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/devices/{device_id}",
+   "operation_id": null,
+   "summary": "View the details of a specific device",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "DeviceParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Device payload",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/devices/{device_id}",
+   "operation_id": null,
+   "summary": "Delete devices",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "DeviceParam"
+    },
+    {
+     "ref": "DeleteAllParamDevice"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "Successful (the No Content alert doesn't indicate failure)",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/devices/{device_id}/transfer",
+   "operation_id": null,
+   "summary": "Transfer a device",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "DeviceParam"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "406": {
+     "description": "Failed because of incorrect header.",
+     "content": {}
+    },
+    "422": {
+     "description": "Failed because the request could not be processed (for example, the specified service point or parent device doesn't exist in Flex).",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/devices/search",
+   "operation_id": null,
+   "summary": "Search devices",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "DeviceSearchSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Filter the devices that match the search requirements",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/devices/{device_id}/events",
+   "operation_id": null,
+   "summary": "Devices in events",
+   "tags": [
+    "devices"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "DeviceParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of events",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/relationships/search",
+   "operation_id": null,
+   "summary": "Search relationships",
+   "tags": [
+    "relationships"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "406": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/holidays/{id}",
+   "operation_id": null,
+   "summary": "Get details of a given holiday",
+   "tags": [
+    "holidays"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "HolidayParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A Holiday object",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/holidays/{id}",
+   "operation_id": null,
+   "summary": "Delete a holiday",
+   "tags": [
+    "holidays"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "HolidayParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "No Content on Success",
+     "content": {}
+    },
+    "404": {
+     "description": "Holiday not found",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/service-points",
+   "operation_id": null,
+   "summary": "View all the existing service points",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ServicePointSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of service points",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/service-points",
+   "operation_id": null,
+   "summary": "Create a new service point",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The new service point",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/service-points",
+   "operation_id": null,
+   "summary": "Update an existing service point",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The updated service point",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/service-points/{service_point_id}",
+   "operation_id": null,
+   "summary": "View a service point",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ServicePointParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/service-points/{service_point_id}",
+   "operation_id": null,
+   "summary": "Delete service points",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ServicePointParam"
+    },
+    {
+     "ref": "DeleteAllServicePointParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "Successful (the No Content alert doesn't indicate failure).",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/service-points/{service_point_id}/transfer",
+   "operation_id": null,
+   "summary": "Transfer a service point",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "ServicePointParam"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "406": {
+     "description": "Failed because of incorrect header.",
+     "content": {}
+    },
+    "422": {
+     "description": "Failed because the request could not be processed (for example, the specified account doesn't exist in Flex).",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/service-points/search",
+   "operation_id": null,
+   "summary": "Search service points",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The service points that matches the search requirements",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/service-points/{service_point_id}/events",
+   "operation_id": null,
+   "summary": "Service points in events",
+   "tags": [
+    "service-points"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ServicePointParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of events",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs",
+   "operation_id": null,
+   "summary": "View all programs",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ProgramSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of programs",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/programs",
+   "operation_id": null,
+   "summary": "Create a new program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successfully created a program.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs/{program_id}",
+   "operation_id": null,
+   "summary": "View the details of a specific program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    },
+    {
+     "name": "include_zoneinfo_name",
+     "in": "query",
+     "required": false,
+     "type": "boolean"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Program details",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/programs/{program_id}",
+   "operation_id": null,
+   "summary": "Update a program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Returns the newly updated program",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs/{program_id}/notification_users",
+   "operation_id": null,
+   "summary": "List notification users",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "404": {
+     "description": "Failed because of unavailable entry.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/programs/{program_id}/notification_users/{user_id}",
+   "operation_id": null,
+   "summary": "Update a notification user",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    },
+    {
+     "name": "user_id",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "404": {
+     "description": "Failed because of unavailable entry.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/programs/{program_id}/enable",
+   "operation_id": null,
+   "summary": "Enable a disabled program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Returns the newly updated program",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/programs/{program_id}/disable",
+   "operation_id": null,
+   "summary": "Disable a program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Returns the newly updated program",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/programs/search",
+   "operation_id": null,
+   "summary": "Search programs",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ProgramSearchSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of programs",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs/{program_id}/accounts",
+   "operation_id": null,
+   "summary": "Accounts in a program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    },
+    {
+     "name": "search[id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[account_name]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[parent_account_id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[street]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[state]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[city]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[country]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[zip]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[start_date]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[end_date]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "capacity_commitment",
+     "in": "query",
+     "required": false,
+     "type": "boolean"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of accounts currently subscribed in a program",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "406": {
+     "description": "Request not accepted due to invalid query parameters or headers.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs/{program_id}/service_points",
+   "operation_id": null,
+   "summary": "Service points in a program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    },
+    {
+     "ref": "ProgramSPSortParam"
+    },
+    {
+     "name": "search[id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[account_id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[street]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[state]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[city]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[country]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[zip]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[start_date]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[end_date]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[group_ids]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "show_member_groups",
+     "in": "query",
+     "required": false,
+     "type": "boolean"
+    },
+    {
+     "name": "capacity_commitment",
+     "in": "query",
+     "required": false,
+     "type": "boolean"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of currently subscribed service points in a program",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "406": {
+     "description": "Request not accepted due to invalid query parameters or headers.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs/{program_id}/devices",
+   "operation_id": null,
+   "summary": "Devices in a program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    },
+    {
+     "ref": "ProgramDevSortParam"
+    },
+    {
+     "name": "search[id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[device_model_id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[service_point_id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[account_id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[parent_device_id]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[start_date]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[end_date]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[group_ids]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "search[device_function]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "show_member_groups",
+     "in": "query",
+     "required": false,
+     "type": "boolean"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of currently subscribed devices in a program",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "406": {
+     "description": "Request not accepted due to invalid query parameters or headers.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/programs/{program_id}/groups",
+   "operation_id": null,
+   "summary": "Groups in a program",
+   "tags": [
+    "programs"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ProgramParam"
+    },
+    {
+     "ref": "PageNumberProgGrpParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ActiveProgGrpParam"
+    },
+    {
+     "ref": "ProgGrpAttrParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of groups associated with the program.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/subscriptions",
+   "operation_id": null,
+   "summary": "View all subscriptions",
+   "tags": [
+    "subscriptions"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "SubscriptionSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "subscriptions list",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/subscriptions",
+   "operation_id": null,
+   "summary": "Create subscriptions",
+   "tags": [
+    "subscriptions"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Subscription created successfully.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/subscriptions/{subscription_id}",
+   "operation_id": null,
+   "summary": "View a specific subscription",
+   "tags": [
+    "subscriptions"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "SubscriptionParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "subscription details",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/subscriptions/{subscription_id}",
+   "operation_id": null,
+   "summary": "Update subscriptions",
+   "tags": [
+    "subscriptions"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "SubscriptionParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "subscription details",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/subscriptions/{subscription_id}",
+   "operation_id": null,
+   "summary": "Delete subscriptions",
+   "tags": [
+    "subscriptions"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "SubscriptionParam"
+    },
+    {
+     "ref": "DeleteAllParamSubscription"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "No content",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/subscriptions/search",
+   "operation_id": null,
+   "summary": "Search subscriptions",
+   "tags": [
+    "subscriptions"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "SubscriptionSortParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "SearchPageSizeParam"
+    },
+    {
+     "ref": "PageLastIdParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "subscriptions list",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/rate-plans",
+   "operation_id": null,
+   "summary": "View all rate plans",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "SortRatePlanParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "RatePlan",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v2/rate-plans",
+   "operation_id": null,
+   "summary": "Create a new rate plan",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "RatePlan",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/rate-plans/{rate_plan_uid}",
+   "operation_id": null,
+   "summary": "View the details of a rate plan",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RatePlanUidParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v2/rate-plans/{rate_plan_uid}",
+   "operation_id": null,
+   "summary": "Update a rate plan",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RatePlanUidParam"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v2/rate-plans/{rate_plan_uid}",
+   "operation_id": null,
+   "summary": "Delete Rate Plan",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RatePlanUidParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/rate-plans/{rate_plan_uid}/rate-tier-sets",
+   "operation_id": null,
+   "summary": "View rate tier sets of a rate plan",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RatePlanUidParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Rate Tier Set object",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/rate-plans/{rate_plan_uid}/for-range",
+   "operation_id": null,
+   "summary": "View rate tier sets of a rate plan with date range",
+   "tags": [
+    "Rate plans"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "RatePlanUidParam"
+    },
+    {
+     "ref": "StartAtDateParam"
+    },
+    {
+     "ref": "EndAtDateParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "RatePlans",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/rate-tier-sets",
+   "operation_id": null,
+   "summary": "View all rate tier sets",
+   "tags": [
+    "Rate tier set"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "SortRateTierSetParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Array of RateTier objects",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v2/rate-tier-sets",
+   "operation_id": null,
+   "summary": "Create a new rate tier set",
+   "tags": [
+    "Rate tier set"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "RateTierSetCreate"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "New RateTier object",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
+   "operation_id": null,
+   "summary": "View the details of a rate tier set",
+   "tags": [
+    "Rate tier set"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RateTierUidParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
+   "operation_id": null,
+   "summary": "Update a rate tier set",
+   "tags": [
+    "Rate tier set"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RateTierUidParam"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "RateTierSetPatchRequest"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
+   "operation_id": null,
+   "summary": "Delete rate tier set",
+   "tags": [
+    "Rate tier set"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "RateTierUidParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/service-point-rate-plans",
+   "operation_id": null,
+   "summary": "View all service point - rate plan relationships",
+   "tags": [
+    "Service point - rate plan"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "PageLastIdParam"
+    },
+    {
+     "ref": "ServicePointRatePlanSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of service point - rate plan relationships.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v2/service-point-rate-plans",
+   "operation_id": null,
+   "summary": "Create a service point - rate plan relationship",
+   "tags": [
+    "Service point - rate plan"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successfully created service point - rate plan relationship.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v2/service-point-rate-plans/{id}",
+   "operation_id": null,
+   "summary": "View a specific service point - rate plan relationship",
+   "tags": [
+    "Service point - rate plan"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ServicePointRatePlanParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The response shows the relationship between a service point and a rate plan.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v2/service-point-rate-plans/{id}",
+   "operation_id": null,
+   "summary": "Delete service point - rate plan relationships",
+   "tags": [
+    "Service point - rate plan"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ServicePointRatePlanParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "No Content response if deleted successfully.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v2/service-point-rate-plans/search",
+   "operation_id": null,
+   "summary": "Search service point - rate plan relationships",
+   "tags": [
+    "Service point - rate plan"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "PageLastIdParam"
+    },
+    {
+     "ref": "ServicePointRatePlanSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The *service point - rate plan* relationships that match the search parameters.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events",
+   "operation_id": null,
+   "summary": "View all events",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "EventSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events/{event_id}",
+   "operation_id": null,
+   "summary": "View the details of a specific event",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Event payload",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v2/events/search",
+   "operation_id": null,
+   "summary": "Search events",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "EventSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "events list",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events/{event_id}/accounts",
+   "operation_id": null,
+   "summary": "View the accounts associated with an event",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of accounts",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events/{event_id}/service_points",
+   "operation_id": null,
+   "summary": "View the service points associated with an event",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of currently subscribed service points in an event",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events/{event_id}/devices",
+   "operation_id": null,
+   "summary": "View the devices associated with an event",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of currently subscribed devices in an event",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events/{event_id}/resources/{resource_id}/baselines",
+   "operation_id": null,
+   "summary": "View the baseline method",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "ResourceIdParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Returns singular baseline object for the primary resource for the event. If a secondary resource is passed in, it will still return the baseline for the primary.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/operations/v2/events/{event_id}/resources/{resource_id}/baselines",
+   "operation_id": null,
+   "summary": "Update the baseline method",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "ResourceIdParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Returns the updated baseline object for the primary resource in the event.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/events/{event_id}/report",
+   "operation_id": null,
+   "summary": "View event reports",
+   "tags": [
+    "Events V2"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Report data for the event.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/events",
+   "operation_id": null,
+   "summary": "View events for a specific program",
+   "tags": [
+    "Events V1"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "program_uid",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_time",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_time",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "scheduled_events_only",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/events",
+   "operation_id": null,
+   "summary": "Create events",
+   "tags": [
+    "Events V1"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "CreateEvent"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/events/{event_uid}",
+   "operation_id": null,
+   "summary": "View event details",
+   "tags": [
+    "Events V1"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "event_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/operations/v1/events/{event_uid}",
+   "operation_id": null,
+   "summary": "Update event start time, end time, targeted groups, or flexibility commitments.",
+   "tags": [
+    "Events V1"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "event_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/events/cancel",
+   "operation_id": null,
+   "summary": "Cancel events",
+   "tags": [
+    "Events V1"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "201": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/opt-outs",
+   "operation_id": null,
+   "summary": "Opt out of events",
+   "tags": [
+    "Events V1"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "201": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/stream-types/",
+   "operation_id": null,
+   "summary": "View standard time series measurement names",
+   "tags": [
+    "telemetry"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/telemetry/{resource_uid}/",
+   "operation_id": null,
+   "summary": "View time series telemetry data",
+   "tags": [
+    "telemetry"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "measurement-names",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "timerange_per_page",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "page[number]",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": null
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/telemetry/",
+   "operation_id": null,
+   "summary": "Post telemetry time-series data for resources. Note that the trailing slash (`/`) in the URL is mandatory",
+   "tags": [
+    "telemetry"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "TelemetryTimeseries"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/power-plans",
+   "operation_id": null,
+   "summary": "Post power plans",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "201": {
+     "description": "Created",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/power-plans/{resource_uid}",
+   "operation_id": null,
+   "summary": "View power plans",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/power-plans/{resource_uid}",
+   "operation_id": null,
+   "summary": "View power plans in paginated format",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/adjusted-real-time-power-plans/{resource_uid}",
+   "operation_id": null,
+   "summary": "View adjusted real-time power plan",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/timeseries/{resource_uid}",
+   "operation_id": null,
+   "summary": "View the optimization time series data",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "stream_type",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/flexibility-tiers",
+   "operation_id": null,
+   "summary": "Create flexibility tiers",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "201": {
+     "description": "Created",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/flexibility-tiers/{resource_uid}",
+   "operation_id": null,
+   "summary": "View flexibility tiers",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/thresholds",
+   "operation_id": null,
+   "summary": "Create thresholds",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "201": {
+     "description": "Created",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/thresholds/{resource_uid}",
+   "operation_id": null,
+   "summary": "View thresholds",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PUT",
+   "path": "/api/operations/v1/flexibility-reservations",
+   "operation_id": null,
+   "summary": "Reserve flexibility",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "201": {
+     "description": "Created",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/optimize",
+   "operation_id": null,
+   "summary": "Run Planning Optimizer",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "object"
+    }
+   },
+   "responses": {
+    "201": {
+     "description": "Success",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/adjusted-real-time-net-load/{resource_uid}",
+   "operation_id": null,
+   "summary": "View adjusted real-time net load",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "resource_uid",
+     "in": "path",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v2/flexibilities",
+   "operation_id": null,
+   "summary": "Get flexibility (V2 API).",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "program_uid",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "resource_type",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "resource_uids",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "min_duration_sec",
+     "in": "query",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "name": "granularity_sec",
+     "in": "query",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "name": "max_price_per_kwh",
+     "in": "query",
+     "required": false,
+     "type": "number"
+    },
+    {
+     "name": "market_product_uids",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "page",
+     "in": "query",
+     "required": false,
+     "type": "integer"
+    },
+    {
+     "name": "page_size",
+     "in": "query",
+     "required": false,
+     "type": "integer"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successfully retrieved flexibility data.",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "400": {
+     "description": "Invalid or missing query parameters.",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "500": {
+     "description": "Internal server error while fetching flexibility data.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/aggregated_flexibilities",
+   "operation_id": null,
+   "summary": "View the available flexibility for service point groups",
+   "tags": [
+    "Planning and flexibility"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "program_uid",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "group_uids",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "market_product_uid",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "granularity_sec",
+     "in": "query",
+     "required": true,
+     "type": "number"
+    },
+    {
+     "name": "duration_sec",
+     "in": "query",
+     "required": true,
+     "type": "number"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Success",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/forecast/results",
+   "operation_id": null,
+   "summary": "View forecast results",
+   "tags": [
+    "Forecasting"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "name": "stream_type",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "identifier",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "start_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "end_utc",
+     "in": "query",
+     "required": true,
+     "type": "string"
+    },
+    {
+     "name": "issue_time",
+     "in": "query",
+     "required": false,
+     "type": "string"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The forecast result as a time series",
+     "content": {
+      "application/json": "array<ForecastDataPoint>"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/forecast/results",
+   "operation_id": null,
+   "summary": "Post forecast results",
+   "tags": [
+    "Forecasting"
+   ],
+   "deprecated": false,
+   "parameters": [],
+   "request_body": {
+    "required": true,
+    "content": {
+     "application/json": "ForecastTimeseries"
+    }
+   },
+   "responses": {
+    "200": {
+     "description": "Forecast version (either provided or auto-generated)",
+     "content": {
+      "application/json": "ForecastVersion"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/power_constraints",
+   "operation_id": null,
+   "summary": "View power constraints",
+   "tags": [
+    "Power Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "PowerConstraintSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of Power Constraints.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/power_constraints",
+   "operation_id": null,
+   "summary": "Create a new power constraint",
+   "tags": [
+    "Power Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The newly created Power Constraint.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/power_constraints/{power_constraint_id}",
+   "operation_id": null,
+   "summary": "View the details of a power constraint",
+   "tags": [
+    "Power Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PowerConstraintIdentifierParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The Power Constraint payload.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/operations/v1/power_constraints/{power_constraint_id}",
+   "operation_id": null,
+   "summary": "Update a power constraint",
+   "tags": [
+    "Power Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PowerConstraintIdentifierParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The updated Power Constraint payload.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/operations/v1/power_constraints/{power_constraint_id}",
+   "operation_id": null,
+   "summary": "Delete power constraints",
+   "tags": [
+    "Power Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PowerConstraintIdentifierParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "Successful (the No Content alert doesn't indicate failure).",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/power_constraints/search",
+   "operation_id": null,
+   "summary": "Search power constraints",
+   "tags": [
+    "Power Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "PowerConstraintSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of Power Constraints",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/energy_constraints",
+   "operation_id": null,
+   "summary": "View energy constraints",
+   "tags": [
+    "Energy Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "EnergyConstraintSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of Energy Constraints for a given resource.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/energy_constraints",
+   "operation_id": null,
+   "summary": "Create a new energy constraint",
+   "tags": [
+    "Energy Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The newly created energy constraint.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/operations/v1/energy_constraints/{energy_constraint_id}",
+   "operation_id": null,
+   "summary": "View the details of an energy constraint",
+   "tags": [
+    "Energy Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EnergyConstraintIdentifierParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The Energy Constraint payload.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/operations/v1/energy_constraints/{energy_constraint_id}",
+   "operation_id": null,
+   "summary": "Update an energy constraint",
+   "tags": [
+    "Energy Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EnergyConstraintIdentifierParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The updated Energy Constraint payload.",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/operations/v1/energy_constraints/{energy_constraint_id}",
+   "operation_id": null,
+   "summary": "Delete energy constraints",
+   "tags": [
+    "Energy Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EnergyConstraintIdentifierParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "No content on success.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/energy_constraints/search",
+   "operation_id": null,
+   "summary": "Search energy constraints",
+   "tags": [
+    "Energy Constraints"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "ContentTypeHeaderParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "EnergyConstraintSortParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "A list of Energy Constraints",
+     "content": {
+      "application/json": "object"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/operations/v1/frequency_response_events",
+   "operation_id": null,
+   "summary": "Create a frequency response event",
+   "tags": [
+    "Frequency Response Events"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The new frequency response event",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "400": {
+     "description": "Bad request.  Returned in the event that the request is malformed, required fields are missing or other validations fail.",
+     "content": {}
+    },
+    "422": {
+     "description": "Unprocessable entity. Returned if DROMS was unable to create the event or was unable to send droop curves to PC.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/operations/v1/frequency_response_events/{event_id}",
+   "operation_id": null,
+   "summary": "Update a frequency response event",
+   "tags": [
+    "Frequency Response Events"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "The updated frequency response event",
+     "content": {
+      "application/json": "object"
+     }
+    },
+    "400": {
+     "description": "Bad request.  Returned in the event that the request is malformed, required fields are missing or other validations fail.",
+     "content": {}
+    },
+    "422": {
+     "description": "Unprocessable entity. Returned if DROMS was unable to create the event or was unable to send droop curves to PC.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/operations/v1/frequency_response_events/{event_id}",
+   "operation_id": null,
+   "summary": "Delete a frequency response event",
+   "tags": [
+    "Frequency Response Events"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "EventParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "EventParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "204": {
+     "description": "No content",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/groups",
+   "operation_id": null,
+   "summary": "View all groups",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberGrpParam"
+    },
+    {
+     "ref": "PageSizeGrpParam"
+    },
+    {
+     "ref": "GroupSortParam"
+    },
+    {
+     "ref": "AutogroupParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful",
+     "content": {
+      "application/json": "GroupArrayResponseRef"
+     }
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/groups",
+   "operation_id": null,
+   "summary": "Create a new group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "GroupResponseRef"
+     }
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "GET",
+   "path": "/api/configuration/v1/groups/{id}",
+   "operation_id": null,
+   "summary": "View a specific group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "GroupUidParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "GroupResponseRef"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/configuration/v1/groups/{id}",
+   "operation_id": null,
+   "summary": "Update a group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "GroupUidParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "SuccessfulRef"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/configuration/v1/groups/{id}",
+   "operation_id": null,
+   "summary": "Delete a group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "GroupUidParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "SuccessfulRef"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/groups/{id}/resource-type/accounts/search",
+   "operation_id": null,
+   "summary": "Search accounts by group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "GroupUidParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ResourceAccountSortParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "ResourceAccountRef"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/groups/{id}/resource-type/devices/search",
+   "operation_id": null,
+   "summary": "Search devices by group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "GroupUidParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ResourceDeviceSortParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    },
+    {
+     "ref": "AcceptHeaderParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "ResourceDeviceRef"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/groups/{id}/resource-type/service_points/search",
+   "operation_id": null,
+   "summary": "Search service points by group",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "GroupUidParam"
+    },
+    {
+     "ref": "PageNumberParam"
+    },
+    {
+     "ref": "PageSizeParam"
+    },
+    {
+     "ref": "ResourceServicePointSortParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "ResourceServicePointResponse"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  },
+  {
+   "method": "POST",
+   "path": "/api/configuration/v1/groups/search",
+   "operation_id": null,
+   "summary": "Search groups",
+   "tags": [
+    "groups"
+   ],
+   "deprecated": false,
+   "parameters": [
+    {
+     "ref": "AcceptHeaderParam"
+    },
+    {
+     "ref": "PageNumberGrpParam"
+    },
+    {
+     "ref": "PageSizeGrpParam"
+    },
+    {
+     "ref": "GroupSortParam"
+    },
+    {
+     "ref": "ContentTypeParam"
+    }
+   ],
+   "request_body": {
+    "required": null,
+    "content": {}
+   },
+   "responses": {
+    "200": {
+     "description": "Successful.",
+     "content": {
+      "application/json": "GroupArrayResponseRef"
+     }
+    },
+    "404": {
+     "description": "The specified resource wasn't found.",
+     "content": {}
+    },
+    "400": {
+     "description": "Failed because of incorrect input or unsupported format.",
+     "content": {}
+    }
+   },
+   "security": null
+  }
+ ],
+ "conflicts": [
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "DELETE",
+   "path": "/api/operations/v1/ev-charging-sessions/{}",
+   "sources": [
+    "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "DELETE",
+   "path": "/api/operations/v1/flexibility-reservations",
+   "sources": [
+    "src/api-ref/ops/plan_flex_reservation.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "DELETE",
+   "path": "/api/operations/v1/flexibility-reservations/{}",
+   "sources": [
+    "src/api-ref/ops/plan_flex_reservation.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/configuration/v1/devicess/{}/events",
+   "sources": [
+    "src/api-ref/config/devices/devices_events.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/ev-charging-sessions",
+   "sources": [
+    "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/ev-charging-sessions/{}",
+   "sources": [
+    "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/flexibilities/{}",
+   "sources": [
+    "src/api-ref/ops/plan_flex_get-flex.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/flexibility-reservations",
+   "sources": [
+    "src/api-ref/ops/plan_flex_reservation.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/flexibility-reservations/{}",
+   "sources": [
+    "src/api-ref/ops/plan_flex_reservation.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/job-status",
+   "sources": [
+    "src/api-ref/ops/job-status-viewall.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v1/openadr/communication_status",
+   "sources": [
+    "src/api-ref/ops/openadr_comm.md",
+    "src/api-ref/ops/opnadr_comm.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v2/adjusted-real-time-net-load",
+   "sources": [
+    "src/api-ref/ops/adjusted-real-time-net-load.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v2/adjusted-real-time-power-plans",
+   "sources": [
+    "src/api-ref/ops/adjusted-real-time-power-plans.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v2/events/{}/performance_report",
+   "sources": [
+    "src/api-ref/ops/events-v2/events-v2_viewperfrep.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "GET",
+   "path": "/api/operations/v2/forecast/results",
+   "sources": [
+    "src/api-ref/ops/forecasting/forecasting_view.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "PATCH",
+   "path": "/api/configuration/v1/contract-commitments",
+   "sources": [
+    "src/api-ref/config/contract_commitments/contract_commitments_update.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "PATCH",
+   "path": "/api/configuration/v1/programs/{}/notification_user/{}",
+   "sources": [
+    "src/api-ref/config/programs/programs_updatenotif.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "PATCH",
+   "path": "/api/configuration/v1/service-points/{}",
+   "sources": [
+    "src/api-ref/config/service-points/service-points_update.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "PATCH",
+   "path": "/api/operations/v1/ev-charging-sessions/{}",
+   "sources": [
+    "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-update.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "PATCH",
+   "path": "/api/operations/v2/events/{}/cancel",
+   "sources": [
+    "src/api-ref/ops/events-v2/events-v2_cancel.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/account-contact",
+   "sources": [
+    "src/api-ref/config/accounts/account_contact_pair.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/autogroups/search",
+   "sources": [
+    "src/api-ref/config/groups/grp_autogrp_search.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/{}/unlink",
+   "sources": [
+    "src/api-ref/config/contacts/contacts-unlink-accounts.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/contract-commitments",
+   "sources": [
+    "src/api-ref/config/contract_commitments/contract_commitments_create.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/contract_contact_pairs/search",
+   "sources": [
+    "src/api-ref/config/contacts/contact-contract-pair-search.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/contract_contacts/search",
+   "sources": [
+    "src/api-ref/config/contacts/contact-contract-search.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/configuration/v1/groups/{}/resource-type/service_devices/search",
+   "sources": [
+    "src/api-ref/config/groups/groups_devices_search.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/oauth2/token",
+   "sources": [
+    "src/api-ref/overview.md"
+   ]
+  },
+  {
+   "kind": "in_markdown_not_in_spec",
+   "method": "POST",
+   "path": "/api/operations/v1/ev-charging-sessions",
+   "sources": [
+    "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-create.md"
+   ]
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "GET",
+   "path": "/api/configuration/v1/devices/{device_id}/events"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "GET",
+   "path": "/api/operations/v2/adjusted-real-time-net-load/{resource_uid}"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "GET",
+   "path": "/api/operations/v2/adjusted-real-time-power-plans/{resource_uid}"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "PATCH",
+   "path": "/api/configuration/v1/contract_commitments/{contract_commitment_id}"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "PATCH",
+   "path": "/api/configuration/v1/programs/{program_id}/notification_users/{user_id}"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "PATCH",
+   "path": "/api/configuration/v1/service-points"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "POST",
+   "path": "/api/configuration/v1/contacts/{contact_id}/contract_contacts/search"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "POST",
+   "path": "/api/configuration/v1/contract_commitments"
+  },
+  {
+   "kind": "in_spec_not_in_markdown",
+   "method": "POST",
+   "path": "/api/configuration/v1/groups/{id}/resource-type/devices/search"
+  }
+ ],
+ "open_questions": [
+  "Spec-only operations have no Markdown reference topic; Markdown-only operations are absent from the spec. Recorded, not resolved."
+ ]
+}

@@ -1,31 +1,82 @@
 {
   "source": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md",
   "title": "Update the baseline method",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v2-updatebaseline",
-      "name": "Update the baseline method",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines",
-      "steps": [
-        "PATCH /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines"
+      "id": "resource_baseline",
+      "fields": [
+        { "name": "id", "required": false, "type": "string", "rule": "The unique ID of the resource.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row id", "quote": "id|N|The unique ID of the resource" }] },
+        { "name": "type", "required": false, "type": "string", "rule": "This parameter must always be set to resource_baselines.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row type", "quote": "This parameter must always be set to resource_baselines." }] },
+        { "name": "profile_uid", "required": false, "type": "string", "rule": "FaaS Profile uid.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row profile_uid", "quote": "profile_uid|N|FaaS Profile uid." }] },
+        { "name": "assignment_lock", "required": "not documented", "type": "boolean", "rule": "Shown in the request body skeleton only; not described in the parameters table.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body skeleton", "quote": "\"assignment_lock\": boolean," }] },
+        { "name": "resource_type", "required": false, "type": "string", "rule": "The type of the resource (ParticipantAccount, ServicePoint, or Device).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row resource_type", "quote": "The type of the resource (ParticipantAccount, ServicePoint, or Device)" }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "update-event-resource-baseline",
+      "name": "Update the baseline method",
+      "api_path": "PATCH https://<flex_gateway_fqdn>/api/operations/v2/events/{event_id}/resources/{resource_id}/baselines",
+      "operates_on": ["resource_baseline"],
+      "creates": [],
+      "steps": [
+        "Send a PATCH request to the baselines endpoint of the event resource",
+        "Provide event_id and resource_id in the path",
+        "Send a request body with data.id, data.type and data.attributes (profile_uid, assignment_lock, resource_type)"
+      ],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": true, "type": "string", "description": "The unique ID of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Path parameters, row event_id", "quote": "event_id|Y|The unique ID of the event." }] },
+        { "name": "resource_id", "in": "path", "required": true, "type": "string", "description": "The unique ID of the resource.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Path parameters, row resource_id", "quote": "resource_id|Y|The unique ID of the resource." }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "application/json (first Header table) or application/vnd.api+json (second Header table).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Header table (first), Accept row", "quote": "Accept| application/json|" },
+                       { "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Header table (second), Accept row", "quote": "Accept| application/vnd.api+json|" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "application/json (first Header table) or application/vnd.api+json (second Header table).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Header table (first), Content-Type row", "quote": "Content-Type| application/json|" },
+                       { "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Header table (second), Content-Type row", "quote": "Content-Type|application/vnd.api+json|" }] },
+        { "name": "data.id", "in": "body", "required": false, "type": "string", "description": "The unique ID of the resource.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row id", "quote": "id|N|The unique ID of the resource" }] },
+        { "name": "data.type", "in": "body", "required": false, "type": "string", "description": "This parameter must always be set to resource_baselines.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row type", "quote": "type|N|This parameter must always be set to resource_baselines." }] },
+        { "name": "data.attributes.profile_uid", "in": "body", "required": false, "type": "string", "description": "FaaS Profile uid.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row profile_uid", "quote": "profile_uid|N|FaaS Profile uid." }] },
+        { "name": "data.attributes.assignment_lock", "in": "body", "required": "not documented", "type": "boolean", "description": "not documented",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body skeleton", "quote": "\"assignment_lock\": boolean," }] },
+        { "name": "data.attributes.resource_type", "in": "body", "required": false, "type": "string", "description": "The type of the resource (ParticipantAccount, ServicePoint, or Device).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row resource_type", "quote": "resource_type|N|The type of the resource (ParticipantAccount, ServicePoint, or Device)" }] }
+      ],
+      "preconditions": [
+        { "needs": "An event and a resource (primary subscriber) identified by event_id and resource_id exist.", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Path parameters", "quote": "event_id|Y|The unique ID of the event." }] }
+      ],
+      "constraints": [
+        { "text": "The type parameter must always be set to resource_baselines.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request body parameters, row type", "quote": "This parameter must always be set to resource_baselines." }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Second Header section, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [],
+      "evidence": [
+        { "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Intro", "quote": "You can update the baseline method of the primary subscribers of an event with the help of the PATCH request." },
+        { "file": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md", "locator": "Request", "quote": "PATCH https://<flex_gateway_fqdn>/api/operations/v2/events/{event_id}/resources/{resource_id}/baselines" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Two Header sections conflict: the first lists Accept and Content-Type as application/json, the second as application/vnd.api+json; not resolved.",
+    "Request body skeleton includes assignment_lock but the Request body parameters table does not list it.",
+    "All listed body parameters (id, type, profile_uid, resource_type) are marked N (optional), although type 'must always be set to resource_baselines'.",
+    "Body id description ('The unique ID of the resource', example acct_20191011) duplicates path resource_id; relationship between the two is not documented.",
+    "No Response section is documented (no HTTP response codes or response body).",
+    "The Example request path wraps IDs in literal braces ({example_event_id_flex032020}) and no request body example is given.",
+    "Which baseline method values or profile_uid values are valid is not documented; semantics of 'baseline method' vs profile_uid not documented."
+  ]
 }

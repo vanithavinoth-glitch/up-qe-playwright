@@ -1,12 +1,11 @@
 {
   "source": "src/api-ref/config/service-points/_index.md",
   "title": "service-points API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Pure index page: it lists capabilities (view details of existing service points; create new service points; update or remove existing service points) but documents no paths, parameters, or responses; operations are extracted from the child pages.",
+    "The index does not mention the search, transfer, or service-points-in-events operations that have their own pages in this folder."
+  ]
 }

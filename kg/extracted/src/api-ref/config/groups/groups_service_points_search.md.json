@@ -1,187 +1,89 @@
 {
   "source": "src/api-ref/config/groups/groups_service_points_search.md",
   "title": "Search service points by group",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-groups-service-points-search",
-      "name": "Search service points by group",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v1/groups/&lbrace;group_id&rbrace;/resource-type/service_points/search",
-      "steps": [
-        "POST /api/configuration/v1/groups/&lbrace;group_id&rbrace;/resource-type/service_points/search with request body"
-      ],
-      "parameters": [
-        {
-          "name": "group_id",
-          "required": true,
-          "type": "string",
-          "description": "The unique group identifier.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of results displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 results on a page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the results in the sets of 20 results, and then shows the first page with the first 20 results.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (service point identifier), `account_id` (account identifier), and `account_name` (account name).    Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_count",
-          "required": false,
-          "type": "string",
-          "description": "0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "\"Resi_SP_2\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "account_id",
-          "required": false,
-          "type": "string",
-          "description": "\"Resi_ACC\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/groups/groups_service_points_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/groups/groups_service_points_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v1/groups/&lbrace;group_id&rbrace;/resource-type/service_points/search"
+      "id": "service-point",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "The unique identifier of the service point.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Response body parameters, row id", "quote": "id|The unique identifier of the service point." }] },
+        { "name": "account_id", "required": null, "type": "string", "rule": "The account identifier.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Response body parameters, row account_id", "quote": "account_id|The account identifier." }] },
+        { "name": "account_name", "required": null, "type": "string", "rule": "The name of the account.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Response body parameters, row account_name", "quote": "account_name|The name of the account." }] },
+        { "name": "device_count", "required": null, "type": "integer", "rule": "Documented as the number of devices associated with the account; always 0.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Response body parameters, row device_count", "quote": "The value is always set to 0." }] }
+      ]
+    },
+    {
+      "id": "group",
+      "fields": [
+        { "name": "group_id", "required": true, "type": "not documented", "rule": "The unique group identifier.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Path parameters, row group_id", "quote": "group_id|Y|The unique group identifier." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "group_id",
-      "required": true,
-      "type": "string",
-      "description": "The unique group identifier.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of results displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 results on a page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the results in the sets of 20 results, and then shows the first page with the first 20 results.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (service point identifier), `account_id` (account identifier), and `account_name` (account name).    Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_count",
-      "required": false,
-      "type": "string",
-      "description": "0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "\"Resi_SP_2\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "account_id",
-      "required": false,
-      "type": "string",
-      "description": "\"Resi_ACC\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "search-service-points-by-group",
+      "name": "Search service points by group",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/configuration/v1/groups/{group_id}/resource-type/service_points/search",
+      "operates_on": ["group", "service-point"],
+      "steps": [
+        "Send a POST request with the group_id in the path and Accept/Content-Type headers set to application/json",
+        "Optionally add page[size], page[number] and sort query parameters",
+        "Omit the request body to retrieve all service points associated with the group, or provide a search object for a more advanced search"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "group_id", "in": "path", "required": true, "type": "not documented", "description": "The unique group identifier. Example: test1-group.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Path parameters, row group_id", "quote": "group_id|Y|The unique group identifier." }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "not documented", "description": "The number of results displayed on a single page. Up to 100 results; default 20.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Query parameters, row page[size]", "quote": "page[size]|N|The number of results displayed on a single page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "not documented", "description": "The specific page in the series of pages that you want to view. Default 1.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Query parameters, row page[number]", "quote": "page[number]|N|The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "not documented", "description": "Sort ascending by id, account_id or account_name; prefix with - for descending.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Query parameters, row sort", "quote": "`id` (service point identifier), `account_id` (account identifier), and `account_name` (account name)" }] },
+        { "name": "search.id", "in": "body", "required": false, "type": "string", "description": "The unique identifier of a service point.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Request body parameters", "quote": "id: The unique identifier of a service point." }] },
+        { "name": "search.account_id", "in": "body", "required": false, "type": "string", "description": "The unique identifier of an account.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Request body parameters", "quote": "account_id: The unique identifier" }] },
+        { "name": "search.account_name", "in": "body", "required": false, "type": "string", "description": "The name of an account.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Request body parameters", "quote": "account_name: The name of an account." }] }
+      ],
+      "preconditions": [
+        { "needs": "group-exists",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Intro", "quote": "search and retrieve all service points associated with a group" }] }
+      ],
+      "constraints": [
+        { "text": "Page size limit of 100 results per page.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Query parameters, row page[size]", "quote": "You can view up to 100 results on a page." }] },
+        { "text": "A request body is optional; without it all service points associated with the group are returned.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Request body", "quote": "Perform the search operation without a request body to retrieve all service points associated with the group" }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Header, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body contains data array of service points.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/groups/groups_service_points_search.md", "locator": "Request", "quote": "POST https://<flex_gateway_fqdn>/api/configuration/v1/groups/{group_id}/resource-type/service_points/search" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body parameters",
-      "code": "{\n  \"search\": {\n    \"id\": string,\n    \"account_id\": string,\n    \"account_name\": string\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response body",
-      "code": "{\n  \"data\": [\n    {\n      \n      \"id\": string,\n      \"account_id\": string,\n      \"account_name\": string,\n      \"device_count\": integer\n    },\n    ...,\n    ...\n  ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Types of query and path parameters are not documented.",
+    "The request-body description for account_id in the source is cut off ('The unique identifier' with no noun); interpreted as an account identifier from the field name only.",
+    "Response parameter examples for account_id ('Resi_ACC') and account_name ('acc_id') look swapped relative to their names.",
+    "device_count is described as 'number of devices associated with the account' on a service point response, and is always 0.",
+    "Whether request body search supports partial matching is not documented."
+  ]
 }

@@ -1,272 +1,61 @@
 {
   "source": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md",
   "title": "View all contract commitments",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contract-commitments-viewall",
-      "name": "View all contract commitments",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/contract_commitments",
-      "steps": [
-        "GET /api/configuration/v1/contract_commitments with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of records displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of accounts shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 5000 accounts on a page. Default: 25.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view. The `links` section of the output provides the URI to view the next page. Default: 1.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "contract_id",
-          "required": false,
-          "type": "string",
-          "description": "Contract ID of a contract commitment.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_date",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_date",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "contract_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "commitment_type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "capacity",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "incentive",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "firm_demand",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/contract_commitments"
+      "id": "contract-commitment",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "Unique ID of the contract commitment.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row id", "quote": "Unique ID of the contract commitment." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "Set to contract_commitments", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row type", "quote": "The type of the resource. This parameter is set to contract_commitments." }] },
+        { "name": "start_date", "required": "not documented", "type": "string", "rule": "YYYY-MM-DD format", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row start_date", "quote": "The contract commitment's start date in the YYYY-MM-DD format." }] },
+        { "name": "end_date", "required": "not documented", "type": "string", "rule": "YYYY-MM-DD format", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row end_date", "quote": "The contract commitment's end date in the YYYY-MM-DD format." }] },
+        { "name": "contract_id", "required": "not documented", "type": "string", "rule": "Available for a primary subscription; returned as NULL for a secondary subscription", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row contract_id", "quote": "is returned as NULL for a secondary subscription." }] },
+        { "name": "commitment_type", "required": "not documented", "type": "string", "allowed": ["reduce_by", "firm_demand"], "rule": "Possible values: reduce_by, firm_demand", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row commitment_type", "quote": "The type of the commitment. Possible values: reduce_by, firm_demand." }] },
+        { "name": "capacity", "required": "not documented", "type": "number", "rule": "The kW value of the committed load shed capacity.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row capacity", "quote": "The kW value of the committed load shed capacity." }] },
+        { "name": "incentive", "required": "not documented", "type": "number", "rule": "The incentive rate of the commitment (incentive per kW).", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row incentive", "quote": "The incentive rate of the commitment (incentive per kW)." }] },
+        { "name": "firm_demand", "required": "not documented", "type": "number", "rule": "Only applicable if the commitment type is firm_demand", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row firm_demand", "quote": "The firm demand (kW) of the commitment. Only applicable if the commitment type is firm_demand." }] },
+        { "name": "expected_load", "required": "not documented", "type": "number", "rule": "Only applicable if the commitment type is firm_demand", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row expected_load", "quote": "The expected load (kW) of the commitment. Only applicable if the commitment type is firm_demand." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of records displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of accounts shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 5000 accounts on a page. Default: 25.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view. The `links` section of the output provides the URI to view the next page. Default: 1.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "contract_id",
-      "required": false,
-      "type": "string",
-      "description": "Contract ID of a contract commitment.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_date",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_date",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "contract_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "commitment_type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "capacity",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "incentive",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "firm_demand",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-contract-commitments",
+      "name": "View all contract commitments (paginated)",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/contract_commitments",
+      "operates_on": ["contract-commitment"],
+      "creates": [],
+      "steps": [
+        "Send a GET request with Accept: application/json.",
+        "Optionally set page[size], page[number] and contract_id query parameters.",
+        "Use the links section (self, first, prev, next, last) at the end of each page to navigate."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "not documented (example 10)", "description": "The number of records displayed on a single page; up to 5000 per page; default 25.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Query parameters, row page[size]", "quote": "You can view up to 5000 accounts on a page. Default: 25." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "not documented (example 15)", "description": "The specific page in the series of pages that you want to view; default 1.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Query parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "contract_id", "in": "query", "required": false, "type": "not documented (example 100090)", "description": "Contract ID of a contract commitment.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Query parameters, row contract_id", "quote": "contract_id|N|Contract ID of a contract commitment." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Maximum page size is 5000; default page size 25; default page 1.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Query parameters, row page[size]", "quote": "Default: 25." }] },
+        { "text": "Output is paginated with a links section.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body", "quote": "As the response of this request is paginated" }] },
+        { "text": "contract_id is NULL for a secondary subscription.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response body parameters, row contract_id", "quote": "is returned as NULL for a secondary subscription." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response table", "quote": "200|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Response table", "quote": "400| Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md", "locator": "Intro", "quote": "You can view all the existing contract commitments with the help of the GET request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n   \"data\": [\n    {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"start_date\": string,\n        \"end_date\": string,\n        \"contract_id\": string,\n        \"commitment_type\": string,\n        \"capacity\": number,\n        \"incentive\": number,\n        \"firm_demand\": number,\n        \"expected_load\": number\n      }\n    }\n  ],\n\"links\":\n    {\n        \"self\": \"string\",\n        \"first\": \"string\",\n        \"prev\": \"string\",\n        \"next\": \"string\",\n        \"last\": \"string\"\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Query parameter descriptions refer to 'accounts' (e.g., 'up to 5000 accounts on a page') on a contract commitments page, apparently copied from the accounts API.",
+    "page[size] description says the number shown on each page 'matches the number specified with the page[number] parameter', which conflicts with page[size] defining records per page; not resolved.",
+    "Intro says page[size] 'specifies the number accounts displayed on each page' (accounts vs contract commitments).",
+    "Response example has no meta/total_count; not documented whether a total is returned.",
+    "Required/optional is not documented for header keys.",
+    "Path here and in view/delete uses 'contract_commitments' while the create/update pages use 'contract-commitments'; not resolved."
+  ]
 }

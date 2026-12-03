@@ -1,48 +1,82 @@
 {
   "source": "src/api-ref/config/subscriptions/subscriptions_view.md",
   "title": "View a specific subscription",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-subscriptions-view",
-      "name": "View a specific subscription",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/subscriptions/&lbrace;subscription_id&#124;",
-      "steps": [
-        "GET /api/configuration/v1/subscriptions/&lbrace;subscription_id&#124; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/subscriptions/subscriptions_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/subscriptions/subscriptions_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/subscriptions/&lbrace;subscription_id&#124;"
+      "id": "subscription",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "The unique ID of a subscription (response field).",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row id", "quote": "id|The unique ID of a subscription." }] },
+        { "name": "type", "required": null, "type": "string", "rule": "For this request, always subscriptions.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row type", "quote": "For this request, this value is always subscriptions." }] },
+        { "name": "start_date", "required": null, "type": "date", "rule": "The day when the subscription was started.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row start_date", "quote": "The day when the subscription was started." }] },
+        { "name": "end_date", "required": null, "type": "date", "rule": "The day when the subscription has ended or will end.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row end_date", "quote": "The day when the subscription has ended or will end." }] },
+        { "name": "resource_id", "required": null, "type": "string", "rule": "The unique ID of the resource for which this subscription is created.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row resource_id", "quote": "The unique ID of the resource for which this subscription is created." }] },
+        { "name": "resource_type", "required": null, "type": "string", "rule": "Possible values are accounts, service_points, and devices.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row resource_type", "quote": "Possible values are accounts, service_points, and devices." }] },
+        { "name": "program_id", "required": null, "type": "string", "rule": "The unique ID of the program that has offered subscription to the resource.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row program_id", "quote": "The unique ID of the program that has offered subscription to the resource." }] },
+        { "name": "program_name", "required": null, "type": "string", "rule": "The name of the program that has offered subscription to the resource.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row program_name", "quote": "The name of the program that has offered subscription to the resource." }] },
+        { "name": "program_status", "required": null, "type": "string", "rule": "Possible values: enabled, disabled, deleted.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row program_status", "quote": "Possible values: enabled, disabled, deleted" }] },
+        { "name": "program_updated_at", "required": null, "type": "string", "rule": "The date (in YYYY-MM-DD format) when the program was last updated.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row program_updated_at", "quote": "The date (in YYYY-MM-DD format) when the program was last updated." }] },
+        { "name": "subscription_type", "required": null, "type": "string", "rule": "The type of subscription (Primary or Secondary).",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row subscription_type", "quote": "The type of subscription (Primary or Secondary)." }] },
+        { "name": "parent_subscription_id", "required": null, "type": "string", "rule": "For secondary subscriptions, the ID of the parent subscription.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row parent_subscription_id", "quote": "For secondary subscriptions, this field indicates the ID of the parent subscription." }] },
+        { "name": "contract_id", "required": null, "type": "string", "rule": "For resources subscribed to a program with a primary subscription, the associated contract ID; otherwise null.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response body table, row contract_id", "quote": "For other resources, the field shows null." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "view-subscription",
+      "name": "View a specific subscription",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/subscriptions/{subscription_id|",
+      "operates_on": ["subscription"],
+      "creates": [],
+      "steps": [
+        "Get the subscription ID from the result of the view-all-subscriptions request",
+        "Send a GET request to the subscriptions endpoint for that subscription with Accept set to application/json",
+        "Read the subscription details from the data object in the response"
+      ],
+      "parameters": [
+        { "name": "subscription_id", "in": "path", "required": null, "type": "string", "description": "Appears in the request path (written as {subscription_id|); no parameter table or required status documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Request path", "quote": "/api/configuration/v1/subscriptions/{subscription_id|" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Header table", "quote": "Accept| application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "subscription-exists and its ID is known (obtainable from the view-all-subscriptions result)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Request", "quote": "You can see the subscription IDs in the result of the request for" }] }
+      ],
+      "constraints": [
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body contains a data object with id, type and attributes of the subscription.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Intro", "quote": "The GET request helps you view the details of a specific subscription." },
+        { "file": "src/api-ref/config/subscriptions/subscriptions_view.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/configuration/v1/subscriptions/{subscription_id|" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Request path is written as /subscriptions/{subscription_id| (opening brace entity &lbrace; and closing &#124;, a pipe instead of &rbrace;); likely a typo. Recorded as written; not resolved.",
+    "The link to viewing all subscriptions uses anchor #View-all-subscriptions; its target is not verified.",
+    "Behavior when the subscription ID does not exist (e.g. 404) is not documented; only 200 and 406 are listed.",
+    "Path parameter subscription_id has no parameter table, type or required flag."
+  ]
 }

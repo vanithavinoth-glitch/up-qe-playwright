@@ -1,79 +1,114 @@
 {
   "source": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
   "title": "View the event performance report",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v2-viewperfrep",
-      "name": "View the event performance report",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/performance_report",
-      "steps": [
-        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/performance_report with request body"
-      ],
-      "parameters": [
-        {
-          "name": "file_type",
-          "required": false,
-          "type": "string",
-          "description": "Type in which the report needs to be rendered for download. Available supported type is CSV.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/performance_report"
+      "id": "event_performance_report",
+      "fields": [
+        { "name": "Device Identifier", "required": "not documented", "type": "string", "rule": "Unique ID of the device that participated in the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Device Identifier", "quote": "Unique ID of the device that participated in the event." }] },
+        { "name": "Device Model", "required": "not documented", "type": "string", "rule": "The model of the device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Device Model", "quote": "The model of the device." }] },
+        { "name": "MAC ID", "required": "not documented", "type": "string", "rule": "The MAC ID of the device. No value appears if the device was added to Flex without specifying a MAC ID.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row MAC ID", "quote": "No value appears if the device was added to Flex without specifying a MAC ID." }] },
+        { "name": "Service ID", "required": "not documented", "type": "string", "rule": "The service ID of the service point that contains the device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Service ID", "quote": "The service ID of the service point that contains the device." }] },
+        { "name": "Account ID", "required": "not documented", "type": "string", "rule": "The account ID of the account that contains the device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Account ID", "quote": "The account ID of the account that contains the device." }] },
+        { "name": "Parent Account ID", "required": "not documented", "type": "string", "rule": "The account ID of the parent account of the account (if the account belongs to a parent account).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Parent Account ID", "quote": "The account ID of the parent account of the account (if the account belongs to a parent account)." }] },
+        { "name": "DR Event Received", "required": "not documented", "type": "string", "rule": "Indicates if the device received this event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row DR Event Received", "quote": "Indicates if the device received this event." }] },
+        { "name": "Device Opt Out Time", "required": "not documented", "type": "string", "rule": "Time when a device opted out of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Device Opt Out Time", "quote": "Time when a device opted out of the event." }] },
+        { "name": "Participation Status", "required": "not documented", "type": "string", "rule": "Device participation status (whether a device completely participated or opted out).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Participation Status", "quote": "Device participation status" }] },
+        { "name": "Participation Duration (Minutes)", "required": "not documented", "type": "number", "rule": "The duration for which the device participated in the event; equals the event duration if the device did not opt out after the event started.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Participation Duration (Minutes)", "quote": "The duration for which the device participated in the event." }] },
+        { "name": "Participation Start Time", "required": "not documented", "type": "string", "rule": "The time when the device started participating in the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Participation Start Time", "quote": "The time when the device started participating in the event." }] },
+        { "name": "Participation End Time", "required": "not documented", "type": "string", "rule": "The time when the device stopped participating in the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Participation End Time", "quote": "The time when the device stopped participating in the event." }] },
+        { "name": "Actual use (kwh)", "required": "not documented", "type": "number", "rule": "Actual energy (kWh) used by the device during the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Actual use (kwh)", "quote": "Actual energy (kWh) used by the device during the event." }] },
+        { "name": "Actual use status", "required": "not documented", "type": "string", "rule": "Indicates if the event was completed or is in the pending state.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Actual use status", "quote": "Indicates if the event was completed or is in the pending state." }] },
+        { "name": "Baseline use (kwh)", "required": "not documented", "type": "number", "rule": "The load baseline of the device during the course of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Baseline use (kwh)", "quote": "The load baseline of the device during the course of the event." }] },
+        { "name": "Baseline use status", "required": "not documented", "type": "string", "rule": "Indicates if the event was completed or is in the pending state.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Baseline use status", "quote": "Baseline use status|Indicates if the event was completed or is in the pending state." }] },
+        { "name": "Reduction achieved (kWh)", "required": "not documented", "type": "number", "rule": "Load reduction achieved by the device (in kWh) during the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Reduction achieved (kWh)", "quote": "Load reduction achieved by the device (in kWh) during the event." }] },
+        { "name": "Reduction achieved (kW)", "required": "not documented", "type": "number", "rule": "Load reduction achieved by the device (in kW) during the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Reduction achieved (kW)", "quote": "Load reduction achieved by the device (in kW) during the event." }] },
+        { "name": "Capacity Commitment (kW)", "required": "not documented", "type": "number", "rule": "Capacity commitment value of the device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Capacity Commitment (kW)", "quote": "Capacity commitment value of the device." }] },
+        { "name": "Baseline Name", "required": "not documented", "type": "string", "rule": "The name of the M&V baseline profile configured in Flex for the device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Baseline Name", "quote": "The name of the M&V baseline profile configured in Flex for the device." }] },
+        { "name": "Baseline Method", "required": "not documented", "type": "string", "rule": "The M&V baseline method used for the device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Baseline Method", "quote": "The M&V baseline method used for the device." }] },
+        { "name": "Time Zone", "required": "not documented", "type": "string", "rule": "The time zone configured for the program.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Time Zone", "quote": "The time zone configured for the program." }] },
+        { "name": "Notes", "required": "not documented", "type": "string", "rule": "Additional information provided by the Flex user while scheduling the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Notes", "quote": "Additional information provided by the Flex user while scheduling the event." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "file_type",
-      "required": false,
-      "type": "string",
-      "description": "Type in which the report needs to be rendered for download. Available supported type is CSV.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "download-event-performance-report",
+      "name": "View the event performance report",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/operations/v2/events/{event_id}/performance_report",
+      "operates_on": ["event", "event_performance_report"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to the event performance_report endpoint with Accept set to application/json",
+        "Replace {event_id} in the path with the event ID",
+        "Optionally set the file_type query parameter (csv)",
+        "Save the binary response as a ZIP file (for example with cURL --output or Python requests) and open the CSV inside it"
+      ],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": true, "type": "string", "description": "The unique ID of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Path parameters, row event_id", "quote": "event_id|Y|The unique ID of the event." }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "application/json",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Header table, Accept row", "quote": "Accept| application/json|" }] },
+        { "name": "file_type", "in": "query", "required": false, "type": "string", "description": "Type in which the report needs to be rendered for download. Available supported type is CSV.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Query parameters, row file_type", "quote": "file_type|N|Type in which the report needs to be rendered for download. Available supported type is CSV." }] }
+      ],
+      "preconditions": [
+        { "needs": "An event with the given event ID exists and has participating devices.", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Intro", "quote": "Each row in the CSV file represents a device that participated in the event." }] }
+      ],
+      "constraints": [
+        { "text": "The request returns a binary resource (a ZIP file containing a CSV file) instead of a JSON response.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Intro", "quote": "The request returns a binary resource (a ZIP file) instead of a JSON response." }] },
+        { "text": "A conventional REST API client may show unrecognizable characters; additional client configuration might be needed to download the binary resource.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Response body, NOTE", "quote": "you might need to make additional configuration to your API client" }] },
+        { "text": "Participation Duration equals the event duration if the device did not opt out of the event after the event started.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "CSV field table, row Participation Duration (Minutes)", "quote": "The value is same as the event duration if the device did not opt out of the event after the event started." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response is a ZIP file containing a CSV file with one row per participating device.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Intro", "quote": "The GET performance_report request helps you download the performance report of an event." },
+        { "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/operations/v2/events/{event_id}/performance_report" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Example: Content of the CSV file",
-      "code": "### Downloading binary resource\n\nThe GET `performance_report` request returns a binary resource (a ZIP file) instead of a JSON response. This section shows some examples to help you download the ZIP file effectively. \n\n#### Example: cURL \n\n>**NOTE** <br>This code sample is provided \"as is,\" solely for demonstrative purposes. Uplight recommends that you adopt secure coding practices in line with your organization's security policies for testing this code for your evaluation purposes.\n\nTo download the ZIP file returned by the request, use the following cURL command:",
-      "evidence": {}
-    },
-    {
-      "title": "Example: cURL",
-      "code": "In the example above:\n\n* `flex-tenant-api.example.com` is the fully qualified domain name of the Flex gateway server\n* `eventdr-20220615-2-19L8PT` is the event ID\n* `BaSiCaUtHkEy-base64` is the base-64-encoded format of the authentication credentials\n\nThe cURL command downloads the ZIP file (`perf-rep.zip`) in your current working directory.\n\n#### Example: Python\n\n>**NOTE** <br>This code sample is provided \"as is,\" solely for demonstrative purposes. Uplight recommends that you adopt secure coding practices in line with your organization's security policies for testing this code for your evaluation purposes.\n\nTo download the ZIP file returned by the request, you can use the following Python code:",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Accept header is documented as application/json although the response is a binary ZIP file; not resolved.",
+    "CSV field table names 'Actual use (kwh)' and 'Baseline use (kwh)' (lowercase), while the example CSV header uses 'Actual use (kWh)' and 'Baseline use (kWh)'.",
+    "Participation Status description reads 'whether a device completely participated in the device or opted out of it' (likely 'in the event'); example CSV value is 'Whole'; allowed values are not documented.",
+    "The note links to '#Downloading-binary-resource'; the section heading is 'Downloading binary resource'.",
+    "The Python example contains a redacted line (******) between the username and the request; the password variable is not shown in the code though the text mentions basicAuTHpassword.",
+    "The cURL example uses an Authorization: Basic header, but authentication requirements are not otherwise documented on this page.",
+    "Example CSV rows contain empty values for actual use, baseline use and reduction columns; when these are populated or remain pending is not documented beyond 'Actual use status'.",
+    "Only 200 and 406 are documented; behavior for an unknown event ID (e.g. 404) or an event with no report is not documented.",
+    "file_type is optional; whether the default is CSV when omitted is not documented (Default column is empty)."
+  ]
 }

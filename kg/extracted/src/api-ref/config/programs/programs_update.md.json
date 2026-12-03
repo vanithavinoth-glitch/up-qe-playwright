@@ -1,362 +1,87 @@
 {
   "source": "src/api-ref/config/programs/programs_update.md",
   "title": "Update a program",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-programs-update",
-      "name": "Update a program",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /api/configuration/v1/programs/&lbrace;program_id&rbrace;",
-      "steps": [
-        "PATCH /api/configuration/v1/programs/&lbrace;program_id&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": true,
-          "type": "string",
-          "description": "Unique ID of the program that you want to update. `id` can't be modified.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": true,
-          "type": "string",
-          "description": "Type of the resource. Always set this to `programs`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "name",
-          "required": false,
-          "type": "string",
-          "description": "The name of the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "description",
-          "required": false,
-          "type": "string",
-          "description": "The short description of the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_description",
-          "required": false,
-          "type": "string",
-          "description": "The long description of the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "display_on_dashboard",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether or not to display this program on the classic Flex UI's dashboard. Possible values: `true` or `false` .",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "display_on_engage",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether or not to display this program on the Engage portal. Possible values: `true` or `false` .",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "auto_assign_contacts_at_sp_device",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether contacts associated with a subscribed account are automatically associated with the account's underlying service points and devices. Possible values: `true` or `false` .",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_model_filtering_enabled",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether device model filtering is enabled for the program. Possible values are `true` or `false`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "allow_participant_account_contracts",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether participant account contracts (direct program subscriptions by accounts) are allowed for the program. Possible values are `true` or `false`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "allow_service_point_contracts",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether service point contracts (direct program subscriptions by service points) are allowed for the program. Possible values are `true` or `false`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "allow_device_contracts",
-          "required": false,
-          "type": "string",
-          "description": "Determines whether device contracts (direct program subscriptions by devices) are allowed for the program. Possible values are `true` or `false`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "eligible_device_models",
-          "required": false,
-          "type": "string",
-          "description": "A list of device models that are eligible for the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "programs_compatibilities",
-          "required": false,
-          "type": "string",
-          "description": "A list of IDs of Flex programs that are compatible with this program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "eligible_rate_classes",
-          "required": false,
-          "type": "string",
-          "description": "A list of names of rate classes that are eligible for the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "enrollment_messaging_template_uid",
-          "required": false,
-          "type": "string",
-          "description": "The UID of the enrollment messaging template associated with the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_params",
-          "required": false,
-          "type": "string",
-          "description": "A set of market product parameters associated with the program. In this object, each market product, represented by a key, presents its associated parameters as a nested object.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 201: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_update.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_update.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /api/configuration/v1/programs/&lbrace;program_id&rbrace;"
+      "id": "program",
+      "fields": [
+        { "name": "id", "required": true, "type": "string", "rule": "Unique ID of the program that you want to update. id can't be modified.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, id", "quote": "Unique ID of the program that you want to update." }] },
+        { "name": "type", "required": true, "type": "string", "rule": "Type of the resource. Always set this to programs.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, type", "quote": "Type of the resource. Always set this to programs." }] },
+        { "name": "name", "required": false, "type": "string", "rule": "The name of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, name", "quote": "The name of the program." }] },
+        { "name": "description", "required": false, "type": "string", "rule": "The short description of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, description", "quote": "The short description of the program." }] },
+        { "name": "program_description", "required": false, "type": "string", "rule": "The long description of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, program_description", "quote": "The long description of the program." }] },
+        { "name": "display_on_dashboard", "required": false, "type": "boolean", "rule": "Display the program on the classic Flex UI's dashboard.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, display_on_dashboard", "quote": "Determines whether or not to display this program on the classic Flex UI's dashboard." }] },
+        { "name": "display_on_engage", "required": false, "type": "boolean", "rule": "Display the program on the Engage portal.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, display_on_engage", "quote": "Determines whether or not to display this program on the Engage portal." }] },
+        { "name": "auto_assign_contacts_at_sp_device", "required": false, "type": "boolean", "rule": "Whether contacts of a subscribed account are automatically associated with the account's service points and devices.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, auto_assign_contacts_at_sp_device", "quote": "automatically associated with the account's underlying service points and devices" }] },
+        { "name": "device_model_filtering_enabled", "required": false, "type": "boolean", "rule": "Whether device model filtering is enabled for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, device_model_filtering_enabled", "quote": "Determines whether device model filtering is enabled for the program." }] },
+        { "name": "allow_participant_account_contracts", "required": false, "type": "boolean", "rule": "Whether direct program subscriptions by accounts are allowed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, allow_participant_account_contracts", "quote": "direct program subscriptions by accounts" }] },
+        { "name": "allow_service_point_contracts", "required": false, "type": "boolean", "rule": "Whether direct program subscriptions by service points are allowed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, allow_service_point_contracts", "quote": "direct program subscriptions by service points" }] },
+        { "name": "allow_device_contracts", "required": false, "type": "boolean", "rule": "Whether direct program subscriptions by devices are allowed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, allow_device_contracts", "quote": "direct program subscriptions by devices" }] },
+        { "name": "eligible_device_models", "required": false, "type": "array", "rule": "A list of device models that are eligible for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, eligible_device_models", "quote": "A list of device models that are eligible for the program." }] },
+        { "name": "programs_compatibilities", "required": false, "type": "array", "rule": "A list of IDs of Flex programs that are compatible with this program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, programs_compatibilities", "quote": "A list of IDs of Flex programs that are compatible with this program." }] },
+        { "name": "eligible_rate_classes", "required": false, "type": "array", "rule": "A list of names of rate classes that are eligible for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, eligible_rate_classes", "quote": "A list of names of rate classes that are eligible for the program." }] },
+        { "name": "enrollment_messaging_template_uid", "required": false, "type": "string", "rule": "The UID of the enrollment messaging template associated with the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, enrollment_messaging_template_uid", "quote": "The UID of the enrollment messaging template associated with the program." }] },
+        { "name": "market_product_params", "required": false, "type": "object", "rule": "Market product parameters; each market product key holds a nested object of parameters.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, market_product_params", "quote": "each market product, represented by a key, presents its associated parameters as a nested object" }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": true,
-      "type": "string",
-      "description": "Unique ID of the program that you want to update. `id` can't be modified.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": true,
-      "type": "string",
-      "description": "Type of the resource. Always set this to `programs`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "name",
-      "required": false,
-      "type": "string",
-      "description": "The name of the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "description",
-      "required": false,
-      "type": "string",
-      "description": "The short description of the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_description",
-      "required": false,
-      "type": "string",
-      "description": "The long description of the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "display_on_dashboard",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether or not to display this program on the classic Flex UI's dashboard. Possible values: `true` or `false` .",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "display_on_engage",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether or not to display this program on the Engage portal. Possible values: `true` or `false` .",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "auto_assign_contacts_at_sp_device",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether contacts associated with a subscribed account are automatically associated with the account's underlying service points and devices. Possible values: `true` or `false` .",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_model_filtering_enabled",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether device model filtering is enabled for the program. Possible values are `true` or `false`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "allow_participant_account_contracts",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether participant account contracts (direct program subscriptions by accounts) are allowed for the program. Possible values are `true` or `false`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "allow_service_point_contracts",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether service point contracts (direct program subscriptions by service points) are allowed for the program. Possible values are `true` or `false`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "allow_device_contracts",
-      "required": false,
-      "type": "string",
-      "description": "Determines whether device contracts (direct program subscriptions by devices) are allowed for the program. Possible values are `true` or `false`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "eligible_device_models",
-      "required": false,
-      "type": "string",
-      "description": "A list of device models that are eligible for the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "programs_compatibilities",
-      "required": false,
-      "type": "string",
-      "description": "A list of IDs of Flex programs that are compatible with this program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "eligible_rate_classes",
-      "required": false,
-      "type": "string",
-      "description": "A list of names of rate classes that are eligible for the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "enrollment_messaging_template_uid",
-      "required": false,
-      "type": "string",
-      "description": "The UID of the enrollment messaging template associated with the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_params",
-      "required": false,
-      "type": "string",
-      "description": "A set of market product parameters associated with the program. In this object, each market product, represented by a key, presents its associated parameters as a nested object.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "update-program",
+      "name": "Update a program",
+      "operates_on": ["program"],
+      "creates": [],
+      "api_path": "PATCH https://<flex_gateway_fqdn>/api/configuration/v1/programs/{program_id}",
+      "steps": [
+        "Send a PATCH request to the program's path with Accept and Content-Type set to application/json.",
+        "Provide data.id and data.type plus the attributes to change."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "program_id", "in": "path", "required": "not documented", "type": "string", "description": "Program ID in the URL path (no path parameter table is provided).", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Endpoint line", "quote": "/api/configuration/v1/programs/{program_id}" }] },
+        { "name": "id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the program that you want to update. id can't be modified.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, id", "quote": "id can't be modified." }] },
+        { "name": "type", "in": "body", "required": true, "type": "string", "description": "Type of the resource. Always set this to programs.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, type", "quote": "Always set this to programs." }] },
+        { "name": "name", "in": "body", "required": false, "type": "string", "description": "The name of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, name", "quote": "The name of the program." }] },
+        { "name": "description", "in": "body", "required": false, "type": "string", "description": "The short description of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, description", "quote": "The short description of the program." }] },
+        { "name": "program_description", "in": "body", "required": false, "type": "string", "description": "The long description of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, program_description", "quote": "The long description of the program." }] },
+        { "name": "display_on_dashboard", "in": "body", "required": false, "type": "boolean", "description": "Display this program on the classic Flex UI's dashboard.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, display_on_dashboard", "quote": "Determines whether or not to display this program on the classic Flex UI's dashboard." }] },
+        { "name": "display_on_engage", "in": "body", "required": false, "type": "boolean", "description": "Display this program on the Engage portal.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, display_on_engage", "quote": "Determines whether or not to display this program on the Engage portal." }] },
+        { "name": "auto_assign_contacts_at_sp_device", "in": "body", "required": false, "type": "boolean", "description": "Automatic association of contacts of a subscribed account with its service points and devices.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, auto_assign_contacts_at_sp_device", "quote": "contacts associated with a subscribed account are automatically associated" }] },
+        { "name": "device_model_filtering_enabled", "in": "body", "required": false, "type": "boolean", "description": "Whether device model filtering is enabled for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, device_model_filtering_enabled", "quote": "Determines whether device model filtering is enabled for the program." }] },
+        { "name": "allow_participant_account_contracts", "in": "body", "required": false, "type": "boolean", "description": "Whether participant account contracts are allowed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, allow_participant_account_contracts", "quote": "participant account contracts (direct program subscriptions by accounts) are allowed for the program" }] },
+        { "name": "allow_service_point_contracts", "in": "body", "required": false, "type": "boolean", "description": "Whether service point contracts are allowed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, allow_service_point_contracts", "quote": "service point contracts (direct program subscriptions by service points) are allowed for the program" }] },
+        { "name": "allow_device_contracts", "in": "body", "required": false, "type": "boolean", "description": "Whether device contracts are allowed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, allow_device_contracts", "quote": "device contracts (direct program subscriptions by devices) are allowed for the program" }] },
+        { "name": "eligible_device_models", "in": "body", "required": false, "type": "array", "description": "A list of device models that are eligible for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, eligible_device_models", "quote": "A list of device models that are eligible for the program." }] },
+        { "name": "programs_compatibilities", "in": "body", "required": false, "type": "array", "description": "A list of IDs of Flex programs that are compatible with this program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, programs_compatibilities", "quote": "A list of IDs of Flex programs that are compatible with this program." }] },
+        { "name": "eligible_rate_classes", "in": "body", "required": false, "type": "array", "description": "A list of names of rate classes that are eligible for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, eligible_rate_classes", "quote": "A list of names of rate classes that are eligible for the program." }] },
+        { "name": "enrollment_messaging_template_uid", "in": "body", "required": false, "type": "string", "description": "The UID of the enrollment messaging template associated with the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, enrollment_messaging_template_uid", "quote": "The UID of the enrollment messaging template associated with the program." }] },
+        { "name": "market_product_params", "in": "body", "required": false, "type": "object", "description": "A set of market product parameters associated with the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, market_product_params", "quote": "A set of market product parameters associated with the program." }] }
+      ],
+      "preconditions": [
+        { "needs": "program exists (identified by program_id / data.id)", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Request body parameters, id", "quote": "Unique ID of the program that you want to update." }] }
+      ],
+      "constraints": [
+        { "text": "Program ID, program type and program time zone (multi-time-zone tenants) cannot be updated.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Intro", "quote": "The program ID, program type, and program time zone (applicable for multi-time-zone Flex tenants) can't be updated." }] },
+        { "text": "API client programs must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "201", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Response table", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "422", "meaning": "Failed because an entry could not be processed.", "evidence": [{ "file": "src/api-ref/config/programs/programs_update.md", "locator": "Response table", "quote": "Failed because an entry could not be processed." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/programs/programs_update.md", "locator": "Intro", "quote": "You can update a program with a PATCH request." }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"data\": {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n      \"name\": string,\n      \"description\": string,\n      \"program_description\": string,\n      \"display_on_dashboard\": boolean,\n      \"display_on_engage\": boolean,\n      \"auto_assign_contacts_at_sp_device\": boolean,\n      \"device_model_filtering_enabled\": boolean,\n      \"allow_participant_account_contracts\": boolean,\n      \"allow_service_point_contracts\": boolean,\n      \"allow_device_contracts\": boolean,\n      \"eligible_device_models\": array,\n      \"programs_compatibilities\": array,\n      \"eligible_rate_classes\": array,\n      \"enrollment_messaging_template_uid\": string,\n      \"market_product_params\": object\n    }\n  }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Path variable is {program_id} here but {program_uid} on sibling program pages; no path parameter table is provided.",
+    "Success code for the PATCH is 201 (not 200); not resolved.",
+    "A 'Time zone descriptors' list is included although time_zone is not an updatable parameter in the body (the intro says time zone can't be updated); the last list item is truncated as 'Wellingto'.",
+    "The body is described as requiring id although the id is also in the path; whether they must match is not documented.",
+    "program_type and time_zone are absent from the body template and parameter table (consistent with the intro), but eligible_account_types (present in the view response) is also absent here.",
+    "Response body is not documented; no example request is provided."
+  ]
 }

@@ -2756,748 +2756,1142 @@
       ]
     },
     {
-      "batch": 60,
-      "stage": "5",
-      "type": "API Markdown",
-      "description": "api-ref config, ops, and root .md files",
-      "processed": 182,
-      "total_in_scope": 182,
-      "entries": [
+      "id": 60,
+      "status": "complete",
+      "scope": "stage 5: api-ref config (104), ops (74), root (4) Markdown; RE-EXTRACTED 2026-12-03 in 15 resource-group batches after the first mechanical pass was rejected",
+      "quality_note": "Replaces the earlier structural pass. Every output carries evidence quotes verified verbatim against its declared source file by an independent script (not self-reported). Validation: {\"md_files\": 182, \"files_passing_validator\": 182, \"evidence_quotes\": 4041, \"quotes_not_found_in_source\": 0, \"empty_evidence_objects\": 0, \"tasks\": 160, \"parameters\": 1187}. One output per source; index/navigation pages have no tasks by design.",
+      "topics": [
         {
-          "source": "api-ref/_index.md",
-          "sha256": "a7433de04fbc187c64b6db45dde48d6aa1689b006e9daa8e99494fcf08e25504"
+          "source": "src/api-ref/_index.md",
+          "output": "src/api-ref/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a7433de04fbc187c64b6db45dde48d6aa1689b006e9daa8e99494fcf08e25504"
         },
         {
-          "source": "api-ref/config/_index.md",
-          "sha256": "3453380e74dc1280475beb17a9a57161f2bd42b238d0d354ea6a0efb8c93aa61"
+          "source": "src/api-ref/config/_index.md",
+          "output": "src/api-ref/config/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:3453380e74dc1280475beb17a9a57161f2bd42b238d0d354ea6a0efb8c93aa61"
         },
         {
-          "source": "api-ref/config/accounts/_index.md",
-          "sha256": "d55814ef7c5f33882653ede7e203f5c04d270fedf3b36c78f2e226a7deb67c8c"
+          "source": "src/api-ref/config/accounts/_index.md",
+          "output": "src/api-ref/config/accounts/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d55814ef7c5f33882653ede7e203f5c04d270fedf3b36c78f2e226a7deb67c8c"
         },
         {
-          "source": "api-ref/config/accounts/account_contact_pair.md",
-          "sha256": "0ede3385f60628625534870c65e2dbcca0ca8e8c6b3efc8ec65ee901bca434e8"
+          "source": "src/api-ref/config/accounts/account_contact_pair.md",
+          "output": "src/api-ref/config/accounts/account_contact_pair.md.json",
+          "status": "processed",
+          "content_hash": "sha256:0ede3385f60628625534870c65e2dbcca0ca8e8c6b3efc8ec65ee901bca434e8"
         },
         {
-          "source": "api-ref/config/accounts/accounts_create.md",
-          "sha256": "6c3db5db80b52e4b43f11b95213f26dbeeeb57f2defdf239aedc4131fc0fe0b5"
+          "source": "src/api-ref/config/accounts/accounts_create.md",
+          "output": "src/api-ref/config/accounts/accounts_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6c3db5db80b52e4b43f11b95213f26dbeeeb57f2defdf239aedc4131fc0fe0b5"
         },
         {
-          "source": "api-ref/config/accounts/accounts_del.md",
-          "sha256": "606f135b06d9e1f497af3d8d4fc0ad7b175553921eb4b664e0ac1ca8b24ab695"
+          "source": "src/api-ref/config/accounts/accounts_del.md",
+          "output": "src/api-ref/config/accounts/accounts_del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:606f135b06d9e1f497af3d8d4fc0ad7b175553921eb4b664e0ac1ca8b24ab695"
         },
         {
-          "source": "api-ref/config/accounts/accounts_events.md",
-          "sha256": "57bb33c422ab9c3dbe0951dbc67577aeb2145aef1484f032c12dfc6bbbb8b44c"
+          "source": "src/api-ref/config/accounts/accounts_events.md",
+          "output": "src/api-ref/config/accounts/accounts_events.md.json",
+          "status": "processed",
+          "content_hash": "sha256:57bb33c422ab9c3dbe0951dbc67577aeb2145aef1484f032c12dfc6bbbb8b44c"
         },
         {
-          "source": "api-ref/config/accounts/accounts_search.md",
-          "sha256": "15520bbfaf438c1c02d40582d403349d5e0fb91e201d7c8220a108c8d1dcb9af"
+          "source": "src/api-ref/config/accounts/accounts_search.md",
+          "output": "src/api-ref/config/accounts/accounts_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:15520bbfaf438c1c02d40582d403349d5e0fb91e201d7c8220a108c8d1dcb9af"
         },
         {
-          "source": "api-ref/config/accounts/accounts_update.md",
-          "sha256": "01d8fd8679fe52bb20bbfe670e0ab58f614285c91a2501f86a035b3309e8fa45"
+          "source": "src/api-ref/config/accounts/accounts_update.md",
+          "output": "src/api-ref/config/accounts/accounts_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:01d8fd8679fe52bb20bbfe670e0ab58f614285c91a2501f86a035b3309e8fa45"
         },
         {
-          "source": "api-ref/config/accounts/accounts_view.md",
-          "sha256": "100858f98e42dc45cb7945d4dc41d3ba9de843c12494cfe36bdd17bfa15ae095"
+          "source": "src/api-ref/config/accounts/accounts_view.md",
+          "output": "src/api-ref/config/accounts/accounts_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:100858f98e42dc45cb7945d4dc41d3ba9de843c12494cfe36bdd17bfa15ae095"
         },
         {
-          "source": "api-ref/config/accounts/accounts_viewall.md",
-          "sha256": "255b2b514620ea20e3eb0738b553dab2364e54d015d16627104e06ec7e153de0"
+          "source": "src/api-ref/config/accounts/accounts_viewall.md",
+          "output": "src/api-ref/config/accounts/accounts_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:255b2b514620ea20e3eb0738b553dab2364e54d015d16627104e06ec7e153de0"
         },
         {
-          "source": "api-ref/config/contacts/_index.md",
-          "sha256": "c0123877252a1f19fd2ebf9bf7479a6dfee871faedb5368e048d42edf453cb16"
+          "source": "src/api-ref/config/contacts/_index.md",
+          "output": "src/api-ref/config/contacts/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:c0123877252a1f19fd2ebf9bf7479a6dfee871faedb5368e048d42edf453cb16"
         },
         {
-          "source": "api-ref/config/contacts/contact-contract-link.md",
-          "sha256": "4faa6ff1e286b7f458fab32f6df0602925de8b077db3c2c3db2779fc6b297900"
+          "source": "src/api-ref/config/contacts/contact-contract-link.md",
+          "output": "src/api-ref/config/contacts/contact-contract-link.md.json",
+          "status": "processed",
+          "content_hash": "sha256:4faa6ff1e286b7f458fab32f6df0602925de8b077db3c2c3db2779fc6b297900"
         },
         {
-          "source": "api-ref/config/contacts/contact-contract-pair-search.md",
-          "sha256": "1405f1363ad3583ee48b357c62762eaf7082b25d77bd69e0ee2c33472d19c6a2"
+          "source": "src/api-ref/config/contacts/contact-contract-pair-search.md",
+          "output": "src/api-ref/config/contacts/contact-contract-pair-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1405f1363ad3583ee48b357c62762eaf7082b25d77bd69e0ee2c33472d19c6a2"
         },
         {
-          "source": "api-ref/config/contacts/contact-contract-search.md",
-          "sha256": "33cf4a450986d7ae658e319a2df6f818e3d8ced3628e2803ef7fd1880e11de98"
+          "source": "src/api-ref/config/contacts/contact-contract-search.md",
+          "output": "src/api-ref/config/contacts/contact-contract-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:33cf4a450986d7ae658e319a2df6f818e3d8ced3628e2803ef7fd1880e11de98"
         },
         {
-          "source": "api-ref/config/contacts/contact-contract-unlink.md",
-          "sha256": "60f545d93ab26fbec961b92de268050d86a41279aeead518e526548a5ec05f99"
+          "source": "src/api-ref/config/contacts/contact-contract-unlink.md",
+          "output": "src/api-ref/config/contacts/contact-contract-unlink.md.json",
+          "status": "processed",
+          "content_hash": "sha256:60f545d93ab26fbec961b92de268050d86a41279aeead518e526548a5ec05f99"
         },
         {
-          "source": "api-ref/config/contacts/contacts-create.md",
-          "sha256": "0c663ccb765b2498a529573a7f245797522fd93dd6d0f77fc3b4848ef966c0dd"
+          "source": "src/api-ref/config/contacts/contacts-create.md",
+          "output": "src/api-ref/config/contacts/contacts-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:0c663ccb765b2498a529573a7f245797522fd93dd6d0f77fc3b4848ef966c0dd"
         },
         {
-          "source": "api-ref/config/contacts/contacts-link-accounts.md",
-          "sha256": "30f7ed4a59c97895821a97e81666b6184fc4c67b0c7d90ef0114dcf370750d35"
+          "source": "src/api-ref/config/contacts/contacts-link-accounts.md",
+          "output": "src/api-ref/config/contacts/contacts-link-accounts.md.json",
+          "status": "processed",
+          "content_hash": "sha256:30f7ed4a59c97895821a97e81666b6184fc4c67b0c7d90ef0114dcf370750d35"
         },
         {
-          "source": "api-ref/config/contacts/contacts-prim-update.md",
-          "sha256": "47348446fecd26fba4119d239807c539221366d0a8542090cd4ffd719581d6a1"
+          "source": "src/api-ref/config/contacts/contacts-prim-update.md",
+          "output": "src/api-ref/config/contacts/contacts-prim-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:47348446fecd26fba4119d239807c539221366d0a8542090cd4ffd719581d6a1"
         },
         {
-          "source": "api-ref/config/contacts/contacts-search.md",
-          "sha256": "36de445d2e4d250f15973123d305537132ffbd388e9551291921427c1b136812"
+          "source": "src/api-ref/config/contacts/contacts-search.md",
+          "output": "src/api-ref/config/contacts/contacts-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:36de445d2e4d250f15973123d305537132ffbd388e9551291921427c1b136812"
         },
         {
-          "source": "api-ref/config/contacts/contacts-unlink-accounts.md",
-          "sha256": "e09aa430c6dddc05178bc112a18f5dbe3454cf36579332af40202adadadffd57"
+          "source": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
+          "output": "src/api-ref/config/contacts/contacts-unlink-accounts.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e09aa430c6dddc05178bc112a18f5dbe3454cf36579332af40202adadadffd57"
         },
         {
-          "source": "api-ref/config/contacts/contacts-update.md",
-          "sha256": "185c441364e633a693e68220987ab9277db1a68b4a68691b9687784a095f8cf0"
+          "source": "src/api-ref/config/contacts/contacts-update.md",
+          "output": "src/api-ref/config/contacts/contacts-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:185c441364e633a693e68220987ab9277db1a68b4a68691b9687784a095f8cf0"
         },
         {
-          "source": "api-ref/config/contract_commitments/_index.md",
-          "sha256": "00af6102e1b798715c14a838f50763c03059487266451a1a99d7c0cf356b4f5a"
+          "source": "src/api-ref/config/contract_commitments/_index.md",
+          "output": "src/api-ref/config/contract_commitments/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:00af6102e1b798715c14a838f50763c03059487266451a1a99d7c0cf356b4f5a"
         },
         {
-          "source": "api-ref/config/contract_commitments/contract_commitments-del.md",
-          "sha256": "89498f693790c87b6e0c6693f0de732edf8aa712c04ca5e56bf78fcae84dab5c"
+          "source": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
+          "output": "src/api-ref/config/contract_commitments/contract_commitments-del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:89498f693790c87b6e0c6693f0de732edf8aa712c04ca5e56bf78fcae84dab5c"
         },
         {
-          "source": "api-ref/config/contract_commitments/contract_commitments_create.md",
-          "sha256": "ea405147e3ecb1d2a9548751e2b277377ae9dbaa847cb113f5aeb95b773f21f5"
+          "source": "src/api-ref/config/contract_commitments/contract_commitments_create.md",
+          "output": "src/api-ref/config/contract_commitments/contract_commitments_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ea405147e3ecb1d2a9548751e2b277377ae9dbaa847cb113f5aeb95b773f21f5"
         },
         {
-          "source": "api-ref/config/contract_commitments/contract_commitments_update.md",
-          "sha256": "2fee64f8ef46975b78a78fe33356f468f5ca2eb23d5ef0f145b7ce4bb0db8355"
+          "source": "src/api-ref/config/contract_commitments/contract_commitments_update.md",
+          "output": "src/api-ref/config/contract_commitments/contract_commitments_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2fee64f8ef46975b78a78fe33356f468f5ca2eb23d5ef0f145b7ce4bb0db8355"
         },
         {
-          "source": "api-ref/config/contract_commitments/contract_commitments_view.md",
-          "sha256": "2cc677455cc03faf2c54fb13ff2c3cde0a2f2cc3cab1478aaa6c4320af1e101d"
+          "source": "src/api-ref/config/contract_commitments/contract_commitments_view.md",
+          "output": "src/api-ref/config/contract_commitments/contract_commitments_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2cc677455cc03faf2c54fb13ff2c3cde0a2f2cc3cab1478aaa6c4320af1e101d"
         },
         {
-          "source": "api-ref/config/contract_commitments/contract_commitments_viewall.md",
-          "sha256": "007fe3878b8f4e33de024b63d16d7c4820b5b82bff2ed0ad21d2bbdf8e6da657"
+          "source": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md",
+          "output": "src/api-ref/config/contract_commitments/contract_commitments_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:007fe3878b8f4e33de024b63d16d7c4820b5b82bff2ed0ad21d2bbdf8e6da657"
         },
         {
-          "source": "api-ref/config/devices/_index.md",
-          "sha256": "6866e3c2b22e3b1c2be4555b03953bebe85140f05f29c685d3b0261086825e92"
+          "source": "src/api-ref/config/devices/_index.md",
+          "output": "src/api-ref/config/devices/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6866e3c2b22e3b1c2be4555b03953bebe85140f05f29c685d3b0261086825e92"
         },
         {
-          "source": "api-ref/config/devices/devices_create.md",
-          "sha256": "ba8d6429b7e1d9b322f789286c1aad1ca0f0c0796bb8e930ddc78f67bd9241d1"
+          "source": "src/api-ref/config/devices/devices_create.md",
+          "output": "src/api-ref/config/devices/devices_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ba8d6429b7e1d9b322f789286c1aad1ca0f0c0796bb8e930ddc78f67bd9241d1"
         },
         {
-          "source": "api-ref/config/devices/devices_delete.md",
-          "sha256": "49f9894f60201bfefb3fd9968d419d1744fc5e22051f14c4657cd462768bbe94"
+          "source": "src/api-ref/config/devices/devices_delete.md",
+          "output": "src/api-ref/config/devices/devices_delete.md.json",
+          "status": "processed",
+          "content_hash": "sha256:49f9894f60201bfefb3fd9968d419d1744fc5e22051f14c4657cd462768bbe94"
         },
         {
-          "source": "api-ref/config/devices/devices_events.md",
-          "sha256": "dbd5986d912d12bf99dc8f32d5bf55824f24a445bb1e55320d22a95cc96e1765"
+          "source": "src/api-ref/config/devices/devices_events.md",
+          "output": "src/api-ref/config/devices/devices_events.md.json",
+          "status": "processed",
+          "content_hash": "sha256:dbd5986d912d12bf99dc8f32d5bf55824f24a445bb1e55320d22a95cc96e1765"
         },
         {
-          "source": "api-ref/config/devices/devices_search.md",
-          "sha256": "6c271873aa1d8ea76a1270c6955535db06a3a927e6c730f333364eeb0adda980"
+          "source": "src/api-ref/config/devices/devices_search.md",
+          "output": "src/api-ref/config/devices/devices_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6c271873aa1d8ea76a1270c6955535db06a3a927e6c730f333364eeb0adda980"
         },
         {
-          "source": "api-ref/config/devices/devices_transfer.md",
-          "sha256": "ac4c18a6376e4dadf7129c5942fe7fb7c8cfed992b048a40e092f5ae275ddf73"
+          "source": "src/api-ref/config/devices/devices_transfer.md",
+          "output": "src/api-ref/config/devices/devices_transfer.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ac4c18a6376e4dadf7129c5942fe7fb7c8cfed992b048a40e092f5ae275ddf73"
         },
         {
-          "source": "api-ref/config/devices/devices_update.md",
-          "sha256": "a03f462b05a544025bf7ae28bf31c361aae2c573001c9a140a472136c339b40b"
+          "source": "src/api-ref/config/devices/devices_update.md",
+          "output": "src/api-ref/config/devices/devices_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a03f462b05a544025bf7ae28bf31c361aae2c573001c9a140a472136c339b40b"
         },
         {
-          "source": "api-ref/config/devices/devices_view.md",
-          "sha256": "53c7da9eec41e9721fae2504406fd321b75f28bd3b3efddfb3de8e37b8d305de"
+          "source": "src/api-ref/config/devices/devices_view.md",
+          "output": "src/api-ref/config/devices/devices_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:53c7da9eec41e9721fae2504406fd321b75f28bd3b3efddfb3de8e37b8d305de"
         },
         {
-          "source": "api-ref/config/devices/devices_viewall.md",
-          "sha256": "e9fd970ff37e5469b62827e897b3ebf2026df2d459121548dc11a9db7c17ef64"
+          "source": "src/api-ref/config/devices/devices_viewall.md",
+          "output": "src/api-ref/config/devices/devices_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e9fd970ff37e5469b62827e897b3ebf2026df2d459121548dc11a9db7c17ef64"
         },
         {
-          "source": "api-ref/config/groups/_index.md",
-          "sha256": "349e1a6be111096ad507c583492e44260c0de0726c5e8f8624b1bb4812b5c210"
+          "source": "src/api-ref/config/groups/_index.md",
+          "output": "src/api-ref/config/groups/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:349e1a6be111096ad507c583492e44260c0de0726c5e8f8624b1bb4812b5c210"
         },
         {
-          "source": "api-ref/config/groups/groups_accounts_search.md",
-          "sha256": "a1080ad01eb357c68e45cfcd2551a96d2559f936d75914e026ff55996805e9e7"
+          "source": "src/api-ref/config/groups/groups_accounts_search.md",
+          "output": "src/api-ref/config/groups/groups_accounts_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a1080ad01eb357c68e45cfcd2551a96d2559f936d75914e026ff55996805e9e7"
         },
         {
-          "source": "api-ref/config/groups/groups_create.md",
-          "sha256": "793528087acbfdcc76ce844c5d47819841e93db651bec0544b470878fbe3565a"
+          "source": "src/api-ref/config/groups/groups_create.md",
+          "output": "src/api-ref/config/groups/groups_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:793528087acbfdcc76ce844c5d47819841e93db651bec0544b470878fbe3565a"
         },
         {
-          "source": "api-ref/config/groups/groups_delete.md",
-          "sha256": "356ffdddf5d6d1a69ac00963282605b63e817ce8bde4a52724d2f19539882ffc"
+          "source": "src/api-ref/config/groups/groups_delete.md",
+          "output": "src/api-ref/config/groups/groups_delete.md.json",
+          "status": "processed",
+          "content_hash": "sha256:356ffdddf5d6d1a69ac00963282605b63e817ce8bde4a52724d2f19539882ffc"
         },
         {
-          "source": "api-ref/config/groups/groups_devices_search.md",
-          "sha256": "8da5ff01a6c272a495fafcfe5331f1546832b00e608d55513b0f6565cc1d61e2"
+          "source": "src/api-ref/config/groups/groups_devices_search.md",
+          "output": "src/api-ref/config/groups/groups_devices_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8da5ff01a6c272a495fafcfe5331f1546832b00e608d55513b0f6565cc1d61e2"
         },
         {
-          "source": "api-ref/config/groups/groups_search.md",
-          "sha256": "6bcb56673e5e91b9163cec13de28b570f3522fffd9f82bdc0860dd0c87de1d24"
+          "source": "src/api-ref/config/groups/groups_search.md",
+          "output": "src/api-ref/config/groups/groups_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6bcb56673e5e91b9163cec13de28b570f3522fffd9f82bdc0860dd0c87de1d24"
         },
         {
-          "source": "api-ref/config/groups/groups_service_points_search.md",
-          "sha256": "a073e40b679d77396f9b6432a22ceb88d03cf587dccb6e68d963c5979812d24a"
+          "source": "src/api-ref/config/groups/groups_service_points_search.md",
+          "output": "src/api-ref/config/groups/groups_service_points_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a073e40b679d77396f9b6432a22ceb88d03cf587dccb6e68d963c5979812d24a"
         },
         {
-          "source": "api-ref/config/groups/groups_update.md",
-          "sha256": "57f5ebcc72e55f9ee46636bc0cbad71842ba5a4161dd1ad808ebe294a2a61b5c"
+          "source": "src/api-ref/config/groups/groups_update.md",
+          "output": "src/api-ref/config/groups/groups_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:57f5ebcc72e55f9ee46636bc0cbad71842ba5a4161dd1ad808ebe294a2a61b5c"
         },
         {
-          "source": "api-ref/config/groups/groups_view.md",
-          "sha256": "e3ad796e894bbde73f4eda6f63a224650289c76af1037fbe7c9c2767538c7274"
+          "source": "src/api-ref/config/groups/groups_view.md",
+          "output": "src/api-ref/config/groups/groups_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e3ad796e894bbde73f4eda6f63a224650289c76af1037fbe7c9c2767538c7274"
         },
         {
-          "source": "api-ref/config/groups/groups_viewall.md",
-          "sha256": "ea4f6d080cb446b04fc91a05bee3c8dc9bee34a0743c78ed0a1ffe2410727267"
+          "source": "src/api-ref/config/groups/groups_viewall.md",
+          "output": "src/api-ref/config/groups/groups_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ea4f6d080cb446b04fc91a05bee3c8dc9bee34a0743c78ed0a1ffe2410727267"
         },
         {
-          "source": "api-ref/config/groups/grp_autogrp_search.md",
-          "sha256": "1737d1c6a5d5e321237f2507b76118899dcf243c6689cff7ec31b4571e2a6a76"
+          "source": "src/api-ref/config/groups/grp_autogrp_search.md",
+          "output": "src/api-ref/config/groups/grp_autogrp_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1737d1c6a5d5e321237f2507b76118899dcf243c6689cff7ec31b4571e2a6a76"
         },
         {
-          "source": "api-ref/config/holidays/_index.md",
-          "sha256": "ab9d9b71cd6e28523ca9ba4eeb77d808bdfedc3bc7d41296d303e3b590e4c200"
+          "source": "src/api-ref/config/holidays/_index.md",
+          "output": "src/api-ref/config/holidays/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ab9d9b71cd6e28523ca9ba4eeb77d808bdfedc3bc7d41296d303e3b590e4c200"
         },
         {
-          "source": "api-ref/config/holidays/holidays_create.md",
-          "sha256": "0a6c4f727537dbd0a4976e1114af781aabda193878cc4495583c86e6870a6996"
+          "source": "src/api-ref/config/holidays/holidays_create.md",
+          "output": "src/api-ref/config/holidays/holidays_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:0a6c4f727537dbd0a4976e1114af781aabda193878cc4495583c86e6870a6996"
         },
         {
-          "source": "api-ref/config/holidays/holidays_del.md",
-          "sha256": "2d83667a655f62b8a9df7aa168959419f2c258e9dede00ed89411d933384f5c9"
+          "source": "src/api-ref/config/holidays/holidays_del.md",
+          "output": "src/api-ref/config/holidays/holidays_del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2d83667a655f62b8a9df7aa168959419f2c258e9dede00ed89411d933384f5c9"
         },
         {
-          "source": "api-ref/config/holidays/holidays_view.md",
-          "sha256": "12812bd86b506f3668922d3ae5bcf2f1361ee11a49f2bbd8e5e765c40ec72e08"
+          "source": "src/api-ref/config/holidays/holidays_view.md",
+          "output": "src/api-ref/config/holidays/holidays_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:12812bd86b506f3668922d3ae5bcf2f1361ee11a49f2bbd8e5e765c40ec72e08"
         },
         {
-          "source": "api-ref/config/holidays/holidays_viewall.md",
-          "sha256": "6c92600f72618cc1d01b4887b3d6ff86335b53b7338f0db3e8abcfdadb092d71"
+          "source": "src/api-ref/config/holidays/holidays_viewall.md",
+          "output": "src/api-ref/config/holidays/holidays_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6c92600f72618cc1d01b4887b3d6ff86335b53b7338f0db3e8abcfdadb092d71"
         },
         {
-          "source": "api-ref/config/programs/_index.md",
-          "sha256": "b0bfee108723a64eb23bdfa35d6bd75c9d98bcb2dd642dd6194f7c143dd17386"
+          "source": "src/api-ref/config/programs/_index.md",
+          "output": "src/api-ref/config/programs/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b0bfee108723a64eb23bdfa35d6bd75c9d98bcb2dd642dd6194f7c143dd17386"
         },
         {
-          "source": "api-ref/config/programs/programs_create.md",
-          "sha256": "f6bc423148107b18ab9ba1cb26ff5cc62676d73b3afcba51ad161220f8798eb8"
+          "source": "src/api-ref/config/programs/programs_create.md",
+          "output": "src/api-ref/config/programs/programs_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f6bc423148107b18ab9ba1cb26ff5cc62676d73b3afcba51ad161220f8798eb8"
         },
         {
-          "source": "api-ref/config/programs/programs_disable.md",
-          "sha256": "236f2e69fbfa8aeb6ba92795cc99966cf929485a8980b0f8ab1a4d335533b25a"
+          "source": "src/api-ref/config/programs/programs_disable.md",
+          "output": "src/api-ref/config/programs/programs_disable.md.json",
+          "status": "processed",
+          "content_hash": "sha256:236f2e69fbfa8aeb6ba92795cc99966cf929485a8980b0f8ab1a4d335533b25a"
         },
         {
-          "source": "api-ref/config/programs/programs_enable.md",
-          "sha256": "9f4f4cc452097a086da8f62b576d0fad20e5f6860f49269054b6c844346f970c"
+          "source": "src/api-ref/config/programs/programs_enable.md",
+          "output": "src/api-ref/config/programs/programs_enable.md.json",
+          "status": "processed",
+          "content_hash": "sha256:9f4f4cc452097a086da8f62b576d0fad20e5f6860f49269054b6c844346f970c"
         },
         {
-          "source": "api-ref/config/programs/programs_groups.md",
-          "sha256": "14adc27fa0c08b02a10cb783fa2a7f7e311498ffefb2c29f296426d0d303288b"
+          "source": "src/api-ref/config/programs/programs_groups.md",
+          "output": "src/api-ref/config/programs/programs_groups.md.json",
+          "status": "processed",
+          "content_hash": "sha256:14adc27fa0c08b02a10cb783fa2a7f7e311498ffefb2c29f296426d0d303288b"
         },
         {
-          "source": "api-ref/config/programs/programs_listnotif.md",
-          "sha256": "503cfc980303731a91f3cdb03859c87c0734ac0050fada242a8506719561f6ca"
+          "source": "src/api-ref/config/programs/programs_listnotif.md",
+          "output": "src/api-ref/config/programs/programs_listnotif.md.json",
+          "status": "processed",
+          "content_hash": "sha256:503cfc980303731a91f3cdb03859c87c0734ac0050fada242a8506719561f6ca"
         },
         {
-          "source": "api-ref/config/programs/programs_search.md",
-          "sha256": "21dc908da41fb970a06f829f599d0990624d693137bb3634bea5b24bd8abd9a9"
+          "source": "src/api-ref/config/programs/programs_search.md",
+          "output": "src/api-ref/config/programs/programs_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:21dc908da41fb970a06f829f599d0990624d693137bb3634bea5b24bd8abd9a9"
         },
         {
-          "source": "api-ref/config/programs/programs_subact.md",
-          "sha256": "826593900aa849dff7471bdf1d435cc5a0296e10c91469a1bb77708d89843988"
+          "source": "src/api-ref/config/programs/programs_subact.md",
+          "output": "src/api-ref/config/programs/programs_subact.md.json",
+          "status": "processed",
+          "content_hash": "sha256:826593900aa849dff7471bdf1d435cc5a0296e10c91469a1bb77708d89843988"
         },
         {
-          "source": "api-ref/config/programs/programs_subdev.md",
-          "sha256": "1dd0f52b7fc20b49270841f3a3073d2e63cc34c5bedc4f59053c7f2068bb1130"
+          "source": "src/api-ref/config/programs/programs_subdev.md",
+          "output": "src/api-ref/config/programs/programs_subdev.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1dd0f52b7fc20b49270841f3a3073d2e63cc34c5bedc4f59053c7f2068bb1130"
         },
         {
-          "source": "api-ref/config/programs/programs_subsp.md",
-          "sha256": "620f98ed01647a0a83a8a7c63f8ccd560ec3cc0bf93cabc06174f4b2f4ab8a33"
+          "source": "src/api-ref/config/programs/programs_subsp.md",
+          "output": "src/api-ref/config/programs/programs_subsp.md.json",
+          "status": "processed",
+          "content_hash": "sha256:620f98ed01647a0a83a8a7c63f8ccd560ec3cc0bf93cabc06174f4b2f4ab8a33"
         },
         {
-          "source": "api-ref/config/programs/programs_update.md",
-          "sha256": "a112fe3e983eae400e0b3554c1a080660258d124912e61e7255e57fa2e39641e"
+          "source": "src/api-ref/config/programs/programs_update.md",
+          "output": "src/api-ref/config/programs/programs_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a112fe3e983eae400e0b3554c1a080660258d124912e61e7255e57fa2e39641e"
         },
         {
-          "source": "api-ref/config/programs/programs_updatenotif.md",
-          "sha256": "6d635885ae5a3a163762c4d5eb3f3566cb009671c04bf31465605cdec2af69f6"
+          "source": "src/api-ref/config/programs/programs_updatenotif.md",
+          "output": "src/api-ref/config/programs/programs_updatenotif.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6d635885ae5a3a163762c4d5eb3f3566cb009671c04bf31465605cdec2af69f6"
         },
         {
-          "source": "api-ref/config/programs/programs_view.md",
-          "sha256": "e7612ae44dfd6028263e593b4eede0f7e1379834d731899179bdeba9e19f350c"
+          "source": "src/api-ref/config/programs/programs_view.md",
+          "output": "src/api-ref/config/programs/programs_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e7612ae44dfd6028263e593b4eede0f7e1379834d731899179bdeba9e19f350c"
         },
         {
-          "source": "api-ref/config/programs/programs_viewall.md",
-          "sha256": "721f852c53368438552a3b9adb9a5bd1aae30e082d74d2974f37e358f49c00fb"
+          "source": "src/api-ref/config/programs/programs_viewall.md",
+          "output": "src/api-ref/config/programs/programs_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:721f852c53368438552a3b9adb9a5bd1aae30e082d74d2974f37e358f49c00fb"
         },
         {
-          "source": "api-ref/config/rate-plan/_index.md",
-          "sha256": "0d1a9a6ca3a0bc5c403bd243ff4ca93c31141dab6205cf26a274c9d96d0c22e4"
+          "source": "src/api-ref/config/rate-plan/_index.md",
+          "output": "src/api-ref/config/rate-plan/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:0d1a9a6ca3a0bc5c403bd243ff4ca93c31141dab6205cf26a274c9d96d0c22e4"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-create.md",
-          "sha256": "4cced06aa4c7ba2bafbd700760824be745a49126fb88a8b73674f76040eeae12"
+          "source": "src/api-ref/config/rate-plan/rate-plan-create.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:4cced06aa4c7ba2bafbd700760824be745a49126fb88a8b73674f76040eeae12"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-delete.md",
-          "sha256": "9b80ec3ae3786d98d3e9b60dca85d736727875415985106e771ec6c67ec0a99c"
+          "source": "src/api-ref/config/rate-plan/rate-plan-delete.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-delete.md.json",
+          "status": "processed",
+          "content_hash": "sha256:9b80ec3ae3786d98d3e9b60dca85d736727875415985106e771ec6c67ec0a99c"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-tier-sets-range.md",
-          "sha256": "adb0d07efe5624c4ca9ca6b949258a7dcad8e7f319e2f375f94f1a4bf3bc8771"
+          "source": "src/api-ref/config/rate-plan/rate-plan-tier-sets-range.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-tier-sets-range.md.json",
+          "status": "processed",
+          "content_hash": "sha256:adb0d07efe5624c4ca9ca6b949258a7dcad8e7f319e2f375f94f1a4bf3bc8771"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-tier-sets-view.md",
-          "sha256": "1d738fc1552bb305b0c2cf01cbe1b1d65fd4a0f1e8563153bace70a78d6ea248"
+          "source": "src/api-ref/config/rate-plan/rate-plan-tier-sets-view.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-tier-sets-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1d738fc1552bb305b0c2cf01cbe1b1d65fd4a0f1e8563153bace70a78d6ea248"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-update.md",
-          "sha256": "6e961eb0fbffb1de6ea646180e61d2fe28508b7d169b6a0ec8f43eed49423471"
+          "source": "src/api-ref/config/rate-plan/rate-plan-update.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6e961eb0fbffb1de6ea646180e61d2fe28508b7d169b6a0ec8f43eed49423471"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-view.md",
-          "sha256": "cbbcd1a75b1846fad20a0d79737459b16acad108b393fa0d7ab1c329c00afd9c"
+          "source": "src/api-ref/config/rate-plan/rate-plan-view.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:cbbcd1a75b1846fad20a0d79737459b16acad108b393fa0d7ab1c329c00afd9c"
         },
         {
-          "source": "api-ref/config/rate-plan/rate-plan-viewall.md",
-          "sha256": "6a9b6db58559446128854dbc63c06b44abc710d9a4d3085bfaeba88418d24680"
+          "source": "src/api-ref/config/rate-plan/rate-plan-viewall.md",
+          "output": "src/api-ref/config/rate-plan/rate-plan-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6a9b6db58559446128854dbc63c06b44abc710d9a4d3085bfaeba88418d24680"
         },
         {
-          "source": "api-ref/config/rate-tier-sets/_index.md",
-          "sha256": "194ae0d8554852326795207e05621375cf1f967272982104d4deb2aaab116702"
+          "source": "src/api-ref/config/rate-tier-sets/_index.md",
+          "output": "src/api-ref/config/rate-tier-sets/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:194ae0d8554852326795207e05621375cf1f967272982104d4deb2aaab116702"
         },
         {
-          "source": "api-ref/config/rate-tier-sets/rate-tier-sets-create.md",
-          "sha256": "af90e4cf4c04687c6a078f71e6e3beaf53384681131a71c63b9246b32ba8b004"
+          "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-create.md",
+          "output": "src/api-ref/config/rate-tier-sets/rate-tier-sets-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:af90e4cf4c04687c6a078f71e6e3beaf53384681131a71c63b9246b32ba8b004"
         },
         {
-          "source": "api-ref/config/rate-tier-sets/rate-tier-sets-delete.md",
-          "sha256": "7c97ca350a8e58a0d0fdc5dfe198b690769266b39ecbfb421fc244d5a3dc94e9"
+          "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-delete.md",
+          "output": "src/api-ref/config/rate-tier-sets/rate-tier-sets-delete.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7c97ca350a8e58a0d0fdc5dfe198b690769266b39ecbfb421fc244d5a3dc94e9"
         },
         {
-          "source": "api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
-          "sha256": "764a4d330d68f69f839c0d88361064c64dfd47b832a1552772193ee79832fe46"
+          "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
+          "output": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:764a4d330d68f69f839c0d88361064c64dfd47b832a1552772193ee79832fe46"
         },
         {
-          "source": "api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
-          "sha256": "2b8ef3a2c5ef8ce4e94eed5552fd94bd9ef33d39f1daa3a69eeab2c4b76f5db2"
+          "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
+          "output": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2b8ef3a2c5ef8ce4e94eed5552fd94bd9ef33d39f1daa3a69eeab2c4b76f5db2"
         },
         {
-          "source": "api-ref/config/rate-tier-sets/rate-tier-sets-viewall.md",
-          "sha256": "eff9cb6a273b6101101ca798da37e78b8078f7b3f07ef75c65ea858e78b65987"
+          "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-viewall.md",
+          "output": "src/api-ref/config/rate-tier-sets/rate-tier-sets-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:eff9cb6a273b6101101ca798da37e78b8078f7b3f07ef75c65ea858e78b65987"
         },
         {
-          "source": "api-ref/config/relationships/_index.md",
-          "sha256": "cfdf33521667f59dc00e6c0602bfe3fe086d7469c424e007856ccd698b17fe86"
+          "source": "src/api-ref/config/relationships/_index.md",
+          "output": "src/api-ref/config/relationships/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:cfdf33521667f59dc00e6c0602bfe3fe086d7469c424e007856ccd698b17fe86"
         },
         {
-          "source": "api-ref/config/service-points-rate-plans/_index.md",
-          "sha256": "8163583dcc35bcbc1254bf1a3220acf1a24212f62157838b3214101e100d26bb"
+          "source": "src/api-ref/config/service-points-rate-plans/_index.md",
+          "output": "src/api-ref/config/service-points-rate-plans/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8163583dcc35bcbc1254bf1a3220acf1a24212f62157838b3214101e100d26bb"
         },
         {
-          "source": "api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
-          "sha256": "b762ca21a3b50628ce8c099056791b141cf79903af7d1c21d9cc5ffc20547b78"
+          "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
+          "output": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b762ca21a3b50628ce8c099056791b141cf79903af7d1c21d9cc5ffc20547b78"
         },
         {
-          "source": "api-ref/config/service-points-rate-plans/service-points-rate-plans_del.md",
-          "sha256": "de6b3f1e842c6c27055180f5ec87eb521eb2c245fd079d0d87b87f5fbbe1ef4b"
+          "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_del.md",
+          "output": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:de6b3f1e842c6c27055180f5ec87eb521eb2c245fd079d0d87b87f5fbbe1ef4b"
         },
         {
-          "source": "api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
-          "sha256": "f84aa8c6cb46ad738b3d10b8b39ea91cac0aa5d1ac5a8328667b22e6d7ea87ac"
+          "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
+          "output": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f84aa8c6cb46ad738b3d10b8b39ea91cac0aa5d1ac5a8328667b22e6d7ea87ac"
         },
         {
-          "source": "api-ref/config/service-points-rate-plans/service-points-rate-plans_view.md",
-          "sha256": "fca2a3c73869947f34a81b14db6398aae486f216eb9813ba2ce0f3fe56829e96"
+          "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_view.md",
+          "output": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:fca2a3c73869947f34a81b14db6398aae486f216eb9813ba2ce0f3fe56829e96"
         },
         {
-          "source": "api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
-          "sha256": "54b64f573c2c5bd1641f57bfc0fe7e0a6255eb439bd368d93ed80a0f846413fb"
+          "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
+          "output": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:54b64f573c2c5bd1641f57bfc0fe7e0a6255eb439bd368d93ed80a0f846413fb"
         },
         {
-          "source": "api-ref/config/service-points/_index.md",
-          "sha256": "a53e25fa4038db858f6f090d9cc8f85ee90aadf57a634f418a0d983222ece684"
+          "source": "src/api-ref/config/service-points/_index.md",
+          "output": "src/api-ref/config/service-points/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a53e25fa4038db858f6f090d9cc8f85ee90aadf57a634f418a0d983222ece684"
         },
         {
-          "source": "api-ref/config/service-points/service-points_create.md",
-          "sha256": "e8af3b71c906564505deb14175b1779a93df120e82cd35e3340703214d6a3707"
+          "source": "src/api-ref/config/service-points/service-points_create.md",
+          "output": "src/api-ref/config/service-points/service-points_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e8af3b71c906564505deb14175b1779a93df120e82cd35e3340703214d6a3707"
         },
         {
-          "source": "api-ref/config/service-points/service-points_del.md",
-          "sha256": "f7a9e3d3d9befe2aae6ac94f77b61b19e34370e8162abf853f15fe2e978b8c31"
+          "source": "src/api-ref/config/service-points/service-points_del.md",
+          "output": "src/api-ref/config/service-points/service-points_del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f7a9e3d3d9befe2aae6ac94f77b61b19e34370e8162abf853f15fe2e978b8c31"
         },
         {
-          "source": "api-ref/config/service-points/service-points_events.md",
-          "sha256": "e72456e6190d587c5075d61674a978ca54abfc7083729e4b44fd93031f87722a"
+          "source": "src/api-ref/config/service-points/service-points_events.md",
+          "output": "src/api-ref/config/service-points/service-points_events.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e72456e6190d587c5075d61674a978ca54abfc7083729e4b44fd93031f87722a"
         },
         {
-          "source": "api-ref/config/service-points/service-points_search.md",
-          "sha256": "8493b7c53b8e8993f114ebb9570007e80a3565581dca4145eda58b9b83d1a084"
+          "source": "src/api-ref/config/service-points/service-points_search.md",
+          "output": "src/api-ref/config/service-points/service-points_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8493b7c53b8e8993f114ebb9570007e80a3565581dca4145eda58b9b83d1a084"
         },
         {
-          "source": "api-ref/config/service-points/service-points_transfer.md",
-          "sha256": "eb504133761e4ac4499334cd3ed3858e5e4b2850239bf4ee0c41cd0b9e6d27f9"
+          "source": "src/api-ref/config/service-points/service-points_transfer.md",
+          "output": "src/api-ref/config/service-points/service-points_transfer.md.json",
+          "status": "processed",
+          "content_hash": "sha256:eb504133761e4ac4499334cd3ed3858e5e4b2850239bf4ee0c41cd0b9e6d27f9"
         },
         {
-          "source": "api-ref/config/service-points/service-points_update.md",
-          "sha256": "618e94237bd113b46325b1bfcde141d7616138a1eb392f13aec5eb84d559ef49"
+          "source": "src/api-ref/config/service-points/service-points_update.md",
+          "output": "src/api-ref/config/service-points/service-points_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:618e94237bd113b46325b1bfcde141d7616138a1eb392f13aec5eb84d559ef49"
         },
         {
-          "source": "api-ref/config/service-points/service-points_view.md",
-          "sha256": "2b2bc333b028105ea6a3c9d3c4ca9999f2b309bac0ffb3e5a7ad908fd021af93"
+          "source": "src/api-ref/config/service-points/service-points_view.md",
+          "output": "src/api-ref/config/service-points/service-points_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2b2bc333b028105ea6a3c9d3c4ca9999f2b309bac0ffb3e5a7ad908fd021af93"
         },
         {
-          "source": "api-ref/config/service-points/service-points_viewall.md",
-          "sha256": "78e08f36e24b23f49a91b5e3cfc9017f2034e8ccc33191f72436e652c2d5c77d"
+          "source": "src/api-ref/config/service-points/service-points_viewall.md",
+          "output": "src/api-ref/config/service-points/service-points_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:78e08f36e24b23f49a91b5e3cfc9017f2034e8ccc33191f72436e652c2d5c77d"
         },
         {
-          "source": "api-ref/config/subscriptions/_index.md",
-          "sha256": "9fcc656408d7e4d8c473925bd2810a5a3b8d6f7ed9f4f965286e940671de4e93"
+          "source": "src/api-ref/config/subscriptions/_index.md",
+          "output": "src/api-ref/config/subscriptions/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:9fcc656408d7e4d8c473925bd2810a5a3b8d6f7ed9f4f965286e940671de4e93"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_create.md",
-          "sha256": "54e089beabbab860408488c306b65a9a26262fef75f3ce8e7ddbfe7674c323ed"
+          "source": "src/api-ref/config/subscriptions/subscriptions_create.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:54e089beabbab860408488c306b65a9a26262fef75f3ce8e7ddbfe7674c323ed"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_del.md",
-          "sha256": "ed064bf91ce30fdea22fc536fce2f16e0b6f5533733d8de1ab31dd7580f50f2f"
+          "source": "src/api-ref/config/subscriptions/subscriptions_del.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ed064bf91ce30fdea22fc536fce2f16e0b6f5533733d8de1ab31dd7580f50f2f"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_search.md",
-          "sha256": "70bb8c8163b46366290f519bbc1335d5062c82a732bc66ff25a195596b24fef7"
+          "source": "src/api-ref/config/subscriptions/subscriptions_search.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:70bb8c8163b46366290f519bbc1335d5062c82a732bc66ff25a195596b24fef7"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_search_el.md",
-          "sha256": "25a82198a48f45be93e732d378e8f4d1c701ab95ddcb22a5c6f4bcad342bbf69"
+          "source": "src/api-ref/config/subscriptions/subscriptions_search_el.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_search_el.md.json",
+          "status": "processed",
+          "content_hash": "sha256:25a82198a48f45be93e732d378e8f4d1c701ab95ddcb22a5c6f4bcad342bbf69"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_update.md",
-          "sha256": "acc6d2fbe46dc2ae8fe182c6d7bf0eabdb38544e988e35f92b2773d240b5f789"
+          "source": "src/api-ref/config/subscriptions/subscriptions_update.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:acc6d2fbe46dc2ae8fe182c6d7bf0eabdb38544e988e35f92b2773d240b5f789"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_view.md",
-          "sha256": "506255c75e239f3ebebe813c72ea54178c739c987b2d120a63faf5ddbe4921ff"
+          "source": "src/api-ref/config/subscriptions/subscriptions_view.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:506255c75e239f3ebebe813c72ea54178c739c987b2d120a63faf5ddbe4921ff"
         },
         {
-          "source": "api-ref/config/subscriptions/subscriptions_viewall.md",
-          "sha256": "18b280c194439791a184a9c2bf1f2336c598ffd7a95eeb9c091defaf1dd83e57"
+          "source": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
+          "output": "src/api-ref/config/subscriptions/subscriptions_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:18b280c194439791a184a9c2bf1f2336c598ffd7a95eeb9c091defaf1dd83e57"
         },
         {
-          "source": "api-ref/cover.md",
-          "sha256": "488ef171a2a995743c2f0d57043a058a222680cfa01d89bad0798a70546b4567"
+          "source": "src/api-ref/cover.md",
+          "output": "src/api-ref/cover.md.json",
+          "status": "processed",
+          "content_hash": "sha256:488ef171a2a995743c2f0d57043a058a222680cfa01d89bad0798a70546b4567"
         },
         {
-          "source": "api-ref/ops/_index.md",
-          "sha256": "aafbaa023d06252fd12353b5f4ba812d6ebb7da10b40c861ce80ce41db1191d5"
+          "source": "src/api-ref/ops/_index.md",
+          "output": "src/api-ref/ops/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:aafbaa023d06252fd12353b5f4ba812d6ebb7da10b40c861ce80ce41db1191d5"
         },
         {
-          "source": "api-ref/ops/adjusted-real-time-net-load.md",
-          "sha256": "1e3742fcbd304612f4cba29082f204fbdc44f1bee1fab4b94fa2c5bfdc377640"
+          "source": "src/api-ref/ops/adjusted-real-time-net-load.md",
+          "output": "src/api-ref/ops/adjusted-real-time-net-load.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1e3742fcbd304612f4cba29082f204fbdc44f1bee1fab4b94fa2c5bfdc377640"
         },
         {
-          "source": "api-ref/ops/adjusted-real-time-power-plans.md",
-          "sha256": "46c2e88016971306d7205280e507b499cbacca3e183d7fd8bf0e55cc0cfd8c4c"
+          "source": "src/api-ref/ops/adjusted-real-time-power-plans.md",
+          "output": "src/api-ref/ops/adjusted-real-time-power-plans.md.json",
+          "status": "processed",
+          "content_hash": "sha256:46c2e88016971306d7205280e507b499cbacca3e183d7fd8bf0e55cc0cfd8c4c"
         },
         {
-          "source": "api-ref/ops/energy-constraints/_index.md",
-          "sha256": "2345de18913bf7682e1f052ef77263aef85127453ebb6a7f6ff85f1bb69381d6"
+          "source": "src/api-ref/ops/energy-constraints/_index.md",
+          "output": "src/api-ref/ops/energy-constraints/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2345de18913bf7682e1f052ef77263aef85127453ebb6a7f6ff85f1bb69381d6"
         },
         {
-          "source": "api-ref/ops/energy-constraints/energy-constraints-create.md",
-          "sha256": "7c5898a36229097e727d397ab3a3a355d19a477fc6e377382c9dabafc6dbfdac"
+          "source": "src/api-ref/ops/energy-constraints/energy-constraints-create.md",
+          "output": "src/api-ref/ops/energy-constraints/energy-constraints-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7c5898a36229097e727d397ab3a3a355d19a477fc6e377382c9dabafc6dbfdac"
         },
         {
-          "source": "api-ref/ops/energy-constraints/energy-constraints-delete.md",
-          "sha256": "cab7930dd2c67d5427b0a2adf0a6d2a776bcf647af93bc563933e6130f737ad2"
+          "source": "src/api-ref/ops/energy-constraints/energy-constraints-delete.md",
+          "output": "src/api-ref/ops/energy-constraints/energy-constraints-delete.md.json",
+          "status": "processed",
+          "content_hash": "sha256:cab7930dd2c67d5427b0a2adf0a6d2a776bcf647af93bc563933e6130f737ad2"
         },
         {
-          "source": "api-ref/ops/energy-constraints/energy-constraints-search.md",
-          "sha256": "11ef74f1ced8a3ada27e4034b0817515aa8c9193b247a2cb4399e7fafa6c9427"
+          "source": "src/api-ref/ops/energy-constraints/energy-constraints-search.md",
+          "output": "src/api-ref/ops/energy-constraints/energy-constraints-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:11ef74f1ced8a3ada27e4034b0817515aa8c9193b247a2cb4399e7fafa6c9427"
         },
         {
-          "source": "api-ref/ops/energy-constraints/energy-constraints-update.md",
-          "sha256": "b6f9043aefbf6b43f96b2f6c8e62b49b1dfbfc570e64190dbbb4fe685db2c99e"
+          "source": "src/api-ref/ops/energy-constraints/energy-constraints-update.md",
+          "output": "src/api-ref/ops/energy-constraints/energy-constraints-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b6f9043aefbf6b43f96b2f6c8e62b49b1dfbfc570e64190dbbb4fe685db2c99e"
         },
         {
-          "source": "api-ref/ops/energy-constraints/energy-constraints-view.md",
-          "sha256": "3be9a6f23393c8a0b4b3fbb515cf596f0a745e0914788272bd0aab87f9160a17"
+          "source": "src/api-ref/ops/energy-constraints/energy-constraints-view.md",
+          "output": "src/api-ref/ops/energy-constraints/energy-constraints-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:3be9a6f23393c8a0b4b3fbb515cf596f0a745e0914788272bd0aab87f9160a17"
         },
         {
-          "source": "api-ref/ops/energy-constraints/energy-constraints-viewall.md",
-          "sha256": "798e56a4d6c3d9a5ef8c977f23f107a781812636dc23fa05d82b6080da6333b8"
+          "source": "src/api-ref/ops/energy-constraints/energy-constraints-viewall.md",
+          "output": "src/api-ref/ops/energy-constraints/energy-constraints-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:798e56a4d6c3d9a5ef8c977f23f107a781812636dc23fa05d82b6080da6333b8"
         },
         {
-          "source": "api-ref/ops/ev-charging-sessions/_index.md",
-          "sha256": "1b8145bf3d580bad6d34bd1bd5b44adeeb405837e8cbde6ba767b99358d3f5f0"
+          "source": "src/api-ref/ops/ev-charging-sessions/_index.md",
+          "output": "src/api-ref/ops/ev-charging-sessions/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1b8145bf3d580bad6d34bd1bd5b44adeeb405837e8cbde6ba767b99358d3f5f0"
         },
         {
-          "source": "api-ref/ops/ev-charging-sessions/ev-charging-sessions-create.md",
-          "sha256": "91d852d50edd044d4863e9239dbe5604f9f2ed259ac4d0b647bdd14a98c7e6a6"
+          "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-create.md",
+          "output": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:91d852d50edd044d4863e9239dbe5604f9f2ed259ac4d0b647bdd14a98c7e6a6"
         },
         {
-          "source": "api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
-          "sha256": "b0db7f57cbb95e93c9e02583a2f06f7ad2639f9eab3a52e51e7091adf9a7a116"
+          "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
+          "output": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b0db7f57cbb95e93c9e02583a2f06f7ad2639f9eab3a52e51e7091adf9a7a116"
         },
         {
-          "source": "api-ref/ops/ev-charging-sessions/ev-charging-sessions-update.md",
-          "sha256": "6cd8fc8e92fb1b7df9ad39d90efbc5a3b3947819a9390a2921eb009e8181a0e3"
+          "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-update.md",
+          "output": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6cd8fc8e92fb1b7df9ad39d90efbc5a3b3947819a9390a2921eb009e8181a0e3"
         },
         {
-          "source": "api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
-          "sha256": "5e38b2dcca1eb9fbf641ddadc6864d9c29ef2143a40acd4a2e723563199aa4fc"
+          "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
+          "output": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:5e38b2dcca1eb9fbf641ddadc6864d9c29ef2143a40acd4a2e723563199aa4fc"
         },
         {
-          "source": "api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md",
-          "sha256": "a8f0143a2caa2b40b7017c44436e67562c7c437ca4483117ec5d2f701b07da04"
+          "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md",
+          "output": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a8f0143a2caa2b40b7017c44436e67562c7c437ca4483117ec5d2f701b07da04"
         },
         {
-          "source": "api-ref/ops/events-v1/_index.md",
-          "sha256": "a53efc89649106aad6ecb1a57f853994e4216e057252dd858d9a099bbe3477b5"
+          "source": "src/api-ref/ops/events-v1/_index.md",
+          "output": "src/api-ref/ops/events-v1/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a53efc89649106aad6ecb1a57f853994e4216e057252dd858d9a099bbe3477b5"
         },
         {
-          "source": "api-ref/ops/events-v1/events-v1_cancel.md",
-          "sha256": "f2f481830fedacf2f6481a846b933b3d1f15a862822bdb4ad5c1c5e177eceee5"
+          "source": "src/api-ref/ops/events-v1/events-v1_cancel.md",
+          "output": "src/api-ref/ops/events-v1/events-v1_cancel.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f2f481830fedacf2f6481a846b933b3d1f15a862822bdb4ad5c1c5e177eceee5"
         },
         {
-          "source": "api-ref/ops/events-v1/events-v1_create.md",
-          "sha256": "28281d45431003ec0b5e1c7c0a93d162d4c2d273cf16e1a7539062a3be31f54d"
+          "source": "src/api-ref/ops/events-v1/events-v1_create.md",
+          "output": "src/api-ref/ops/events-v1/events-v1_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:28281d45431003ec0b5e1c7c0a93d162d4c2d273cf16e1a7539062a3be31f54d"
         },
         {
-          "source": "api-ref/ops/events-v1/events-v1_optout.md",
-          "sha256": "2d7ba28d6070b144333af935dd9cf0beaf801028d4454d0cb0b91f8ed3d98f45"
+          "source": "src/api-ref/ops/events-v1/events-v1_optout.md",
+          "output": "src/api-ref/ops/events-v1/events-v1_optout.md.json",
+          "status": "processed",
+          "content_hash": "sha256:2d7ba28d6070b144333af935dd9cf0beaf801028d4454d0cb0b91f8ed3d98f45"
         },
         {
-          "source": "api-ref/ops/events-v1/events-v1_update.md",
-          "sha256": "736f7eb05bcc5fef11a12131aec8f808b4a8d9a5370e2070f692b9fbe082cb10"
+          "source": "src/api-ref/ops/events-v1/events-v1_update.md",
+          "output": "src/api-ref/ops/events-v1/events-v1_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:736f7eb05bcc5fef11a12131aec8f808b4a8d9a5370e2070f692b9fbe082cb10"
         },
         {
-          "source": "api-ref/ops/events-v1/events-v1_view.md",
-          "sha256": "f26942c9d261f791b96f1e9a98843e59c9d119d768e54e4d71f9e96a5165b0b8"
+          "source": "src/api-ref/ops/events-v1/events-v1_view.md",
+          "output": "src/api-ref/ops/events-v1/events-v1_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f26942c9d261f791b96f1e9a98843e59c9d119d768e54e4d71f9e96a5165b0b8"
         },
         {
-          "source": "api-ref/ops/events-v1/events-v1_viewall.md",
-          "sha256": "9e550c0c4e55644869b14059bc2fa981a99aeafe363e327880c2c5856e8ce7c8"
+          "source": "src/api-ref/ops/events-v1/events-v1_viewall.md",
+          "output": "src/api-ref/ops/events-v1/events-v1_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:9e550c0c4e55644869b14059bc2fa981a99aeafe363e327880c2c5856e8ce7c8"
         },
         {
-          "source": "api-ref/ops/events-v2/_index.md",
-          "sha256": "83293bd1c06b820ae51823139ff7a585436cd80ab21ca6b7f701f0f6d4eb6980"
+          "source": "src/api-ref/ops/events-v2/_index.md",
+          "output": "src/api-ref/ops/events-v2/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:83293bd1c06b820ae51823139ff7a585436cd80ab21ca6b7f701f0f6d4eb6980"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_cancel.md",
-          "sha256": "c728f06a14631b7e72539b80349dd12a25e44064e6fe52456874d227acfbd41f"
+          "source": "src/api-ref/ops/events-v2/events-v2_cancel.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_cancel.md.json",
+          "status": "processed",
+          "content_hash": "sha256:c728f06a14631b7e72539b80349dd12a25e44064e6fe52456874d227acfbd41f"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_search.md",
-          "sha256": "e50f995bfe6f5438d5c29c1786328427597b70e47c28236f1b731c904eef707a"
+          "source": "src/api-ref/ops/events-v2/events-v2_search.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e50f995bfe6f5438d5c29c1786328427597b70e47c28236f1b731c904eef707a"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_updatebaseline.md",
-          "sha256": "1a3b2b788fda46c7a7a49b36c929395136caa1fe5e1e007909eda5733081ebe3"
+          "source": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1a3b2b788fda46c7a7a49b36c929395136caa1fe5e1e007909eda5733081ebe3"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_view.md",
-          "sha256": "d446ec1915b5979ecdc7384a9e9366a32b9c0811589d45749c4ddb08a0180cf0"
+          "source": "src/api-ref/ops/events-v2/events-v2_view.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d446ec1915b5979ecdc7384a9e9366a32b9c0811589d45749c4ddb08a0180cf0"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewacct.md",
-          "sha256": "5988c555b0c68a818a3c5050a0c1b5254d7053f743f28793e97394d60dd8f483"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewacct.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewacct.md.json",
+          "status": "processed",
+          "content_hash": "sha256:5988c555b0c68a818a3c5050a0c1b5254d7053f743f28793e97394d60dd8f483"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewall.md",
-          "sha256": "b53a3e7c4bafec5d21984afd162d60302d81744933814693948d93b33a33fbca"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewall.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b53a3e7c4bafec5d21984afd162d60302d81744933814693948d93b33a33fbca"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewbaseline.md",
-          "sha256": "55ebf0793416a0342ad78f9fa960f56eac8da5b2a3e44e3116d17a227ab622ac"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewbaseline.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewbaseline.md.json",
+          "status": "processed",
+          "content_hash": "sha256:55ebf0793416a0342ad78f9fa960f56eac8da5b2a3e44e3116d17a227ab622ac"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewdev.md",
-          "sha256": "c3f69862fdf00c616bb6f13ff0e7c24a46bc2780e7820034865c23039c747fcb"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewdev.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewdev.md.json",
+          "status": "processed",
+          "content_hash": "sha256:c3f69862fdf00c616bb6f13ff0e7c24a46bc2780e7820034865c23039c747fcb"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewperfrep.md",
-          "sha256": "cd0272b9897981ea79ced6c42ca1c20eeaa62325cd3328a170b6a7a81fa32a08"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md.json",
+          "status": "processed",
+          "content_hash": "sha256:cd0272b9897981ea79ced6c42ca1c20eeaa62325cd3328a170b6a7a81fa32a08"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewrep.md",
-          "sha256": "3a41c5f0e6f830a46be404ae2a9989650f34b6bc0b9dba97c5068f835a3d3729"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewrep.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewrep.md.json",
+          "status": "processed",
+          "content_hash": "sha256:3a41c5f0e6f830a46be404ae2a9989650f34b6bc0b9dba97c5068f835a3d3729"
         },
         {
-          "source": "api-ref/ops/events-v2/events-v2_viewsp.md",
-          "sha256": "d07692478805e523e91fb5479f315b27d210cfd6e2b1004351626b67612370c7"
+          "source": "src/api-ref/ops/events-v2/events-v2_viewsp.md",
+          "output": "src/api-ref/ops/events-v2/events-v2_viewsp.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d07692478805e523e91fb5479f315b27d210cfd6e2b1004351626b67612370c7"
         },
         {
-          "source": "api-ref/ops/forecasting/_index.md",
-          "sha256": "202d90807215f0758e6c65b0d1a99c504845016b6745c42af30c1d93e7f634ad"
+          "source": "src/api-ref/ops/forecasting/_index.md",
+          "output": "src/api-ref/ops/forecasting/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:202d90807215f0758e6c65b0d1a99c504845016b6745c42af30c1d93e7f634ad"
         },
         {
-          "source": "api-ref/ops/forecasting/forecasting_post.md",
-          "sha256": "42defdc352bdbeed554adb1434a00f87577eeb2fc06c5bbd5fad1e2f9f21bf46"
+          "source": "src/api-ref/ops/forecasting/forecasting_post.md",
+          "output": "src/api-ref/ops/forecasting/forecasting_post.md.json",
+          "status": "processed",
+          "content_hash": "sha256:42defdc352bdbeed554adb1434a00f87577eeb2fc06c5bbd5fad1e2f9f21bf46"
         },
         {
-          "source": "api-ref/ops/forecasting/forecasting_stream.md",
-          "sha256": "dd895f517ddf31498a7b41b021cdfc31d3acb772a630a4d26aab5927666019cf"
+          "source": "src/api-ref/ops/forecasting/forecasting_stream.md",
+          "output": "src/api-ref/ops/forecasting/forecasting_stream.md.json",
+          "status": "processed",
+          "content_hash": "sha256:dd895f517ddf31498a7b41b021cdfc31d3acb772a630a4d26aab5927666019cf"
         },
         {
-          "source": "api-ref/ops/forecasting/forecasting_view.md",
-          "sha256": "38930c449a5f5e2c541e8198195766bc60b941fa6d1c4a2de2899c7e0edb5703"
+          "source": "src/api-ref/ops/forecasting/forecasting_view.md",
+          "output": "src/api-ref/ops/forecasting/forecasting_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:38930c449a5f5e2c541e8198195766bc60b941fa6d1c4a2de2899c7e0edb5703"
         },
         {
-          "source": "api-ref/ops/freq-resp-event/_index.md",
-          "sha256": "40b1fdee6ffc2e2ab569f1ee2bc690087e293322fe15fb80653382bf322f2ff5"
+          "source": "src/api-ref/ops/freq-resp-event/_index.md",
+          "output": "src/api-ref/ops/freq-resp-event/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:40b1fdee6ffc2e2ab569f1ee2bc690087e293322fe15fb80653382bf322f2ff5"
         },
         {
-          "source": "api-ref/ops/freq-resp-event/freq_resp_event_create.md",
-          "sha256": "d593b88eca7792b0a94fe07fd822f56475a71afdea9840a68ac6db238d75f3ca"
+          "source": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md",
+          "output": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d593b88eca7792b0a94fe07fd822f56475a71afdea9840a68ac6db238d75f3ca"
         },
         {
-          "source": "api-ref/ops/freq-resp-event/freq_resp_event_del.md",
-          "sha256": "7ba96ed7e98a3cd25dabcfee175cf1a01dd086393b3b30decef29a06bd2ca82d"
+          "source": "src/api-ref/ops/freq-resp-event/freq_resp_event_del.md",
+          "output": "src/api-ref/ops/freq-resp-event/freq_resp_event_del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7ba96ed7e98a3cd25dabcfee175cf1a01dd086393b3b30decef29a06bd2ca82d"
         },
         {
-          "source": "api-ref/ops/freq-resp-event/freq_resp_event_update.md",
-          "sha256": "610c2f3c4b8796222aec8cb4cd200bf146845c630a6f97237eb4e398418557ba"
+          "source": "src/api-ref/ops/freq-resp-event/freq_resp_event_update.md",
+          "output": "src/api-ref/ops/freq-resp-event/freq_resp_event_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:610c2f3c4b8796222aec8cb4cd200bf146845c630a6f97237eb4e398418557ba"
         },
         {
-          "source": "api-ref/ops/get-group-flex.md",
-          "sha256": "b32d752744ca574533fee67d07a32644cacc86fadae04b2bb1f65da6c606f012"
+          "source": "src/api-ref/ops/get-group-flex.md",
+          "output": "src/api-ref/ops/get-group-flex.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b32d752744ca574533fee67d07a32644cacc86fadae04b2bb1f65da6c606f012"
         },
         {
-          "source": "api-ref/ops/job-status-viewall.md",
-          "sha256": "720a42e701bbc3dd936915c8ee7495a980271a515566d398d5fc8de7fca4086d"
+          "source": "src/api-ref/ops/job-status-viewall.md",
+          "output": "src/api-ref/ops/job-status-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:720a42e701bbc3dd936915c8ee7495a980271a515566d398d5fc8de7fca4086d"
         },
         {
-          "source": "api-ref/ops/job-status.md",
-          "sha256": "454e62abce44b482a8a0d866b9acec0da669df4b8da16138cbdf2caa4b66024f"
+          "source": "src/api-ref/ops/job-status.md",
+          "output": "src/api-ref/ops/job-status.md.json",
+          "status": "processed",
+          "content_hash": "sha256:454e62abce44b482a8a0d866b9acec0da669df4b8da16138cbdf2caa4b66024f"
         },
         {
-          "source": "api-ref/ops/openadr_comm.md",
-          "sha256": "8556dd8b95460051b886f226a3c0278a532999206425c1e39b0fc11eeae7f75b"
+          "source": "src/api-ref/ops/openadr_comm.md",
+          "output": "src/api-ref/ops/openadr_comm.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8556dd8b95460051b886f226a3c0278a532999206425c1e39b0fc11eeae7f75b"
         },
         {
-          "source": "api-ref/ops/opnadr_comm.md",
-          "sha256": "4b986bb76b105f8f880474e05bdf32cff1223e6a5277ba26f60391a33cdfe9b2"
+          "source": "src/api-ref/ops/opnadr_comm.md",
+          "output": "src/api-ref/ops/opnadr_comm.md.json",
+          "status": "processed",
+          "content_hash": "sha256:4b986bb76b105f8f880474e05bdf32cff1223e6a5277ba26f60391a33cdfe9b2"
         },
         {
-          "source": "api-ref/ops/participation-reports/_index.md",
-          "sha256": "82fa1c902a0922759ffd30d525affe2a89c193dbfbf24fd4b511816a994b5275"
+          "source": "src/api-ref/ops/participation-reports/_index.md",
+          "output": "src/api-ref/ops/participation-reports/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:82fa1c902a0922759ffd30d525affe2a89c193dbfbf24fd4b511816a994b5275"
         },
         {
-          "source": "api-ref/ops/participation-reports/get_aggr_participation.md",
-          "sha256": "4064f9b1b8a12a04f0b770f12917b33cbdaac6f5c18bc16d1daaa72b803d1cee"
+          "source": "src/api-ref/ops/participation-reports/get_aggr_participation.md",
+          "output": "src/api-ref/ops/participation-reports/get_aggr_participation.md.json",
+          "status": "processed",
+          "content_hash": "sha256:4064f9b1b8a12a04f0b770f12917b33cbdaac6f5c18bc16d1daaa72b803d1cee"
         },
         {
-          "source": "api-ref/ops/plan_flex.md",
-          "sha256": "7ee39f46f6c399f57aed212f95e80b066d84eff9ead6509aa20d98c569eddc25"
+          "source": "src/api-ref/ops/plan_flex.md",
+          "output": "src/api-ref/ops/plan_flex.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7ee39f46f6c399f57aed212f95e80b066d84eff9ead6509aa20d98c569eddc25"
         },
         {
-          "source": "api-ref/ops/plan_flex_get-flex-tiers.md",
-          "sha256": "0641f794232e2abd001daa7c669617443e7eb0742af98113888b023daeddfbc0"
+          "source": "src/api-ref/ops/plan_flex_get-flex-tiers.md",
+          "output": "src/api-ref/ops/plan_flex_get-flex-tiers.md.json",
+          "status": "processed",
+          "content_hash": "sha256:0641f794232e2abd001daa7c669617443e7eb0742af98113888b023daeddfbc0"
         },
         {
-          "source": "api-ref/ops/plan_flex_get-flex.md",
-          "sha256": "93e8724bd87f9001ce76153a7cb93ce579b35385de3f0aed234bf60b320103cf"
+          "source": "src/api-ref/ops/plan_flex_get-flex.md",
+          "output": "src/api-ref/ops/plan_flex_get-flex.md.json",
+          "status": "processed",
+          "content_hash": "sha256:93e8724bd87f9001ce76153a7cb93ce579b35385de3f0aed234bf60b320103cf"
         },
         {
-          "source": "api-ref/ops/plan_flex_get-opt-time.md",
-          "sha256": "db9a78e7d57f1aa64d7ce5ed8ae468caddb7cdabd6bf2381e5c9178d27b99981"
+          "source": "src/api-ref/ops/plan_flex_get-opt-time.md",
+          "output": "src/api-ref/ops/plan_flex_get-opt-time.md.json",
+          "status": "processed",
+          "content_hash": "sha256:db9a78e7d57f1aa64d7ce5ed8ae468caddb7cdabd6bf2381e5c9178d27b99981"
         },
         {
-          "source": "api-ref/ops/plan_flex_get-power-plan.md",
-          "sha256": "1aeef3f2f3206c8748468e77a543f698707a3e5788fea4011c7a305d25677904"
+          "source": "src/api-ref/ops/plan_flex_get-power-plan.md",
+          "output": "src/api-ref/ops/plan_flex_get-power-plan.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1aeef3f2f3206c8748468e77a543f698707a3e5788fea4011c7a305d25677904"
         },
         {
-          "source": "api-ref/ops/plan_flex_get-threshold.md",
-          "sha256": "7de2ed6cc530347c74012e3949aedfacc2a38a23bf2a05c875bdfdcd459132fa"
+          "source": "src/api-ref/ops/plan_flex_get-threshold.md",
+          "output": "src/api-ref/ops/plan_flex_get-threshold.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7de2ed6cc530347c74012e3949aedfacc2a38a23bf2a05c875bdfdcd459132fa"
         },
         {
-          "source": "api-ref/ops/plan_flex_post-flex-tiers.md",
-          "sha256": "90295fdebd32ae64e0332523487249f7b4dfc8563601f4e78003a3446c578b34"
+          "source": "src/api-ref/ops/plan_flex_post-flex-tiers.md",
+          "output": "src/api-ref/ops/plan_flex_post-flex-tiers.md.json",
+          "status": "processed",
+          "content_hash": "sha256:90295fdebd32ae64e0332523487249f7b4dfc8563601f4e78003a3446c578b34"
         },
         {
-          "source": "api-ref/ops/plan_flex_post-power-plan.md",
-          "sha256": "dfc07429f0c31275e9c98e088c5d74f117fb085fb082bef02ef8668c0c8d1b0d"
+          "source": "src/api-ref/ops/plan_flex_post-power-plan.md",
+          "output": "src/api-ref/ops/plan_flex_post-power-plan.md.json",
+          "status": "processed",
+          "content_hash": "sha256:dfc07429f0c31275e9c98e088c5d74f117fb085fb082bef02ef8668c0c8d1b0d"
         },
         {
-          "source": "api-ref/ops/plan_flex_post-threshold.md",
-          "sha256": "c1c16d70043a82b30e80fe4149c3f637f94b941994e929860161555f05ce5968"
+          "source": "src/api-ref/ops/plan_flex_post-threshold.md",
+          "output": "src/api-ref/ops/plan_flex_post-threshold.md.json",
+          "status": "processed",
+          "content_hash": "sha256:c1c16d70043a82b30e80fe4149c3f637f94b941994e929860161555f05ce5968"
         },
         {
-          "source": "api-ref/ops/plan_flex_reservation.md",
-          "sha256": "d10c5cb31975d94eb7304abbbd6ef15e48ea5f006aa5d28ee308eaa1ea4c8e2b"
+          "source": "src/api-ref/ops/plan_flex_reservation.md",
+          "output": "src/api-ref/ops/plan_flex_reservation.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d10c5cb31975d94eb7304abbbd6ef15e48ea5f006aa5d28ee308eaa1ea4c8e2b"
         },
         {
-          "source": "api-ref/ops/plan_flex_run-optimizer.md",
-          "sha256": "acb43f75297527c6e09cdd6580712e970ca95397a212eac382cb779007d99930"
+          "source": "src/api-ref/ops/plan_flex_run-optimizer.md",
+          "output": "src/api-ref/ops/plan_flex_run-optimizer.md.json",
+          "status": "processed",
+          "content_hash": "sha256:acb43f75297527c6e09cdd6580712e970ca95397a212eac382cb779007d99930"
         },
         {
-          "source": "api-ref/ops/plan_flex_v2_flexibilities.md",
-          "sha256": "b95ee0fe732afb03a1c380dc002497c8eefdd2c31efa723664693dae41ae5b38"
+          "source": "src/api-ref/ops/plan_flex_v2_flexibilities.md",
+          "output": "src/api-ref/ops/plan_flex_v2_flexibilities.md.json",
+          "status": "processed",
+          "content_hash": "sha256:b95ee0fe732afb03a1c380dc002497c8eefdd2c31efa723664693dae41ae5b38"
         },
         {
-          "source": "api-ref/ops/power-constraints/_index.md",
-          "sha256": "37c5869687e9ca98de12f23d3a53870939560fbb3d117488cd830169099f6b77"
+          "source": "src/api-ref/ops/power-constraints/_index.md",
+          "output": "src/api-ref/ops/power-constraints/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:37c5869687e9ca98de12f23d3a53870939560fbb3d117488cd830169099f6b77"
         },
         {
-          "source": "api-ref/ops/power-constraints/power-constraints_create.md",
-          "sha256": "4698d838744c8db55f37c8d7d2a18ccf4452307f549b2b48b1e5d1dc4f3a5006"
+          "source": "src/api-ref/ops/power-constraints/power-constraints_create.md",
+          "output": "src/api-ref/ops/power-constraints/power-constraints_create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:4698d838744c8db55f37c8d7d2a18ccf4452307f549b2b48b1e5d1dc4f3a5006"
         },
         {
-          "source": "api-ref/ops/power-constraints/power-constraints_delete.md",
-          "sha256": "6fd28e90e7303b96e4407f128d6817858aed745df834db556bae4259a6614c3b"
+          "source": "src/api-ref/ops/power-constraints/power-constraints_delete.md",
+          "output": "src/api-ref/ops/power-constraints/power-constraints_delete.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6fd28e90e7303b96e4407f128d6817858aed745df834db556bae4259a6614c3b"
         },
         {
-          "source": "api-ref/ops/power-constraints/power-constraints_search.md",
-          "sha256": "97308ee0e2a407f1aca04ebe9bf3f9cff0a5de97bf7fd88a5a78b15ca163dd5a"
+          "source": "src/api-ref/ops/power-constraints/power-constraints_search.md",
+          "output": "src/api-ref/ops/power-constraints/power-constraints_search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:97308ee0e2a407f1aca04ebe9bf3f9cff0a5de97bf7fd88a5a78b15ca163dd5a"
         },
         {
-          "source": "api-ref/ops/power-constraints/power-constraints_update.md",
-          "sha256": "ac71bb040b81314b98fab6175b6c1ee0b6a93ece1a9e1afabb4d07428aa81547"
+          "source": "src/api-ref/ops/power-constraints/power-constraints_update.md",
+          "output": "src/api-ref/ops/power-constraints/power-constraints_update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ac71bb040b81314b98fab6175b6c1ee0b6a93ece1a9e1afabb4d07428aa81547"
         },
         {
-          "source": "api-ref/ops/power-constraints/power-constraints_view.md",
-          "sha256": "05afc0fff20987435fc8f7f9306f37e55d32a90c6475b17d7c8e9f503c39499f"
+          "source": "src/api-ref/ops/power-constraints/power-constraints_view.md",
+          "output": "src/api-ref/ops/power-constraints/power-constraints_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:05afc0fff20987435fc8f7f9306f37e55d32a90c6475b17d7c8e9f503c39499f"
         },
         {
-          "source": "api-ref/ops/power-constraints/power-constraints_viewall.md",
-          "sha256": "a0b36d6b41a215bbe23620df68dd7cf7a1eee96b9d1950ead5563dc07f214d3d"
+          "source": "src/api-ref/ops/power-constraints/power-constraints_viewall.md",
+          "output": "src/api-ref/ops/power-constraints/power-constraints_viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a0b36d6b41a215bbe23620df68dd7cf7a1eee96b9d1950ead5563dc07f214d3d"
         },
         {
-          "source": "api-ref/ops/telemetry/_index.md",
-          "sha256": "ce2714fabd256bb704ea366c3a2f0c5b0313025c4e7766039ef4a3b4c76da233"
+          "source": "src/api-ref/ops/telemetry/_index.md",
+          "output": "src/api-ref/ops/telemetry/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ce2714fabd256bb704ea366c3a2f0c5b0313025c4e7766039ef4a3b4c76da233"
         },
         {
-          "source": "api-ref/ops/telemetry/telemetry_datamodel.md",
-          "sha256": "8bc448e44a4f1127e1d97a98f17a069368052e33696f05746843728146d5ad5f"
+          "source": "src/api-ref/ops/telemetry/telemetry_datamodel.md",
+          "output": "src/api-ref/ops/telemetry/telemetry_datamodel.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8bc448e44a4f1127e1d97a98f17a069368052e33696f05746843728146d5ad5f"
         },
         {
-          "source": "api-ref/ops/telemetry/telemetry_post.md",
-          "sha256": "946cdfb02e440aec926523a8b6f38330afc30b665f6494ee9cd36b873fd1a6da"
+          "source": "src/api-ref/ops/telemetry/telemetry_post.md",
+          "output": "src/api-ref/ops/telemetry/telemetry_post.md.json",
+          "status": "processed",
+          "content_hash": "sha256:946cdfb02e440aec926523a8b6f38330afc30b665f6494ee9cd36b873fd1a6da"
         },
         {
-          "source": "api-ref/ops/telemetry/telemetry_streamtype.md",
-          "sha256": "bd4c353361af1a950a91aad9502eed13edeb8fb2f3992e93d495921d2cb5fd84"
+          "source": "src/api-ref/ops/telemetry/telemetry_streamtype.md",
+          "output": "src/api-ref/ops/telemetry/telemetry_streamtype.md.json",
+          "status": "processed",
+          "content_hash": "sha256:bd4c353361af1a950a91aad9502eed13edeb8fb2f3992e93d495921d2cb5fd84"
         },
         {
-          "source": "api-ref/ops/telemetry/telemetry_view.md",
-          "sha256": "87ff44895411d39132c7e9b7a799ab61606c0326e7f2829274e291a09bdbd7b2"
+          "source": "src/api-ref/ops/telemetry/telemetry_view.md",
+          "output": "src/api-ref/ops/telemetry/telemetry_view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:87ff44895411d39132c7e9b7a799ab61606c0326e7f2829274e291a09bdbd7b2"
         },
         {
-          "source": "api-ref/overview.md",
-          "sha256": "938ec2eac253c0d8fa256319eb686b18c8e72845e51fef10cd1eb293371473c5"
+          "source": "src/api-ref/overview.md",
+          "output": "src/api-ref/overview.md.json",
+          "status": "processed",
+          "content_hash": "sha256:938ec2eac253c0d8fa256319eb686b18c8e72845e51fef10cd1eb293371473c5"
         },
         {
-          "source": "api-ref/toc.md",
-          "sha256": "91355dc13e3e92b2f11b83b7bdce9c51b72c279235979a8dd802ddd4fad77f2c"
+          "source": "src/api-ref/toc.md",
+          "output": "src/api-ref/toc.md.json",
+          "status": "processed",
+          "content_hash": "sha256:91355dc13e3e92b2f11b83b7bdce9c51b72c279235979a8dd802ddd4fad77f2c"
+        }
+      ],
+      "validation": {
+        "md_files": 182,
+        "files_passing_validator": 182,
+        "evidence_quotes": 4041,
+        "quotes_not_found_in_source": 0,
+        "empty_evidence_objects": 0,
+        "tasks": 160,
+        "parameters": 1187
+      },
+      "supersedes": "first mechanical stage-5 pass (180/182 files without entities, 1483/1483 parameters without evidence); the 13 earlier hand-built API outputs were overwritten before this re-extraction and are re-created here"
+    },
+    {
+      "id": 61,
+      "status": "complete",
+      "scope": "stage 6: flex_apis.yaml operation-level records (deterministic parse)",
+      "counts": {
+        "paths": 96,
+        "operations": 138,
+        "cross_checked_in_both": 120,
+        "in_markdown_only": 30,
+        "in_spec_only": 18,
+        "markdown_operations": 150
+      },
+      "topics": [
+        {
+          "source": "src/api-ref/specification/flex_apis.yaml",
+          "output": "src/api-ref/specification/flex_apis.yaml.json",
+          "status": "operation-details-complete",
+          "content_hash": "sha256:37a31130e3348cf3deb1381c6c2541104fbd8149c903b8d0408405e627bf252d",
+          "detail_count": 138
         }
       ]
     }
   ],
   "coverage": {
     "dita_inventory": 460,
-    "dita_outputs": 341,
-    "dita_remaining": 119,
+    "dita_outputs": 363,
+    "dita_remaining": 97,
     "stage_1_folders": {
       "src/xmlsrc/measure_analyze": {
         "processed": 23,
@@ -3555,20 +3949,14 @@
       }
     },
     "api_markdown": {
+      "outputs": 182,
       "total": 182,
-      "processed": 13,
-      "remaining": 169,
-      "config_total": 104,
-      "config_processed": 10,
-      "ops_total": 74,
-      "ops_processed": 3,
-      "root_total": 4,
-      "root_processed": 0
+      "quality": "evidence-verified (independent validator)"
     },
     "api_yaml": {
-      "path_templates": 96,
-      "operation_details": 35,
-      "status": "partial"
+      "paths": 96,
+      "operations": 138,
+      "operation_records": 138
     },
     "program_remaining_sources": [
       "src/xmlsrc/prog/droms/_index.dita",

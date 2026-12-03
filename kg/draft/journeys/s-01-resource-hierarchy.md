@@ -16,6 +16,8 @@
 
 **API operations:** `POST /api/configuration/v1/accounts`; `POST /api/configuration/v1/service-points` in [flex_apis.yaml](../../../documentation/src/api-ref/specification/flex_apis.yaml).
 
+**Other account and service-point API operations (stage 5 redo, mapped by resource name, medium):** accounts: `POST .../accounts/search`, `GET .../accounts`, `GET`/`DELETE .../accounts/{account_id}`, `PATCH .../accounts`, `GET .../accounts/{account_id}/events`; service points: `GET .../service-points`, `GET`/`DELETE`/`PATCH .../service-points/{service_point_id}`, `POST .../service-points/search`, `PATCH .../{service_point_id}/transfer`. No step or prerequisite change.
+
 **Outcome check:** UI topics say Flex creates each resource after Submit; API endpoints document successful responses. Verify the created account/service point in the UI or returned API data. This check is an operational assertion, not a documented test procedure.
 
 ## Flow

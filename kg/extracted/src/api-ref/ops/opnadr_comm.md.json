@@ -1,59 +1,70 @@
 {
   "source": "src/api-ref/ops/opnadr_comm.md",
   "title": "Check OpenADR VTN connectivity status",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-opnadr-comm",
-      "name": "Check OpenADR VTN connectivity status",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/openadr/communication_status",
-      "steps": [
-        "GET /api/operations/v1/openadr/communication_status with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/opnadr_comm.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/opnadr_comm.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/openadr/communication_status"
+      "id": "openadr-communication-status",
+      "fields": [
+        { "name": "tenant_uid", "required": null, "type": "string", "rule": "Unique ID of your Flex tenant.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Response body parameters, row tenant_uid", "quote": "Unique ID of your Flex tenant." }] },
+        { "name": "ven_id", "required": null, "type": "string", "rule": "VEN ID of an OpenADR device that you control from Flex.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Response body parameters, row ven_id", "quote": "VEN ID of an OpenADR device that you control from Flex." }] },
+        { "name": "vtn_id", "required": null, "type": "string", "rule": "Unique ID of Flex VTN.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Response body parameters, row vtn_id", "quote": "Unique ID of Flex VTN." }] },
+        { "name": "last_successful_comm", "required": null, "type": "string", "rule": "The last time the device established a connection with Flex VTN, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Response body parameters, row last_successful_comm", "quote": "The last time when the device established a connection with Flex VTN." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Response body",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": number\n    },\n    \"meta\": {\n        \"company\": string,\n        \"authors\": string\n    },\n    \"data\": [\n        {\n            \"tenant_uid\": string,\n            \"ven_id\": string,\n            \"vtn_id\": string,\n            \"last_successful_comm\": string\n        }\n   ]\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example response",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"meta\": {\n        \"company\": \"AutoGrid Systems\",\n        \"authors\": \"AutoGrid\"\n    },\n    \"data\": [\n        {\n            \"tenant_uid\": \"test-tenant\",\n            \"ven_id\": \"dr-ven-1\",\n            \"vtn_id\": \"test-tenant-test-openadr-vtn.example.net\",\n            \"last_successful_comm\": \"2024-04-24T11:45:02Z\"\n        },\n        {\n            \"tenant_uid\": \"test-tenant\",\n            \"ven_id\": \"dr-ven-2\",\n            \"vtn_id\": \"test-tenant-test-openadr-vtn.example.net\",\n            \"last_successful_comm\": \"2023-03-16T03:48:26Z\"\n        }\n    ]\n}",
-      "evidence": {}
+      "id": "check-openadr-vtn-connectivity-status",
+      "name": "Check OpenADR VTN connectivity status",
+      "operates_on": ["openadr-communication-status"],
+      "creates": [],
+      "api_path": "GET /api/operations/v1/openadr/communication_status",
+      "steps": [
+        "Send GET to /api/operations/v1/openadr/communication_status with the Accept header application/json",
+        "Optionally filter with the ven_id and vtn_id query parameters",
+        "Read tenant_uid, ven_id, vtn_id and last_successful_comm for each entry in the data array of the 200 response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Header table, row Accept", "quote": "Accept| application/json" }] },
+        { "name": "ven_id", "in": "query", "required": false, "type": "not documented", "description": "Unique ID of a VEN.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Query parameters, row ven_id", "quote": "ven_id|N|Unique ID of a VEN." }] },
+        { "name": "vtn_id", "in": "query", "required": false, "type": "not documented", "description": "Unique ID of Flex VTN.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Query parameters, row vtn_id", "quote": "vtn_id|N|Unique ID of Flex VTN." }] }
+      ],
+      "preconditions": [
+        { "needs": "Use of the Flex Neo VTN OpenADR model (topic is to be skipped when using the legacy OpenADR device model)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Introduction note", "quote": "Skip this topic if you continue to use Flex's legacy OpenADR device model." }] },
+        { "needs": "A VEN (OpenADR device controlled from Flex) connecting to the Flex Neo VTN", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Introduction", "quote": "check the connectivity between your VEN and Flex Neo VTN" }] },
+        { "needs": "API client program must not assign incorrect default values to header keys", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Header note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "constraints": [
+        { "text": "Only the GET method is supported.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Introduction", "quote": "This API supports only the GET method." }] }
+      ],
+      "outcomes": [
+        { "text": "200: Successful; body has jsonapi, meta and a data array with tenant_uid, ven_id, vtn_id, last_successful_comm.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "text": "400: Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/opnadr_comm.md", "locator": "Introduction", "quote": "GET https://<flex_gateway_fqdn>/api/operations/v1/openadr/communication_status" }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Duplicate page: opnadr_comm.md (filename typo 'opnadr') has the same title and content as openadr_comm.md; the only difference is a trailing newline. Which is canonical is not documented.",
+    "Response body schema declares jsonapi.version as number, but the example response shows \"version\": \"1.0\" (string).",
+    "Query parameter types are not documented; ven_id and vtn_id are optional, and behaviour when omitted (all VENs vs. error) is not documented.",
+    "Response body fields jsonapi and meta (company, authors) are not described in the response body parameters table.",
+    "The page does not provide an example request URL with query parameters.",
+    "How to tell a connectivity failure from a stale last_successful_comm is not documented.",
+    "The page calls the VTN both 'Flex Neo VTN' and 'Flex VTN'; relationship is not documented."
+  ]
 }

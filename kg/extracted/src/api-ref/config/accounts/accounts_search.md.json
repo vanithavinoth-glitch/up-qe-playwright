@@ -1,59 +1,64 @@
 {
   "source": "src/api-ref/config/accounts/accounts_search.md",
   "title": "Search accounts",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-accounts-search",
-      "name": "Search accounts",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v1/accounts/search",
-      "steps": [
-        "POST /api/configuration/v1/accounts/search with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 201: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/accounts/accounts_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/accounts/accounts_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v1/accounts/search"
+      "id": "account",
+      "fields": [
+        { "name": "id", "required": false, "type": "string", "rule": "The unique ID of an account. The search result includes partial matches.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet id", "quote": "The unique ID of an account. The search result includes partial matches." }] },
+        { "name": "parent_account_id", "required": false, "type": "string", "rule": "Exact match; results include only child accounts, not grandchild nodes", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet parent_account_id", "quote": "Must be an exact match. The search results include only child accounts (and not the grandchild nodes)" }] },
+        { "name": "account_name", "required": false, "type": "string", "rule": "The name of the account. The search result includes partial matches.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet account_name", "quote": "The name of the account. The search result includes partial matches." }] },
+        { "name": "account_type", "required": false, "type": "string", "rule": "Appears only in the JSON example; not described in the bullet list", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body JSON example", "quote": "\"account_type\": string" }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "{\n    \"search\": {\n              \"id\": string,\n              \"parent_account_id\": string,\n              \"account_name\": string,\n              \"account_type\": string,\n              \"street\": string,\n              \"zip\": string,\n              \"city\": string,\n              \"state\": string,\n              \"country\": string,\n              \"contact_first_name\": string,\n              \"contact_last_name\": string,\n              \"contact_email\": string\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Request body",
-      "code": "{\n    \"search\": {\n        \"state\":\"California\"\n    }\n}",
-      "evidence": {}
+      "id": "search-accounts",
+      "name": "Search and retrieve accounts",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/configuration/v1/accounts/search",
+      "operates_on": ["account"],
+      "creates": [],
+      "steps": [
+        "Send a POST request with Content-Type and Accept set to application/json.",
+        "In a search object in the request body, specify values for any of the documented account parameters.",
+        "Response is paginated; links (self, first, prev, next, last) appear at the end of each page."
+      ],
+      "parameters": [
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "search.id", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The unique ID of an account. The search result includes partial matches.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet id", "quote": "id: The unique ID of an account." }] },
+        { "name": "search.parent_account_id", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "Unique ID of the parent account; exact match; only child accounts returned.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet parent_account_id", "quote": "parent_account_id: The unique ID of the parent account." }] },
+        { "name": "search.account_name", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The name of the account. The search result includes partial matches.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet account_name", "quote": "account_name: The name of the account." }] },
+        { "name": "search.account_type", "in": "body", "required": "not documented", "type": "string", "description": "Appears in the JSON example only; no description.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body JSON example", "quote": "\"account_type\": string" }] },
+        { "name": "search.street", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The name of the street where the account is based", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet street", "quote": "street: The name of the street where the account is based" }] },
+        { "name": "search.zip", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The postal code of the area where the account is based", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet zip", "quote": "zip: The postal code of the area where the account is based" }] },
+        { "name": "search.city", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The city where the account is based", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet city", "quote": "city: The city where the account is based" }] },
+        { "name": "search.state", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The state where the account is based", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet state", "quote": "state: The state where the account is based" }] },
+        { "name": "search.country", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The country where the account is based", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet country", "quote": "country: The country where the account is based" }] },
+        { "name": "search.contact_first_name", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The first name of a contact linked to the account", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet contact_first_name", "quote": "contact_first_name: The first name of a contact linked to the account" }] },
+        { "name": "search.contact_last_name", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The last name of a contact linked to the account", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet contact_last_name", "quote": "contact_last_name: The last name of a contact linked to the account" }] },
+        { "name": "search.contact_email", "in": "body", "required": "not documented (any parameter may be specified)", "type": "string", "description": "The email address of a contact linked to the account", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet contact_email", "quote": "contact_email: The email address of a contact linked to the account" }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "id and account_name searches include partial matches.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet id", "quote": "The search result includes partial matches." }] },
+        { "text": "parent_account_id must be an exact match and returns only direct child accounts.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Request body, bullet parent_account_id", "quote": "Must be an exact match." }] },
+        { "text": "Response is paginated.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Response", "quote": "As the response of this request is paginated" }] }
+      ],
+      "outcomes": [
+        { "code": "201", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Response table", "quote": "201|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Response table", "quote": "400| Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Intro", "quote": "helps you search and retrieve accounts by specifying values for select account parameters in the request body." }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Success code is 201 for this search (POST, retrieval); not documented why not 200.",
+    "account_type is in the request body JSON example but missing from the bulleted parameter list.",
+    "No response body example or response body parameters table is documented (only response codes and pagination links).",
+    "Whether multiple search fields combine with AND/OR is not documented.",
+    "Required/optional is not documented for header keys."
+  ]
 }

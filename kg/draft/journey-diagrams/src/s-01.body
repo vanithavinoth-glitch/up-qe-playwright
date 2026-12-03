@@ -24,3 +24,6 @@ sp --> chk --> nxt
 q1 -.-> api1
 q1 -.-> api2
 q2 -.-> d1
+apiS["Stage 5 redo API operations (mapped by name, medium)<br/>accounts: search, GET, PATCH, DELETE, events<br/>service points: search, GET, PATCH, DELETE, transfer"]:::api
+api1 -.- apiS
+api2 -.- apiS

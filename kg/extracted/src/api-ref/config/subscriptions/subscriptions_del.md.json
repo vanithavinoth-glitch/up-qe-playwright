@@ -1,31 +1,70 @@
 {
   "source": "src/api-ref/config/subscriptions/subscriptions_del.md",
   "title": "Delete subscriptions",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-subscriptions-del",
-      "name": "Delete subscriptions",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/configuration/v1/subscriptions/&lbrace;subscription_id&rbrace;",
-      "steps": [
-        "DELETE /api/configuration/v1/subscriptions/&lbrace;subscription_id&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/configuration/v1/subscriptions/&lbrace;subscription_id&rbrace;"
+      "id": "subscription",
+      "fields": [
+        { "name": "subscription_id", "required": true, "type": "string", "rule": "Path segment identifying the subscription to delete; no field table is documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Request path", "quote": "/api/configuration/v1/subscriptions/{subscription_id}" }] },
+        { "name": "delete_all", "required": null, "type": "boolean", "rule": "Set to true to delete the subscription with all dependent data (event participation data, secondary subscriptions).",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Query parameters, row delete_all", "quote": "set the delete_all parameter to true, which permanently deletes the subscription with all the dependent data." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "delete-subscription",
+      "name": "Delete subscriptions",
+      "api_path": "DELETE https://<flex_gateway_fqdn>/api/configuration/v1/subscriptions/{subscription_id}",
+      "operates_on": ["subscription"],
+      "creates": [],
+      "steps": [
+        "Send a DELETE request to the subscriptions endpoint with the subscription ID in the path and Accept and Content-Type set to application/json",
+        "If the subscription has dependent data such as event participation data or secondary subscriptions, add the query parameter delete_all=true"
+      ],
+      "parameters": [
+        { "name": "subscription_id", "in": "path", "required": null, "type": "string", "description": "Subscription ID in the request path; no parameter table or required status documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Request path", "quote": "/api/configuration/v1/subscriptions/{subscription_id}" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "delete_all", "in": "query", "required": null, "type": "boolean", "description": "N if the subscription doesn't have any dependent data; Y if it has dependent data such as event participation data and secondary subscriptions. Setting false is equivalent to omitting it.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Query parameters, row delete_all", "quote": "N if the subscription doesn't have any dependent data. Y if the subscription has dependent data such as event participation data and secondary subscriptions." }] }
+      ],
+      "preconditions": [
+        { "needs": "subscription-exists (subscription_id identifies an existing subscription)", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Intro", "quote": "delete a subscription permanently" }] },
+        { "needs": "delete_all=true when the subscription has dependent data (event participation data, secondary subscriptions)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Query parameters, row delete_all", "quote": "When a subscription contains dependent data, set the delete_all parameter to true" }] }
+      ],
+      "constraints": [
+        { "text": "Deletion is permanent.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Intro", "quote": "delete a subscription permanently, along with all of its event participation data" }] },
+        { "text": "Secondary subscriptions under the deleted subscription are deleted as well.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Result list", "quote": "If the subscription contains any secondary subscriptions under it, those are deleted as well." }] },
+        { "text": "delete_all may be omitted if there is no dependent data; false is equivalent to omitting it.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Query parameters, row delete_all", "quote": "Setting the parameter to false is equivalent to omitting the parameter altogether." }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": null, "meaning": "Subscription is deleted permanently from Flex (and secondary subscriptions under it). HTTP response codes are not documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Result list", "quote": "The subscription is deleted permanently from Flex." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Intro", "quote": "The DELETE request helps you delete a subscription permanently" },
+        { "file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Example", "quote": "DELETE https://<flex_gateway_fqdn>/api/configuration/v1/subscriptions/1192e20200?delete_all=true" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "HTTP response codes and response body are not documented for this operation.",
+    "The intro says the delete removes the subscription \"along with all of its event participation data\", yet the delete_all row says the parameter is only needed (Y) when dependent data exists and may otherwise be omitted; behavior when dependent data exists and delete_all is omitted or false is not documented.",
+    "Path parameter subscription_id is shown only in the request line; no parameter table, type or required flag is documented.",
+    "Content-Type header is listed although the request has no body; whether it is required is not documented.",
+    "Preconditions for deletion (e.g. subscription already past, event in progress) are not documented."
+  ]
 }

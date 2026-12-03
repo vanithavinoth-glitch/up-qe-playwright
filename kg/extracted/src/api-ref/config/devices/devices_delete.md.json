@@ -1,48 +1,66 @@
 {
   "source": "src/api-ref/config/devices/devices_delete.md",
   "title": "Delete devices",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-devices-delete",
-      "name": "Delete devices",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/configuration/v1/devices/&lbrace;device_id&rbrace;",
-      "steps": [
-        "DELETE /api/configuration/v1/devices/&lbrace;device_id&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_delete.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful (the `No Conte"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect header.",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_delete.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/configuration/v1/devices/&lbrace;device_id&rbrace;"
+      "id": "device",
+      "fields": [
+        { "name": "device_id", "required": null, "type": "string", "rule": "Identifies the device in the URL path; requiredness and format not documented", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Request line", "quote": "/api/configuration/v1/devices/{device_id}" }] }
+      ]
+    },
+    {
+      "id": "device-dependent-data",
+      "fields": [
+        { "name": "child devices", "required": null, "type": "n/a", "rule": "Deleted together with a parent device", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Intro", "quote": "Deleting a parent device results in deletion of all its child devices too." }] },
+        { "name": "subscriptions (including secondary subscriptions)", "required": null, "type": "n/a", "rule": "Dependent data deleted with the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Intro", "quote": "subscriptions (including all secondary subscriptions), and event participation details." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "api-delete-device",
+      "name": "Delete a device permanently with its dependent data",
+      "variants": { "ui": "api" },
+      "api_path": "DELETE /api/configuration/v1/devices/{device_id}",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a DELETE request to https://<flex_gateway_fqdn>/api/configuration/v1/devices/{device_id}",
+        "Set the Accept and Content-Type headers to application/json",
+        "Set delete_all=true if the device has dependent data such as child devices and subscriptions; otherwise omit it",
+        "Example: DELETE .../devices/20200421?delete_all=true"
+      ],
+      "parameters": [
+        { "name": "device_id", "in": "path", "required": null, "type": "string", "description": "ID of the device to delete; requiredness not documented (part of the URL)", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Request line", "quote": "/api/configuration/v1/devices/{device_id}" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "delete_all", "in": "query", "required": "conditional: N if no dependent data; Y if the device has dependent data", "type": "boolean (values true/false per doc)", "description": "Set to true to permanently delete the device with all dependent data; omit if no dependent resources; false equals omitting", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Query parameters, row delete_all", "quote": "N if the device doesn't have any dependent data." }, { "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Query parameters, row delete_all", "quote": "Setting the parameter to false is equivalent to omitting the parameter altogether." }] }
+      ],
+      "preconditions": [
+        { "needs": "device-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Response table, 422", "quote": "the device ID that does not exist in Flex" }] },
+        { "needs": "no-scheduled-event-in-progress-with-the-service-point", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Intro", "quote": "You cannot delete a device if a scheduled event with the service point is already in progress." }] },
+        { "needs": "delete_all=true-when-device-has-dependent-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Query parameters, row delete_all", "quote": "When a device contains dependent resources like child devices and program subscription, set the delete_all parameter to true" }] }
+      ],
+      "constraints": [
+        { "text": "Deletion is permanent and removes child devices, subscriptions and event participation details", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Intro", "quote": "delete a device permanently, along with all of its dependent data." }] },
+        { "text": "All account and service point associations with the device are removed", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Intro", "quote": "All the accounts' and service points' associations with the device are removed by this operation." }] },
+        { "text": "Historical records of the deleted device are not retained and cannot be viewed on event reports", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Intro", "quote": "All historical records of the deleted device are not retained and cannot be viewed on event reports." }] }
+      ],
+      "outcomes": [
+        { "code": "204", "text": "Successful; the No Content alert does not indicate failure", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Response table, 204", "quote": "Successful (the No Content alert doesn't indicate failure)" }] },
+        { "code": "406", "text": "Failed because of incorrect header", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Response table, 406", "quote": "Failed because of incorrect header." }] },
+        { "code": "422", "text": "Failed because an entry could not be processed, e.g. device ID does not exist", "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Response table, 422", "quote": "Failed because of an entry could not be processed (for example, the device ID that does not exist in Flex)." }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/config/devices/devices_delete.md", "locator": "Delete devices (intro)", "quote": "The DELETE request helps you delete a device permanently" }]
+    }
+  ],
+  "open_questions": [
+    "Response body for 204 is not documented (a 204 normally has none; not stated on the page).",
+    "The page does not say what happens, or which code is returned, when a device has dependent data and delete_all is omitted or false; the table says delete_all is required (Y) in that case.",
+    "How a 'scheduled event ... already in progress' failure is reported (which HTTP code) is not documented.",
+    "A Content-Type header is listed for a DELETE request with no body; whether it is required is not documented.",
+    "The _index page describes removal as 'Remove devices from the Flex UI'; this page documents a permanent API delete. Relationship to the UI removal is not documented."
+  ]
 }

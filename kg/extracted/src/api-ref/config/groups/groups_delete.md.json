@@ -1,68 +1,82 @@
 {
   "source": "src/api-ref/config/groups/groups_delete.md",
   "title": "Delete a group",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-groups-delete",
-      "name": "Delete a group",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/configuration/v1/groups/&lbrace;group_id&rbrace;",
-      "steps": [
-        "DELETE /api/configuration/v1/groups/&lbrace;group_id&rbrace; with request body"
-      ],
-      "parameters": [
+      "id": "group",
+      "fields": [
         {
           "name": "group_id",
           "required": true,
-          "type": "string",
-          "description": "The unique group identifier.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
+          "type": "not documented",
+          "rule": "The unique group identifier.",
+          "evidence": [
+            { "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Path parameters, row group_id", "quote": "group_id|Y|The unique group identifier.|test1-group" }
+          ]
         }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
-          "evidence": {
-            "file": "src/api-ref/config/groups/groups_delete.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful (the `No Conte"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect header.",
-          "evidence": {
-            "file": "src/api-ref/config/groups/groups_delete.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/configuration/v1/groups/&lbrace;group_id&rbrace;"
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "group_id",
-      "required": true,
-      "type": "string",
-      "description": "The unique group identifier.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "delete-group",
+      "name": "Delete a group",
+      "api_path": "DELETE https://<flex_gateway_fqdn>/api/configuration/v1/groups/{group_id}",
+      "operates_on": ["group"],
+      "steps": [
+        "Send a DELETE request to the groups endpoint with the group_id in the path",
+        "Set the Accept and Content-Type headers to application/json"
+      ],
+      "parameters": [
+        {
+          "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Header table", "quote": "Accept| application/json" }]
+        },
+        {
+          "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Header table", "quote": "Content-Type| application/json" }]
+        },
+        {
+          "name": "group_id", "in": "path", "required": true, "type": "not documented", "description": "The unique group identifier. Example: test1-group.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Path parameters, row group_id", "quote": "group_id|Y|The unique group identifier." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "group-exists",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Response, 422 row", "quote": "the group ID that does not exist in Flex" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Header, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "code": 204, "meaning": "Successful (the No Content alert doesn't indicate failure)",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Response, 204 row", "quote": "Successful (the `No Content` alert doesn't indicate failure)" }]
+        },
+        {
+          "code": 406, "meaning": "Failed because of incorrect header.",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect header." }]
+        },
+        {
+          "code": 422, "meaning": "Failed because an entry could not be processed (for example, the group ID does not exist in Flex).",
+          "evidence": [{ "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Response, 422 row", "quote": "Failed because of an entry could not be processed" }]
+        }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/groups/groups_delete.md", "locator": "Request", "quote": "DELETE https://<flex_gateway_fqdn>/api/configuration/v1/groups/{group_id}" }
+      ]
     }
   ],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "406 meaning differs from sibling pages: here 'incorrect header', elsewhere 'incorrect input or unsupported format'.",
+    "No response body is documented for 204.",
+    "Whether deleting a group affects resources or events that reference it: not documented."
+  ]
 }

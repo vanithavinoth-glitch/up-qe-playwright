@@ -1,273 +1,99 @@
 {
   "source": "src/api-ref/ops/get-group-flex.md",
   "title": "View group-level flexibility",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-get-group-flex",
-      "name": "View group-level flexibility",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/aggregated_flexibilities?program_uid=&lbrace;program_uid&rbrace;&group_uids=&lbrace;group_uid&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;",
-      "steps": [
-        "GET /api/operations/v1/aggregated_flexibilities?program_uid=&lbrace;program_uid&rbrace;&group_uids=&lbrace;group_uid&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "program_uid",
-          "required": true,
-          "type": "string",
-          "description": "A unique identifier of a Flex program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "group_uids",
-          "required": true,
-          "type": "string",
-          "description": "A list of Flex resource group identifiers. You can specify just one group ID or multiple, comma-separated group IDs. This request doesn't support querying aggregated flexibility for *device groups* or *account groups*.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": true,
-          "type": "string",
-          "description": "The starting timestamp of the flexibility interval, in Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": true,
-          "type": "string",
-          "description": "The end timestamp of the flexibility interval, in Zulu format",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "granularity_sec",
-          "required": true,
-          "type": "string",
-          "description": "The time granularity, in seconds, at which the result is returned. Flex re-samples the data for the specified granularity.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "duration_sec",
-          "required": true,
-          "type": "string",
-          "description": "The expected duration of the flexibility call, in seconds. `duration_sec` need not match the interval specified with `start_utc` and `end_utc`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_uid",
-          "required": false,
-          "type": "string",
-          "description": "The unique identifier of a market product.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "group_feeder_1",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "group_upper_bound",
-          "required": false,
-          "type": "string",
-          "description": "10.05",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "group_lower_bound",
-          "required": false,
-          "type": "string",
-          "description": "-12.62",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "2024-03-19T01:00:00Z",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "2024-03-19T02:00:00Z",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "granularity_sec",
-          "required": false,
-          "type": "string",
-          "description": "3600.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/aggregated_flexibilities?program_uid=&lbrace;program_uid&rbrace;&group_uids=&lbrace;group_uid&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;"
+      "id": "service-point-group",
+      "fields": [
+        { "name": "group_uids", "required": true, "type": "not documented", "rule": "A list of Flex resource group identifiers: one group ID or multiple comma-separated group IDs. Device groups and account groups are not supported.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row group_uids", "quote": "You can specify just one group ID or multiple, comma-separated group IDs." }] },
+        { "name": "id", "required": null, "type": "string", "rule": "The unique ID of a Flex service point group (response field).",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response fields, row id", "quote": "The unique ID of a Flex service point group." }] }
+      ]
+    },
+    {
+      "id": "aggregated-flexibility-availability",
+      "fields": [
+        { "name": "group_upper_bound", "required": null, "type": "number", "rule": "The up flexibility for the service point group.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response fields, row group_upper_bound", "quote": "The up flexibility for the service point group." }] },
+        { "name": "group_lower_bound", "required": null, "type": "number", "rule": "The down flexibility for the service point group.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response fields, row group_lower_bound", "quote": "The down flexibility for the service point group." }] },
+        { "name": "start_utc", "required": null, "type": "string", "rule": "The starting timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response fields, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "string", "rule": "The end timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response fields, row end_utc", "quote": "The end timestamp of the flexibility interval, in Zulu format" }] },
+        { "name": "granularity_sec", "required": null, "type": "number", "rule": "The time granularity, in seconds, at which the result is returned.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response fields, row granularity_sec", "quote": "The time granularity, in seconds, at which the result is returned." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "program_uid",
-      "required": true,
-      "type": "string",
-      "description": "A unique identifier of a Flex program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "group_uids",
-      "required": true,
-      "type": "string",
-      "description": "A list of Flex resource group identifiers. You can specify just one group ID or multiple, comma-separated group IDs. This request doesn't support querying aggregated flexibility for *device groups* or *account groups*.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": true,
-      "type": "string",
-      "description": "The starting timestamp of the flexibility interval, in Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": true,
-      "type": "string",
-      "description": "The end timestamp of the flexibility interval, in Zulu format",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "granularity_sec",
-      "required": true,
-      "type": "string",
-      "description": "The time granularity, in seconds, at which the result is returned. Flex re-samples the data for the specified granularity.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "duration_sec",
-      "required": true,
-      "type": "string",
-      "description": "The expected duration of the flexibility call, in seconds. `duration_sec` need not match the interval specified with `start_utc` and `end_utc`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_uid",
-      "required": false,
-      "type": "string",
-      "description": "The unique identifier of a market product.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "group_feeder_1",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "group_upper_bound",
-      "required": false,
-      "type": "string",
-      "description": "10.05",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "group_lower_bound",
-      "required": false,
-      "type": "string",
-      "description": "-12.62",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "2024-03-19T01:00:00Z",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "2024-03-19T02:00:00Z",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "granularity_sec",
-      "required": false,
-      "type": "string",
-      "description": "3600.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-group-level-flexibility",
+      "name": "View group-level flexibility (aggregated flexibilities)",
+      "operates_on": ["service-point-group"],
+      "creates": [],
+      "api_path": "GET /api/operations/v1/aggregated_flexibilities?program_uid={program_uid}&group_uids={group_uid}&start_utc={start_utc}&end_utc={end_utc}&granularity_sec={granularity_sec}&duration_sec={duration_sec}",
+      "steps": [
+        "Obtain the Flex gateway FQDN from Uplight Client Support",
+        "Optionally create a service point group with a feeder or substation ID to view flexibility at that level",
+        "Send GET to /api/operations/v1/aggregated_flexibilities with the Accept header application/json",
+        "Provide program_uid, group_uids, start_utc, end_utc, granularity_sec and duration_sec (and optionally market_product_uid) as query parameters",
+        "Read the per-group availabilities (group_upper_bound, group_lower_bound, start_utc, end_utc, granularity_sec) from the 200 response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Header table, row Accept", "quote": "Accept| application/json" }] },
+        { "name": "program_uid", "in": "query", "required": true, "type": "not documented", "description": "A unique identifier of a Flex program. Example: program_001.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row program_uid", "quote": "A unique identifier of a Flex program." }] },
+        { "name": "group_uids", "in": "query", "required": true, "type": "not documented", "description": "A list of Flex resource group identifiers (one or comma-separated). Example: feeder_001,feeder_002.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row group_uids", "quote": "A list of Flex resource group identifiers." }] },
+        { "name": "start_utc", "in": "query", "required": true, "type": "not documented", "description": "The starting timestamp of the flexibility interval, in Zulu format. Example: 2024-03-19T01:00:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": true, "type": "not documented", "description": "The end timestamp of the flexibility interval, in Zulu format. Table example: 2023-03-10T02:00:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row end_utc", "quote": "The end timestamp of the flexibility interval, in Zulu format" }] },
+        { "name": "granularity_sec", "in": "query", "required": true, "type": "not documented", "description": "The time granularity, in seconds, at which the result is returned; Flex re-samples the data. Example: 3600.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row granularity_sec", "quote": "Flex re-samples the data for the specified granularity." }] },
+        { "name": "duration_sec", "in": "query", "required": true, "type": "not documented", "description": "The expected duration of the flexibility call, in seconds; need not match the start_utc/end_utc interval. Example: 3600.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row duration_sec", "quote": "The expected duration of the flexibility call, in seconds." }] },
+        { "name": "market_product_uid", "in": "query", "required": false, "type": "not documented", "description": "The unique identifier of a market product. Example: mkp_lUj-29vUZq1.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row market_product_uid", "quote": "The unique identifier of a market product." }] }
+      ],
+      "preconditions": [
+        { "needs": "Flex gateway server FQDN (obtain from Uplight Client Support)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Request", "quote": "which you can obtain from Uplight Client Support" }] },
+        { "needs": "An existing Flex program (program_uid)", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row program_uid", "quote": "A unique identifier of a Flex program." }] },
+        { "needs": "An existing service point group (group_uids), under a program", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Introduction", "quote": "available flexibility designated for one or more service point groups under a program" }] },
+        { "needs": "For feeder- or substation-level flexibility, a service point group created with a feeder or substation ID of your choice", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Introduction", "quote": "create a service point group with a feeder or substation ID of your choice" }] }
+      ],
+      "constraints": [
+        { "text": "Only the GET method is supported; querying aggregated flexibility for device groups or account groups is not supported.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Introduction", "quote": "This API doesn't support querying aggregated flexibility for device groups or account groups." }] },
+        { "text": "The response is for a specific start time, end time, flexibility call duration and granularity.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Introduction", "quote": "returns a response for a specific start time, end time, flexibility call duration, and granularity" }] },
+        { "text": "duration_sec need not match the interval given by start_utc and end_utc.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Query parameters, row duration_sec", "quote": "need not match the interval specified with start_utc and end_utc" }] }
+      ],
+      "outcomes": [
+        { "text": "200: HTTP success code; body returns per-group availabilities with group_upper_bound, group_lower_bound, start_utc, end_utc, granularity_sec.",
+          "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Response", "quote": "HTTP Success code: 200" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/get-group-flex.md", "locator": "Request", "quote": "/api/operations/v1/aggregated_flexibilities?program_uid={program_uid}" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response",
-      "code": "### Response fields\n\n| Parameter | Description | Example |\n| :--- | :--- | :--- |\n| id | The unique ID of a Flex *service point group*. | group_feeder_1 |\n| group_upper_bound | The *up* flexibility for the *service point group*.| 10.05 |\n| group_lower_bound | The *down* flexibility for the *service point group*.| -12.62 |\n| start_utc | The starting timestamp of the flexibility interval, in Zulu format. | 2024-03-19T01:00:00Z |\n| end_utc | The end timestamp of the flexibility interval, in Zulu format | 2024-03-19T02:00:00Z |\n| granularity_sec | The time granularity, in seconds, at which the result is returned.| 3600.0 |\n\n**Example**",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "File is named get-group-flex.md and titled 'View group-level flexibility' but the documented path is aggregated_flexibilities (underscore) under /api/operations/v1.",
+    "Query table example for end_utc is 2023-03-10T02:00:00Z while start_utc example is 2024-03-19T01:00:00Z (end earlier than start; year mismatch). The worked example uses 2024-03-20 for both.",
+    "Response schema shows id and availabilities at top level, but the example response wraps them in a data array.",
+    "Parameter data types are not documented for any query parameter.",
+    "Only HTTP 200 is documented; error codes are not documented.",
+    "Response field table lists granularity_sec example as 3600.0 whereas request examples use 3600.",
+    "Example query values (feeder_001,feeder_002) for group_uids differ from worked example (group_feeder_1,group_feeder_2); no rule for ID format is documented.",
+    "Introduction says the GET method 'returns a response' and also mentions 'GET ' with a trailing space; no other methods are documented beyond 'supports the GET method'.",
+    "Response field required flags are not documented."
+  ]
 }

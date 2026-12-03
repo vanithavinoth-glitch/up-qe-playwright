@@ -20,6 +20,8 @@
 
 **API operation:** None documented for this FlexPlus configuration path in the cited sources.
 
+**Groups API operations (stage 5 redo, mapped by resource name, low):** `POST`/`GET .../groups`, `GET`/`PATCH`/`DELETE .../groups/{group_id}`, `POST .../groups/search`, `POST .../groups/{group_id}/resource-type/{accounts|service_points|service_devices}/search`, `POST .../autogroups/search`. No source ties these operations to the FlexPlus configuration steps above, so the line above still holds for the documented UI path.
+
 **Outcome check:** Group inspection is documented, but update schedule completion and expected membership are not guaranteed by the reviewed evidence; flag as an open check.
 
 ## Flow

@@ -1,372 +1,71 @@
 {
   "source": "src/api-ref/config/devices/devices_view.md",
   "title": "View the details of a specific device",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-devices-view",
-      "name": "View the details of a specific device",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/devices/&lbrace;device_id&rbrace;",
-      "steps": [
-        "GET /api/configuration/v1/devices/&lbrace;device_id&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "devices",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_model_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_point_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_protocol_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_functions",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "mac_address",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_device_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "non_export_restriction",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_params",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "heartbeat_params",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "custom_attributes",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "child_devices_count",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "created_at",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "updated_at",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/devices/&lbrace;device_id&rbrace;"
+      "id": "device",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "Unique device identifier", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row id", "quote": "Unique device identifier." }] },
+        { "name": "type", "required": null, "type": "enum", "rule": "The resource type", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row type", "quote": "The resource type." }] },
+        { "name": "status", "required": null, "type": "string", "rule": "Active or Inactive", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row status", "quote": "Status of the device. Possible values: Active, Inactive." }] },
+        { "name": "device_model_id", "required": null, "type": "string", "rule": "Short name for the device model", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row device_model_id", "quote": "The short name for the device model." }] },
+        { "name": "service_point_id", "required": null, "type": "string", "rule": "Unique ID of the service point where the device is added", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row service_point_id", "quote": "Unique ID of the service point where the device is added." }] },
+        { "name": "device_protocol_id", "required": null, "type": "string", "rule": "Identifier of the device's protocol", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row device_protocol_id", "quote": "The identifier of the device's protocol." }] },
+        { "name": "device_type", "required": null, "type": "string", "rule": "The type of the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row device_type", "quote": "The type of the device." }] },
+        { "name": "device_functions", "required": null, "type": "array of strings", "rule": "List of functions the device supports; read-only, cannot be changed with POST or PATCH", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "NOTE under Response body parameters", "quote": "cannot be changed with any POST or PATCH requests." }] },
+        { "name": "mac_address", "required": null, "type": "string", "rule": "Unique MAC address of the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row mac_address", "quote": "Unique MAC address of the device." }] },
+        { "name": "parent_device_id", "required": null, "type": "string", "rule": "Unique identifier of the parent device", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row parent_device_id", "quote": "The unique identifier of the parent device." }] },
+        { "name": "non_export_restriction", "required": null, "type": "number", "rule": "null, 0, positive or negative; controls whether batteries/DERs can export based on net site load", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row non_export_restriction", "quote": "Flex can accept null, 0, positive, or negative values in this field:" }] },
+        { "name": "market_product_params", "required": null, "type": "object", "rule": "Parameters for market product eligibility", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row market_product_params", "quote": "Parameters for market product eligibility." }] },
+        { "name": "heartbeat_params", "required": null, "type": "object", "rule": "Varies based on device model", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row heartbeat_params", "quote": "Heartbeat parameters vary based on device model, and may be different for each device." }] },
+        { "name": "params", "required": null, "type": "object", "rule": "Model-specific parameters (no row in the response parameters table; shown in response template and examples)", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body JSON template", "quote": "\"params\": {}," }] },
+        { "name": "custom_attributes", "required": null, "type": "object", "rule": "Custom attributes assigned to the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row custom_attributes", "quote": "An object of custom attributes assigned to the device." }] },
+        { "name": "child_devices_count", "required": null, "type": "number", "rule": "Number of child devices associated with the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row child_devices_count", "quote": "Number of child devices associated with the device." }] },
+        { "name": "created_at", "required": null, "type": "string", "rule": "Creation time in ISO 8601 format", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row created_at", "quote": "The time when the device was created. The value is specified in the ISO 8601 format." }] },
+        { "name": "updated_at", "required": null, "type": "string", "rule": "Last update time in ISO 8601 format", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response body parameters, row updated_at", "quote": "The time when the device was last updated. The value is specified in the ISO 8601 format." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "devices",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_model_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_point_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_protocol_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_functions",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "mac_address",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_device_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "non_export_restriction",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_params",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "heartbeat_params",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "custom_attributes",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "child_devices_count",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "created_at",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "updated_at",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "api-view-device",
+      "name": "View the details of a specific device",
+      "variants": { "ui": "api" },
+      "api_path": "GET /api/configuration/v1/devices/{device_id}",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to https://<flex_gateway_fqdn>/api/configuration/v1/devices/{device_id}",
+        "Set the Accept header to application/json",
+        "Read the device attributes in the response data"
+      ],
+      "parameters": [
+        { "name": "device_id", "in": "path", "required": null, "type": "string", "description": "ID of the device to view; requiredness not documented", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Request line", "quote": "/api/configuration/v1/devices/{device_id}" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Header table", "quote": "Accept| application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "device-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Intro", "quote": "view the details of a specific device" }] }
+      ],
+      "constraints": [
+        { "text": "device_functions values are read-only and cannot be changed with POST or PATCH", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "NOTE under Response body parameters", "quote": "The values of device_functions parameters are read-only" }] },
+        { "text": "API client programs must not assign incorrect default header values", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Header, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful; response data contains id, type and attributes of the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response table, 200", "quote": "Successful" }] },
+        { "code": "406", "text": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "Response table, 406", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/config/devices/devices_view.md", "locator": "View the details of a specific device (intro)", "quote": "You can view the details of a specific device with the help of the GET request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": {\n        \"id\": string,\n        \"type\": enum,\n        \"attributes\": {\n            \"status\": string,\n            \"device_model_id\": string,\n            \"service_point_id\": string,\n            \"device_protocol_id\": string,\n            \"device_type\": string,\n            \"device_functions\": [\n                string,\n                string\n            ],\n            \"mac_address\": string,\n            \"parent_device_id\": string,\n            \"params\": {},\n            \"custom_attributes\": {\n                \"attr_1\": string,\n                \"attr_2\": string\n            },\n            \"market_product_params\": {},\n            \"heartbeat_params\": {\n                \"stream\": string,\n                \"horizon\": number\n            },\n            \"child_devices_count\": number,\n            \"created_at\": string,\n            \"updated_at\": string,\n            \"non_export_restriction\": number\n        }\n    }",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response body",
-      "code": "\"data\": [\n        {\n            \"id\": \"000252CC00012F80\",\n            \"type\": \"devices\",\n            \"attributes\": {\n                \"status\": \"Active\",\n                \"device_model_id\": \"OpenADR 2.0b Thermostat\",\n                \"service_point_id\": \"PGE_4104\",\n                \"device_protocol_id\": \"None\",\n                \"device_type\": \"THERMOSTAT\",\n                \"device_functions\": [\n                    \"Electric Metering\",\n                    \"Opt Out\"\n                ],\n                \"mac_address\": \"\",\n                \"params\": {\n                    \"api_token\": \"\",\n                    \"plannable\": true,\n                    \"device_ids\": \"\",\n                    \"controllable\": true,\n                    \"marginal_cost\": 100,\n                    \"max_capacity_mw\": 0,\n                    \"min_capacity_mw\": -0.001,\n                    \"remote_group_id\": \"\",\n                    \"min_run_time_min\": 1,\n                    \"max_starts_per_week\": 1000,\n                    \"max_at_max_capacity_min\": 43200\n                },\n                \"parent_device_id\": \"d8d5b9004734\",\n                \"custom_attributes\": {\n                    \"any_label\": null,\n                    \"bus_route\": null,\n                    \"depot_arrival\": null,\n                    \"depot_departure\": null,\n                    \"aggregator_group\": null,\n                    \"dispatch_control_method\": null,\n                    \"default_soc_percentage_flexibility\": null,\n                    \"default_soc_percentage_full_discharge_dr\": null,\n                    \"default_soc_percentage_full_charge_dr\": null,\n                    \"device_oem\": null,\n                    \"sap_device_id\": null\n                },\n                \"market_product_params\": null,\n                \"child_devices_count\": 0,\n                \"created_at\": \"2022-08-25T14:03:39Z\",\n                \"updated_at\": \"2022-09-05T15:00:00Z\",\n                \"non_export_restriction\": null\n            }\n          }\n    ],",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response body",
-      "code": "\"data\": [\n        {\n            \"id\": \"17162021_SM\",\n            \"type\": \"devices\",\n            \"attributes\": {\n                \"status\": \"Active\",\n                \"device_model_id\": \"Smart Meter\",\n                \"service_point_id\": \"17162021_SP\",\n                \"device_protocol_id\": \"None\",\n                \"device_type\": \"METER\",\n                \"device_functions\": [\n                    \"Electric Metering\",\n                    \"Parenting\"\n                ],\n                \"mac_address\": null,\n                \"params\": {},\n                \"parent_device_id\": null,\n                \"custom_attributes\": {\n                    \"any_label\": null,\n                    \"bus_route\": null,\n                    \"depot_arrival\": null,\n                    \"depot_departure\": null,\n                    \"aggregator_group\": null,\n                    \"dispatch_control_method\": null,\n                    \"default_soc_percentage_flexibility\": null,\n                    \"default_soc_percentage_full_discharge_dr\": null,\n                    \"default_soc_percentage_full_charge_dr\": null,\n                    \"device_oem\": null,\n                    \"sap_device_id\": null\n                },\n                \"market_product_params\": null,\n                \"child_devices_count\": 0,\n                \"created_at\": \"2022-08-25T14:03:39Z\",\n                \"updated_at\": \"2022-09-05T15:00:00Z\",\n                \"non_export_restriction\": null\n            }\n        }\n    ],",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Path conflict: the request line is GET .../devices/{device_id} but the Example uses GET .../devices?example_device_id_flex032020 (query-style, no path segment). Not resolved.",
+    "The response template shows data as an object, while the thermostat and smart meter examples show data as an array; the battery example has no data wrapper at all.",
+    "The response parameters table has a stray third cell on the type row ('devices') and has no row for params, though params appears in the template and examples.",
+    "The Battery example has no non_export_restriction attribute and its device_functions include 'Other' and 'Power Resource', which are not defined on this page (device functions list is on the view-all page).",
+    "Examples show params keys such as plannable, controllable, marginal_cost and battery limits; these model-specific params are not documented in a table. Cross-check with DITA device outputs needed (not copied).",
+    "Behaviour for a non-existent device_id is not documented (only 200 and 406 listed).",
+    "Examples contain a trailing comma after the data array (invalid JSON); presumably illustrative."
+  ]
 }

@@ -1,48 +1,51 @@
 {
   "source": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
   "title": "Delete a contract commitment",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contract-commitments-del",
-      "name": "Delete a contract commitment",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace;",
-      "steps": [
-        "DELETE /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
-          "evidence": {
-            "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful (the `No Conte"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect header.",
-          "evidence": {
-            "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace;"
+      "id": "contract-commitment",
+      "fields": [
+        { "name": "contract_commitment_id", "required": true, "type": "not documented", "rule": "Contract commitment ID.",
+          "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Path parameters, row contract_commitment_id", "quote": "contract_commitment_id|Y|Contract commitment ID." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "delete-contract-commitment",
+      "name": "Delete a contract commitment",
+      "api_path": "DELETE https://<flex_gateway_fqdn>/api/configuration/v1/contract_commitments/{contract_commitment_id}",
+      "operates_on": ["contract-commitment"],
+      "creates": [],
+      "steps": [
+        "Send a DELETE request with the contract_commitment_id in the path.",
+        "Set Accept and Content-Type to application/json."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "contract_commitment_id", "in": "path", "required": true, "type": "not documented", "description": "Contract commitment ID.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Path parameters, row contract_commitment_id", "quote": "contract_commitment_id|Y|Contract commitment ID." }] }
+      ],
+      "preconditions": [
+        { "needs": "Contract commitment with the given ID exists", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Response table, 422", "quote": "Failed because of an entry could not be processed" }] }
+      ],
+      "constraints": [
+        { "text": "Client programs must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Header note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "204", "meaning": "Successful (No Content does not indicate failure)", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Response table", "quote": "204|Successful (the No Content alert doesn't indicate failure)" }] },
+        { "code": "406", "meaning": "Failed because of incorrect header.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Response table", "quote": "406| Failed because of incorrect header." }] },
+        { "code": "422", "meaning": "Failed because an entry could not be processed.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Response table", "quote": "422|Failed because of an entry could not be processed" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md", "locator": "Intro", "quote": "The DELETE request helps you delete a contract commitment." }]
+    }
+  ],
+  "open_questions": [
+    "422 example in the doc refers to 'the device ID that does not exist in Flex', which appears copied from another API (a contract commitment ID is the relevant entity); not resolved.",
+    "File name uses a hyphen (contract_commitments-del.md) unlike sibling files; recorded as written.",
+    "Dependent data or side effects of deleting a contract commitment are not documented.",
+    "Required/optional is not documented for header keys."
+  ]
 }

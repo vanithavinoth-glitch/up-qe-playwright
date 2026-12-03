@@ -1,737 +1,100 @@
 {
   "source": "src/api-ref/config/service-points/service-points_search.md",
   "title": "Search service points",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-search",
-      "name": "Search service points",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v1/service-points/search",
-      "steps": [
-        "POST /api/configuration/v1/service-points/search with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "1234567_Test_SP",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "service_points",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "description",
-          "required": false,
-          "type": "string",
-          "description": "Residential",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "Active",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "account_id",
-          "required": false,
-          "type": "string",
-          "description": "1234567_Test",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "street",
-          "required": false,
-          "type": "string",
-          "description": "255 Shoreline Drive",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "city",
-          "required": false,
-          "type": "string",
-          "description": "Redwood City",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "zip",
-          "required": false,
-          "type": "string",
-          "description": "94065",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "state",
-          "required": false,
-          "type": "string",
-          "description": "California",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "country",
-          "required": false,
-          "type": "string",
-          "description": "USA",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "transformer_id",
-          "required": false,
-          "type": "string",
-          "description": "Tnsf_25",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "feeder_id",
-          "required": false,
-          "type": "string",
-          "description": "Feeder_25",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "substation_id",
-          "required": false,
-          "type": "string",
-          "description": "Sbst_25",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "zone",
-          "required": false,
-          "type": "string",
-          "description": "test_zone",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_type",
-          "required": false,
-          "type": "string",
-          "description": "Residential",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "latitude",
-          "required": false,
-          "type": "string",
-          "description": "35.1530014",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "longitude",
-          "required": false,
-          "type": "string",
-          "description": "-101.8985298",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "distribution_system_operator",
-          "required": false,
-          "type": "string",
-          "description": "test_operator",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "load_serving_entity",
-          "required": false,
-          "type": "string",
-          "description": "test_load",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "system",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "iso_zone",
-          "required": false,
-          "type": "string",
-          "description": "California ISO",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "wire_segment_id",
-          "required": false,
-          "type": "string",
-          "description": "seg_25",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_voltage",
-          "required": false,
-          "type": "string",
-          "description": "120V",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_characteristics",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "phase_id",
-          "required": false,
-          "type": "string",
-          "description": "phase_25",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "time_zone",
-          "required": false,
-          "type": "string",
-          "description": "Pacific Time (US & Canada)",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "plannable",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "controllable",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "devices_count",
-          "required": false,
-          "type": "string",
-          "description": "5",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "custom_attributes",
-          "required": false,
-          "type": "string",
-          "description": "{\"attr1\":\"2017889\"}",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "airport_code",
-          "required": false,
-          "type": "string",
-          "description": "KAMA",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "solar_charge_only",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "tou_enabled",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "dcm_enabled",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "weco_enabled",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "price_forecast_id",
-          "required": false,
-          "type": "string",
-          "description": "pfid_25",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "zoneinfo_name",
-          "required": false,
-          "type": "string",
-          "description": "Los_Angeles",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v1/service-points/search"
+      "id": "service_point",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "Unique ID of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row id", "quote": "id|Unique ID of the service point." }] },
+        { "name": "type", "required": null, "type": "enum", "rule": "Type of resource.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row type", "quote": "type|Type of resource." }] },
+        { "name": "description", "required": null, "type": "string", "rule": "A short description of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row description", "quote": "description|A short description of the service point." }] },
+        { "name": "status", "required": null, "type": "string", "rule": "The current status of the service point; possible values not documented on this page.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row status", "quote": "status|The current status of the service point." }] },
+        { "name": "account_id", "required": null, "type": "string", "rule": "The unique ID of the account where the service point belongs.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row account_id", "quote": "account_id|The unique ID of the account where the service point belongs." }] },
+        { "name": "street", "required": null, "type": "string", "rule": "The name of the street where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row street", "quote": "street|The name of the street where the service point is based." }] },
+        { "name": "city", "required": null, "type": "string", "rule": "The city where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row city", "quote": "city|The city where the service point is based." }] },
+        { "name": "zip", "required": null, "type": "string", "rule": "The postal code of the area where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row zip", "quote": "zip|The postal code of the area where the service point is based." }] },
+        { "name": "state", "required": null, "type": "string", "rule": "The state where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row state", "quote": "state|The state where the service point is based." }] },
+        { "name": "country", "required": null, "type": "string", "rule": "The country where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row country", "quote": "country|The country where the service point is based." }] },
+        { "name": "transformer_id", "required": null, "type": "string", "rule": "The ID of the transformer to which this service point is connected.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row transformer_id", "quote": "transformer_id|The ID of the transformer to which this service point is connected." }] },
+        { "name": "feeder_id", "required": null, "type": "string", "rule": "The ID of the feeder associated with the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row feeder_id", "quote": "feeder_id|The ID of the feeder associated with the service point." }] },
+        { "name": "substation_id", "required": null, "type": "string", "rule": "The ID of the substation associated with the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row substation_id", "quote": "substation_id|The ID of the substation associated with the service point." }] },
+        { "name": "zone", "required": null, "type": "string", "rule": "The dispatch zone in which this service point is located.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row zone", "quote": "zone|The dispatch zone in which this service point is located." }] },
+        { "name": "service_type", "required": null, "type": "string", "rule": "The type of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row service_type", "quote": "service_type|The type of the service point." }] },
+        { "name": "latitude", "required": null, "type": "string", "rule": "Latitude of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row latitude", "quote": "latitude|Latitude of the service point." }] },
+        { "name": "longitude", "required": null, "type": "string", "rule": "Longitude of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row longitude", "quote": "longitude|Longitude of the service point." }] },
+        { "name": "distribution_system_operator", "required": null, "type": "string", "rule": "The name of the distribution system operator for the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row distribution_system_operator", "quote": "distribution_system_operator|The name of the distribution system operator for the service point." }] },
+        { "name": "load_serving_entity", "required": null, "type": "string", "rule": "Load-serving entity for the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row load_serving_entity", "quote": "load_serving_entity|Load-serving entity for the service point." }] },
+        { "name": "system", "required": null, "type": "string", "rule": "Description not documented (empty row).", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row system", "quote": "system|||" }] },
+        { "name": "iso_zone", "required": null, "type": "string", "rule": "ISO zone in which this service point is located.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row iso_zone", "quote": "iso_zone|ISO zone in which this service point is located." }] },
+        { "name": "wire_segment_id", "required": null, "type": "string", "rule": "Identifier for the wire segment to which this service point is connected.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row wire_segment_id", "quote": "wire_segment_id|Identifier for the wire segment to which this service point is connected." }] },
+        { "name": "service_voltage", "required": null, "type": "string", "rule": "Service point service voltage.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row service_voltage", "quote": "service_voltage|Service point service voltage." }] },
+        { "name": "service_characteristics", "required": null, "type": "string", "rule": "Service point attributes.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row service_characteristics", "quote": "service_characteristics|Service point attributes" }] },
+        { "name": "phase_id", "required": null, "type": "string", "rule": "Service point phase ID.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row phase_id", "quote": "phase_id|Service point phase ID" }] },
+        { "name": "time_zone", "required": null, "type": "string", "rule": "Time zone in which the service point is located.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row time_zone", "quote": "time_zone|Time zone in which the service point is located." }] },
+        { "name": "plannable", "required": null, "type": "boolean", "rule": "By default, it is set to false.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row plannable", "quote": "plannable|By default, it is set to false." }] },
+        { "name": "controllable", "required": null, "type": "boolean", "rule": "By default, it is set to false.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row controllable", "quote": "controllable|By default, it is set to false." }] },
+        { "name": "devices_count", "required": null, "type": "int", "rule": "Number of devices associated with the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row devices_count", "quote": "devices_count|Number of devices associated with the service point." }] },
+        { "name": "custom_attributes", "required": null, "type": "object", "rule": "Custom attribute values in key-value pairs in the JSON format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row custom_attributes", "quote": "custom_attributes|Custom attribute values in key-value pairs in the JSON format." }] },
+        { "name": "airport_code", "required": null, "type": "string", "rule": "The closest airport in which this service point is located.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row airport_code", "quote": "airport_code|The closest airport in which this service point is located." }] },
+        { "name": "solar_charge_only", "required": null, "type": "boolean", "rule": "If true, energy storage devices under the service point are charged only when solar energy is produced.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row solar_charge_only", "quote": "solar_charge_only|If set to true, the energy storage devices under the service point are charged only when solar energy is produced." }] },
+        { "name": "tou_enabled", "required": null, "type": "boolean", "rule": "If true, Flex optimizer moves net energy consumption from high-price to low-price periods per the assigned rate plan.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row tou_enabled", "quote": "tou_enabled|If set to true, controls within the Flex optimizer move net energy consumption" }] },
+        { "name": "dcm_enabled", "required": null, "type": "boolean", "rule": "If true, Flex optimizer controls flexible energy resources to reduce net power demand.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row dcm_enabled", "quote": "dcm_enabled|If set to true, the Flex optimizer controls flexible energy resources to reduce net power demand." }] },
+        { "name": "weco_enabled", "required": null, "type": "boolean", "rule": "If true, Flex discharges assets at high-price intervals and charges them at low-price intervals.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row weco_enabled", "quote": "weco_enabled|If set to true, Flex discharges assets at the intervals of high-price energy" }] },
+        { "name": "price_forecast_id", "required": null, "type": "string", "rule": "The price forecast profile that Flex will utilize in its optimization.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row price_forecast_id", "quote": "price_forecast_id|The price forecast profile that Flex will utilize in its optimization." }] },
+        { "name": "zoneinfo_name", "required": null, "type": "string", "rule": "The timezone name of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response body parameters, row zoneinfo_name", "quote": "zoneinfo_name|The timezone name of the service point." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "1234567_Test_SP",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "service_points",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "description",
-      "required": false,
-      "type": "string",
-      "description": "Residential",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "Active",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "account_id",
-      "required": false,
-      "type": "string",
-      "description": "1234567_Test",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "street",
-      "required": false,
-      "type": "string",
-      "description": "255 Shoreline Drive",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "city",
-      "required": false,
-      "type": "string",
-      "description": "Redwood City",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "zip",
-      "required": false,
-      "type": "string",
-      "description": "94065",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "state",
-      "required": false,
-      "type": "string",
-      "description": "California",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "country",
-      "required": false,
-      "type": "string",
-      "description": "USA",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "transformer_id",
-      "required": false,
-      "type": "string",
-      "description": "Tnsf_25",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "feeder_id",
-      "required": false,
-      "type": "string",
-      "description": "Feeder_25",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "substation_id",
-      "required": false,
-      "type": "string",
-      "description": "Sbst_25",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "zone",
-      "required": false,
-      "type": "string",
-      "description": "test_zone",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_type",
-      "required": false,
-      "type": "string",
-      "description": "Residential",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "latitude",
-      "required": false,
-      "type": "string",
-      "description": "35.1530014",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "longitude",
-      "required": false,
-      "type": "string",
-      "description": "-101.8985298",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "distribution_system_operator",
-      "required": false,
-      "type": "string",
-      "description": "test_operator",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "load_serving_entity",
-      "required": false,
-      "type": "string",
-      "description": "test_load",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "system",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "iso_zone",
-      "required": false,
-      "type": "string",
-      "description": "California ISO",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "wire_segment_id",
-      "required": false,
-      "type": "string",
-      "description": "seg_25",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_voltage",
-      "required": false,
-      "type": "string",
-      "description": "120V",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_characteristics",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "phase_id",
-      "required": false,
-      "type": "string",
-      "description": "phase_25",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "time_zone",
-      "required": false,
-      "type": "string",
-      "description": "Pacific Time (US & Canada)",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "plannable",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "controllable",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "devices_count",
-      "required": false,
-      "type": "string",
-      "description": "5",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "custom_attributes",
-      "required": false,
-      "type": "string",
-      "description": "{\"attr1\":\"2017889\"}",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "airport_code",
-      "required": false,
-      "type": "string",
-      "description": "KAMA",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "solar_charge_only",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "tou_enabled",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "dcm_enabled",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "weco_enabled",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "price_forecast_id",
-      "required": false,
-      "type": "string",
-      "description": "pfid_25",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "zoneinfo_name",
-      "required": false,
-      "type": "string",
-      "description": "Los_Angeles",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "search-service-points",
+      "name": "Search and retrieve service points",
+      "api_path": "POST /api/configuration/v1/service-points/search",
+      "steps": [
+        "Send a POST request to the search URL with Accept and Content-Type set to application/json",
+        "In the request body put the search criteria (id, account_id, street, zip, city, state, country or a custom attribute) in a search object",
+        "Read the paginated data array and use the links section to move between pages"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "search.id", "in": "body", "required": false, "type": "string", "description": "The unique ID of a service point.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "id: The unique ID of a service point" }] },
+        { "name": "search.account_id", "in": "body", "required": false, "type": "string", "description": "The unique ID of the account where the service point belongs.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "account_id: The unique ID of the account where the service point belongs" }] },
+        { "name": "search.street", "in": "body", "required": false, "type": "string", "description": "The name of the street where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "street: The name of the street where the service point is based" }] },
+        { "name": "search.zip", "in": "body", "required": false, "type": "string", "description": "The postal code of the area where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "zip: The postal code of the area where the service point is based" }] },
+        { "name": "search.city", "in": "body", "required": false, "type": "string", "description": "The city where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "city: The city where the service point is based" }] },
+        { "name": "search.state", "in": "body", "required": false, "type": "string", "description": "The state where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "state: The state where the service point is based" }] },
+        { "name": "search.country", "in": "body", "required": false, "type": "string", "description": "The country where the service point is based.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "country: The country where the service points is based" }] },
+        { "name": "search.<custom_attribute>", "in": "body", "required": false, "type": "string", "description": "Any custom attribute associated with the service point; not shown in the request skeleton.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body, parameter list", "quote": "<custom_attribute>: Any custom attribute associated with the service point" }] }
+      ],
+      "preconditions": [
+        { "needs": "service-points-exist-matching-the-search-criteria", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Intro", "quote": "search and retrieve service points by specifying values for select service point parameters" }] }
+      ],
+      "constraints": [
+        { "text": "Any of the listed parameters may be specified in the search request body.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request body", "quote": "you can specify values for any of the following parameters" }] },
+        { "text": "The response is paginated; self, first, prev, next and last URIs appear in the links section.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response", "quote": "As the response of this request is paginated" }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; returns jsonapi version, data array of service points with attributes, meta.total_count and links.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Intro", "quote": "The search POST request helps you search and retrieve service points" },
+        { "file": "src/api-ref/config/service-points/service-points_search.md", "locator": "Request", "quote": "POST https://<flex_gateway_fqdn>/api/configuration/v1/service-points/search" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n    \"search\": {\n              \"id\": string,\n              \"account_id\": string,\n              \"street\": string,\n              \"zip\": string,\n              \"city\": string,\n              \"state\": string,\n              \"country\": string\n                \n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Request body",
-      "code": "{\n    \"search\": {\n        \"state\":\"California\"\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response body",
-      "code": "{\n\"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n\"data\": [\n        {\n            \"id\": string,\n            \"type\": enum,\n            \"attributes\": {\n                \"status\": string,\n                \"description\": string,\n                \"street\": string,\n                \"zip\": string,\n                \"city\": string,\n                \"state\": string,\n                \"country\": string,\n                \"transformer_id\": string,\n                \"feeder_id\": string,\n                \"substation_id\": string,\n                \"zone\": string,\n                \"service_type\": string,\n                \"latitude\": string,\n                \"longitude\": string,\n                \"distribution_system_operator\": string,\n                \"load_serving_entity\": string,\n                \"system\": string,\n                \"iso_zone\": string,\n                \"wire_segment_id\": string,\n                \"service_voltage\": string,\n                \"service_characteristics\": string,\n                \"phase_id\": string,\n                \"time_zone\": string,\n                \"plannable\": boolean,\n                \"controllable\": boolean,\n                \"devices_count\": int,\n                \"custom_attributes\": {\n                    \"attr1\": string,\n                    \"attr2\": string\n                },\n                \"account_id\": string,\n                \"airport_code\": string,\n                \"solar_charge_only\": boolean,\n                \"tou_enabled\": boolean,\n                \"dcm_enabled\": boolean,\n                \"weco_enabled\": boolean,\n                \"price_forecast_id\": string,\n                \"zoneinfo_name\": string\n            }\n        },\n        ...,\n        ...,\n    ],\n  \"meta\": {\n    \"total_count\": number\n  },\n  \"links\": {\n    \"self\": string,\n    \"first\": string,\n    \"prev\": string,\n    \"next\": string,\n    \"last\": string\n\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Successful response example",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n      {\n        \"id\": \"1234567_Test_SP\",\n        \"type\": \"service_points\",\n        \"attributes\": {\n            \"status\": \"Active\",\n            \"description\": \"Residential\",\n            \"street\": \"255 Shoreline Drive\",\n            \"zip\": \"94065\",\n            \"city\": \"Redwood City\",\n            \"state\": \"CA\",\n            \"country\": \"United States\",\n            \"transformer_id\": null,\n            \"feeder_id\": null,\n            \"substation_id\": null,\n            \"zone\": null,\n            \"service_type\": \"Residential\",\n            \"latitude\": \"35.1530014\",\n            \"longitude\": \"-101.8985298\",\n            \"distribution_system_operator\": null,\n            \"load_serving_entity\": null,\n            \"system\": null,\n            \"iso_zone\": null,\n            \"wire_segment_id\": null,\n            \"service_voltage\": null,\n            \"service_characteristics\": null,\n            \"phase_id\": null,\n            \"time_zone\": \"Pacific Time (US & Canada)\",\n            \"plannable\": false,\n            \"controllable\": false,\n            \"devices_count\": 5,\n            \"custom_attributes\": {\n                \"billing_cycle_start_date\": null,\n                \"any_label\": null\n            },\n            \"account_id\": \"1234567_Test\",\n            \"airport_code\": \"KAMA\",\n            \"solar_charge_only\": false,\n            \"tou_enabled\": false,\n            \"dcm_enabled\": false,\n            \"weco_enabled\": false,\n            \"price_forecast_id\": null,\n            \"zoneinfo_name\": \"America/Los_Angeles\"\n        }\n      }\n    ],\n    \"meta\": {\n        \"total_count\": 1\n    },\n    \"links\": {\n        \"self\": \"https://....\",\n        \"first\": \"https://....\",\n        \"prev\": \"https://....\",\n        \"next\": \"https://....\",\n        \"last\": \"https://....\"\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The example description says 'retrieves all the accounts that are based in California' although the operation returns service points (copy-paste residue).",
+    "The parameter list includes <custom_attribute> but the request skeleton shows only id, account_id, street, zip, city, state, country; the format for a custom attribute is not documented.",
+    "Required status of the search parameters is not documented (the text says 'any of the following'); match semantics (exact, partial, AND/OR) are not documented.",
+    "The country bullet reads 'The country where the service points is based' (grammar typo).",
+    "Pagination request parameters (page[size], page[number], sort) are not documented for this endpoint although the response is paginated.",
+    "Response documents 200 and 406 only; 400 and 422 are not documented.",
+    "Response table has an empty description for system and no example for service_characteristics; status possible values are not listed here (view page lists Active, Inactive).",
+    "zoneinfo_name is described as 'The timezone name of the service point.' with example Los_Angeles, while the successful response example shows America/Los_Angeles and the view page says IANA format.",
+    "Response skeleton ends the data array with '...,' placeholders and the pagination bullet list is repeated twice."
+  ]
 }

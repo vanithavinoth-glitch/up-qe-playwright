@@ -1,12 +1,18 @@
 {
   "source": "src/api-ref/config/holidays/_index.md",
   "title": "holidays API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
+  "purpose": "Section landing page listing the tasks of the holidays API.",
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "evidence": [
+    { "file": "src/api-ref/config/holidays/_index.md", "locator": "Intro list", "quote": "Create a new holiday" },
+    { "file": "src/api-ref/config/holidays/_index.md", "locator": "Intro list", "quote": "Update an existing holiday" },
+    { "file": "src/api-ref/config/holidays/_index.md", "locator": "Intro list", "quote": "View the details of holidays" },
+    { "file": "src/api-ref/config/holidays/_index.md", "locator": "Intro list", "quote": "Search holidays" }
+  ],
+  "open_questions": [
+    "The index lists 'Update an existing holiday' and 'Search holidays', but no update or search holiday topic exists in this folder or in toc.md (only create, view, view all, delete): not documented.",
+    "The index does not list 'Delete a holiday', although holidays_del.md and toc.md document it."
+  ]
 }

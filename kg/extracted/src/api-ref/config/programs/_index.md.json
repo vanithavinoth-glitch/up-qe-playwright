@@ -1,12 +1,11 @@
 {
   "source": "src/api-ref/config/programs/_index.md",
   "title": "programs API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Pure index page: it lists only 'Create new programs', 'Update existing programs' and 'View the details of programs'. The folder also documents enable, disable, search, groups, accounts, service points, devices and notification-user operations that this list does not mention.",
+    "No endpoint, parameter or response is documented on this page (not documented)."
+  ]
 }

@@ -1,12 +1,12 @@
 {
   "source": "src/api-ref/ops/power-constraints/_index.md",
   "title": "power_constraints",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Index/navigation page: it only states that the power_constraints API helps you view and update the power constraints of devices and service points (evidence: 'The power_constraints API helps you view and update the power constraints of the devices and service points available within your Flex environment.'). It lists no operations, parameters or preconditions.",
+    "The index says 'view and update' but the sibling pages also document create, delete and search operations; the index does not mention them.",
+    "Relationship to device output bounds not documented."
+  ]
 }

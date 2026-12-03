@@ -1,151 +1,87 @@
 {
   "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
   "title": "Update a rate tier set",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-rate-tier-sets-update",
-      "name": "Update a rate tier set",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /configuration/v2/rate-tier-sets/{rate_tier_uid}",
-      "steps": [
-        "PATCH /configuration/v2/rate-tier-sets/{rate_tier_uid} with request body"
-      ],
-      "parameters": [
-        {
-          "name": "type",
-          "required": true,
-          "type": "string",
-          "description": "This parameter must always be set to `rate_tier_set`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": true,
-          "type": "string",
-          "description": "Unique ID of the rate tier set.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "name",
-          "required": false,
-          "type": "string",
-          "description": "Name of the rate tier set.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_tod",
-          "required": true,
-          "type": "string",
-          "description": "Start time of the day in HH:MM (hours:minutes) format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "price",
-          "required": true,
-          "type": "string",
-          "description": "Price of the rate tier.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /configuration/v2/rate-tier-sets/{rate_tier_uid}"
+      "id": "rate_tier_set",
+      "fields": [
+        { "name": "type", "required": true, "type": "string", "rule": "Must always be set to rate_tier_set.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row type", "quote": "type|Y|This parameter must always be set to rate_tier_set." }] },
+        { "name": "id", "required": true, "type": "string", "rule": "Unique ID of the rate tier set.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row id", "quote": "id|Y|Unique ID of the rate tier set." }] },
+        { "name": "name", "required": false, "type": "string", "rule": "Name of the rate tier set.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row name", "quote": "name|N|Name of the rate tier set." }] },
+        { "name": "rate_tier", "required": null, "type": "array", "rule": "List of rate tiers with name, start_tod, price in the skeleton; the table has no row for rate_tier or the tier name.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body skeleton", "quote": "\"rate_tier\":" }] },
+        { "name": "rate_tier.start_tod", "required": true, "type": "string", "rule": "Start time of the day in HH:MM (hours:minutes) format.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row start_tod", "quote": "start_tod|Y|Start time of the day in HH:MM (hours:minutes) format." }] },
+        { "name": "rate_tier.price", "required": true, "type": "number", "rule": "Price of the rate tier.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row price", "quote": "price|Y|Price of the rate tier." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "type",
-      "required": true,
-      "type": "string",
-      "description": "This parameter must always be set to `rate_tier_set`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": true,
-      "type": "string",
-      "description": "Unique ID of the rate tier set.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "name",
-      "required": false,
-      "type": "string",
-      "description": "Name of the rate tier set.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_tod",
-      "required": true,
-      "type": "string",
-      "description": "Start time of the day in HH:MM (hours:minutes) format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "price",
-      "required": true,
-      "type": "string",
-      "description": "Price of the rate tier.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "update-rate-tier-set",
+      "name": "Update a rate tier set",
+      "api_path": "PATCH api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
+      "operates_on": ["rate_tier_set"],
+      "creates": [],
+      "steps": [
+        "Set headers Accept and Content-Type to application/json",
+        "Send a PATCH request to the rate-tier-sets endpoint with the rate_tier_uid in the path",
+        "Provide a JSON body with data.type = rate_tier_set, data.id and attributes (name, rate_tier list)"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "application/json. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "application/json. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "rate_tier_uid", "in": "path", "required": true, "type": "string", "description": "The unique ID of a specific rate tier set. Example: uid_01.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Path parameters, row rate_tier_uid", "quote": "rate_tier_uid|Y|The unique ID of a specific rate tier set." }] },
+        { "name": "type", "in": "body", "required": true, "type": "string", "description": "Must always be set to rate_tier_set.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row type", "quote": "type|Y|This parameter must always be set to rate_tier_set." }] },
+        { "name": "id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the rate tier set. Example: default_rate_plan-0600:ee69.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row id", "quote": "id|Y|Unique ID of the rate tier set." }] },
+        { "name": "name", "in": "body", "required": false, "type": "string", "description": "Name of the rate tier set. Example: default_rate_plan.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row name", "quote": "name|N|Name of the rate tier set." }] },
+        { "name": "rate_tier[].start_tod", "in": "body", "required": true, "type": "string", "description": "Start time of the day in HH:MM (hours:minutes) format. Example: 01:05.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row start_tod", "quote": "start_tod|Y|Start time of the day in HH:MM (hours:minutes) format." }] },
+        { "name": "rate_tier[].price", "in": "body", "required": true, "type": "number", "description": "Price of the rate tier. Example: 0.25.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row price", "quote": "price|Y|Price of the rate tier." }] }
+      ],
+      "preconditions": [
+        { "needs": "Existing rate tier set identified by rate_tier_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Path parameters, row rate_tier_uid", "quote": "The unique ID of a specific rate tier set." }] },
+        { "needs": "Flex gateway server fully qualified domain name (flex_gateway_fqdn) known", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Intro under request line", "quote": "is the fully qualified domain name of the Flex gateway server." }] }
+      ],
+      "constraints": [
+        { "text": "API client program must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] },
+        { "text": "The type parameter must always be rate_tier_set.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row type", "quote": "This parameter must always be set to rate_tier_set." }] },
+        { "text": "start_tod uses HH:MM (hours:minutes) format.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Request body parameters, row start_tod", "quote": "Start time of the day in HH:MM (hours:minutes) format." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful. The example response returns the updated rate tier set (id, name, rate_tier).",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md", "locator": "Intro / request line", "quote": "You can update a rate tier set with a PATCH request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"data\": \n  {\n      \"type\": string,\n      \"id\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"rate_tier\": \n        [\n          {\n            \"name\": string,\n            \"start_tod\": string,\n            \"price\": number\n          }\n        ]\n      }\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response",
-      "code": "{\n  \"data\":\n  {\n    \"type\": \"rate_tier_set\",\n    \"id\": \"default_rate_plan-0600:ee69\",\n    \"attributes\": {\n      \"name\": \"default_rate_plan\",\n      \"rate_tier\": [\n        {\n          \"name\": \"TestRateTier2\",\n          \"start_tod\": \"01:05\",\n          \"price\": 0.25\n        }\n      ]\n    }\n  }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Path conflict: the request line is written <flex_gateway_fqdn>api/configuration/v2/rate-tier-sets/{rate_tier_uid} with no '/' between the fqdn and 'api'; api_path is recorded as written.",
+    "Required vs optional: start_tod and price are marked required (Y) while name is optional, yet the skeleton places them inside the rate_tier array and the table has no row for rate_tier or the tier name field shown in the skeleton.",
+    "Request body skeleton shows unquoted values (type: string etc.) which is not valid JSON; no concrete request body example is given.",
+    "The id appears both in the path (rate_tier_uid, example uid_01) and the body (id, example default_rate_plan-0600:ee69); whether they must match is not documented, and the path example does not match the body example.",
+    "Whether a PATCH replaces or merges the rate_tier list is not documented.",
+    "The example response omits fields such as charge_type, day_type, direction and rate_plan_uid, so whether they can be updated is not documented (not in the table).",
+    "404 for an unknown rate_tier_uid is not documented on this page.",
+    "Whether the Accept and Content-Type headers are required is not documented (Key/Value table only)."
+  ]
 }

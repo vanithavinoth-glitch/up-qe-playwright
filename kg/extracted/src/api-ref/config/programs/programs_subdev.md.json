@@ -1,547 +1,87 @@
 {
   "source": "src/api-ref/config/programs/programs_subdev.md",
   "title": "Devices in a program",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-programs-subdev",
-      "name": "Devices in a program",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/devices",
-      "steps": [
-        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/devices with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of records displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page. Default: 20.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.     When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID), `service_point_id` (service point ID). Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;id&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The ID of a device with a subscription to the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;parent_device_id&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The ID of the device that's associated with child devices with a subscription to the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;service_point_id&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The ID of a service point that contains devices with subscriptions to the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;account_id&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The ID of an account that contains devices with subscriptions to the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;start_date&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;end_date&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "search&lbrack;group_ids&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "A comma-separated list of group IDs. When specified, the request retrieves all the devices that belong to specified groups and have an active subscription to the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "show_member_groups",
-          "required": false,
-          "type": "string",
-          "description": "Toggles the inclusion of the IDs of the associated device groups in the response. When set to true, the response shows the IDs of all resource groups where each retrieved device belongs. A device object in the response shows groups IDs with the `member_group_ids` parameter.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_model_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_point_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_protocol_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_functions",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "mac_address",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_device_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "non_export_restriction",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_params",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "heartbeat_params",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "custom_attributes",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "member_group_ids",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "child_devices_count",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_subdev.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_subdev.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/devices"
+      "id": "device",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "Unique device identifier.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, id", "quote": "Unique device identifier." }] },
+        { "name": "type", "required": "not documented", "type": "enum", "rule": "The resource type.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, type", "quote": "The resource type." }] },
+        { "name": "status", "required": "not documented", "type": "string", "rule": "Status of the device. Possible values: Active, Inactive.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, status", "quote": "Status of the device. Possible values: Active, Inactive." }] },
+        { "name": "device_model_id", "required": "not documented", "type": "string", "rule": "The short name for the device model.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, device_model_id", "quote": "The short name for the device model." }] },
+        { "name": "service_point_id", "required": "not documented", "type": "string", "rule": "Unique ID of the service point where the device is added.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, service_point_id", "quote": "Unique ID of the service point where the device is added." }] },
+        { "name": "device_protocol_id", "required": "not documented", "type": "string", "rule": "The identifier of the device's protocol.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, device_protocol_id", "quote": "The identifier of the device's protocol." }] },
+        { "name": "device_type", "required": "not documented", "type": "string", "rule": "The type of the device.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, device_type", "quote": "The type of the device." }] },
+        { "name": "device_functions", "required": "not documented", "type": "array of strings", "rule": "The list of functions this device supports; read-only.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "NOTE", "quote": "The values of device_functions parameters are read-only and cannot be changed with any POST or PATCH requests." }] },
+        { "name": "mac_address", "required": "not documented", "type": "string", "rule": "Unique MAC address of the device.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, mac_address", "quote": "Unique MAC address of the device." }] },
+        { "name": "parent_device_id", "required": "not documented", "type": "string", "rule": "The unique identifier of the parent device.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, parent_device_id", "quote": "The unique identifier of the parent device." }] },
+        { "name": "non_export_restriction", "required": "not documented", "type": "number", "rule": "Flex can accept null, 0, positive, or negative values; null means no level was set.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, non_export_restriction", "quote": "Flex can accept null, 0, positive, or negative values in this field" }] },
+        { "name": "market_product_params", "required": "not documented", "type": "object", "rule": "Parameters for market product eligibility.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, market_product_params", "quote": "Parameters for market product eligibility." }] },
+        { "name": "heartbeat_params", "required": "not documented", "type": "object", "rule": "Heartbeat parameters vary based on device model, and may be different for each device.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, heartbeat_params", "quote": "Heartbeat parameters vary based on device model, and may be different for each device." }] },
+        { "name": "custom_attributes", "required": "not documented", "type": "object", "rule": "An object of custom attributes assigned to the device.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, custom_attributes", "quote": "An object of custom attributes assigned to the device." }] },
+        { "name": "member_group_ids", "required": "not documented", "type": "array", "rule": "Appears only when the show_member_groups query parameter is included.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, member_group_ids", "quote": "Array of group IDs or groups where the device belongs." }] },
+        { "name": "child_devices_count", "required": "not documented", "type": "number", "rule": "Number of child devices associated with the device.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, child_devices_count", "quote": "Number of child devices associated with the device." }] },
+        { "name": "updated_at", "required": "not documented", "type": "string", "rule": "The time when the device was last updated, in ISO 8601 format.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response body parameters, updated_at (second row)", "quote": "The time when the device was last updated." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of records displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page. Default: 20.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.     When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID), `service_point_id` (service point ID). Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;id&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The ID of a device with a subscription to the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;parent_device_id&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The ID of the device that's associated with child devices with a subscription to the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;service_point_id&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The ID of a service point that contains devices with subscriptions to the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;account_id&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The ID of an account that contains devices with subscriptions to the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;start_date&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;end_date&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "search&lbrack;group_ids&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "A comma-separated list of group IDs. When specified, the request retrieves all the devices that belong to specified groups and have an active subscription to the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "show_member_groups",
-      "required": false,
-      "type": "string",
-      "description": "Toggles the inclusion of the IDs of the associated device groups in the response. When set to true, the response shows the IDs of all resource groups where each retrieved device belongs. A device object in the response shows groups IDs with the `member_group_ids` parameter.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_model_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_point_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_protocol_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_functions",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "mac_address",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_device_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "non_export_restriction",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_params",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "heartbeat_params",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "custom_attributes",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "member_group_ids",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "child_devices_count",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "list-program-devices",
+      "name": "View devices subscribed to a program",
+      "operates_on": ["program", "device"],
+      "creates": [],
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/programs/{program_uid}/devices",
+      "steps": [
+        "Send a GET request to the program's /devices path with the Accept header.",
+        "Optionally add pagination, sort, search[...] filters and show_member_groups.",
+        "Read data[] and use links to page."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "program_uid", "in": "path", "required": "not documented", "type": "string", "description": "Program ID in the URL path (no path parameter table is provided).", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Endpoint line", "quote": "/api/configuration/v1/programs/{program_uid}/devices" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of records on a single page; up to 100. Default: 20.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, page[size]", "quote": "You can view up to 100 records on a page. Default: 20." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "The specific page in the series of pages that you want to view. Default: 1.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Ascending sort by id (unique device ID) or service_point_id; prefix - for descending. Default: id.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, sort", "quote": "service_point_id (service point ID)" }] },
+        { "name": "search[id]", "in": "query", "required": false, "type": "string", "description": "The ID of a device with a subscription to the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[id]", "quote": "The ID of a device with a subscription to the program." }] },
+        { "name": "search[parent_device_id]", "in": "query", "required": false, "type": "string", "description": "The ID of the device associated with child devices with a subscription to the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[parent_device_id]", "quote": "The ID of the device that's associated with child devices with a subscription to the program." }] },
+        { "name": "search[service_point_id]", "in": "query", "required": false, "type": "string", "description": "The ID of a service point that contains devices with subscriptions to the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[service_point_id]", "quote": "The ID of a service point that contains devices with subscriptions to the program." }] },
+        { "name": "search[account_id]", "in": "query", "required": false, "type": "string", "description": "The ID of an account that contains devices with subscriptions to the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[account_id]", "quote": "The ID of an account that contains devices with subscriptions to the program." }] },
+        { "name": "search[start_date]", "in": "query", "required": false, "type": "date (YYYY-MM-DD)", "description": "Start date of a subscription date range; must be used with search[end_date].", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[start_date]", "quote": "The parameter must be used in conjunction with the search[end_date] parameter." }] },
+        { "name": "search[end_date]", "in": "query", "required": false, "type": "date (YYYY-MM-DD)", "description": "End date of a subscription date range; must be used with search[start_date].", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[end_date]", "quote": "The parameter must be used in conjunction with the search[start_date] parameter." }] },
+        { "name": "search[group_ids]", "in": "query", "required": false, "type": "string (comma-separated)", "description": "A comma-separated list of group IDs; returns devices that belong to the groups and have an active subscription to the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[group_ids]", "quote": "A comma-separated list of group IDs." }] },
+        { "name": "show_member_groups", "in": "query", "required": false, "type": "boolean", "description": "When true, the response shows IDs of all resource groups where each retrieved device belongs (member_group_ids).", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, show_member_groups", "quote": "Toggles the inclusion of the IDs of the associated device groups in the response." }] }
+      ],
+      "preconditions": [
+        { "needs": "program exists (identified by program_uid)", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Endpoint line", "quote": "/api/configuration/v1/programs/{program_uid}/devices" }] },
+        { "needs": "devices currently subscribed to the program", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Intro", "quote": "currently subscribed devices of a specific program" }] }
+      ],
+      "constraints": [
+        { "text": "search[start_date] and search[end_date] must be used together.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, search[start_date]", "quote": "the request retrieves all the devices that obtained subscriptions to the program during the date range" }] },
+        { "text": "Maximum 100 records per page; default 20.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Query parameters, page[size]", "quote": "You can view up to 100 records on a page. Default: 20." }] },
+        { "text": "device_functions values are read-only.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "NOTE", "quote": "cannot be changed with any POST or PATCH requests" }] },
+        { "text": "API client programs must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response table", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "200 (device functions)", "meaning": "Response can list device functions Asset, Electric Metering, Opt Out, Parenting, Storage, Flex Resource.", "evidence": [{ "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "List of device functions", "quote": "Indicates that the device can opt out of an event." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Intro", "quote": "You can view the details of the currently subscribed devices of a specific program with the help of the GET request." }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": [\n    {\n      \"id\": string,\n      \"type\": enum,\n      \"attributes\": {\n        \"status\": string,\n        \"device_model_id\": string,\n        \"service_point_id\": string,\n        \"device_protocol_id\": string,\n        \"device_functions\": [\n            string,\n            string,\n            string\n        ],\n        \"mac_address\": string,\n        \"parent_device_id\": string,\n        \"non_export_restriction\": number,\n        \"market_product_params\": {},\n        \"heartbeat_params\": {\n          \"stream\": string,\n          \"horizon\": number\n        },\n        \"params\": {\n          \"device_ids\": string\n        },\n        \"custom_attributes\": {\n            \"attr_1\": string,\n            \"attr_2\": string\n\n        },\n        \"member_group_ids\": array,\n        \"child_devices_count\": number,\n        \"created_at\": string,\n        \"updated_at\": string\n      }\n    },\n    ...,\n    ...\n  ]",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response body",
-      "code": "\"data\": [\n    {\n      \"id\": \"device_uid01\",\n      \"type\": \"devices\",\n      \"attributes\": {\n        \"device_model_id\": \"Smart Meter\",\n        \"service_point_id\": \"sp_uid01\",\n        \"device_protocol_id\": \"SCADA\",\n        \"device_type\": \"METER\",\n        \"device_functions\": [\n          \"Opt Out\",\n          \"Electric Metering\",\n          \"Parenting\",\n          \"Storage\"\n        ],\n        \"mac_address\": \"A0-21-00-A0-00\",\n        \"parent_device_id\": \"parent_device01\",\n        \"market_product_params\": {\n          \"market_product_1\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          },\n          \"market_product_2\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          }\n        },\n        \"heartbeat_params\": {\n          \"stream\": \"device_hearbeat_scada_1\",\n          \"horizon\": 10\n        },\n        \"params\": {\n          \"api_token\": \"MjY10NjV5NzC8OWJjuE9a1\",\n          \"device_ids\": \"ES012209D4\",\n          \"remote_group_id\": \"group-009178\"\n        },\n        \"non_export_restriction\": 10.5,\n        \"custom_attributes\": {\"attr1\":\"2017889\"},\n        \"child_devices_count\": 2,\n        \"created_at\": \"2022-08-25T14:03:39Z\",\n        \"updated_at\": \"2022-09-05T15:00:00Z\"\n      },\n      \"meta\": {\n        \"zoneinfo_name\": \"America/Los_Angeles\"\n      }\n    }\n  ]",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "No path parameter table is provided for program_uid.",
+    "Response body template is not valid JSON (no outer braces, no jsonapi/links/meta) and omits device_type and the 'params' fields that appear in the example.",
+    "Response table lists device_type, which is not in the template; template includes status and params.device_ids, but params is not described in the table.",
+    "Response table has a broken created_at row: an orphan line 'specified in the ISO 8601 format.' follows child_devices_count and 'updated_at' appears twice, the first described as 'The time when the device was created'. created_at is therefore not cleanly documented.",
+    "Unclosed code span in member_group_ids description (`show_member_groups query parameter).",
+    "Example response places 'meta' (zoneinfo_name) inside the data item and omits status; the template shows no meta.",
+    "page[number] description says 'first 20 programs' although the records are devices (copy-paste residue); page[size] says the count matches page[number].",
+    "Entity list is a subset of the response fields (device_type, mac_address etc. included; created_at omitted because of the broken row).",
+    "Group IDs example and search[group_ids] semantics beyond the description are not documented."
+  ]
 }

@@ -2,7 +2,7 @@
 
 ## Status
 
-Extraction remains **partial, not complete**. The manifest now records 60 batches (56 DITA + 4 API batches 24-25, 60). There are 341 DITA topic outputs out of 460 topics (119 remaining; both figures filesystem-verified), comprising the 116 previously recorded outputs, 59 completed topics from stage-1 folders, 2 stage-2a device topics from batch 36, 23 stage-2b thermostat topics from batches 37-39 (`googlenest`, `honeywellhome`, `honeywelltherm`, `amazonsmart`), 17 stage-2c thermostat topics from batches 41-42 (`emersonsensi`, `sinope`, `mysa`, `trane`), 33 stage-2d EV-charging topics from batches 43-46 (`jetcharge`, `der-evse`, `wallbox`, `newmotion`, `smartcars`, `optiwatt`), and 20 stage-2e water-heating/home-device topics from batches 47-48 (`aquanta`, `rheem`, `eaton`, `first_alert`), and 41 stage-2f remaining device topics from batches 49-52 (`solaredge_pv`, `solaredge_storage`, `generac`, `pfdrive`, `enphase`, `solarpv`, `chp`, `der_battery`, `derdlc`, `meters`), and stage-4 product-area topics from batches 56- (see the Stage 4 paragraph below; `concepts` 8). Batch 40 was a repair batch: it re-extracted 3 earlier outputs that were malformed JSON (`franklinwh/onboarding`, `sonnenBatterie/update`, `teslapowerwall/update`); these replace broken files and do **not** increase totals. Additional extracted sources include 182 API Markdown topics (batch 60), one release-notes file, and one API YAML specification; two legacy aggregate JSON files are not counted as source-topic outputs. The API YAML output preserves 96 path templates and includes 35 operation-level records. One DITA source was empty. No journey files were created.
+Extraction remains **partial, not complete**. The manifest now records 61 batches (DITA batches 1-59 plus API batches 24-25, 60 and 61). There are 363 DITA topic outputs out of 460 topics (97 remaining; both figures filesystem-verified, 2026-12-03), comprising the 116 previously recorded outputs, 59 completed topics from stage-1 folders, 2 stage-2a device topics from batch 36, 23 stage-2b thermostat topics from batches 37-39 (`googlenest`, `honeywellhome`, `honeywelltherm`, `amazonsmart`), 17 stage-2c thermostat topics from batches 41-42 (`emersonsensi`, `sinope`, `mysa`, `trane`), 33 stage-2d EV-charging topics from batches 43-46 (`jetcharge`, `der-evse`, `wallbox`, `newmotion`, `smartcars`, `optiwatt`), and 20 stage-2e water-heating/home-device topics from batches 47-48 (`aquanta`, `rheem`, `eaton`, `first_alert`), and 41 stage-2f remaining device topics from batches 49-52 (`solaredge_pv`, `solaredge_storage`, `generac`, `pfdrive`, `enphase`, `solarpv`, `chp`, `der_battery`, `derdlc`, `meters`), and stage-4 product-area topics from batches 56- (see the Stage 4 paragraph below; `concepts` 8). Batch 40 was a repair batch: it re-extracted 3 earlier outputs that were malformed JSON (`franklinwh/onboarding`, `sonnenBatterie/update`, `teslapowerwall/update`); these replace broken files and do **not** increase totals. Additional extracted sources include 182 API Markdown topics (batch 60), one release-notes file, and one API YAML specification; two legacy aggregate JSON files are not counted as source-topic outputs. The API YAML output (regenerated in stage 6, batch 61, by deterministic parse) holds 96 path templates and 138 operation-level records. **Quality (batch 60, re-extracted 2026-12-03):** the 182 API Markdown outputs were re-extracted in 15 resource-group batches after the first mechanical pass was rejected. An independent validator confirmed that all 182 pass: 4,041 evidence quotes are verbatim in their declared source files, there are no empty evidence objects, and the outputs hold 160 tasks and 1,187 parameters. One DITA source was empty. No journey files were created.
 
 The API reference has 182 Markdown files, of which 182 have outputs (batch 60: all extracted). YAML operation extraction is partial: 35 operation records have been added, but the specification contains more methods and details than those records cover. Content hashes were populated on 2026-11-27 (stage 0): all 191 manifest topic entries carry a `sha256:` hash of the source file bytes (batch 35's five entries were hashed at extraction time), enabling unchanged-topic skipping in later stages. Batches 36-39 were also hashed at extraction time, so every manifest topic entry carries a hash. No topics have yet been skipped by hash.
 
@@ -116,11 +116,11 @@ Batch 34 extracted 6 tasks and recorded 8 open questions across its four topics;
 
 | Additional source | Extracted | Inventory | Remaining |
 |---|---:|---:|---:|
-| `api-ref/config/**/*.md` | 10 | 104 | 94 |
-| `api-ref/ops/**/*.md` | 3 | 74 | 71 |
-| `api-ref/*.md` | 0 | 4 | 4 |
-| `api-ref/**/*.md` | 13 | 182 | 169 |
-| `api-ref/specification/flex_apis.yaml` | 96 paths retained; 35 operation records added | 96 paths | Remaining methods and operation details are not fully extracted |
+| `api-ref/config/**/*.md` | 104 (evidence-verified) | 104 | 0 |
+| `api-ref/ops/**/*.md` | 74 (evidence-verified) | 74 | 0 |
+| `api-ref/*.md` | 4 | 4 | 0 |
+| `api-ref/**/*.md` | 182 | 182 | 0 |
+| `api-ref/specification/flex_apis.yaml` | 96 paths; 138 operation records (batch 61) | 96 paths / 138 operations | None. Cross-check vs Markdown (re-run against the evidence-verified outputs): 129 in both, 29 Markdown-only, 9 spec-only (recorded as conflicts in the JSON) |
 | `docs/release_notes.md` | 1 | 1 | 0 |
 
 Stage 3 (batches 53-55, 22 topics) completed `flexuiadmin` (18/18) and `monitor` (9/9). Inventories were counted from the filesystem (`flexuiadmin` 18, `monitor` 9) and match the earlier inventory figures.
@@ -137,7 +137,7 @@ The following 27 program topics (all Classic/droms) remain without individual ou
 
 ### Other Residual Scope
 
-API Markdown residuals are all source files not represented by the 13 processed entries in the manifest: 94 under `src/api-ref/config/`, 71 under `src/api-ref/ops/`, and the four root files `src/api-ref/_index.md`, `src/api-ref/cover.md`, `src/api-ref/toc.md`, and `src/api-ref/overview.md`.
+API Markdown: every source file has an output (182/182), and all outputs passed independent evidence validation (batch 60).
 
 The DITA inventory has 127 topics without outputs (filesystem-verified: 460 - 333): 0 device topics (devices 201/201), 27 program topics (all Classic/droms), and the remaining unprocessed areas shown as zero-output rows in the folder table. Stage-1 areas `measure_analyze`, `portals`, `upsuite_reports`, `partner_oadr`, and `partner_device_extn`, and stage-3 areas `flexuiadmin` and `monitor`, are complete, and all non-droms `prog` topics now have outputs. Applicable `src/docs/**/*.md` files without DITA counterparts were not fully inventoried; only `src/docs/release_notes.md` was processed.
 
@@ -147,5 +147,5 @@ The DITA inventory has 127 topics without outputs (filesystem-verified: 460 - 33
 - The manifest retains null content hashes. Hash-based unchanged-topic detection was unavailable, so no sources were skipped based on content hashes.
 - No `inferred` preconditions were used in batch 34. Its four partner SDK topics have `unknown` UI variants; no classic-UI path or FlexPlus UI is identified in those sources. The topic-specific unknowns and ambiguities are listed in each extracted JSON file.
 - Historical batches 1-25 recorded 55 open questions. Batch 34 adds 8; the question total for batches 26-33 is not recalculated here. The config topic references Kafka client setup through an unresolved conref, and the publishing topic lists opt-out information without specifying its message contract.
-- API YAML operation details cover account, program, service-point, aggregate participation, telemetry, power-plan, forecast, and Events V1 operations only. The other routes and methods remain incomplete; see `api_operations` in `src/api-ref/specification/flex_apis.yaml.json` for the extracted subset and `api_ops` for all 96 inventoried paths.
+- API YAML: all 138 operations across 96 paths are recorded in `api_operations` in `src/api-ref/specification/flex_apis.yaml.json` (schema-level only: parameters, request/response schema names; no examples).
 - The manifest and this summary were updated; all writes were under `kg/extracted/`. `_inventory.md` and `kg/draft/` were not modified. `documentation/` remained read-only.

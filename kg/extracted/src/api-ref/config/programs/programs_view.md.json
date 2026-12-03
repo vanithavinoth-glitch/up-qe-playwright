@@ -1,475 +1,77 @@
 {
   "source": "src/api-ref/config/programs/programs_view.md",
   "title": "View the details of a specific program",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-programs-view",
-      "name": "View the details of a specific program",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;",
-      "steps": [
-        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "1234567_Test_DR",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "programs",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "name",
-          "required": false,
-          "type": "string",
-          "description": "Test DR",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "enabled",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_type",
-          "required": false,
-          "type": "string",
-          "description": "dlc",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_params",
-          "required": false,
-          "type": "string",
-          "description": "null",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "description",
-          "required": false,
-          "type": "string",
-          "description": "Demand response program with EVSE.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_description",
-          "required": false,
-          "type": "string",
-          "description": "Demand response program with EVSE during the summer season to achieve the seasonal load reduction goal.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "display_on_dashboard",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "display_on_engage",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "time_zone",
-          "required": false,
-          "type": "string",
-          "description": "Pacific Time (US & Canada)",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "zoneinfo_name",
-          "required": false,
-          "type": "string",
-          "description": "Americas/Los_Angeles",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "auto_assign_contacts_at_sp_device",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "created_at",
-          "required": false,
-          "type": "string",
-          "description": "2020-12-11T10:29:59-08:00",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "updated_at",
-          "required": false,
-          "type": "string",
-          "description": "2022-11-11T14:20:00-08:00",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "allow_participant_account_contracts",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "allow_service_point_contracts",
-          "required": false,
-          "type": "string",
-          "description": "true",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "allow_device_contracts",
-          "required": false,
-          "type": "string",
-          "description": "false",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "enrollment_messaging_template_uid",
-          "required": false,
-          "type": "string",
-          "description": "null",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "eligible_device_models",
-          "required": false,
-          "type": "string",
-          "description": "`[\"Smart Meter\", \"Generic BESS\"]`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "programs_compatibilities",
-          "required": false,
-          "type": "string",
-          "description": "`[\"dr-summer-evse\", \"de-critical-thermostat\"]`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "eligible_account_types",
-          "required": false,
-          "type": "string",
-          "description": "`[\"Commercial\"]`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "eligible_rate_classes",
-          "required": false,
-          "type": "string",
-          "description": "`[\"rate class 1\", \"rate class 2\", \"Test 1\"]`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;"
+      "id": "program",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "Unique ID of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, id", "quote": "Unique ID of the program." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "Type of resource.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, type", "quote": "Type of resource." }] },
+        { "name": "name", "required": "not documented", "type": "string", "rule": "Program name.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, name", "quote": "Program name." }] },
+        { "name": "status", "required": "not documented", "type": "string", "rule": "The program status.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, status", "quote": "The program status." }] },
+        { "name": "program_type", "required": "not documented", "type": "string", "rule": "The program type.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, program_type", "quote": "The program type." }] },
+        { "name": "market_product_params", "required": "not documented", "type": "object", "rule": "An object of associated market product parameters.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, market_product_params", "quote": "An object of associated market product parameters." }] },
+        { "name": "description", "required": "not documented", "type": "string", "rule": "A short program description.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, description", "quote": "A short program description." }] },
+        { "name": "program_description", "required": "not documented", "type": "text", "rule": "A detailed program description.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, program_description", "quote": "A detailed program description." }] },
+        { "name": "display_on_dashboard", "required": "not documented", "type": "boolean", "rule": "Indicates whether the program is displayed on the classic Flex UI's dashboard.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, display_on_dashboard", "quote": "Indicates whether the program is displayed on the classic Flex UI's dashboard." }] },
+        { "name": "display_on_engage", "required": "not documented", "type": "boolean", "rule": "Indicates whether the program is displayed on the classic Engage portal.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, display_on_engage", "quote": "Indicates whether the program is displayed on the classic Engage portal." }] },
+        { "name": "time_zone", "required": "not documented", "type": "string", "rule": "Program time zone. A value appears only in a tenant where multiple time zones are enabled.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, time_zone", "quote": "A value appears only in a tenant where multiple time zones are enabled." }] },
+        { "name": "zoneinfo_name", "required": "not documented", "type": "string", "rule": "Program time zone in the IANA format; available with the include_zoneinfo_name query parameter.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, zoneinfo_name", "quote": "Available when you use the include_zoneinfo_name query parameter." }] },
+        { "name": "auto_assign_contacts_at_sp_device", "required": "not documented", "type": "boolean", "rule": "Enables or disables service points' and devices' association with contract contacts.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, auto_assign_contacts_at_sp_device", "quote": "Enables or disables service points' and devices' association with contract contacts." }] },
+        { "name": "created_at", "required": "not documented", "type": "string", "rule": "The time when the program was created (ISO-8601 format).", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, created_at", "quote": "The time when the program was created (ISO-8601 format)." }] },
+        { "name": "allow_participant_account_contracts", "required": "not documented", "type": "boolean", "rule": "Indicates the program allows subscription at the account level.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, allow_participant_account_contracts", "quote": "Indicates the program allows subscription at the account level." }] },
+        { "name": "allow_service_point_contracts", "required": "not documented", "type": "boolean", "rule": "Indicates the program allows subscription at the service point level.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, allow_service_point_contracts", "quote": "Indicates the program allows subscription at the service point level." }] },
+        { "name": "allow_device_contracts", "required": "not documented", "type": "boolean", "rule": "Indicates the program allows subscription at the device level.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, allow_device_contracts", "quote": "Indicates the program allows subscription at the device level." }] },
+        { "name": "enrollment_messaging_template_uid", "required": "not documented", "type": "string", "rule": "Flex message template ID for the email template used when a participant subscribes to the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, enrollment_messaging_template_uid", "quote": "Flex message template ID for the email template to be used when a participant subscribes to the program." }] },
+        { "name": "eligible_device_models", "required": "not documented", "type": "array", "rule": "Array of eligible device models.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, eligible_device_models", "quote": "Array of eligible device models." }] },
+        { "name": "programs_compatibilities", "required": "not documented", "type": "array", "rule": "Array of identifiers of compatible programs.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, programs_compatibilities", "quote": "Array of identifiers of compatible programs." }] },
+        { "name": "eligible_account_types", "required": "not documented", "type": "array", "rule": "Array of eligible account type strings: Residential, Commercial, Industrial.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, eligible_account_types", "quote": "Possible string values are Residential, Commercial, and Industrial." }] },
+        { "name": "eligible_rate_classes", "required": "not documented", "type": "array", "rule": "Array of eligible rate class strings.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, eligible_rate_classes", "quote": "Array of eligible rate class strings." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "1234567_Test_DR",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "programs",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "name",
-      "required": false,
-      "type": "string",
-      "description": "Test DR",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "enabled",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_type",
-      "required": false,
-      "type": "string",
-      "description": "dlc",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_params",
-      "required": false,
-      "type": "string",
-      "description": "null",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "description",
-      "required": false,
-      "type": "string",
-      "description": "Demand response program with EVSE.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_description",
-      "required": false,
-      "type": "string",
-      "description": "Demand response program with EVSE during the summer season to achieve the seasonal load reduction goal.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "display_on_dashboard",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "display_on_engage",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "time_zone",
-      "required": false,
-      "type": "string",
-      "description": "Pacific Time (US & Canada)",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "zoneinfo_name",
-      "required": false,
-      "type": "string",
-      "description": "Americas/Los_Angeles",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "auto_assign_contacts_at_sp_device",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "created_at",
-      "required": false,
-      "type": "string",
-      "description": "2020-12-11T10:29:59-08:00",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "updated_at",
-      "required": false,
-      "type": "string",
-      "description": "2022-11-11T14:20:00-08:00",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "allow_participant_account_contracts",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "allow_service_point_contracts",
-      "required": false,
-      "type": "string",
-      "description": "true",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "allow_device_contracts",
-      "required": false,
-      "type": "string",
-      "description": "false",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "enrollment_messaging_template_uid",
-      "required": false,
-      "type": "string",
-      "description": "null",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "eligible_device_models",
-      "required": false,
-      "type": "string",
-      "description": "`[\"Smart Meter\", \"Generic BESS\"]`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "programs_compatibilities",
-      "required": false,
-      "type": "string",
-      "description": "`[\"dr-summer-evse\", \"de-critical-thermostat\"]`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "eligible_account_types",
-      "required": false,
-      "type": "string",
-      "description": "`[\"Commercial\"]`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "eligible_rate_classes",
-      "required": false,
-      "type": "string",
-      "description": "`[\"rate class 1\", \"rate class 2\", \"Test 1\"]`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-program",
+      "name": "View the details of a specific program",
+      "operates_on": ["program"],
+      "creates": [],
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/programs/{program_uid}",
+      "steps": [
+        "Send a GET request to the program's path with the Accept header.",
+        "Optionally set include_zoneinfo_name to true to receive zoneinfo_name."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "program_uid", "in": "path", "required": "not documented", "type": "string", "description": "Program ID in the URL path (no path parameter table is provided).", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Endpoint line", "quote": "/api/configuration/v1/programs/{program_uid}" }] },
+        { "name": "include_zoneinfo_name", "in": "query", "required": false, "type": "boolean", "description": "When set to true, the response shows the program's time zone in the IANA time zone format (zoneinfo_name).", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Query parameter, include_zoneinfo_name", "quote": "the response shows the program's time zone in the IANA time zone format" }] }
+      ],
+      "preconditions": [
+        { "needs": "program exists (identified by program_uid)", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Endpoint line", "quote": "/api/configuration/v1/programs/{program_uid}" }] }
+      ],
+      "constraints": [
+        { "text": "time_zone appears only in a tenant where multiple time zones are enabled.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, time_zone", "quote": "A value appears only in a tenant where multiple time zones are enabled." }] },
+        { "text": "zoneinfo_name is returned only with include_zoneinfo_name.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response body parameters, zoneinfo_name", "quote": "Available when you use the include_zoneinfo_name query parameter." }] },
+        { "text": "API client programs must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response table", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/programs/programs_view.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/programs/programs_view.md", "locator": "Intro", "quote": "You can view the details of a specific program with a GET request." }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n\"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n  \"data\":  {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"status\": string,\n        \"description\" : string,\n        \"program_description\": text,\n        \"program_type\": string,\n        \"display_on_dashboard\" : boolean,\n        \"display_on_engage\": boolean,\n        \"time_zone\": string,\n        \"zoneinfo_name\": string,\n        \"created_at\": string,\n        \"updated_at\": string,\n        \"auto_assign_contacts_at_sp_device\": boolean,\n        \"allow_participant_account_contracts\": boolean,\n        \"allow_service_point_contracts\": boolean,\n        \"allow_device_contracts\": boolean,\n        \"enrollment_messaging_template_uid\": string,\n        \"eligible_device_models\": array,\n        \"programs_compatibilities\": array,\n        \"eligible_account_types\": array,\n        \"eligible_rate_classes\": array\n      }\n    }\n\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Successful response example",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"id\": \"emergency-program\",\n        \"type\": \"programs\",\n        \"attributes\": {\n            \"name\": \"emergency-program\",\n            \"status\": \"enabled\",\n            \"market_product_params\": null,\n            \"description\": \"\",\n            \"program_description\": \"\",\n            \"display_on_dashboard\": false,\n            \"display_on_engage\": null,\n            \"time_zone\": null,\n            \"auto_assign_contacts_at_sp_device\": false,\n            \"program_type\": \"dlc\",\n            \"created_at\": \"2026-06-11T13:51:05Z\",\n            \"updated_at\": \"2026-06-11T13:51:05Z\",\n            \"allow_participant_account_contracts\": true,\n            \"allow_service_point_contracts\": false,\n            \"allow_device_contracts\": false,\n            \"enrollment_messaging_template_uid\": null,\n            \"eligible_device_models\": [\n                \"Mysa\"\n            ],\n            \"eligible_account_types\": [],\n            \"programs_compatibilities\": [],\n            \"eligible_rate_classes\": [],\n            \"device_model_filtering_enabled\": true\n        }\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Example request path conflict: the endpoint is programs/{program_uid} but the Example shows 'GET .../api/configuration/v1/programs?example_prog_id_flex034020' (query-string style).",
+    "No path parameter table is provided for program_uid.",
+    "updated_at row is described as 'The time when the program was created', identical to created_at (copy-paste residue); updated_at therefore not extracted as an entity field.",
+    "Response table lists market_product_params but the template omits it; the success example shows it; template lists zoneinfo_name but the example omits it. device_model_filtering_enabled appears in the example only, not in the template or table.",
+    "Template types program_description as text and display_on_engage as boolean; the example shows display_on_engage null and time_zone null.",
+    "display_on_engage is described as the 'classic Engage portal' here but as 'Engage portal' on create/update pages.",
+    "zoneinfo_name example value 'Americas/Los_Angeles' does not match the IANA 'America/...' style used elsewhere on these pages (example value not corrected).",
+    "Time zone effect of include_zoneinfo_name on tenants without multiple time zones is not documented."
+  ]
 }

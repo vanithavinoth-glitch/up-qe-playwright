@@ -1,200 +1,69 @@
 {
   "source": "src/api-ref/config/service-points/service-points_transfer.md",
   "title": "Transfer a service point",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-transfer",
-      "name": "Transfer a service point",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/transfer",
-      "steps": [
-        "PATCH /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/transfer with request body"
-      ],
-      "parameters": [
-        {
-          "name": "parent_type",
-          "required": true,
-          "type": "string",
-          "description": "The resource type of the parent that the service point is transferred to. Set this parameter to `ParticipantAccount`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_identifier",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the account that the service point is transferred to.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": true,
-          "type": "string",
-          "description": "The start time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "The end time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_type",
-          "required": false,
-          "type": "string",
-          "description": "ParticipantAccount",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_identifier",
-          "required": false,
-          "type": "string",
-          "description": "new_account_identifier",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "02/01/2026",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_transfer.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect header.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_transfer.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        },
-        {
-          "limit": "HTTP 422: Failed because the request could not be processed (for example, the specified account doesn't exist in Flex).",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_transfer.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because the reques"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/transfer"
+      "id": "service_point",
+      "fields": [
+        { "name": "service_point_id", "required": null, "type": "string", "rule": "Path identifier of the service point to transfer; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request line", "quote": "/api/configuration/v1/service-points/{service_point_id}/transfer" }] }
+      ]
+    },
+    {
+      "id": "service_point_account_relationship",
+      "fields": [
+        { "name": "parent_type", "required": true, "type": "string", "rule": "Resource type of the parent the service point is transferred to; set to ParticipantAccount.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row parent_type", "quote": "Set this parameter to ParticipantAccount." }] },
+        { "name": "parent_identifier", "required": true, "type": "string", "rule": "The unique ID of the account that the service point is transferred to.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row parent_identifier", "quote": "The unique ID of the account that the service point is transferred to." }] },
+        { "name": "start_time", "required": true, "type": "string", "rule": "Start time of the new relationship between the service point and the account in the MM/DD/7777 format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row start_time", "quote": "start_time|Y|The start time of the new relationship between the service point and the account" }] },
+        { "name": "end_time", "required": false, "type": "string", "rule": "End time of the new relationship between the service point and the account in the MM/DD/7777 format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row end_time", "quote": "end_time|N|The end time of the new relationship between the service point and the account" }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "parent_type",
-      "required": true,
-      "type": "string",
-      "description": "The resource type of the parent that the service point is transferred to. Set this parameter to `ParticipantAccount`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_identifier",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the account that the service point is transferred to.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": true,
-      "type": "string",
-      "description": "The start time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "The end time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_type",
-      "required": false,
-      "type": "string",
-      "description": "ParticipantAccount",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_identifier",
-      "required": false,
-      "type": "string",
-      "description": "new_account_identifier",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "02/01/2026",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "transfer-service-point",
+      "name": "Transfer an existing service point to another account",
+      "api_path": "PATCH /api/configuration/v1/service-points/{service_point_id}/transfer",
+      "steps": [
+        "Send a PATCH request to the transfer URL of the service point with Accept and Content-Type set to application/json",
+        "In data set parent_type to ParticipantAccount, parent_identifier to the new account ID and start_time; optionally set end_time",
+        "Check for HTTP 200 and the returned data object"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "service_point_id", "in": "path", "required": null, "type": "string", "description": "ID of the service point to transfer (example flexSP_20200421); required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request line", "quote": "/api/configuration/v1/service-points/{service_point_id}/transfer" }] },
+        { "name": "parent_type", "in": "body", "required": true, "type": "string", "description": "Resource type of the parent that the service point is transferred to. Set to ParticipantAccount.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row parent_type", "quote": "parent_type|Y|The resource type of the parent that the service point is transferred to." }] },
+        { "name": "parent_identifier", "in": "body", "required": true, "type": "string", "description": "The unique ID of the account that the service point is transferred to.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row parent_identifier", "quote": "parent_identifier|Y|The unique ID of the account that the service point is transferred to." }] },
+        { "name": "start_time", "in": "body", "required": true, "type": "string", "description": "Start time of the new relationship in the MM/DD/7777 format. Example 02/01/2026.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row start_time", "quote": "start_time|Y|The start time of the new relationship between the service point and the account" }] },
+        { "name": "end_time", "in": "body", "required": false, "type": "string", "description": "End time of the new relationship in the MM/DD/7777 format. Example 02/01/2026.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row end_time", "quote": "end_time|N|The end time of the new relationship between the service point and the account" }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Intro", "quote": "transfer an existing service point to another account" }] },
+        { "needs": "target-account-exists-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Response, 422 row", "quote": "the specified account doesn't exist in Flex" }] }
+      ],
+      "constraints": [
+        { "text": "parent_type must be set to ParticipantAccount.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row parent_type", "quote": "Set this parameter to ParticipantAccount." }] },
+        { "text": "start_time and end_time use the MM/DD/7777 format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request body parameters, row start_time", "quote": "in the MM/DD/7777 format" }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response data echoes parent_type, parent_identifier, start_time and end_time of the new relationship.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Response, 200 row", "quote": "Successful" }, { "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Response body parameters, row parent_identifier", "quote": "The unique ID of the account that the service point was transferred to." }] },
+        { "code": 406, "meaning": "Failed because of incorrect header.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect header." }] },
+        { "code": 422, "meaning": "Failed because the request could not be processed, for example the specified account doesn't exist in Flex.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Response, 422 row", "quote": "Failed because the request could not be processed" }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Intro", "quote": "A PATCH request helps you transfer an existing service point to another account." },
+        { "file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Request", "quote": "PATCH https://<flex_gateway_fqdn>/api/configuration/v1/service-points/{service_point_id}/transfer" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n    \"data\": {\n        \"parent_type\": string,\n        \"parent_identifier\": string,\n        \"start_time\": string,\n        \"end_time\": string\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example",
-      "code": "{\n    \"data\": {\n        \"parent_type\": \"ParticipantAccount\",\n        \"parent_identifier\": \"new_account_identifier\",\n        \"start_time\": \"02/01/2026\",\n        \"end_time\": \"02/01/2026\"\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response body",
-      "code": "{\n    \"data\": {\n        \"parent_type\": string,\n        \"parent_identifier\": string,\n        \"start_time\": string,\n        \"end_time\": string\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The date format is written 'MM/DD/7777', which looks like a typo (likely a year placeholder); not resolved.",
+    "The example uses the same value (02/01/2026) for start_time and end_time; the relationship between them (end after start) is not documented.",
+    "Behavior for end_time omitted (open-ended relationship?) is not documented.",
+    "Whether the transfer removes the previous account association or affects subscriptions, devices or rate plans of the service point is not documented.",
+    "Response body parameters list end_time without saying it can be null.",
+    "406 is described as 'incorrect header' only; unsupported or invalid body returns are not documented."
+  ]
 }

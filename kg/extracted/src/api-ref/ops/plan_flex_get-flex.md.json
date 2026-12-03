@@ -1,265 +1,95 @@
 {
   "source": "src/api-ref/ops/plan_flex_get-flex.md",
   "title": "GET flexibility",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-get-flex",
-      "name": "GET flexibility",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/flexibilities/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;&price_per_kwh=&lbrace;price_per_kwh&rbrace;",
-      "steps": [
-        "GET /api/operations/v1/flexibilities/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;&price_per_kwh=&lbrace;price_per_kwh&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "resource_uid",
-          "required": true,
-          "type": "string",
-          "description": "A unique identifier for the flexibility resource. You can specify only a Flex program UID or a service point ID as `resource_uid`. The request fails if you specify the ID of any other type of resource.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": true,
-          "type": "string",
-          "description": "The starting timestamp of the plan interval, in Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": true,
-          "type": "string",
-          "description": "The end timestamp of the requested plan interval, in Zulu format",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "granularity_sec",
-          "required": true,
-          "type": "string",
-          "description": "The time granularity, in seconds, at which the results should be returned. Flex will re-sample the data to the desired granularity. When re-sampling, the minimum of the up flex, the maximum of the (negative) down flex, and the time-weighted average of the power plan are returned for each request interval.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "duration_sec",
-          "required": true,
-          "type": "string",
-          "description": "The expected duration of the flexibility call, in seconds. `duration_sec` need not match the plan interval specified with `start_utc` and `end_utc`. For more information, see *duration_sec* below.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "price_per_kwh",
-          "required": true,
-          "type": "string",
-          "description": "The price offered for the flexibility, in dollars per kwh",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_uid",
-          "required": false,
-          "type": "string",
-          "description": "The unique identifier of a market product. For more information, see *Calculation for market product*.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "flex_up_kw",
-          "required": false,
-          "type": "string",
-          "description": "10.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "flex_down_kw",
-          "required": false,
-          "type": "string",
-          "description": "-5.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "power_plan_kw",
-          "required": false,
-          "type": "string",
-          "description": "100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/flexibilities/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;&price_per_kwh=&lbrace;price_per_kwh&rbrace;"
+      "id": "flexibility",
+      "fields": [
+        { "name": "start_utc", "required": null, "type": "datetime", "rule": "The starting timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response fields, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "datetime", "rule": "The end timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response fields, row end_utc", "quote": "The end timestamp of the flexibility interval, in Zulu format" }] },
+        { "name": "flex_up_kw", "required": null, "type": "float", "rule": "Residual ability to increase production relative to the plan; always non-negative.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response fields, row flex_up_kw", "quote": "The value will always be non-negative" }] },
+        { "name": "flex_down_kw", "required": null, "type": "float", "rule": "Residual ability to decrease production relative to the plan; always non-positive.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response fields, row flex_down_kw", "quote": "The value will always be non-positive" }] },
+        { "name": "power_plan_kw", "required": null, "type": "float", "rule": "The planned power production.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response fields, row power_plan_kw", "quote": "The planned power production." }] }
+      ]
+    },
+    {
+      "id": "flex-program-or-service-point",
+      "fields": [
+        { "name": "resource_uid", "required": true, "type": "string", "rule": "Only a Flex program UID or a service point ID is accepted.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Path parameters, row resource_uid", "quote": "You can specify only a Flex program UID or a service point ID as resource_uid." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "resource_uid",
-      "required": true,
-      "type": "string",
-      "description": "A unique identifier for the flexibility resource. You can specify only a Flex program UID or a service point ID as `resource_uid`. The request fails if you specify the ID of any other type of resource.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": true,
-      "type": "string",
-      "description": "The starting timestamp of the plan interval, in Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": true,
-      "type": "string",
-      "description": "The end timestamp of the requested plan interval, in Zulu format",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "granularity_sec",
-      "required": true,
-      "type": "string",
-      "description": "The time granularity, in seconds, at which the results should be returned. Flex will re-sample the data to the desired granularity. When re-sampling, the minimum of the up flex, the maximum of the (negative) down flex, and the time-weighted average of the power plan are returned for each request interval.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "duration_sec",
-      "required": true,
-      "type": "string",
-      "description": "The expected duration of the flexibility call, in seconds. `duration_sec` need not match the plan interval specified with `start_utc` and `end_utc`. For more information, see *duration_sec* below.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "price_per_kwh",
-      "required": true,
-      "type": "string",
-      "description": "The price offered for the flexibility, in dollars per kwh",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_uid",
-      "required": false,
-      "type": "string",
-      "description": "The unique identifier of a market product. For more information, see *Calculation for market product*.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "flex_up_kw",
-      "required": false,
-      "type": "string",
-      "description": "10.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "flex_down_kw",
-      "required": false,
-      "type": "string",
-      "description": "-5.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "power_plan_kw",
-      "required": false,
-      "type": "string",
-      "description": "100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "get-flexibility",
+      "name": "GET flexibility of a resource",
+      "api_path": "GET /api/operations/v1/flexibilities/{resource_uid}?start_utc={start_utc}&end_utc={end_utc}&granularity_sec={granularity_sec}&duration_sec={duration_sec}&price_per_kwh={price_per_kwh}",
+      "operates_on": ["flex-program-or-service-point"],
+      "steps": [
+        "Send GET to /api/operations/v1/flexibilities/{resource_uid} on the Flex gateway with the Accept: application/json header",
+        "Supply start_utc, end_utc, granularity_sec, duration_sec and price_per_kwh as query parameters",
+        "Optionally supply market_product_uid"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; whether required is not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Request > Header", "quote": "application/json" }] },
+        { "name": "resource_uid", "in": "path", "required": true, "type": "string", "description": "A unique identifier for the flexibility resource; only a Flex program UID or a service point ID.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Path parameters, row resource_uid", "quote": "A unique identifier for the flexibility resource." }] },
+        { "name": "start_utc", "in": "query", "required": true, "type": "string", "description": "The starting timestamp of the plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row start_utc", "quote": "The starting timestamp of the plan interval, in Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": true, "type": "string", "description": "The end timestamp of the requested plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row end_utc", "quote": "The end timestamp of the requested plan interval, in Zulu format" }] },
+        { "name": "granularity_sec", "in": "query", "required": true, "type": "integer", "description": "Time granularity, in seconds, at which results are returned; Flex re-samples the data.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row granularity_sec", "quote": "Flex will re-sample the data to the desired granularity." }] },
+        { "name": "duration_sec", "in": "query", "required": true, "type": "integer", "description": "Expected duration of the flexibility call, in seconds.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row duration_sec", "quote": "The expected duration of the flexibility call, in seconds." }] },
+        { "name": "price_per_kwh", "in": "query", "required": true, "type": "float", "description": "The price offered for the flexibility, in dollars per kwh.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row price_per_kwh", "quote": "The price offered for the flexibility, in dollars per kwh" }] },
+        { "name": "market_product_uid", "in": "query", "required": false, "type": "string", "description": "The unique identifier of a market product.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row market_product_uid", "quote": "The unique identifier of a market product." }] }
+      ],
+      "preconditions": [
+        { "needs": "flexibility tiers previously provided for the resource", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Intro paragraph", "quote": "The values returned are generated using previously provided flexibility tiers." }] },
+        { "needs": "resource_uid refers to a Flex program or a service point", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Path parameters, row resource_uid", "quote": "The request fails if you specify the ID of any other type of resource." }] }
+      ],
+      "constraints": [
+        { "text": "Without a DYNAMIC_FREQUENCY_RESPONSE market product, duration must not exceed the configured maximum event duration; otherwise zero flexibility is returned.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "duration_sec section", "quote": "The request returns zero flexibility if duration_call is longer than maximum event duration." }] },
+        { "text": "The maximum event duration of a program is configured in the classic Flex UI or the FlexPlus UI.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "duration_sec section", "quote": "The maximum event duration of a program can be configured in the classic Flex UI or the FlexPlus UI." }] },
+        { "text": "With a DYNAMIC_FREQUENCY_RESPONSE market product, duration must not exceed the market product's call_duration_hrs; otherwise zero flexibility is returned.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "duration_sec section", "quote": "the value must not exceed the value of the call_duration_hrs parameter of the market product." }] },
+        { "text": "When re-sampling, min of up flex, max of negative down flex and time-weighted average of the power plan are returned per interval.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Query parameters, row granularity_sec", "quote": "the minimum of the up flex, the maximum of the (negative) down flex, and the time-weighted average of the power plan" }] },
+        { "text": "With an event-based market product ID, the response aggregates device-level flexibility of devices eligible for that market product.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Calculation for market products", "quote": "Flex computes the flexibility of each device that's eligible for the specified market product" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Success; returns data with resource_uid and flexibilities (start_utc, end_utc, flex_up_kw, flex_down_kw, power_plan_kw).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response", "quote": "HTTP Success code: 200" }] },
+        { "code": "not documented", "meaning": "Error response codes are not documented on this page.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Response", "quote": "HTTP Success code: 200" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Intro paragraph", "quote": "This endpoint returns the plan and the flexibilities in both directions relative to the plan" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response",
-      "code": "### Response fields\n\n| Parameter | Description | Example |\n| :--- | :--- | :--- |\n| start_utc | The starting timestamp of the flexibility interval, in Zulu format. | \"2018-11-01T01:00:00Z\" |\n| end_utc | The end timestamp of the flexibility interval, in Zulu format | \"2018-11-01T02:00:00Z\" |\n| flex_up_kw | The residual ability of the resource to increase production, relative to the plan. The value will always be non-negative | 10.0 |\n| flex_down_kw | The residual ability of the resource to decrease production relative to the plan. The value will always be non-positive | -5.0 |\n| power_plan_kw | The planned power production. | 100.0 |\n\n**Example**",
-      "evidence": {}
-    },
-    {
-      "title": "Response fields",
-      "code": "**Calculation for market products**\n\nWhen you specify an event-based market product ID, Flex computes the flexibility of each device that's eligible for the specified market product, and then returns the aggregated device-level flexibility in the response. \n\nLet's assume the service point `storage` is associated with `Battery 1`, `Battery 2`, and `Battery 3`.\n\n![Example](flex-calc-mktprod.png)\n\n* `Battery 1` is eligible for the event-based market product `foo` and has the following flexibility availability:\n    * Flexibility up: 100 kw\n    * Flexibility down: 10 kw\n* `Battery 2` is eligible for the event-based market product `bar` and has the following flexibility availability:\n    * Flexibility up: 150 kw\n    * Flexibility down: 30 kw\n* `Battery 3` is eligible for the event-based market product `foo` and has the following flexibility availability:\n    * Flexibility up: 200 kw\n    * Flexibility down: 50 kw\n\n\nWhen you send a request with `market_product_uid` is to `foo` and `{resource_uid}` set to `storage`, the response shows:",
-      "evidence": {}
-    },
-    {
-      "title": "Response fields",
-      "code": "`flex_up_kw` is calculated by aggregating 100 kw for `Battery 1` and 200 kw for `Battery 3` (the batteries eligible for the market product `foo`).\n`flex_down_kw` is calculated by aggregating -10 kw for `Battery 1` and -50 kw for `Battery 3` (the batteries eligible for the market product `foo`).\n\nWhen you send a request with `market_product_uid` is to `bar` and `{resource_uid}` set to `storage`, the response shows:",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Naming conflict: the parameter table and example use duration_sec, but the duration_sec section text refers to `duration_call`.",
+    "Heading mismatch: the market_product_uid row says 'see Calculation for market product' but the section heading is 'Calculation for market products'.",
+    "Market product example mismatch: for bar the text says 'determining -10 kw for Battery 2' while the Battery 2 list and the example response show flex_down 30 kw / -30.0.",
+    "Copy-paste residue in wording: 'When you send a request with market_product_uid is to foo' (and bar) is ungrammatical; the intended parameter usage is not otherwise stated.",
+    "The market product calculation example describes event-based market products, while the duration section mentions a DYNAMIC_FREQUENCY_RESPONSE market product; the relationship is not documented.",
+    "start_utc/end_utc are described as the 'plan interval' although the response describes a 'flexibility interval'.",
+    "Required/optional status of the Accept header, and error response codes (4xx), are not documented.",
+    "Ordered call sequence: not documented as a sequence; the page only states that results use 'previously provided flexibility tiers' (see POST flexibility tiers page)."
+  ]
 }

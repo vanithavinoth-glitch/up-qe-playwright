@@ -1,416 +1,106 @@
 {
   "source": "src/api-ref/ops/job-status-viewall.md",
   "title": "View the status of all jobs",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-job-status-viewall",
-      "name": "View the status of all jobs",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/job-status",
-      "steps": [
-        "GET /api/operations/v1/job-status with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page_size",
-          "required": false,
-          "type": "string",
-          "description": "Number",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page",
-          "required": false,
-          "type": "string",
-          "description": "Number",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "application",
-          "required": false,
-          "type": "string",
-          "description": "String",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_uid",
-          "required": false,
-          "type": "string",
-          "description": "String",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "job_type",
-          "required": false,
-          "type": "string",
-          "description": "String",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "String",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "updated_after",
-          "required": false,
-          "type": "string",
-          "description": "String",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "created_after",
-          "required": false,
-          "type": "string",
-          "description": "String",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "updated_inlast",
-          "required": false,
-          "type": "string",
-          "description": "Number",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "created_inlast",
-          "required": false,
-          "type": "string",
-          "description": "Number",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "job_id",
-          "required": false,
-          "type": "string",
-          "description": "Unique ID of the job.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "description",
-          "required": false,
-          "type": "string",
-          "description": "The message associated with the job.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "tenant_uid",
-          "required": false,
-          "type": "string",
-          "description": "Unique ID of the Flex tenant.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_uid",
-          "required": false,
-          "type": "string",
-          "description": "Unique ID of the Flex program where the job belongs.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "application",
-          "required": false,
-          "type": "string",
-          "description": "The type of application for which the job was created.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "job_type",
-          "required": false,
-          "type": "string",
-          "description": "The type of the job.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "The status of the job.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "message",
-          "required": false,
-          "type": "string",
-          "description": "The message associated with the job.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "execution_time_sec",
-          "required": false,
-          "type": "string",
-          "description": "Total number of seconds used by Flex to run the job.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "created",
-          "required": false,
-          "type": "string",
-          "description": "Time when the job was triggered (Zulu format).",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/job-status-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/job-status-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/job-status"
+      "id": "job",
+      "fields": [
+        { "name": "job_id", "required": null, "type": "string", "rule": "Unique ID of the job.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row job_id", "quote": "Unique ID of the job." }] },
+        { "name": "description", "required": null, "type": "object", "rule": "Described as 'The message associated with the job.'",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row description", "quote": "description|object|The message associated with the job." }] },
+        { "name": "tenant_uid", "required": null, "type": "string", "rule": "Unique ID of the Flex tenant.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row tenant_uid", "quote": "Unique ID of the Flex tenant." }] },
+        { "name": "program_uid", "required": null, "type": "string", "rule": "Unique ID of the Flex program where the job belongs.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row program_uid", "quote": "Unique ID of the Flex program where the job belongs." }] },
+        { "name": "application", "required": null, "type": "string", "rule": "The type of application for which the job was created.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row application", "quote": "The type of application for which the job was created." }] },
+        { "name": "job_type", "required": null, "type": "string", "rule": "The type of the job.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row job_type", "quote": "job_type|string|The type of the job." }] },
+        { "name": "status", "required": null, "type": "string", "rule": "The status of the job.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row status", "quote": "The status of the job." }] },
+        { "name": "message", "required": null, "type": "string", "rule": "The message associated with the job.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row message", "quote": "message|string|The message associated with the job." }] },
+        { "name": "execution_time_sec", "required": null, "type": "number", "rule": "Total number of seconds used by Flex to run the job.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row execution_time_sec", "quote": "Total number of seconds used by Flex to run the job." }] },
+        { "name": "created", "required": null, "type": "string", "rule": "Time when the job was triggered (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row created", "quote": "Time when the job was triggered (Zulu format)." }] },
+        { "name": "updated", "required": null, "type": "string", "rule": "Time when the job was last updated (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response body parameters, row updated", "quote": "Time when the job was last updated (Zulu format)." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page_size",
-      "required": false,
-      "type": "string",
-      "description": "Number",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page",
-      "required": false,
-      "type": "string",
-      "description": "Number",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "application",
-      "required": false,
-      "type": "string",
-      "description": "String",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_uid",
-      "required": false,
-      "type": "string",
-      "description": "String",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "job_type",
-      "required": false,
-      "type": "string",
-      "description": "String",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "String",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "updated_after",
-      "required": false,
-      "type": "string",
-      "description": "String",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "created_after",
-      "required": false,
-      "type": "string",
-      "description": "String",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "updated_inlast",
-      "required": false,
-      "type": "string",
-      "description": "Number",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "created_inlast",
-      "required": false,
-      "type": "string",
-      "description": "Number",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "job_id",
-      "required": false,
-      "type": "string",
-      "description": "Unique ID of the job.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "description",
-      "required": false,
-      "type": "string",
-      "description": "The message associated with the job.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "tenant_uid",
-      "required": false,
-      "type": "string",
-      "description": "Unique ID of the Flex tenant.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_uid",
-      "required": false,
-      "type": "string",
-      "description": "Unique ID of the Flex program where the job belongs.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "application",
-      "required": false,
-      "type": "string",
-      "description": "The type of application for which the job was created.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "job_type",
-      "required": false,
-      "type": "string",
-      "description": "The type of the job.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "The status of the job.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "message",
-      "required": false,
-      "type": "string",
-      "description": "The message associated with the job.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "execution_time_sec",
-      "required": false,
-      "type": "string",
-      "description": "Total number of seconds used by Flex to run the job.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "created",
-      "required": false,
-      "type": "string",
-      "description": "Time when the job was triggered (Zulu format).",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-job-statuses",
+      "name": "View the status of all jobs",
+      "operates_on": ["job"],
+      "creates": [],
+      "api_path": "GET /api/operations/v1/job-status",
+      "steps": [
+        "Send GET to /api/operations/v1/job-status with the Accept header application/json",
+        "Optionally add query parameters (page_size, page, application, program_uid, job_type, status, updated_after, created_after, updated_inlast, created_inlast) to filter and page the results",
+        "Read count, next, previous and results from the 200 response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Header table, row Accept", "quote": "Accept| application/json" }] },
+        { "name": "page_size", "in": "query", "required": false, "type": "Number", "description": "The number of jobs displayed on a single page.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row page_size", "quote": "The number of jobs displayed on a single page." }] },
+        { "name": "page", "in": "query", "required": false, "type": "Number", "description": "The specific page in the series of pages that you want to view. Default: 1.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row page", "quote": "The specific page in the series of pages that you want to view. Default: 1." }] },
+        { "name": "application", "in": "query", "required": false, "type": "String", "description": "The type of application for which you want to retrieve job statuses. Possible values: planopt, DO, faas.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row application", "quote": "Possible values: planopt, DO, faas." }] },
+        { "name": "program_uid", "in": "query", "required": false, "type": "String", "description": "The unique ID of the Flex program for which you want to retrieve the job statuses.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row program_uid", "quote": "The unique ID of the Flex program for which you want to retrieve the job statuses." }] },
+        { "name": "job_type", "in": "query", "required": false, "type": "String", "description": "The type of the job. Possible values not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row job_type", "quote": "job_type|N|String|The type of the job." }] },
+        { "name": "status", "in": "query", "required": false, "type": "String", "description": "The job status by which to filter. Possible values: INITIATED, SUCCEEDED, FAILED, IN_PROGRESSS, ABORTED. Default: INITIATED.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row status", "quote": "Possible values: INITIATED, SUCCEEDED, FAILED, IN_PROGRESSS, ABORTED. Default: INITIATED." }] },
+        { "name": "updated_after", "in": "query", "required": false, "type": "String", "description": "Retrieve statuses of jobs updated after the specified time (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row updated_after", "quote": "retrieve the statuses of the jobs that were updated after the specified time (in the Zulu format)" }] },
+        { "name": "created_after", "in": "query", "required": false, "type": "String", "description": "Retrieve statuses of jobs created after the specified time (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row created_after", "quote": "retrieve the statuses of the jobs that were created after the specified time (in the Zulu format)" }] },
+        { "name": "updated_inlast", "in": "query", "required": false, "type": "Number", "description": "Jobs updated in the last x seconds, where x is the value given. Default: 20.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row updated_inlast", "quote": "The jobs that were updated in the last x seconds where x is the number of seconds specified with the parameter. Default: 20." }] },
+        { "name": "created_inlast", "in": "query", "required": false, "type": "Number", "description": "Jobs created in the last x seconds, where x is the value given. Default: 25.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row created_inlast", "quote": "where x is the number of seconds specified with the parameter. Default: 25." }] }
+      ],
+      "preconditions": [
+        { "needs": "Flex gateway server FQDN (the page says only that it is the fully qualified domain name of the Flex gateway server)", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Example", "quote": "is the fully qualified domain name of the Flex gateway server." }] },
+        { "needs": "Jobs existing in the Flex environment (otherwise results are empty; not documented)", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Introduction", "quote": "retrieve the statuses of all the jobs within your Flex environment" }] },
+        { "needs": "API client program must not assign incorrect default values to header keys", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "constraints": [
+        { "text": "status defaults to INITIATED when not specified.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row status", "quote": "Default: INITIATED." }] },
+        { "text": "page defaults to 1.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row page", "quote": "Default: 1." }] },
+        { "text": "application accepts only planopt, DO or faas.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Query parameters, row application", "quote": "Possible values: planopt, DO, faas." }] }
+      ],
+      "outcomes": [
+        { "text": "200: Successful; body has count, next, previous and a results array of jobs.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "text": "400: Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/job-status-viewall.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/operations/v1/job-status" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"count\": number,\n  \"next\": string,\n  \"previous\": string,\n  \"results\": [\n           {\n            \"job_id\": string,\n            \"description\": object,\n            \"tenant_uid\": string,\n            \"program_uid\": string, \n            \"application\": string,\n            \"job_type\": string,\n            \"status\": string,\n            \"message\": string,\n            \"profile\": string,\n            \"execution_time_sec\": number,\n            \"created\": string,\n            \"updated\": string\n            \n        }\n   ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Status possible values list 'IN_PROGRESSS' (three S) while the example request uses status=IN_PROGRESS; the correct spelling is not documented.",
+    "The response body schema includes a 'profile' field that is not described in the response body parameters table.",
+    "Response body fields count, next, previous and results are not described in the parameters table.",
+    "The 'description' response field is described as 'The message associated with the job.', identical to 'message' (possible copy-paste).",
+    "Default values for updated_inlast (20) and created_inlast (25) are documented; whether defaults apply when other filters are used is not documented. page_size default and maximum are not documented.",
+    "job_type possible values are not documented.",
+    "The created_inlast description contains a malformed '&mdash' without semicolon.",
+    "Response schema types show description as object but the table describes it as a message; shape not documented.",
+    "Example request uses status=IN_PROGRESS&application=DO; the combination semantics with the default status and *_inlast defaults are not documented."
+  ]
 }

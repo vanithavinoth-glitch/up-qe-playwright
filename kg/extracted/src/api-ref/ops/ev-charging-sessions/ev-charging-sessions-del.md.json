@@ -1,48 +1,55 @@
 {
   "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
   "title": "Delete an EV charging schedule",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-ev-charging-sessions-del",
-      "name": "Delete an EV charging schedule",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;",
-      "steps": [
-        "DELETE /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 204: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;"
+      "id": "ev-charging-session",
+      "fields": [
+        { "name": "session_uid", "required": true, "type": "string", "rule": "Unique ID of an EV charging session; passed in the path.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Request > Path parameter", "quote": "is the unique ID of an EV charging session." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "delete-ev-charging-session",
+      "name": "Delete an EV charging schedule",
+      "api_path": "DELETE https://<flex_gateway_fqdn>/api/operations/v1/ev-charging-sessions/{session_uid}",
+      "operates_on": ["ev-charging-session"],
+      "steps": [
+        "Set the Accept header to application/json",
+        "Send a DELETE request with the session_uid in the path",
+        "Check the HTTP response code (204 on success)"
+      ],
+      "parameters": [
+        { "name": "session_uid", "in": "path", "required": true, "type": "string", "description": "Unique ID of an EV charging session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Request > Path parameter", "quote": "is the unique ID of an EV charging session." }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Header table", "quote": "Accept| application/json|" }] }
+      ],
+      "preconditions": [
+        { "needs": "An existing EV charging session with the given session_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Response, row 404", "quote": "Resource not found." }] }
+      ],
+      "constraints": [
+        { "text": "API clients must not assign incorrect header values by default.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Header note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": "204", "text": "Successful.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Response, row 204", "quote": "Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Response, row 400", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "404", "text": "Resource not found.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Response, row 404", "quote": "Resource not found." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md", "locator": "Intro", "quote": "Use a DELETE request to remove a specific EV charging schedule." }]
+    }
+  ],
+  "open_questions": [
+    "Cause of the 404 is not documented on this page (the update page says it occurs when the session ID doesn't exist).",
+    "Whether deletion of a started or ended session is allowed is not documented.",
+    "Example request uses ID 00132886-dcf4-4ad1-b415-0075c17d6d95; no response body is documented for 204."
+  ]
 }

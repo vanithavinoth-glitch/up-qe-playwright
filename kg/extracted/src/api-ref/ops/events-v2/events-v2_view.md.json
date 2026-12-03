@@ -1,331 +1,88 @@
 {
   "source": "src/api-ref/ops/events-v2/events-v2_view.md",
-  "title": "View  the details of a specific event",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "title": "View the details of a specific event",
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v2-view",
-      "name": "View  the details of a specific event",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;",
-      "steps": [
-        "GET /api/operations/v2/events/&lbrace;event_id&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "`event-20200604-17-1NLD06`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "`events`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "original_end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "creation_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T10:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "cancelation_time",
-          "required": false,
-          "type": "string",
-          "description": "`null` if not canceled.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "modification_time",
-          "required": false,
-          "type": "string",
-          "description": "`null` if not modified.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "notification_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:20:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "reminder_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:25:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "`COMPLETED`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_id",
-          "required": false,
-          "type": "string",
-          "description": "`DR_2020_02T`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_id",
-          "required": false,
-          "type": "string",
-          "description": "tenant-20250405-A09TW",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_id",
-          "required": false,
-          "type": "string",
-          "description": "`mkt_p01_ztWR4`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "group_uids",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v2/events-v2_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v2/events-v2_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;"
+      "id": "event",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "The unique ID of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row id", "quote": "The unique ID of the event." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "The value is set to events.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row type", "quote": "The value is set to events." }] },
+        { "name": "start_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when the event start time is scheduled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row start_time", "quote": "Time (in the Zulu format) when the event start time is scheduled." }] },
+        { "name": "end_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when the event end time is scheduled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row end_time", "quote": "Time (in the Zulu format) when the event end time is scheduled." }] },
+        { "name": "original_end_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when the event ends.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row original_end_time", "quote": "Time (in the Zulu format) when the event ends." }] },
+        { "name": "creation_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex creates the event for the first time.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row creation_time", "quote": "Time (in the Zulu format) when Flex creates the event for the first time." }] },
+        { "name": "cancelation_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex cancels the event after event creation; null if not canceled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row cancelation_time", "quote": "Time (in the Zulu format) when Flex cancels the event after event creation." }] },
+        { "name": "modification_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex makes any modification of the event after event creation; null if not modified.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row modification_time", "quote": "Time (in the Zulu format) when Flex makes any modification of the event after event creation." }] },
+        { "name": "notification_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex sends the event notification to all participants for the first time.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row notification_time", "quote": "Time (in the Zulu format) when Flex sends the event notification to all participants for the first time." }] },
+        { "name": "reminder_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex sends the reminder message to all participants for the first time.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row reminder_time", "quote": "Time (in the Zulu format) when Flex sends the reminder message to all participants for the first time" }] },
+        { "name": "status", "required": "not documented", "type": "string", "rule": "The current status of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row status", "quote": "The current status of the event." }] },
+        { "name": "program_id", "required": "not documented", "type": "string", "rule": "The unique ID of the program that dispatched the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row program_id", "quote": "The unique ID of the program that dispatched the event." }] },
+        { "name": "parent_id", "required": "not documented", "type": "string", "rule": "The unique ID of a parent Predictive Capacity Dispatch event; null if the event isn't a child Predictive Capacity Dispatch event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row parent_id", "quote": "The parameter is set to null if the event isn't a child Predictive Capacity Dispatch event." }] },
+        { "name": "market_product_id", "required": "not documented", "type": "string", "rule": "The unique ID of an EVENT_BASED market product.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row market_product_id", "quote": "The unique ID of an EVENT_BASED market product." }] },
+        { "name": "group_uids", "required": "not documented", "type": "array of string", "rule": "An array of resource group UIDs of all resource groups targeted by the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response body parameters, row group_uids", "quote": "An array of resource group UIDs." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "`event-20200604-17-1NLD06`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "`events`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "original_end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "creation_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T10:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "cancelation_time",
-      "required": false,
-      "type": "string",
-      "description": "`null` if not canceled.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "modification_time",
-      "required": false,
-      "type": "string",
-      "description": "`null` if not modified.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "notification_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:20:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "reminder_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:25:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "`COMPLETED`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_id",
-      "required": false,
-      "type": "string",
-      "description": "`DR_2020_02T`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_id",
-      "required": false,
-      "type": "string",
-      "description": "tenant-20250405-A09TW",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_id",
-      "required": false,
-      "type": "string",
-      "description": "`mkt_p01_ztWR4`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "group_uids",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-event",
+      "name": "View the details of a specific event",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/operations/v2/events/{event_id}",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to the event endpoint with Accept set to application/json",
+        "Replace {event_id} in the path with the event ID",
+        "Read the data object (id, type, attributes) in the response"
+      ],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": "not documented", "type": "string", "description": "not documented (no path parameter table)",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Request line", "quote": "/api/operations/v2/events/{event_id}" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "application/json",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Header table, Accept row", "quote": "Accept| application/json|" }] }
+      ],
+      "preconditions": [
+        { "needs": "An event with the given event ID exists.", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Intro", "quote": "view the details of a specific event" }] }
+      ],
+      "constraints": [
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Header, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body returns the event data with attributes (example status COMPLETED).",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Intro", "quote": "You can view the details of a specific event with the help of the GET request." },
+        { "file": "src/api-ref/ops/events-v2/events-v2_view.md", "locator": "Request line", "quote": "GET https://<flex_gateway_fqdn>/api/operations/v2/events/{event_id}" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"data\": \n    {\n      \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"start_time\": datetime,\n                \"end_time\": datetime,\n                \"original_end_time\": datetime,\n                \"creation_time\": datetime,\n                \"cancelation_time\": datetime,\n                \"modification_time\": datetime,\n                \"notification_time\": datetime,\n                \"reminder_time\": datetime,\n                \"status\": string,\n                \"program_id\": string,\n                \"group_uids\": [string],\n                \"parent_id\": string,\n                \"market_product_id\": string\n            }\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response",
-      "code": "{\n    \"data\":\n        {\n            \"id\": \"event-20200604-17-1NLD06\",\n            \"type\": \"events\",\n            \"attributes\": \n            {\n                \"start_time\": \"2020-06-04T13:29:00Z\",\n                \"end_time\": \"2020-06-04T18:29:00Z\",\n                \"original_end_time\": \"2020-06-04T18:29:00Z\",\n                \"creation_time\": \"2020-06-04T10:29:00Z\",\n                \"cancelation_time\": null,\n                \"modification_time\": null,\n                \"notification_time\": \"2020-06-04T13:20:00Z\",\n                \"reminder_time\": \"2020-06-04T13:25:00Z\",\n                \"status\": \"COMPLETED\",\n                \"program_id\": \"DR_2020_02T\",\n                \"parent_id\": null,\n                \"market_product_id\": \"mkt_p01_ztWR4\",\n                \"group_uids\": [\n                    \"GRP-20190614-29-6\",\n                    \"vmtest1\",\n                    \"residential\"\n                ]\n            }\n        }\n\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "No path parameter table: required status and description of event_id are not documented.",
+    "original_end_time is described as 'Time (in the Zulu format) when the event ends.' which is nearly identical to end_time; the difference is not explained here (the search page describes it as the original end time when first scheduled).",
+    "status values are not listed on this page (example shows COMPLETED); the search page lists IDLE, PENDING, ACTIVE, COMPLETED, CANCELED, DELETED for filtering.",
+    "Response skeleton lists types only as string/datetime; the example success response shows group_uids as an array of strings and cancelation_time/modification_time/parent_id as null.",
+    "Only 200 and 406 are documented; behavior for an unknown event ID (e.g. 404) is not documented, whereas the cancel page documents 404.",
+    "Front-matter title has a double space ('View  the details of a specific event'); heading used for title."
+  ]
 }

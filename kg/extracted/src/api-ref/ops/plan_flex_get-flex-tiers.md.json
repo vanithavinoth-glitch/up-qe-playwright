@@ -1,237 +1,84 @@
 {
   "source": "src/api-ref/ops/plan_flex_get-flex-tiers.md",
   "title": "GET flexibility tiers",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-get-flex-tiers",
-      "name": "GET flexibility tiers",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/flexibility-tiers/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;",
-      "steps": [
-        "GET /api/operations/v1/flexibility-tiers/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "resource_uid",
-          "required": false,
-          "type": "string",
-          "description": "\"program_001\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "resource_uid",
-          "required": false,
-          "type": "string",
-          "description": "\"program_001\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "price_per_kwh",
-          "required": false,
-          "type": "string",
-          "description": "100.0  -100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "flex_kw",
-          "required": false,
-          "type": "string",
-          "description": "100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "max_duration_sec",
-          "required": false,
-          "type": "string",
-          "description": "900",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "min_energy_remaining_kwh",
-          "required": false,
-          "type": "string",
-          "description": "100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "max_energy_remaining_kwh",
-          "required": false,
-          "type": "string",
-          "description": "100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/flexibility-tiers/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;"
+      "id": "flexibility-tier",
+      "fields": [
+        { "name": "resource_uid", "required": null, "type": "string", "rule": "A unique identifier for the flexibility resource.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row resource_uid", "quote": "A unique identifier for the flexibility resource" }] },
+        { "name": "start_utc", "required": null, "type": "datetime", "rule": "The starting timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "datetime", "rule": "The end timestamp of the requested flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row end_utc", "quote": "The end timestamp of the requested flexibility interval, in Zulu format" }] },
+        { "name": "price_per_kwh", "required": null, "type": "float", "rule": "The price to call the resource in the specified direction; currency not specified and must be consistent across all assets.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row price_per_kwh", "quote": "The currency of the price is not specified and must only be consistent across all assets in the system." }] },
+        { "name": "flex_kw", "required": null, "type": "float", "rule": "Available flexibility in kW; positive = increase in power produced, negative = decrease in power produced.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row flex_kw", "quote": "Positive values indicate an increase in power produced (decrease in power consumed)" }] },
+        { "name": "max_duration_sec", "required": null, "type": "int", "rule": "The maximum duration of the call, in seconds, for which the indicated flexibility is available.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row max_duration_sec", "quote": "The maximum duration of the call, in seconds, for which the indicated flexibility is available." }] },
+        { "name": "min_energy_remaining_kwh", "required": null, "type": "not documented", "rule": "Minimum remaining state of change for a storage asset to be considered for a tier (storage only); mutually exclusive with max_duration_sec.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row min_energy_remaining_kwh", "quote": "This parameter is mutually exclusive with max_duration_sec." }] },
+        { "name": "max_energy_remaining_kwh", "required": null, "type": "not documented", "rule": "Maximum remaining state of change for a storage asset to be considered for a tier (storage only).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row max_energy_remaining_kwh", "quote": "The maximum remaining state of change for a storage asset to be considered for a tier (only relevant for storage resources)." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "resource_uid",
-      "required": false,
-      "type": "string",
-      "description": "\"program_001\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "resource_uid",
-      "required": false,
-      "type": "string",
-      "description": "\"program_001\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "price_per_kwh",
-      "required": false,
-      "type": "string",
-      "description": "100.0  -100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "flex_kw",
-      "required": false,
-      "type": "string",
-      "description": "100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "max_duration_sec",
-      "required": false,
-      "type": "string",
-      "description": "900",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "min_energy_remaining_kwh",
-      "required": false,
-      "type": "string",
-      "description": "100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "max_energy_remaining_kwh",
-      "required": false,
-      "type": "string",
-      "description": "100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "get-flexibility-tiers",
+      "name": "GET flexibility tiers",
+      "operates_on": ["flexibility-tier"],
+      "creates": [],
+      "api_path": "GET /api/operations/v1/flexibility-tiers/{resource_uid}?start_utc={start_utc}&end_utc={end_utc}",
+      "steps": [
+        "Obtain the Flex gateway FQDN from Uplight Client Support",
+        "Send GET to /api/operations/v1/flexibility-tiers/{resource_uid} with the Accept header application/json",
+        "Provide start_utc and end_utc as query parameters",
+        "Read avail_tiers_down and avail_tiers_up (price_per_kwh, flex_kw, max_duration_sec) from the 200 response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Header table, row Accept", "quote": "Accept| application/json" }] },
+        { "name": "resource_uid", "in": "path", "required": null, "type": "not documented", "description": "A unique identifier for the flexibility resource; a program (resource pool) returns flexibility deliverable in response to an event, a device returns the device's capability. Example: program_001. Required flag not documented (appears as a path segment).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Request Parameters, row resource_uid", "quote": "A unique identifier for the flexibility resource." }] },
+        { "name": "start_utc", "in": "query", "required": null, "type": "not documented", "description": "The starting timestamp of the flexibility interval, in Zulu format. Example: 2018-11-01T01:00:00Z. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Request Parameters, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": null, "type": "not documented", "description": "The end timestamp of the flexibility interval, in Zulu format. Example: 2018-11-01T02:00:00Z. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Request Parameters, row end_utc", "quote": "The end timestamp of the flexibility interval, in Zulu format" }] }
+      ],
+      "preconditions": [
+        { "needs": "Flex gateway server FQDN (obtain from Uplight Client Support)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Request", "quote": "which you can obtain from Uplight Client Support" }] },
+        { "needs": "An existing program (resource pool) or device whose ID is passed as resource_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Request Parameters, row resource_uid", "quote": "When you specify a program (resource pool) with" }] }
+      ],
+      "constraints": [
+        { "text": "min_energy_remaining_kwh is mutually exclusive with max_duration_sec; max_energy_remaining_kwh is described as mutually exclusive with min_duration_sec.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row max_energy_remaining_kwh", "quote": "This parameter is mutually exclusive with min_duration_sec." }] },
+        { "text": "Price currency is not specified and must only be consistent across all assets in the system.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response fields, row price_per_kwh", "quote": "The currency of the price is not specified and must only be consistent across all assets in the system." }] },
+        { "text": "Availability is organized into price tiers so higher offered prices unlock increasing flexibility.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Introduction", "quote": "the resource can deliver increasing amounts of flexibility as the price offered for the flexibility increases" }] }
+      ],
+      "outcomes": [
+        { "text": "200: HTTP success code; body returns data array with resource_uid, start_utc, end_utc, avail_tiers_down and avail_tiers_up.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Response", "quote": "HTTP Success code: 200" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-flex-tiers.md", "locator": "Request", "quote": "/api/operations/v1/flexibility-tiers/{resource_uid}?start_utc={start_utc}" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response",
-      "code": "### Response fields\n \n | Parameter |Description |Example|\n|:---------|:---------|:---------|\n|resource_uid| A unique identifier for the flexibility resource\t| \"program_001\"|\n|start_utc| The starting timestamp of the flexibility interval, in Zulu format.| \"2018-11-01T01:00:00Z\"|\n|end_utc| The end timestamp of the requested flexibility interval, in Zulu format| \"2018-11-01T02:00:00Z\"|\n|price_per_kwh\t| The price to call the resource in the specified direction.  The currency of the price is not specified and must only be consistent across all assets in the system.| 100.0  -100.0|\n|flex_kw | The available flexibility, in kW, for the resource, as a float. Positive values indicate an increase in power produced (decrease in power consumed) and negative values indicate a decrease in power produced (increase in power consumed). When you specify a program (resource pool), the response returns amount of flexibility that can be delivered in response to an external signal (event). When you specify a device, the response returns the device's capability of a resource to flex its production up or down with respect to its production plan.| 100.0|\n| max_duration_sec| The maximum duration of the call, in seconds, for which the indicated flexibility is available.| 900 |\n| min_energy_remaining_kwh\t| The minimum remaining state of change for a storage asset to be considered for a tier (only relevant for storage resources). This parameter is mutually exclusive with max_duration_sec.| 100.0|\n| max_energy_remaining_kwh | The maximum remaining state of change for a storage asset to be considered for a tier (only relevant for storage resources). This parameter is mutually exclusive with min_duration_sec. | 100.0 |\n\n**Example**",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Request Parameters table has no Required column; required flags for resource_uid, start_utc and end_utc are not documented.",
+    "The Example URL uses <resource_uid> (angle brackets) while the Request uses {resource_uid}.",
+    "Response body schema omits min_energy_remaining_kwh and max_energy_remaining_kwh, which appear only in the response fields table; the schema lacks a comma between avail_tiers_down and avail_tiers_up (invalid JSON).",
+    "max_energy_remaining_kwh is said to be mutually exclusive with min_duration_sec, a field that is not documented anywhere on the page (min_energy_remaining_kwh is said to be exclusive with max_duration_sec).",
+    "Both energy fields say 'remaining state of change' (possibly 'state of charge'); not resolved.",
+    "Response schema types start_utc/end_utc as datetime and price per kWh as float; example response shows strings.",
+    "price_per_kwh example column shows '100.0  -100.0'; meaning of a negative price is not documented.",
+    "Only HTTP 200 is documented; error codes are not documented.",
+    "Maximum start_utc/end_utc window size is not documented.",
+    "The page title 'GET flexibility tiers' and filename plan_flex_get-flex-tiers suggest a related POST page (plan_flex_post-flex-tiers.md); not part of this extraction."
+  ]
 }

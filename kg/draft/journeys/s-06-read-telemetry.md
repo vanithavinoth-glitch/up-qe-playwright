@@ -15,6 +15,8 @@
 
 **Outcome check:** not documented.
 
+**Telemetry API operations (stage 5 redo, mapped by resource name, low):** `POST /api/operations/v1/telemetry/`, `GET /api/operations/v1/telemetry/{resource_uid}/`, `GET /api/operations/v1/stream-types/`. The `GET .../telemetry/{resource_uid}/` operation matches the candidate path named above; the DITA topic still does not name a path, so the link remains implied. No step change.
+
 ## Flow
 
 ```mermaid

@@ -1,47 +1,93 @@
 {
   "source": "src/api-ref/ops/forecasting/forecasting_post.md",
   "title": "Post forecast results",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-forecasting-post",
-      "name": "Post forecast results",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/forecast/results",
-      "steps": [
-        "POST /api/operations/v1/forecast/results with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/forecast/results"
+      "id": "forecast",
+      "fields": [
+        { "name": "issue_time", "required": true, "type": "datetime", "rule": "The time at which the forecast was generated, in Zulu format (example 2018-11-01T00:00Z).",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row issue_time", "quote": "The time at which the forecast was generated, in Zulu format" }] },
+        { "name": "stream_type", "required": true, "type": "string", "rule": "Measurement type of the forecast; referenced by Flex to incorporate the forecast into optimization and control (example pv_fcst_gen_kwh).",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row stream_type", "quote": "The measurement type of the forecast." }] },
+        { "name": "source", "required": true, "type": "string", "rule": "Source of the forecast; can be used for auditing purposes (example EXTERNAL).",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row source", "quote": "The source of the forecast; can be used for auditing purposes." }] },
+        { "name": "version", "required": false, "type": "string", "rule": "Version ID of the forecast; recommended; if omitted Flex assigns an automatically generated version ID.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row version", "quote": "If you don't specify this parameter, Flex assigns an automatically generated version ID to the forecast." }] },
+        { "name": "resource_id", "required": true, "type": "string", "rule": "Key under data; unique identifier of the forecasted resource (device, service point, or program). For a price forecast use a unique forecast ID.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row resource_id", "quote": "can be the unique ID of a device, service point, or a program." }] },
+        { "name": "interval_end_utc", "required": true, "type": "datetime", "rule": "End timestamp of the forecasted interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row interval_end_utc", "quote": "The end timestamp of the forecasted interval, in Zulu format." }] },
+        { "name": "value", "required": true, "type": "float", "rule": "The forecasted value, as a float in terms of kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row value", "quote": "The forecasted value, as a float in terms of kWh." }] },
+        { "name": "duration_sec", "required": false, "type": "integer", "rule": "Length of the forecast interval, in seconds.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row duration_sec", "quote": "The length of the forecast interval, in seconds." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "### Request body parameters\n\n| Parameters | Required?|Description | Example |\n| :--- | :--|:--- | :--- |\n| issue_time | Y|The time at which the forecast was generated, in Zulu format | 2018-11-01T00:00Z |\n| stream_type | Y| The measurement type of the forecast. This identifier can be used later to retrieve the values posted and is referenced by the Flex system to correctly incorporate the forecast into the optimization and control processes. See the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types. | pv_fcst_gen_kwh |\n| source | Y| The source of the forecast; can be used for auditing purposes.| EXTERNAL |\n|version|N<br><br>(Recommended)|A version ID of the forecast; can be used for auditing purposes.<br>If you don't specify this parameter, Flex assigns an automatically generated version ID to the forecast.|ext-20201203|\n| resource_id |Y| The unique identifier of the forecasted resource.<br>`resource_id` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While uploading a price forecast, you must use a unique forecast ID (for example, `price_fcst_001`) instead of a usual resource ID (service point ID, device ID, or program ID) in the request body. | storage_device_001 |\n| interval_end_utc | Y|The end timestamp of the forecasted interval, in Zulu format. | 2018-11-01T01:00:00Z |\n| value | Y|The forecasted value, as a float in terms of kWh. | 2.0 |\n| duration_sec | N|The length of the forecast interval, in seconds. | 900 |\n\n*Example*",
-      "evidence": {}
-    },
-    {
-      "title": "Request body parameters",
-      "code": "## Response",
-      "evidence": {}
-    },
-    {
-      "title": "Response",
-      "code": "### Response body fields\n\n| Field | Description | Example |\n| :--- | :--- | :--- |\n| version | Flex versions all forecasts. When the `version` parameter isn't specified in the request body, Flex automatically generates a version ID for the posted forecast. The automatically generated version has a random 8-character string. | 7197fd96 |\n\n*Example*",
-      "evidence": {}
+      "id": "post-forecast-results",
+      "name": "Post forecast results",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/forecast/results",
+      "operates_on": ["forecast"],
+      "creates": ["forecast"],
+      "steps": [
+        "Set Accept and Content-Type headers to application/json",
+        "Send a body with issue_time, stream_type, source, optional version and a data object keyed by resource_id containing interval arrays",
+        "Read the version returned in the response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Header table", "quote": "Accept| application/json|" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Header table", "quote": "Content-Type| application/json|" }] },
+        { "name": "issue_time", "in": "body", "required": true, "type": "datetime", "description": "Time the forecast was generated, Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row issue_time", "quote": "The time at which the forecast was generated, in Zulu format" }] },
+        { "name": "stream_type", "in": "body", "required": true, "type": "string", "description": "Measurement type of the forecast; identifier can be used later to retrieve the posted values.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row stream_type", "quote": "This identifier can be used later to retrieve the values posted" }] },
+        { "name": "source", "in": "body", "required": true, "type": "string", "description": "Source of the forecast, for auditing.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row source", "quote": "The source of the forecast; can be used for auditing purposes." }] },
+        { "name": "version", "in": "body", "required": false, "type": "string", "description": "Version ID of the forecast (recommended); auto-generated if omitted.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row version", "quote": "A version ID of the forecast; can be used for auditing purposes." }] },
+        { "name": "resource_id", "in": "body", "required": true, "type": "string", "description": "Key under data identifying the forecasted resource (device, service point or program).",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row resource_id", "quote": "The unique identifier of the forecasted resource." }] },
+        { "name": "interval_end_utc", "in": "body", "required": true, "type": "datetime", "description": "End timestamp of the forecasted interval, Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row interval_end_utc", "quote": "The end timestamp of the forecasted interval, in Zulu format." }] },
+        { "name": "value", "in": "body", "required": true, "type": "float", "description": "Forecasted value in kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row value", "quote": "The forecasted value, as a float in terms of kWh." }] },
+        { "name": "duration_sec", "in": "body", "required": false, "type": "integer", "description": "Length of the forecast interval, in seconds.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row duration_sec", "quote": "The length of the forecast interval, in seconds." }] }
+      ],
+      "preconditions": [
+        { "needs": "Forecasted resource (device, service point or program) whose ID is used as resource_id", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row resource_id", "quote": "can be the unique ID of a device, service point, or a program." }] },
+        { "needs": "A valid stream_type from the Forecast stream types list, associated with the correct resources and streams for the forecast to be used by optimization and control", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Intro", "quote": "If associated with the correct resources and streams, these will be used by the optimization and control components" }] },
+        { "needs": "Flex gateway server FQDN (obtainable from Uplight Flex Client Success)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request", "quote": "which you can obtain from Uplight Flex Client Success." }] }
+      ],
+      "constraints": [
+        { "text": "For a price forecast, a unique forecast ID (for example price_fcst_001) must be used as resource_id instead of a service point, device or program ID.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Request body parameters, row resource_id", "quote": "you must use a unique forecast ID (for example, `price_fcst_001`) instead of a usual resource ID" }] },
+        { "text": "Flex versions all forecasts; if version is omitted, Flex generates a random 8-character version string.",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Response body fields, row version", "quote": "The automatically generated version has a random 8-character string." }] }
+      ],
+      "outcomes": [
+        { "code": "not documented", "text": "Response body contains the version of the posted forecast (example 7197fd96).",
+          "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Response body fields, row version", "quote": "Flex versions all forecasts." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Intro", "quote": "The Flex platform allows users to post externally generated forecasts to the system." }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "HTTP response codes are not documented for this operation (success or error); only the response body with version is shown.",
+    "The request-body JSON sample in the Request body section is missing its closing brace for the top-level object.",
+    "Example vs table mismatch: the example uses stream_type pv_fcst_gen_kwh with resource key storage_device_001 (a storage device), although the stream type table says pv_fcst_gen_kwh must use a service point, meter or PV array ID.",
+    "Example mismatch: the second interval in the example has interval_end_utc 2018-01-01T02:00:00Z while the first is 2018-11-01T01:00:00Z and issue_time is 2018-11-01 (month appears inconsistent).",
+    "value is documented as 'in terms of kWh' while the stream type table lists other units (e.g. kW for load_shed, Currency/kWh for price_fcst, None for battery); not reconciled.",
+    "Gateway FQDN source differs between pages: this page says 'Uplight Flex Client Success', view page says 'Uplight Client Support'.",
+    "Request-body parameter table lists 'version' as 'N (Recommended)'; the page has no statement of which version is used when multiple forecasts are posted for the same issue_time.",
+    "Evidence mentions a 'Forecast stream types' section 'below' (forecasting_stream.md); its relationship is cross-page and not linked."
+  ]
 }

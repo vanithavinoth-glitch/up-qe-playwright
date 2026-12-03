@@ -3140,101 +3140,109 @@
       "status": "proposed"
     },
     {
-      "id": "api-programs-enable",
-      "type": "ApiOp",
-      "name": "POST /api/configuration/v1/programs/{program_uid}/enable",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-programs-enable", "type": "ApiOp", "name": "PATCH /api/configuration/v1/programs/{program_uid}/enable", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo 2026-12-03: name corrected (earlier name was POST). Markdown documents PATCH but its Example section shows GET (recorded, not resolved).",
+      "evidence": [{"file": "src/api-ref/config/programs/programs_enable.md", "locator": "Intro", "quote": "Use this PATCH request to enable a program that was previously disabled."}]
     },
     {
-      "id": "api-programs-disable",
-      "type": "ApiOp",
-      "name": "POST /api/configuration/v1/programs/{program_uid}/disable",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-programs-disable", "type": "ApiOp", "name": "PATCH /api/configuration/v1/programs/{program_uid}/disable", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo: name corrected (earlier name was POST). Example section shows GET for disable as well (recorded, not resolved).",
+      "evidence": [{"file": "src/api-ref/config/programs/programs_disable.md", "locator": "Intro", "quote": "You can disable a program with a PATCH request."}]
     },
     {
-      "id": "api-programs-update",
-      "type": "ApiOp",
-      "name": "PUT /api/configuration/v1/programs/{program_uid}",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-programs-update", "type": "ApiOp", "name": "PATCH /api/configuration/v1/programs/{program_id}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo: name corrected (earlier name was PUT .../{program_uid}). Markdown uses {program_id} here and {program_uid} on sibling pages.",
+      "evidence": [{"file": "src/api-ref/config/programs/programs_update.md", "locator": "Intro", "quote": "The program ID, program type, and program time zone (applicable for multi-time-zone Flex tenants) can't be updated."}]
     },
     {
-      "id": "api-programs-search",
-      "type": "ApiOp",
-      "name": "POST /api/configuration/v1/programs/search",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-programs-search", "type": "ApiOp", "name": "POST /api/configuration/v1/programs/search", "status": "proposed", "basis": "extract", "confidence": "high",
+      "evidence": [{"file": "src/api-ref/config/programs/programs_search.md", "locator": "Intro", "quote": "The search POST request helps you search and retrieve programs by specifying values for select program parameters in the request body."}]
     },
     {
-      "id": "api-subscriptions-search",
-      "type": "ApiOp",
-      "name": "POST /api/configuration/v1/subscriptions/search",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-subscriptions-search", "type": "ApiOp", "name": "POST /api/configuration/v1/subscriptions/search", "status": "proposed", "basis": "extract", "confidence": "high", "note": "A second page, subscriptions_search_el.md, documents the same POST path.",
+      "evidence": [{"file": "src/api-ref/config/subscriptions/subscriptions_search.md", "locator": "Intro", "quote": "The POST request helps you search existing subscriptions."}]
     },
     {
-      "id": "api-subscriptions-update",
-      "type": "ApiOp",
-      "name": "PUT /api/configuration/v1/subscriptions/{subscription_uid}",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-subscriptions-update", "type": "ApiOp", "name": "PATCH /api/configuration/v1/subscriptions/{subscription_id}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo: name corrected (earlier name was PUT .../{subscription_uid}). The Markdown request line is truncated as {subscription_id| (documentation typo).",
+      "evidence": [{"file": "src/api-ref/config/subscriptions/subscriptions_update.md", "locator": "Intro", "quote": "update the details of an existing subscription"}]
     },
     {
-      "id": "api-devices-search",
-      "type": "ApiOp",
-      "name": "POST /api/configuration/v1/devices/search",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-devices-search", "type": "ApiOp", "name": "POST /api/configuration/v1/devices/search", "status": "proposed", "basis": "extract", "confidence": "high",
+      "evidence": [{"file": "src/api-ref/config/devices/devices_search.md", "locator": "Request body, parameter list", "quote": "id: The unique ID of a device"}]
     },
     {
-      "id": "api-devices-update",
-      "type": "ApiOp",
-      "name": "PUT /api/configuration/v1/devices/{device_uid}",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-devices-update", "type": "ApiOp", "name": "PATCH /api/configuration/v1/devices", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo: name corrected (earlier name was PUT .../{device_uid}). The device id is a request parameter, not a path segment.",
+      "evidence": [{"file": "src/api-ref/config/devices/devices_update.md", "locator": "Request parameters, row id", "quote": "Unique ID of the device that you want to update."}]
     },
     {
-      "id": "api-events-v1-update",
-      "type": "ApiOp",
-      "name": "PUT /api/operations/v1/events/{event_uid}",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-events-v1-update", "type": "ApiOp", "name": "PATCH /api/operations/v1/events/{utility_dr_event_ID}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo: name corrected (earlier name was PUT .../{event_uid}).",
+      "evidence": [{"file": "src/api-ref/ops/events-v1/events-v1_update.md", "locator": "Intro paragraph", "quote": "update an active, idle, or pending event"}]
     },
     {
-      "id": "api-events-v1-cancel",
-      "type": "ApiOp",
-      "name": "POST /api/operations/v1/events/{event_uid}/cancel",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-events-v1-cancel", "type": "ApiOp", "name": "POST /api/operations/v1/events/cancel", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Stage 5 redo: name corrected (earlier name was POST .../events/{event_uid}/cancel).",
+      "evidence": [{"file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Intro paragraph", "quote": "cancel active, idle, or pending events"}]
     },
     {
-      "id": "api-events-v2-search",
-      "type": "ApiOp",
-      "name": "POST /api/operations/v2/events/search",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
+      "id": "api-events-v2-search", "type": "ApiOp", "name": "POST /api/operations/v2/events/search", "status": "proposed", "basis": "extract", "confidence": "high",
+      "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_search.md", "locator": "Intro", "quote": "helps you search and retrieve events by specifying event start time, event end time, or program ID in the request body"}]
     },
     {
-      "id": "api-events-v2-cancel",
-      "type": "ApiOp",
-      "name": "POST /api/operations/v2/events/{event_uid}/cancel",
-      "status": "proposed",
-      "basis": "extract",
-      "confidence": "medium"
-    }
+      "id": "api-events-v2-cancel", "type": "ApiOp", "name": "PATCH /api/operations/v2/events/{event_id}/cancel", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "Stage 5 redo: name corrected (earlier name was POST .../{event_uid}/cancel). Documented in Markdown but ABSENT from flex_apis.yaml (conflicts array, in_markdown_not_in_spec); recorded, not resolved.",
+      "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_cancel.md", "locator": "Intro, event_id definition", "quote": "{event_id} is the unique ID of the event."}]
+    },
+    {"id": "api-oauth2-token", "type": "ApiOp", "name": "POST https://<Auth_Server_FQDN>/api/oauth2/token", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Markdown-only (absent from flex_apis.yaml; conflicts array). Authorization server host, not the Flex gateway.",
+      "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, request body", "quote": "<CLIENT_ID> and <CLIENT_SECRET> are the access credentials or client credentials that you received from Uplight Client Support."}]},
+    {"id": "api-fam-programs-read", "type": "ApiOp", "name": "Programs: read and notification ops (GET programs; GET programs/{program_uid}; GET .../{program_uid}/groups, /accounts, /devices, /service_points, /notification_users; PATCH .../{program_uid}/notification_user/{notification_user_id})", "status": "proposed", "basis": "extract", "confidence": "high", "note": "No catalog journey documents these as a UI procedure; candidate parallel MM-01 not linked (not documented). The PATCH notification path is Markdown-only (spec has notification_users).",
+      "evidence": [{"file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Intro", "quote": "currently subscribed devices of a specific program"}]},
+    {"id": "api-fam-subscriptions-other", "type": "ApiOp", "name": "Subscriptions: DELETE /api/configuration/v1/subscriptions/{subscription_id}; GET .../{subscription_id}; GET /api/configuration/v1/subscriptions", "status": "proposed", "basis": "extract", "confidence": "high",
+      "evidence": [{"file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Intro", "quote": "delete a subscription permanently"}]},
+    {"id": "api-fam-devices-other", "type": "ApiOp", "name": "Devices: GET /api/configuration/v1/devices; GET .../devices/{device_id}; DELETE .../devices/{device_id}; PATCH .../devices/{device_id}/transfer; GET .../devicess/{device_id}/events (typo in Markdown)", "status": "proposed", "basis": "extract", "confidence": "high", "note": "devices_create params and heartbeat_params vary by device model; the page defers to device-specific topics (no conflict found on the page itself).",
+      "evidence": [{"file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Intro", "quote": "transfer an existing device to another service point or parent device."}]},
+    {"id": "api-fam-accounts-other", "type": "ApiOp", "name": "Accounts: POST .../accounts/search; GET .../accounts; GET/DELETE .../accounts/{account_id}; PATCH .../accounts; GET .../accounts/{account_id}/events; POST .../account-contact pairs/search (Markdown-only path)", "status": "proposed", "basis": "extract", "confidence": "high",
+      "evidence": [{"file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Intro", "quote": "helps you search and retrieve accounts by specifying values for select account parameters in the request body."}]},
+    {"id": "api-fam-service-points-other", "type": "ApiOp", "name": "Service points: GET .../service-points; GET/DELETE/PATCH .../service-points/{service_point_id}; POST .../service-points/search; PATCH .../service-points/{service_point_id}/transfer; GET .../{service_point_id}/events", "status": "proposed", "basis": "extract", "confidence": "high", "note": "PATCH service-points/{service_point_id} is Markdown-only; the spec has PATCH /service-points (conflicts array).",
+      "evidence": [{"file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Intro", "quote": "transfer an existing service point to another account"}]},
+    {"id": "api-fam-groups", "type": "ApiOp", "name": "Groups: POST/GET .../groups; GET/PATCH/DELETE .../groups/{group_id}; POST .../groups/search; POST .../groups/{group_id}/resource-type/{accounts|service_points|service_devices}/search; POST .../autogroups/search", "status": "proposed", "basis": "extract", "confidence": "high", "note": "service_devices search and autogroups search are Markdown-only (spec has resource-type/devices).",
+      "evidence": [{"file": "src/api-ref/config/groups/groups_create.md", "locator": "Intro", "quote": "You can create a new group with POST requests."}]},
+    {"id": "api-fam-contacts", "type": "ApiOp", "name": "Contacts: POST/PATCH/search, link/unlink to accounts and contracts, primary contact update (/api/configuration/v1/contacts...)", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only: no catalog journey covers contacts.",
+      "evidence": [{"file": "src/api-ref/config/contacts/contacts-create.md", "locator": "Intro", "quote": "You can create a new contact with POST requests."}]},
+    {"id": "api-fam-rate-plans", "type": "ApiOp", "name": "Rate plans (v2): POST/GET /api/configuration/v2/rate-plans; GET/PATCH/DELETE .../rate-plans/{rate_plan_uid}; GET .../{rate_plan_uid}/rate-tier-sets; GET .../{rate_plan_uid}/for-range", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only: rate plan setup is a known gap in the catalog.",
+      "evidence": [{"file": "src/api-ref/config/rate-plan/rate-plan-create.md", "locator": "Intro under request line", "quote": "is the fully qualified domain name of the Flex gateway server."}]},
+    {"id": "api-fam-rate-tier-sets", "type": "ApiOp", "name": "Rate tier sets (v2): POST/GET /api/configuration/v2/rate-tier-sets; GET/PATCH/DELETE .../rate-tier-sets/{rate_tier_uid}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only. The create page needs an existing rate plan (rate_plan_uid). Markdown path lacks the /api prefix; POST/DELETE in the spec differ (conflicts array).",
+      "evidence": [{"file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-create.md", "locator": "Intro under request line", "quote": "is the fully qualified domain name of the Flex gateway server."}]},
+    {"id": "api-fam-service-point-rate-plans", "type": "ApiOp", "name": "Service point - rate plan relationships (v2): POST/GET /api/configuration/v2/service-point-rate-plans; GET/DELETE .../{id}; POST .../search", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only.",
+      "evidence": [{"file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md", "locator": "Intro", "quote": "You can create a new service point - rate plan relationship with POST requests."}]},
+    {"id": "api-fam-holidays", "type": "ApiOp", "name": "Holidays: POST/GET /api/configuration/v1/holidays; GET/DELETE .../holidays/{id}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only.",
+      "evidence": [{"file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Intro", "quote": "You can create a new holiday with the help of the POST request."}]},
+    {"id": "api-fam-contract-commitments", "type": "ApiOp", "name": "Contract commitments: POST/PATCH /api/configuration/v1/contract-commitments; GET .../contract_commitments; GET/DELETE .../contract_commitments/{contract_commitment_id}", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "Path typo conflict (hyphen vs underscore) between POST/PATCH and GET/DELETE in Markdown; spec uses contract_commitments (conflicts array). The create page lists a primary subscription as precondition (extractor basis: stated).",
+      "evidence": [{"file": "src/api-ref/config/contract_commitments/contract_commitments_create.md", "locator": "Intro", "quote": "You can create new contract commitments with POST requests."}]},
+    {"id": "api-fam-relationships", "type": "ApiOp", "name": "Relationships: POST /api/configuration/v1/relationships/search", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only.",
+      "evidence": [{"file": "src/api-ref/config/relationships/_index.md", "locator": "Intro", "quote": "The search POST request helps you search and retrieve relationships between accounts, service points, and devices"}]},
+    {"id": "api-fam-events-v1-other", "type": "ApiOp", "name": "Events V1: POST /api/operations/v1/opt-outs; GET /api/operations/v1/events; GET /api/operations/v1/events/{event_uid}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "events_create documents absolute_power_commitments (ABSOLUTE_POWER_DISPATCH, MAX_POWER_CONSUMPTION, MAX_POWER_OUTPUT, DYNAMIC_FREQUENCY_RESPONSE, EVENT_BASED appear in the page). The page does not mention Predictive Capacity Dispatch or battery events, so no link to EVT-02/EVT-03 is made.",
+      "evidence": [{"file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row event_uid", "quote": "Unique ID of the event"}]},
+    {"id": "api-fam-events-v2-other", "type": "ApiOp", "name": "Events V2: GET /api/operations/v2/events; GET .../events/{event_id}; GET .../{event_id}/report, /accounts, /devices, /service_points, /performance_report; GET/PATCH .../{event_id}/resources/{resource_id}/baselines", "status": "proposed", "basis": "extract", "confidence": "high", "note": "performance_report is Markdown-only (absent from spec).",
+      "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_viewrep.md", "locator": "Intro", "quote": "retrieve the complete details of a specific event"}]},
+    {"id": "api-fam-energy-constraints", "type": "ApiOp", "name": "Energy constraints: POST/GET /api/operations/v1/energy_constraints; GET/PATCH/DELETE .../{energy_constraint_id}; POST .../search", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only.",
+      "evidence": [{"file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Intro and request line", "quote": "You can create new energy constraints with POST requests."}]},
+    {"id": "api-fam-power-constraints", "type": "ApiOp", "name": "Power constraints: POST/GET /api/operations/v1/power_constraints; GET/PATCH/DELETE .../{power_constraint_id}; POST .../search", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only.",
+      "evidence": [{"file": "src/api-ref/ops/power-constraints/power-constraints_create.md", "locator": "Intro and request line", "quote": "You can create new power constraints with POST requests."}]},
+    {"id": "api-fam-ev-charging-sessions", "type": "ApiOp", "name": "EV charging sessions: POST/GET /api/operations/v1/ev-charging-sessions; GET/PATCH/DELETE .../{session_uid}", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "All five operations are Markdown-only (absent from spec). Parallel to der-evse / EVT / S-05 not documented on these pages; not linked. _index.md carries an Important note about vendor-managed EVSEs (extractor open question).",
+      "evidence": [{"file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Intro", "quote": "view all EV charging schedule details that exist in Flex's database."}]},
+    {"id": "api-fam-telemetry", "type": "ApiOp", "name": "Telemetry: POST /api/operations/v1/telemetry/; GET /api/operations/v1/telemetry/{resource_uid}/; GET /api/operations/v1/stream-types/", "status": "proposed", "basis": "extract", "confidence": "high", "note": "S-06 is a read journey; POST telemetry is a write with no UI parallel. telemetry_post example uses unit kwh for GEN_POWER_ACTUAL while the data model lists kW (extractor open question; not resolved).",
+      "evidence": [{"file": "src/api-ref/ops/telemetry/telemetry_view.md", "locator": "Intro", "quote": "The `start_utc` (inclusive) and `end_utc` (exclusive) parameters define the time range"}]},
+    {"id": "api-fam-forecasting", "type": "ApiOp", "name": "Forecasting: POST /api/operations/v1/forecast/results; GET /api/operations/v1/forecast/results; GET /api/operations/v2/forecast/results; stream types page", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only. GET forecast/results is Markdown-only (absent from spec).",
+      "evidence": [{"file": "src/api-ref/ops/forecasting/forecasting_post.md", "locator": "Intro", "quote": "If associated with the correct resources and streams, these will be used by the optimization and control components"}]},
+    {"id": "api-fam-frequency-response-events", "type": "ApiOp", "name": "Frequency response events: POST /api/operations/v1/frequency_response_events; PATCH/DELETE .../{event_id}", "status": "proposed", "basis": "extract", "confidence": "high", "note": "API-only. Relationship to events-v1 DYNAMIC_FREQUENCY_RESPONSE is not documented.",
+      "evidence": [{"file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Intro", "quote": "enables you to create a new frequency response event with the help of POST requests."}]},
+    {"id": "api-fam-participation-reports", "type": "ApiOp", "name": "Participation reports: GET /api/operations/v1/aggregate_participation_report/{event_id}", "status": "proposed", "basis": "extract", "confidence": "high",
+      "evidence": [{"file": "src/api-ref/ops/participation-reports/get_aggr_participation.md", "locator": "Intro", "quote": "retrieve the participation status of enrolled devices for a Flex event"}]},
+    {"id": "api-fam-job-status", "type": "ApiOp", "name": "Job status: GET /api/operations/v1/job-status", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "API-only. Markdown-only (absent from spec).",
+      "evidence": [{"file": "src/api-ref/ops/job-status-viewall.md", "locator": "Introduction", "quote": "retrieve the statuses of all the jobs within your Flex environment"}]},
+    {"id": "api-fam-openadr-comm", "type": "ApiOp", "name": "OpenADR VTN connectivity: GET /api/operations/v1/openadr/communication_status", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "API-only. Markdown-only (absent from spec). Documented twice (openadr_comm.md and opnadr_comm.md).",
+      "evidence": [{"file": "src/api-ref/ops/openadr_comm.md", "locator": "Introduction note", "quote": "Skip this topic if you continue to use Flex's legacy OpenADR device model."}]},
+    {"id": "api-fam-flex-realtime-reads", "type": "ApiOp", "name": "GET /api/operations/v1/aggregated_flexibilities; GET /api/operations/v2/adjusted-real-time-net-load; GET /api/operations/v2/adjusted-real-time-power-plans", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "API-only reads. The adjusted-real-time paths lack the {resource_uid} segment that the spec has (conflicts array).",
+      "evidence": [{"file": "src/api-ref/ops/get-group-flex.md", "locator": "Introduction", "quote": "available flexibility designated for one or more service point groups under a program"}]},
+    {"id": "api-fam-plan-flex", "type": "ApiOp", "name": "Plan Flex (11 pages, 16 method+path entries): POST/GET thresholds; POST/GET flexibility-tiers; POST power-plans, GET power-plans v1+v2; GET flexibilities v1+v2; PUT/GET/DELETE flexibility-reservations (+/{reservation_uid}); POST optimize; GET timeseries/{resource_uid}", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "Stated dependencies only, no ordered call sequence documented; no journey proposed. Reservation paths and GET flexibilities/{resource_uid} v1 are Markdown-only (conflicts array).",
+      "evidence": [{"file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Intro paragraph", "quote": "The values returned are generated using previously provided flexibility tiers."}, {"file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities", "quote": "The Planning Optimizer component is automatically run when you create or update flexibility reservation tiers."}]},
+    {"id": "oauth2-access-token", "type": "Prerequisite", "name": "OAuth 2.0 access token for the Flex REST API (client credentials from Uplight Client Support)", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Shared prerequisite for every API variant. Open questions: Basic auth header and client_id/client_secret body both listed; credential request process not documented.",
+      "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]}
   ],
   "edges": [
     {
@@ -6987,6 +6995,205 @@
           "quote": "UDP or external data-driven account verification required"
         }
       ]
-    }
+    },
+    {
+      "from": "S-03",
+      "to": "api-programs-enable",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/programs/programs_enable.md",
+          "locator": "Intro",
+          "quote": "Use this PATCH request to enable a program that was previously disabled."
+        }
+      ]
+    },
+    {
+      "from": "S-03",
+      "to": "api-programs-disable",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/programs/programs_disable.md",
+          "locator": "Intro",
+          "quote": "You can disable a program with a PATCH request."
+        }
+      ]
+    },
+    {
+      "from": "S-03",
+      "to": "api-programs-update",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/programs/programs_update.md",
+          "locator": "Intro",
+          "quote": "The program ID, program type, and program time zone (applicable for multi-time-zone Flex tenants) can't be updated."
+        }
+      ]
+    },
+    {
+      "from": "S-03",
+      "to": "api-programs-search",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/programs/programs_search.md",
+          "locator": "Intro",
+          "quote": "The search POST request helps you search and retrieve programs by specifying values for select program parameters in the request body."
+        }
+      ]
+    },
+    {
+      "from": "S-04",
+      "to": "api-subscriptions-search",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/subscriptions/subscriptions_search.md",
+          "locator": "Intro",
+          "quote": "The POST request helps you search existing subscriptions."
+        }
+      ]
+    },
+    {
+      "from": "S-04",
+      "to": "api-subscriptions-update",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/subscriptions/subscriptions_update.md",
+          "locator": "Intro",
+          "quote": "update the details of an existing subscription"
+        }
+      ]
+    },
+    {
+      "from": "SET-02",
+      "to": "api-devices-search",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/devices/devices_search.md",
+          "locator": "Request body, parameter list",
+          "quote": "id: The unique ID of a device"
+        }
+      ]
+    },
+    {
+      "from": "SET-02",
+      "to": "api-devices-update",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/config/devices/devices_update.md",
+          "locator": "Request parameters, row id",
+          "quote": "Unique ID of the device that you want to update."
+        }
+      ]
+    },
+    {
+      "from": "EVT-06",
+      "to": "api-events-v1-update",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/ops/events-v1/events-v1_update.md",
+          "locator": "Intro paragraph",
+          "quote": "update an active, idle, or pending event"
+        }
+      ]
+    },
+    {
+      "from": "EVT-06",
+      "to": "api-events-v1-cancel",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/ops/events-v1/events-v1_cancel.md",
+          "locator": "Intro paragraph",
+          "quote": "cancel active, idle, or pending events"
+        }
+      ]
+    },
+    {
+      "from": "EVT-06",
+      "to": "api-events-v2-search",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/ops/events-v2/events-v2_search.md",
+          "locator": "Intro",
+          "quote": "helps you search and retrieve events by specifying event start time, event end time, or program ID in the request body"
+        }
+      ]
+    },
+    {
+      "from": "EVT-06",
+      "to": "api-events-v2-cancel",
+      "type": "RELATED_TO",
+      "basis": "implied",
+      "confidence": "medium",
+      "status": "proposed",
+      "evidence": [
+        {
+          "file": "src/api-ref/ops/events-v2/events-v2_cancel.md",
+          "locator": "Intro, event_id definition",
+          "quote": "{event_id} is the unique ID of the event."
+        }
+      ]
+    },
+    {"from": "S-04", "to": "api-fam-subscriptions-other", "type": "RELATED_TO", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/config/subscriptions/subscriptions_del.md", "locator": "Intro", "quote": "delete a subscription permanently"}]},
+    {"from": "SET-02", "to": "api-fam-devices-other", "type": "RELATED_TO", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Intro", "quote": "transfer an existing device to another service point or parent device."}]},
+    {"from": "S-01", "to": "api-fam-accounts-other", "type": "RELATED_TO", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/config/accounts/accounts_search.md", "locator": "Intro", "quote": "helps you search and retrieve accounts by specifying values for select account parameters in the request body."}]},
+    {"from": "S-01", "to": "api-fam-service-points-other", "type": "RELATED_TO", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/config/service-points/service-points_transfer.md", "locator": "Intro", "quote": "transfer an existing service point to another account"}]},
+    {"from": "ADM-02", "to": "api-fam-groups", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/config/groups/grp_autogrp_search.md", "locator": "Intro, Note", "quote": "This feature needs to be explicitly enabled for your Flex tenant."}]},
+    {"from": "S-04", "to": "api-fam-contract-commitments", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/config/contract_commitments/contract_commitments_create.md", "locator": "Intro", "quote": "You can create new contract commitments with POST requests."}]},
+    {"from": "EVT-06", "to": "api-fam-events-v1-other", "type": "RELATED_TO", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row event_uid", "quote": "Unique ID of the event"}]},
+    {"from": "EVT-06", "to": "api-fam-events-v2-other", "type": "RELATED_TO", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_viewrep.md", "locator": "Intro", "quote": "retrieve the complete details of a specific event"}]},
+    {"from": "MM-03", "to": "api-fam-events-v2-other", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_viewrep.md", "locator": "Intro", "quote": "retrieve the complete details of a specific event"}]},
+    {"from": "MM-03", "to": "api-fam-participation-reports", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/participation-reports/get_aggr_participation.md", "locator": "Intro", "quote": "retrieve the participation status of enrolled devices for a Flex event"}]},
+    {"from": "S-06", "to": "api-fam-telemetry", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/telemetry/telemetry_view.md", "locator": "Intro", "quote": "The `start_utc` (inclusive) and `end_utc` (exclusive) parameters define the time range"}]},
+    {"from": "oauth2-access-token", "to": "api-oauth2-token", "type": "RELATED_TO", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, request body", "quote": "<CLIENT_ID> and <CLIENT_SECRET> are the access credentials or client credentials that you received from Uplight Client Support."}]},
+    {"from": "create-program-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
+    {"from": "subscribe-resource-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
+    {"from": "create-device-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
+    {"from": "create-event-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
+    {"from": "inspect-event-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
+    {"from": "review-event-results-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
+    {"from": "read-device-telemetry", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]}
   ]
 }

@@ -1,59 +1,93 @@
 {
   "source": "src/api-ref/ops/events-v1/events-v1_cancel.md",
   "title": "Cancel events",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v1-cancel",
-      "name": "Cancel events",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/events/cancel",
-      "steps": [
-        "POST /api/operations/v1/events/cancel with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
+      "id": "event",
+      "fields": [
         {
-          "limit": "HTTP 201: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v1/events-v1_cancel.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because the specified event does not exist or has already been canceled.",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v1/events-v1_cancel.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because the specif"
-          }
+          "name": "utility_dr_event_uid",
+          "required": true,
+          "type": "string",
+          "rule": "The unique ID of the event that you want to cancel.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Request body parameters, row utility_dr_event_uid", "quote": "The unique ID of the event that you want to cancel." }]
         }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/events/cancel"
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "**Request body parameters**\n\n|Parameter |Required?  |Description |Example  |\n|:---------|:---------|:---------|:---------|\n|utility_dr_event_uid| Y | The unique ID of the event that you want to cancel.|event-20160324-57-1C2K7D        |\n\n## Response\n\n|HTTP Response Code |Description |\n|:---------|:---------|\n|201|Successful         |\n|400|      Failed because the specified event does not exist or has already been canceled.   |\n\n**Example success response**",
-      "evidence": {}
-    },
-    {
-      "title": "Response",
-      "code": "**Example failure response**",
-      "evidence": {}
+      "id": "cancel-event",
+      "name": "Cancel an event",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/events/cancel",
+      "operates_on": ["event"],
+      "steps": [
+        "Send a POST request to /api/operations/v1/events/cancel on the Flex gateway",
+        "Set headers Accept and Content-Type to application/json",
+        "Pass utility_dr_event_uid in the JSON request body"
+      ],
+      "headers": [
+        { "name": "Accept", "value": "application/json", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "value": "application/json", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Header table", "quote": "Content-Type| application/json" }] }
+      ],
+      "parameters": [
+        {
+          "name": "utility_dr_event_uid",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the event that you want to cancel. Example: event-20160324-57-1C2K7D",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Request body parameters, row utility_dr_event_uid", "quote": "The unique ID of the event that you want to cancel." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "event exists and is active, idle or pending (not already canceled)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Intro paragraph", "quote": "cancel active, idle, or pending events" }]
+        },
+        {
+          "needs": "event has not already been canceled",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Response table, 400", "quote": "the specified event does not exist or has already been canceled" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Only active, idle or pending events can be canceled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Intro paragraph", "quote": "cancel active, idle, or pending events" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "code": 201,
+          "meaning": "Successful",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Response table, 201", "quote": "201|Successful" }]
+        },
+        {
+          "code": 400,
+          "meaning": "Failed because the specified event does not exist or has already been canceled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Response table, 400", "quote": "Failed because the specified event does not exist or has already been canceled." }]
+        },
+        {
+          "code": "success body",
+          "meaning": "Example success response returns result success and the event-identifier.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Example success response", "quote": "\"event-identifier\": \"evolvers-20191202-29-2LJ7NG\"" }]
+        },
+        {
+          "code": "failure body",
+          "meaning": "Example failure response returns error-code DROMS-009, 'Unable to cancel event', details 'Event is already canceled'.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Example failure response", "quote": "\"error-description\": \"Unable to cancel event\"" }]
+        }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_cancel.md", "locator": "Request", "quote": "https://<flex_gateway_fqdn>/api/operations/v1/events/cancel" }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Success code is documented as 201 although the operation cancels (not creates) an event; documented as written.",
+    "Success example uses the key 'event-identifier' (hyphen) while the request uses 'utility_dr_event_uid'; failure example uses hyphenated 'error-code'/'error-description' whereas the events create page example uses underscores (error_code). Not resolved.",
+    "Whether events in other states (for example active events already started, or past events) can be canceled is not documented beyond 'active, idle, or pending'.",
+    "Authentication/authorization requirements are not documented on this page."
+  ]
 }

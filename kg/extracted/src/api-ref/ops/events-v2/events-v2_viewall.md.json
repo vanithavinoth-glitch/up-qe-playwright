@@ -1,385 +1,96 @@
 {
   "source": "src/api-ref/ops/events-v2/events-v2_viewall.md",
   "title": "View all events",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v2-viewall",
-      "name": "View all events",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v2/events",
-      "steps": [
-        "GET /api/operations/v2/events with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of events displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of events shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page. Default: 20.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view. Default: 1. When you don't provide the page size and page number, Flex arranges all the events in the sets of 20 events, and then shows the first page with the first 20 events. The `links` section of the output provides the URI to view the next page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique event ID), `program_id` (the unique ID of the program that dispatched the event), and `start_time` (event start time of the event in the ISO 8601 format).    Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "`event-20200604-17-1NLD06`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "`events`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "original_end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "creation_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T10:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "cancelation_time",
-          "required": false,
-          "type": "string",
-          "description": "`null` if not cancelled.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "modification_time",
-          "required": false,
-          "type": "string",
-          "description": "`null` if not modified.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "notification_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:20:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "reminder_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:25:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "`COMPLETED`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_id",
-          "required": false,
-          "type": "string",
-          "description": "`DR_2020_02T`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_id",
-          "required": false,
-          "type": "string",
-          "description": "tenant-20250405-A09TW",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_id",
-          "required": false,
-          "type": "string",
-          "description": "`mkt_p01_ztWR4`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "group_uids",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v2/events-v2_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v2/events-v2_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v2/events"
+      "id": "event",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "The unique ID of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row id", "quote": "The unique ID of the event." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "The value is set to events.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row type", "quote": "The value is set to events." }] },
+        { "name": "start_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when the event start time is scheduled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row start_time", "quote": "Time (in the Zulu format) when the event start time is scheduled." }] },
+        { "name": "end_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when the event end time is scheduled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row end_time", "quote": "Time (in the Zulu format) when the event end time is scheduled." }] },
+        { "name": "original_end_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when the event ends.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row original_end_time", "quote": "Time (in the Zulu format) when the event ends." }] },
+        { "name": "creation_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex creates the event for the first time.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row creation_time", "quote": "Time (in the Zulu format) when Flex creates the event for the first time." }] },
+        { "name": "cancelation_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex cancels the event after event creation; null if not cancelled.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row cancelation_time", "quote": "Time (in the Zulu format) when Flex cancels the event after event creation." }] },
+        { "name": "modification_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex makes any modification of the event after event creation; null if not modified.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row modification_time", "quote": "Time (in the Zulu format) when Flex makes any modification of the event after event creation." }] },
+        { "name": "notification_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex sends the event notification to all participants for the first time.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row notification_time", "quote": "Time (in the Zulu format) when Flex sends the event notification to all participants for the first time." }] },
+        { "name": "reminder_time", "required": "not documented", "type": "datetime", "rule": "Time (in the Zulu format) when Flex sends the reminder message to all participants for the first time.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row reminder_time", "quote": "Time (in the Zulu format) when Flex sends the reminder message to all participants for the first time" }] },
+        { "name": "status", "required": "not documented", "type": "string", "rule": "The current status of the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row status", "quote": "The current status of the event." }] },
+        { "name": "program_id", "required": "not documented", "type": "string", "rule": "The unique ID of the program that dispatched the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row program_id", "quote": "The unique ID of the program that dispatched the event." }] },
+        { "name": "parent_id", "required": "not documented", "type": "string", "rule": "The unique ID of a parent Predictive Capacity Dispatch event; null if the event isn't a child Predictive Capacity Dispatch event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row parent_id", "quote": "The parameter is set to null if the event isn't a child Predictive Capacity Dispatch event." }] },
+        { "name": "market_product_id", "required": "not documented", "type": "string", "rule": "The unique ID of an EVENT_BASED market product.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row market_product_id", "quote": "The unique ID of an EVENT_BASED market product." }] },
+        { "name": "group_uids", "required": "not documented", "type": "array of string", "rule": "An array of resource group UIDs of all resource groups targeted by the event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters, row group_uids", "quote": "An array of resource group UIDs." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of events displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of events shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page. Default: 20.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view. Default: 1. When you don't provide the page size and page number, Flex arranges all the events in the sets of 20 events, and then shows the first page with the first 20 events. The `links` section of the output provides the URI to view the next page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique event ID), `program_id` (the unique ID of the program that dispatched the event), and `start_time` (event start time of the event in the ISO 8601 format).    Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "`event-20200604-17-1NLD06`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "`events`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "original_end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "creation_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T10:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "cancelation_time",
-      "required": false,
-      "type": "string",
-      "description": "`null` if not cancelled.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "modification_time",
-      "required": false,
-      "type": "string",
-      "description": "`null` if not modified.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "notification_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:20:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "reminder_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:25:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "`COMPLETED`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_id",
-      "required": false,
-      "type": "string",
-      "description": "`DR_2020_02T`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_id",
-      "required": false,
-      "type": "string",
-      "description": "tenant-20250405-A09TW",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_id",
-      "required": false,
-      "type": "string",
-      "description": "`mkt_p01_ztWR4`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "group_uids",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-events",
+      "name": "View all events",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/operations/v2/events",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to the events endpoint with Accept set to application/json",
+        "Optionally set page[size], page[number] and sort",
+        "Read the paginated data array in the response; the links section provides the URI of the next page"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "application/json",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Header table, Accept row", "quote": "Accept| application/json|" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "The number of events displayed on a single page. Up to 100; default 20.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters, row page[size]", "quote": "page[size]|N|The number of events displayed on a single page." },
+                       { "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 devices on a page. Default: 20." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "The specific page in the series of pages that you want to view. Default: 1.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters, row page[number]", "quote": "page[number]|N|The specific page in the series of pages that you want to view. Default: 1." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Ascending sort by id, program_id or start_time; prefix with - for descending. Default: id.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters, row sort", "quote": "sort|N|The sorting parameter." },
+                       { "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order. Default: id." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Output is paginated; up to 100 results per page, default page size 20 and first page by default.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Intro", "quote": "The request shows the output in a paginated format." }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Header, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body returns a data array of events.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Intro", "quote": "You can view all the events with the help of the GET request." },
+        { "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/operations/v2/events" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": [\n    {\n      \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"start_time\": datetime,\n                \"end_time\": datetime,\n                \"original_end_time\": datetime,\n                \"creation_time\": datetime,\n                \"cancelation_time\": datetime,\n                \"modification_time\": datetime,\n                \"notification_time\": datetime,\n                \"reminder_time\": datetime,\n                \"status\": string,\n                \"program_id\": string,\n                \"group_uids\": [string],\n                \"parent_id\": string,\n                \"market_product_id\": string\n            }\n    },\n    ...,\n    ...\n  ]",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": \"event-20200604-17-1NLD06\",\n            \"type\": \"events\",\n            \"attributes\": \n            {\n                \"start_time\": \"2020-06-04T13:29:00Z\",\n                \"end_time\": \"2020-06-04T18:29:00Z\",\n                \"original_end_time\": \"2020-06-04T18:29:00Z\",\n                \"creation_time\": \"2020-06-04T10:29:00Z\",\n                \"cancelation_time\": null,\n                \"modification_time\": null,\n                \"notification_time\": \"2020-06-04T13:20:00Z\",\n                \"reminder_time\": \"2020-06-04T13:25:00Z\",\n                \"status\": \"COMPLETED\",\n                \"program_id\": \"DR_2020_02T\",\n                \"parent_id\": null,\n                \"market_product_id\": \"mkt_p01_ztWR4\",\n                \"group_uids\": [\n                    \"GRP-20190614-29-6\",\n                    \"vmtest1\",\n                    \"residential\"\n                ]\n            }\n        },\n        {\n            \"id\": \"event-20200526-17-ZIC7U\",\n            \"type\": \"events\",\n            \"attributes\": {\n                \"start_time\": \"2020-05-26T12:14:00Z\",\n                \"end_time\": \"2020-05-26T12:24:00Z\",\n                \"original_end_time\": \"2020-05-26T12:24:00Z\",\n                \"creation_time\": \"2020-05-26T11:14:00Z\",\n                \"cancelation_time\": null,\n                \"modification_time\": null,\n                \"notification_time\": \"2020-05-26T12:05:00Z\",\n                \"reminder_time\": \"2020-05-26T12:10:00Z\",\n                \"status\": \"COMPLETED\",\n                \"program_id\": \"DR-Residential-Program\",\n                \"parent_id\": null,\n                \"market_product_id\": \"mkt_p02_ztWR4\",\n                \"group_uids\": [\n                    \"vmtest1\",\n                    \"residential\"\n            ]                \n            }\n        }\n    ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Intro says page[size] 'specifies the number service points displayed on each page', and the page[size] row says 'You can view up to 100 devices on a page'; the rest of the page is about events (copy-paste residue). Not resolved.",
+    "Section is headed 'Request parameters' rather than 'Query parameters'; documented here as query parameters because they are page[...] and sort parameters of a GET request.",
+    "Defaults are given inside the description text (Default: 20, 1, id) rather than in a Default column.",
+    "page[number] description says 'When you don't provide the page size and page number ... The links section of the output provides the URI', but neither the response skeleton nor the example response shows a links or meta section.",
+    "The response skeleton is shown without enclosing braces and without the jsonapi member, while the example success response includes jsonapi version 1.0.",
+    "cancelation_time example is written 'null if not cancelled' (British spelling) whereas other pages use 'canceled'.",
+    "original_end_time is described as 'Time (in the Zulu format) when the event ends.', nearly identical to end_time; difference not explained.",
+    "No filtering or search parameters are documented for this operation (search is a separate POST operation).",
+    "Behavior when the page number exceeds available pages is not documented."
+  ]
 }
