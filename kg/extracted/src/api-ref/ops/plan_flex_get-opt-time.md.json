@@ -1,183 +1,69 @@
 {
   "source": "src/api-ref/ops/plan_flex_get-opt-time.md",
   "title": "GET optimization timeseries",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-get-opt-time",
-      "name": "GET optimization timeseries",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/timeseries/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&stream_type=&lbrace;stream_type&rbrace;",
-      "steps": [
-        "GET /api/operations/v1/timeseries/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&stream_type=&lbrace;stream_type&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "resource_uid",
-          "required": false,
-          "type": "string",
-          "description": "\"battery_001\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "stream_type",
-          "required": false,
-          "type": "string",
-          "description": "\"PLANNED_SOC\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "value",
-          "required": false,
-          "type": "string",
-          "description": "100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "unit",
-          "required": false,
-          "type": "string",
-          "description": "kwh",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/timeseries/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&stream_type=&lbrace;stream_type&rbrace;"
+      "id": "optimization-timeseries",
+      "fields": [
+        { "name": "start_utc", "required": null, "type": "datetime", "rule": "The starting timestamp of the plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Response fields, row start_utc", "quote": "The starting timestamp of the plan interval, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "datetime", "rule": "The end timestamp of the requested plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Response fields, row end_utc", "quote": "The end timestamp of the requested plan interval, in Zulu format" }] },
+        { "name": "value", "required": null, "type": "float", "rule": "Value of the timeseries in units defined by the unit field; float precision is 5 decimal places.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Response fields, row value", "quote": "Float precision is 5 decimal places" }] },
+        { "name": "unit", "required": null, "type": "string", "rule": "The unit of the optimization timeseries, as a string.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Response fields, row unit", "quote": "The unit of the optimization timeseries, as a string." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "resource_uid",
-      "required": false,
-      "type": "string",
-      "description": "\"battery_001\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "stream_type",
-      "required": false,
-      "type": "string",
-      "description": "\"PLANNED_SOC\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "value",
-      "required": false,
-      "type": "string",
-      "description": "100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "unit",
-      "required": false,
-      "type": "string",
-      "description": "kwh",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "get-optimization-timeseries",
+      "name": "GET optimization timeseries for a resource",
+      "api_path": "GET /api/operations/v1/timeseries/{resource_uid}?start_utc={start_utc}&end_utc={end_utc}&stream_type={stream_type}",
+      "operates_on": ["optimization-timeseries"],
+      "steps": [
+        "Send GET to /api/operations/v1/timeseries/{resource_uid} on the Flex gateway with Accept: application/json",
+        "Supply start_utc, end_utc and stream_type as query parameters"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; whether required is not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Request > Header", "quote": "application/json" }] },
+        { "name": "resource_uid", "in": "path", "required": null, "type": "string", "description": "A unique identifier for the planned resource.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Request parameters, row resource_uid", "quote": "A unique identifier for the planned resource" }] },
+        { "name": "start_utc", "in": "query", "required": null, "type": "string", "description": "The starting timestamp of the plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Request parameters, row start_utc", "quote": "The starting timestamp of the plan interval, in Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": null, "type": "string", "description": "The end timestamp of the requested plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Request parameters, row end_utc", "quote": "The end timestamp of the requested plan interval, in Zulu format" }] },
+        { "name": "stream_type", "in": "query", "required": null, "type": "string", "description": "The unique identifier of the timeseries; documented values PLANNED_SOC and PLANNED_NET_LOAD.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Request parameters, row stream_type", "quote": "The unique identifier of the timeseries" }] }
+      ],
+      "preconditions": [
+        { "needs": "a planned resource (resource_uid) for which the Flex optimization has produced timeseries data", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Intro paragraph", "quote": "timeseries data points calculated by the Flex optimization for a resource" }] }
+      ],
+      "constraints": [
+        { "text": "PLANNED_SOC: latest planned state of charge for a storage device, unit kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Stream types table, row PLANNED_SOC", "quote": "Latest planned state of charge for a storage device." }] },
+        { "text": "PLANNED_NET_LOAD: latest planned net load for a service point, unit kW.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Stream types table, row PLANNED_NET_LOAD", "quote": "Latest planned net load for a service point." }] },
+        { "text": "Float precision of value is 5 decimal places.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Response fields, row value", "quote": "Float precision is 5 decimal places" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Success; returns data with resource_uid and timeseries entries (start_utc, end_utc, value, unit).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Response", "quote": "HTTP Success code: 200" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-opt-time.md", "locator": "Intro paragraph", "quote": "These timeseries data points include planned SoC for a storage device and planned net load for a service point." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response",
-      "code": "### Response fields\n\n| Parameter |Description |Example|\n|:---------|:---------|:---------|\n|start_utc | The starting timestamp of the plan interval, in Zulu format.\t| \"2018-11-01T01:00:00Z\"|\n|end_utc| The end timestamp of the requested plan interval, in Zulu format\t| \"2018-11-01T02:00:00Z\"|\n|value | The value of the optimization timeseries, in units defined by 'unit' field, for the resource, as a float. Float precision is 5 decimal places\t| 100.0|\n|unit | The unit of the optimization timeseries, as a string.\t| kwh|\n\n\n**Example**",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Example mismatch: the request example uses start_utc=2018-11-01T02:00:00Z/end_utc=2018-11-02T02:00:00Z, while the response example shows 2021-08-18/2021-08-19 timestamps.",
+    "Unit mismatch: the stream types table lists unit kWh, the response field example shows 'kwh' lowercase; response example value 48.945279 has more than the documented 5 decimal places.",
+    "Required/optional status of every parameter is not documented (the parameter table has no Required column).",
+    "Sign convention column says 'Positive' for both stream types; its meaning is not explained.",
+    "Error response codes are not documented.",
+    "Ordered call sequence: not documented on this page; the page does not say that the optimizer must be run first."
+  ]
 }

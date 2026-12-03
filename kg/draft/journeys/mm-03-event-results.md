@@ -18,6 +18,8 @@
 
 **API operation:** `GET /api/operations/v2/events/{event_id}/report`.
 
+**Other result-related API operations (stage 5 redo, mapped by resource name, low):** Events V2 `GET .../events/{event_id}/performance_report`, `GET .../{event_id}/accounts`, `/devices`, `/service_points`, `GET`/`PATCH .../{event_id}/resources/{resource_id}/baselines`, and `GET /api/operations/v1/aggregate_participation_report/{event_id}`. No source states that these match what the UI results show; no step change.
+
 **Outcome check:** API specifies a report data response; UI report generation depends on M&V. Availability timing, partial data, and stale report behavior are undocumented.
 
 ## Flow

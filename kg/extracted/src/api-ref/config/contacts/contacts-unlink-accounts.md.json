@@ -1,69 +1,92 @@
 {
   "source": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
   "title": "Unlink a contact from accounts",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contacts-unlink-accounts",
-      "name": "Unlink a contact from accounts",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink",
-      "steps": [
-        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 404: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink"
+      "id": "contact",
+      "fields": [
+        { "name": "contact_id", "required": "not documented", "type": "string", "rule": "Unique ID of the contact; retrievable from contacts/search", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "You can retrieve the contact ID of a contact from the contacts/search request." }] }
+      ]
+    },
+    {
+      "id": "account",
+      "fields": [
+        { "name": "account_identifiers", "required": "not documented", "type": "array", "rule": "Comma-separated account IDs in an array; a single ID unlinks only one account", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method, Request body", "quote": "In the request body, specify comma-separated account IDs in an array." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "{\n    \"account_identifiers\": [\n        string\n    ]\n}",
-      "evidence": {}
+      "id": "unlink-contact-from-accounts-post",
+      "name": "Unlink a contact from accounts (POST)",
+      "api_path": "POST /api/configuration/v1/contacts/{contact_id}/unlink",
+      "operates_on": ["contact", "account"],
+      "creates": [],
+      "steps": [
+        "Retrieve the contact ID from the contacts/search request",
+        "Send a POST request to unlink with the contact ID in the path",
+        "Set Content-Type and Accept headers to application/json",
+        "In the request body specify account IDs in the account_identifiers array"
+      ],
+      "parameters": [
+        { "name": "contact_id", "in": "path", "required": "not documented", "type": "not documented", "description": "Unique ID of the contact (text says 'that you want to link to accounts').", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "is the unique ID of the contact that you want to link to accounts." }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method, Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method, Header table", "quote": "Accept| application/json" }] },
+        { "name": "account_identifiers", "in": "body", "required": "not documented", "type": "array", "description": "Comma-separated account IDs in an array to unlink the contact from.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method, Request body", "quote": "In the request body, specify comma-separated account IDs in an array." }] }
+      ],
+      "preconditions": [
+        { "needs": "contact-exists-and-contact-id-known", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "You can retrieve the contact ID of a contact from the contacts/search request." }] },
+        { "needs": "contact-linked-to-listed-accounts", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "Use a POST request to unlink an existing contact from one or more accounts." }] }
+      ],
+      "constraints": [
+        { "text": "The request unlinks the contact from all accounts specified in the request body.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "The request unlinks the contact from the all the accounts specified in the request body." }] },
+        { "text": "If the body lists all accounts linked to the contact, the contact is unlinked from all accounts and then deleted from the system.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "the request unlinks the contact from all accounts first, and then deletes the contact from the system." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method, Response table", "quote": "200|Successful" }] },
+        { "code": "404", "meaning": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method, Response table", "quote": "404|Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "POST method", "quote": "Use a POST request to unlink an existing contact from one or more accounts." }]
     },
     {
-      "title": "Example request body",
-      "code": "{\n   \"account_identifiers\": [\"dr_prog_acct5\",\"dr_prog_acct10\"]\n\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Request body",
-      "code": "{\n    \"account_identifiers\": [\n        string\n    ]\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body",
-      "code": "{\n   \"account_identifiers\": [\"dr_prog_acct5\",\"dr_prog_acct10\"]\n\n}",
-      "evidence": {}
+      "id": "unlink-contact-from-accounts-delete",
+      "name": "Unlink a contact from accounts (DELETE)",
+      "api_path": "DELETE /api/configuration/v1/contacts/{contact_id}/unlink",
+      "operates_on": ["contact", "account"],
+      "creates": [],
+      "steps": [
+        "Retrieve the contact ID from the contacts/search request",
+        "Send a DELETE request to unlink with the contact ID in the path",
+        "Set Content-Type and Accept headers to application/json",
+        "In the request body specify account IDs in the account_identifiers array"
+      ],
+      "parameters": [
+        { "name": "contact_id", "in": "path", "required": "not documented", "type": "not documented", "description": "Unique ID of the contact (text says 'that you want to link to accounts').", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method", "quote": "is the unique ID of the contact that you want to link to accounts." }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method, Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method, Header table", "quote": "Accept| application/json" }] },
+        { "name": "account_identifiers", "in": "body", "required": "not documented", "type": "array", "description": "Comma-separated account IDs in an array to unlink the contact from.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method, Request body", "quote": "In the request body, specify comma-separated account IDs in an array." }] }
+      ],
+      "preconditions": [
+        { "needs": "contact-exists-and-contact-id-known", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method", "quote": "You can retrieve the contact ID of a contact from the contacts/search request." }] },
+        { "needs": "contact-linked-to-listed-accounts", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method", "quote": "Use a DELETE request to unlink an existing contact from one or more accounts." }] }
+      ],
+      "constraints": [
+        { "text": "The request unlinks the contact from all accounts specified in the request body.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method", "quote": "The request unlinks the contact from the all the accounts specified in the request body." }] },
+        { "text": "If the body lists all accounts linked to the contact, the contact is unlinked from all accounts and then deleted from the system.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method", "quote": "the request unlinks the contact from all accounts first, and then deletes the contact from the system." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method, Response table", "quote": "200|Successful" }] },
+        { "code": "404", "meaning": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method, Response table", "quote": "404|Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md", "locator": "DELETE method", "quote": "Use a DELETE request to unlink an existing contact from one or more accounts." }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "CONFLICT: the contact_id description in both the POST and DELETE sections says 'the contact that you want to link to accounts' although the operation unlinks (likely copy-paste from the link page).",
+    "Side effect: unlinking all of a contact's accounts also deletes the contact; this is the only contact-deletion behavior in these pages, while _index.md lists 'Delete an existing contact' as a task.",
+    "POST and DELETE sections are otherwise identical; how they differ in behavior is not documented. A request body with DELETE is documented.",
+    "404 is used for 'incorrect input or unsupported format'; sibling pages use 400/406. Not resolved.",
+    "Required status of account_identifiers and headers is not documented."
+  ]
 }

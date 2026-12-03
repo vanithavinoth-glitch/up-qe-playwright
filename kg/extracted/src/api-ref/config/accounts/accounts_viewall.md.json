@@ -1,506 +1,77 @@
 {
   "source": "src/api-ref/config/accounts/accounts_viewall.md",
   "title": "View all accounts",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-accounts-viewall",
-      "name": "View all accounts",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/accounts?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;",
-      "steps": [
-        "GET /api/configuration/v1/accounts?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of accounts displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of accounts shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 accounts on a page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the accounts in the sets of 20 accounts, and then shows the first page with the first 20 accounts. The `links` section of the output provides the URI to view the next page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (account ID), `account_name` (account name), `first_name` (first name of the account holder), and `last_name`  (last name of the account holder).    Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "street",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "zip",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "city",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "state",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "country",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "account_type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "rate_class",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "last_move_in_date",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "custom_attributes",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "lat",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "long",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "account_name",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_account_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "first_name",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "last_name",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "email",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "phone",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "last_move_in_date",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "child_accounts_count",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_points_count",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/accounts/accounts_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/accounts/accounts_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/accounts?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;"
+      "id": "account",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "Unique ID of the account.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row id", "quote": "id|Unique ID of the account." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "The type of the resource. This parameter is accounts.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row type", "quote": "The type of the resource. This parameter is accounts." }] },
+        { "name": "street", "required": "not documented", "type": "string", "rule": "The name of the street where the account is based.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row street", "quote": "The name of the street where the account is based." }] },
+        { "name": "zip", "required": "not documented", "type": "int (per JSON example)", "rule": "The postal code of the area where the account is based.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row zip", "quote": "The postal code of the area where the account is based." }] },
+        { "name": "city", "required": "not documented", "type": "string", "rule": "The city where the account is based.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row city", "quote": "The city where the account is based." }] },
+        { "name": "state", "required": "not documented", "type": "string", "rule": "The state where the account is based.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row state", "quote": "The state where the account is based." }] },
+        { "name": "country", "required": "not documented", "type": "string", "rule": "The country where the account is based.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row country", "quote": "The country where the account is based." }] },
+        { "name": "account_type", "required": "not documented", "type": "string", "rule": "Supported values: Residential, Industrial, Commercial", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row account_type", "quote": "Supported values are:Residential, Industrial, and Commercial." }] },
+        { "name": "rate_class", "required": "not documented", "type": "string", "rule": "Do not use if no rate class is configured for the Flex environment", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row rate_class", "quote": "Do not use this parameter if no rate class is configured for your Flex environment." }] },
+        { "name": "last_move_in_date", "required": "not documented", "type": "string", "rule": "ISO 8601 format", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row last_move_in_date", "quote": "The last move-in time of the account in the ISO 8601 format." }] },
+        { "name": "custom_attributes", "required": "not documented", "type": "object", "rule": "Custom attribute values in key-value pairs in the JSON format", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row custom_attributes", "quote": "you can specify custom attribute values in key-value pairs in the JSON format." }] },
+        { "name": "lat", "required": "not documented", "type": "number", "rule": "Latitude of the account location.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row lat", "quote": "Latitude of the account location." }] },
+        { "name": "long", "required": "not documented", "type": "number", "rule": "Longitude of the account location.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row long", "quote": "Longitude of the account location." }] },
+        { "name": "account_name", "required": "not documented", "type": "string", "rule": "Name of the account.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row account_name", "quote": "account_name|Name of the account." }] },
+        { "name": "parent_account_id", "required": "not documented", "type": "null or string", "rule": "Unique ID of the parent account.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row parent_account_id", "quote": "Unique ID of the parent account." }] },
+        { "name": "first_name", "required": "not documented", "type": "string", "rule": "The first name of the utility representative.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row first_name", "quote": "The first name of the utility representative." }] },
+        { "name": "last_name", "required": "not documented", "type": "string", "rule": "The last name of the utility representative.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row last_name", "quote": "The last name of the utility representative." }] },
+        { "name": "email", "required": "not documented", "type": "string", "rule": "The email of the utility representative.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row email", "quote": "The email of the utility representative." }] },
+        { "name": "phone", "required": "not documented", "type": "string", "rule": "The phone number of the utility representative.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row phone", "quote": "The phone number of the utility representative." }] },
+        { "name": "child_accounts_count", "required": "not documented", "type": "number", "rule": "The number of child accounts.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row child_accounts_count", "quote": "The number of child accounts." }] },
+        { "name": "service_points_count", "required": "not documented", "type": "number", "rule": "The number of service points under this account.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body parameters, row service_points_count", "quote": "The number of service points under this account." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of accounts displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of accounts shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 accounts on a page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the accounts in the sets of 20 accounts, and then shows the first page with the first 20 accounts. The `links` section of the output provides the URI to view the next page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (account ID), `account_name` (account name), `first_name` (first name of the account holder), and `last_name`  (last name of the account holder).    Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "street",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "zip",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "city",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "state",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "country",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "account_type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "rate_class",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "last_move_in_date",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "custom_attributes",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "lat",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "long",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "account_name",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_account_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "first_name",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "last_name",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "email",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "phone",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "last_move_in_date",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "child_accounts_count",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_points_count",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-accounts",
+      "name": "View all accounts (paginated, sortable)",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/accounts?page[size]={page_size}&page[number]={page_number}&sort={sorting_parameter}",
+      "operates_on": ["account"],
+      "creates": [],
+      "steps": [
+        "Send a GET request with Accept: application/json.",
+        "Optionally set page[size], page[number] and sort query parameters.",
+        "Use the links section (self, first, prev, next, last) at the end of each page to navigate."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "not documented (example 10)", "description": "Number of accounts displayed on a single page; up to 100 per page; default 20.",
+          "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 accounts on a page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "not documented (example 15)", "description": "The specific page in the series of pages that you want to view; default 1.",
+          "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Request parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "not documented", "description": "Sort ascending by id, account_name, first_name or last_name; prefix - for descending; default id.",
+          "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Request parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Maximum page size is 100 accounts; default page size 20.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 accounts on a page." }] },
+        { "text": "Without page size and number, accounts are arranged in sets of 20 and the first page is shown.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Request parameters, row page[number]", "quote": "shows the first page with the first 20 accounts" }] },
+        { "text": "Sortable by id, account_name, first_name, last_name only.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Request parameters, row sort", "quote": "You can sort the results in the ascending order based on the values of the following parameters" }] },
+        { "text": "Contact details are not returned; use the contacts API.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Closing note", "quote": "This API doesn't show any contact details." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response table", "quote": "200|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response table", "quote": "400| Failed because of incorrect input or unsupported format." }] },
+        { "code": "200 body", "meaning": "data array of accounts plus meta.total_count and links.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Response body", "quote": "As the response of this request is paginated" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/accounts/accounts_viewall.md", "locator": "Intro", "quote": "You can view all the existing accounts with the help of the GET request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n   \"data\": [\n           {\n            \"id\": string,\n            \"type\": \"accounts\",\n            \"attributes\": {\n                \"street\": string,\n                \"zip\": int,\n                \"city\": string,\n                \"state\": string,\n                \"country\": string,\n                \"account_type\": string,\n                \"rate_class\": string,\n                \"custom_attributes\": {\n                    \"attribute1\": string,\n                    \"attribute2\": string\n                },\n                 \"lat\": number,\n                 \"long\": number,\n                 \"account_name\": string,\n                 \"parent_account_id\": null or string,\n                 \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"phone\": string,\n                \"last_move_in_date\": string,\n                \"child_accounts_count\": number,\n                \"service_points_count\": number\n            }\n        },\n        ...,\n        ...,\n        ],\n    \"meta\": {\n    \"total_count\": number\n  },\n\"links\":\n    {\n        \"self\": \"string\",\n        \"first\": \"string\",\n        \"prev\": \"string\",\n        \"next\": \"string\",\n        \"last\": \"string\"\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "page[size] description says the number of accounts per page 'matches the number specified with the page[number] parameter', which conflicts with page[size] defining accounts per page; not resolved.",
+    "Request parameters table lists the page[size] and page[number] types as not documented (only examples 10 and 15).",
+    "Response example includes meta.total_count, which is not described in the response body parameters table.",
+    "JSON example shows zip as int while the field is described as a postal code (create/update docs show string).",
+    "Response parameters table lists last_move_in_date twice with different wording.",
+    "Required/optional is not documented for header keys."
+  ]
 }

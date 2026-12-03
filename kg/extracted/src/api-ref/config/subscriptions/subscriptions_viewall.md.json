@@ -1,104 +1,89 @@
 {
   "source": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
   "title": "View all subscriptions",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-subscriptions-viewall",
-      "name": "View all subscriptions",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/subscriptions",
-      "steps": [
-        "GET /api/configuration/v1/subscriptions with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of subscriptions displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of subscriptions shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the subscriptions in the sets of 20 subscriptions, and then shows the first page with the first 20 subscriptions. The `links` section of the output provides the URI to view the next page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (subscription ID), `resource_type`, `start_date`, and `end_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/subscriptions"
+      "id": "subscription",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "The unique ID of a subscription (response field).",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row id", "quote": "id|The unique ID of a subscription." }] },
+        { "name": "type", "required": null, "type": "string", "rule": "For this request, always subscriptions.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row type", "quote": "For this request, this value is always subscriptions." }] },
+        { "name": "start_date", "required": null, "type": "date", "rule": "The day when the subscription started.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row start_date", "quote": "The day when the subscription started." }] },
+        { "name": "end_date", "required": null, "type": "date", "rule": "The day when the subscription has ended or will end.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row end_date", "quote": "The day when the subscription has ended or will end." }] },
+        { "name": "resource_id", "required": null, "type": "string", "rule": "The unique ID of the resource for which this subscription is created.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row resource_id", "quote": "The unique ID of the resource for which this subscription is created." }] },
+        { "name": "resource_type", "required": null, "type": "string", "rule": "Possible values are accounts, service_points, and devices.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row resource_type", "quote": "Possible values are accounts, service_points, and devices." }] },
+        { "name": "program_id", "required": null, "type": "string", "rule": "The unique ID of the program that has offered subscription to the resource.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row program_id", "quote": "The unique ID of the program that has offered subscription to the resource." }] },
+        { "name": "program_name", "required": null, "type": "string", "rule": "The name of the program that has offered subscription to the resource.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row program_name", "quote": "The name of the program that has offered subscription to the resource." }] },
+        { "name": "program_status", "required": null, "type": "string", "rule": "Possible values: enabled, disabled, deleted.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row program_status", "quote": "Possible values: enabled, disabled, deleted" }] },
+        { "name": "program_updated_at", "required": null, "type": "string", "rule": "The date (in YYYY-MM-DD format) when the program was last updated.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row program_updated_at", "quote": "The date (in YYYY-MM-DD format) when the program was last updated." }] },
+        { "name": "subscription_type", "required": null, "type": "string", "rule": "The type of subscription (Primary or Secondary).",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row subscription_type", "quote": "The type of subscription (Primary or Secondary)." }] },
+        { "name": "parent_subscription_id", "required": null, "type": "string", "rule": "For secondary subscriptions, the ID of the parent subscription.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row parent_subscription_id", "quote": "For secondary subscriptions, this field indicates the ID of the parent subscription." }] },
+        { "name": "contract_id", "required": null, "type": "string", "rule": "For resources subscribed to a program with a primary subscription, the associated contract ID; otherwise null.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response body table, row contract_id", "quote": "For other resources, the field shows null." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of subscriptions displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of subscriptions shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the subscriptions in the sets of 20 subscriptions, and then shows the first page with the first 20 subscriptions. The `links` section of the output provides the URI to view the next page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (subscription ID), `resource_type`, `start_date`, and `end_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-subscriptions",
+      "name": "View all subscriptions",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/subscriptions",
+      "operates_on": ["subscription"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to the subscriptions endpoint with Accept set to application/json",
+        "Optionally add page[size], page[number] and sort query parameters",
+        "Read the paginated data array and use the links section (self, first, prev, next, last) to navigate pages"
+      ],
+      "parameters": [
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of subscriptions on a single page; up to 100 records; default 20; example 10.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 records on a page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "The page to view; default 1; example 15. Without size and number, the first page of 20 subscriptions is shown.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Request parameters, row page[number]", "quote": "then shows the first page with the first 20 subscriptions." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Ascending sort by id, resource_type, start_date, end_date; prefix with - for descending. Default id; examples id, -start_date.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Request parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Up to 100 records can be viewed on a page.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 records on a page." }] },
+        { "text": "Sorting is supported on id, resource_type, start_date and end_date.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Request parameters, row sort", "quote": "You can sort the results in the ascending order based on the values of the following parameters" }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; paginated response with a data array and a links section (self, first, prev, next, last).",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Intro", "quote": "The GET request helps you view all the subscriptions that exist in your Flex environment." },
+        { "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/configuration/v1/subscriptions" }
+      ]
     }
   ],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "page[size] limit is 100 here; the search page documents 5000 for the same parameter.",
+    "The page[size] description says the number shown per page matches the number specified with page[number] (appears to be copy-paste residue; page[number] is the page index).",
+    "Keyset pagination (page[last_id]) is documented on the search page but not on this page; whether it is supported here is not documented.",
+    "The _index page describes the API as viewing \"primary subscriptions\" while this page says \"all the subscriptions\"; not reconciled.",
+    "Response body skeleton has no outer braces and shows an ellipsis (...) entry; the links structure is not shown.",
+    "Filtering options are not documented for this operation."
+  ]
 }

@@ -1,123 +1,66 @@
 {
   "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
   "title": "Search service point - rate plan relationships",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-rate-plans-search",
-      "name": "Search service point - rate plan relationships",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v2/service-point-rate-plans/search",
-      "steps": [
-        "POST /api/configuration/v2/service-point-rate-plans/search with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages.     You can view up to 1000 results on a page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "`page[last_id]`",
-          "required": false,
-          "type": "string",
-          "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.          Sort parameter doesn't work when `page[last_id]` is used as a request parameter.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        },
-        {
-          "limit": "HTTP 422: Failed because an entry could not be processed.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because an entry c"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v2/service-point-rate-plans/search"
+      "id": "service_point_rate_plan",
+      "fields": [
+        { "name": "service_point_id", "required": true, "type": "array of strings", "rule": "Service point identifier(s) to search for.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request body parameters, row service_point_id", "quote": "service_point_id|Y|Service point identifier." }] },
+        { "name": "rate_plan_id", "required": true, "type": "string", "rule": "Rate plan identifier to search for.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request body parameters, row rate_plan_id", "quote": "rate_plan_id|Y|Rate plan identifier." }] },
+        { "name": "active_at", "required": false, "type": "datetime", "rule": "Activation duration date.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request body parameters, row active_at", "quote": "active_at|N|Activation duration date." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages.     You can view up to 1000 results on a page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "`page[last_id]`",
-      "required": false,
-      "type": "string",
-      "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.          Sort parameter doesn't work when `page[last_id]` is used as a request parameter.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "search-service-point-rate-plans",
+      "name": "Search and retrieve service point - rate plan relationships",
+      "api_path": "POST /api/configuration/v2/service-point-rate-plans/search",
+      "steps": [
+        "Send a POST request to the search URL with Accept and Content-Type set to application/json",
+        "Optionally set page[size], page[last_id] and sort query parameters",
+        "In the request body set search.service_point_id, search.rate_plan_id and optionally search.active_at",
+        "Read the paginated results and use the links section to move between pages"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of resources on a single page; default 1000, up to 1000 results per page. Example 10.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row page[size]", "quote": "page[size]|N|The number of resources displayed on a single page." }, { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 1000 results on a page." }] },
+        { "name": "page[last_id]", "in": "query", "required": false, "type": "string", "description": "Enables keyset pagination; the response shows IDs greater than the specified relationship ID; use an empty string for the first page. Example 0001a0a6.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row page[last_id]", "quote": "page[last_id]|N|Enables keyset pagination for large datasets." }, { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row page[last_id]", "quote": "To obtain the first page of results, use page[last_id] with an empty string." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Sort ascending by service_point_id, rate_plan_id or start_date; prefix with - for descending. Default rate_plan_id; examples rate_plan_id, -start_date.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row sort", "quote": "sort|N|The sorting parameter." }, { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row sort", "quote": "Sort parameter doesn't work when page[last_id] is used as a request parameter." }] },
+        { "name": "search.service_point_id", "in": "body", "required": true, "type": "array of strings", "description": "Service point identifier. Example ad-sp1.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request body parameters, row service_point_id", "quote": "service_point_id|Y|Service point identifier." }] },
+        { "name": "search.rate_plan_id", "in": "body", "required": true, "type": "string", "description": "Rate plan identifier. Example plan_1-142b.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request body parameters, row rate_plan_id", "quote": "rate_plan_id|Y|Rate plan identifier." }] },
+        { "name": "search.active_at", "in": "body", "required": false, "type": "datetime", "description": "Activation duration date. Examples 2018-11-01, 2018-11-03.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request body parameters, row active_at", "quote": "active_at|N|Activation duration date." }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-rate-plan-relationships-exist-matching-the-search-criteria", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Intro", "quote": "search and retrieve service point - rate plan relationships" }] }
+      ],
+      "constraints": [
+        { "text": "A page can show up to 1000 results (default 1000).", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 1000 results on a page." }] },
+        { "text": "The sort parameter does not work when page[last_id] is used.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row sort", "quote": "Sort parameter doesn't work when page[last_id] is used as a request parameter." }] },
+        { "text": "Sorting is supported only by service_point_id, rate_plan_id and start_date.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row sort", "quote": "service_point_id, rate_plan_id, start_date" }] },
+        { "text": "Keyset pagination uses alphanumeric ordering of IDs, for example 0001a0 < 0001b0 < 0001c1.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request parameters, row page[last_id]", "quote": "For example, 0001a0 < 0001b0 < 0001c1." }] },
+        { "text": "The response is paginated; self, first, prev, next and last URIs appear in the links section.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Response", "quote": "As the response of this request is paginated" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; paginated list of matching relationships (response body not documented on this page).", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": 422, "meaning": "Failed because an entry could not be processed.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Response, 422 row", "quote": "Failed because an entry could not be processed." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Intro", "quote": "The search POST request helps you search and retrieve service point - rate plan relationships" },
+        { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md", "locator": "Request", "quote": "POST https://<flex_gateway_fqdn>/api/configuration/v2/service-point-rate-plans/search" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"search\": {\n    \"service_point_id\": [\n      string,\n      string\n    ],\n    \"rate_plan_id\": string,\n    \"active_at\": datetime\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example",
-      "code": "{\n    \"search\": {\n        \"service_point_id\": [\"ad-sp1\", \"00_11_sp\"],\n        \"rate_plan_id\": \"plan_1-142b\",\n        \"active_at\": \"2018-11-01,2018-11-03\"\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The intro says searching is 'by specifying values for relationship ID parameters', but the request body has service_point_id, rate_plan_id and active_at (no relationship ID).",
+    "service_point_id and rate_plan_id are both marked required (Y), although a search would normally allow criteria to be omitted; documented as written, not resolved.",
+    "active_at is typed datetime in the skeleton, described only as 'Activation duration date', and the example passes a string '2018-11-01,2018-11-03' (a comma-separated range); semantics of the range are not documented.",
+    "page[last_id] text refers to 'sorting subscription IDs' (copy-paste residue) where relationship IDs are meant.",
+    "page[number] is not documented for this endpoint; page[last_id] keyset pagination is used instead.",
+    "The response body is not documented on this page, only the status codes and the pagination links.",
+    "No header Note about client programs on this page; required status of headers is not documented."
+  ]
 }

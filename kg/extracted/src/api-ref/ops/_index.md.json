@@ -1,12 +1,11 @@
 {
   "source": "src/api-ref/ops/_index.md",
   "title": "Operations service",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Pure index/navigation page: it documents no API operation, path, parameter or response. Evidence of scope: 'The operations service helps you manage and operate their system' (heading 'Operations service').",
+    "The page lists managing flexibility, scheduling events, dispatching assets and retrieving telemetry as service scope but names no operations; the child operations are only documented on their own pages."
+  ]
 }

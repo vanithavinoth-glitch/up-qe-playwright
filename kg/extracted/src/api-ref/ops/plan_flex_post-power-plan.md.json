@@ -1,111 +1,69 @@
 {
   "source": "src/api-ref/ops/plan_flex_post-power-plan.md",
   "title": "POST power plan",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-post-power-plan",
-      "name": "POST power plan",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/power-plans",
-      "steps": [
-        "POST /api/operations/v1/power-plans with request body"
-      ],
-      "parameters": [
-        {
-          "name": "resource_uid",
-          "required": false,
-          "type": "string",
-          "description": "\"battery_001\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "power_kw",
-          "required": false,
-          "type": "string",
-          "description": "100.0",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/power-plans"
+      "id": "power-plan",
+      "fields": [
+        { "name": "resource_uid", "required": null, "type": "string", "rule": "A unique identifier for the planned resource.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row resource_uid", "quote": "A unique identifier for the planned resource" }] },
+        { "name": "start_utc", "required": null, "type": "datetime", "rule": "The starting timestamp of the plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row start_utc", "quote": "The starting timestamp of the plan interval, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "datetime", "rule": "The end timestamp of the requested plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row end_utc", "quote": "The end timestamp of the requested plan interval, in Zulu format" }] },
+        { "name": "power_kw", "required": null, "type": "float", "rule": "Planned power output in kW; positive = produced, negative = consumed; 5 decimal places.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row power_kw", "quote": "Positive values indicate power produced and negative values indicate power consumed." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "resource_uid",
-      "required": false,
-      "type": "string",
-      "description": "\"battery_001\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "power_kw",
-      "required": false,
-      "type": "string",
-      "description": "100.0",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "post-power-plan",
+      "name": "POST (publish) an externally generated power plan",
+      "api_path": "POST /api/operations/v1/power-plans",
+      "operates_on": ["power-plan"],
+      "steps": [
+        "Send POST to /api/operations/v1/power-plans on the Flex gateway with Accept and Content-Type set to application/json",
+        "Provide a data array; each item has resource_uid and a plans array of intervals with start_utc, end_utc and power_kw"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; whether required is not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Header", "quote": "application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Header", "quote": "Content-Type" }] },
+        { "name": "resource_uid", "in": "body", "required": null, "type": "string", "description": "A unique identifier for the planned resource.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row resource_uid", "quote": "A unique identifier for the planned resource" }] },
+        { "name": "start_utc", "in": "body", "required": null, "type": "datetime", "description": "The starting timestamp of the plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row start_utc", "quote": "The starting timestamp of the plan interval, in Zulu format." }] },
+        { "name": "end_utc", "in": "body", "required": null, "type": "datetime", "description": "The end timestamp of the requested plan interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row end_utc", "quote": "The end timestamp of the requested plan interval, in Zulu format" }] },
+        { "name": "power_kw", "in": "body", "required": null, "type": "float", "description": "The planned power output, in kW, for the resource, as a float.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row power_kw", "quote": "The planned power output, in kW, for the resource, as a float." }] }
+      ],
+      "preconditions": [
+        { "needs": "a resource (resource_uid) exists in Flex to which the plan applies", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Request body parameters, row resource_uid", "quote": "A unique identifier for the planned resource" }] }
+      ],
+      "constraints": [
+        { "text": "A newly published plan overlapping an existing plan removes and supersedes the previous plan.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Intro paragraph 2", "quote": "the previous plan will be removed and superseded by the new one" }] },
+        { "text": "Plans are a time series of power values per interval; Flex steers the resource toward the target per interval.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Intro paragraph 2", "quote": "Plans are provided as a time series of power values per interval." }] },
+        { "text": "Externally published plans are taken up by Flex real-time optimization and control components.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Intro paragraph 1", "quote": "Those plans will be transparently taken up by the Flex real-time optimization and control components." }] }
+      ],
+      "outcomes": [
+        { "code": "201", "meaning": "Success.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Response", "quote": "HTTP Success code: 201" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_post-power-plan.md", "locator": "Intro paragraph 1", "quote": "the platform also allows a user to publish externally generated plans" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "### Request body parameters\n\n| Parameter |Description |Example|\n|:---------|:---------|:---------|\n|resource_uid | A unique identifier for the planned resource| \"battery_001\"|\n|start_utc| The starting timestamp of the plan interval, in Zulu format.| \"2018-11-01T01:00:00Z\"|\n|end_utc| The end timestamp of the requested plan interval, in Zulu format\t| \"2018-11-01T02:00:00Z\"|\n|power_kw | The planned power output, in kW, for the resource, as a float. Positive values indicate power produced and negative values indicate power consumed. Float precision is 5 decimal places\t| 100.0|\n\n**Example**",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Formatting: Request, Header and Request body sections are inconsistent in heading level (Request is bold text, Header/Request body are H2); not a content conflict.",
+    "Required/optional status of every body parameter and header is not documented.",
+    "Only the 201 success code is documented; error codes are not documented.",
+    "Intro says plans are normally 'generated by Flex's planning optimizer' but no statement links this POST to the Run Planning Optimizer call; no ordered call sequence is documented on this page."
+  ]
 }

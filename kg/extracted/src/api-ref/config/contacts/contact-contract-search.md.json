@@ -1,197 +1,56 @@
 {
   "source": "src/api-ref/config/contacts/contact-contract-search.md",
   "title": "Search contacts associated with a contract",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contact-contract-search",
-      "name": "Search contacts associated with a contract",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v1/contract_contacts/search",
-      "steps": [
-        "POST /api/configuration/v1/contract_contacts/search with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "0001784868",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "contract_contacts",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "username",
-          "required": false,
-          "type": "string",
-          "description": "testtenant_bmp2tcm",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "first_name",
-          "required": false,
-          "type": "string",
-          "description": "George",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "last_name",
-          "required": false,
-          "type": "string",
-          "description": "Wickham",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "email",
-          "required": false,
-          "type": "string",
-          "description": "george.w@example.com",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "assigned",
-          "required": false,
-          "type": "string",
-          "description": "true",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/contacts/contact-contract-search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/contacts/contact-contract-search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v1/contract_contacts/search"
+      "id": "contract-contact",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "The identifier of the contract", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "id|The identifier of the contract." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "The type of the resource; example contract_contacts", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "type|The type of the resource.|contract_contacts" }] },
+        { "name": "username", "required": "not documented", "type": "string", "rule": "The unique ID of a contact", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "username|The unique ID of a contact." }] },
+        { "name": "first_name", "required": "not documented", "type": "string", "rule": "The contact's first name", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "first_name|The contact's first name." }] },
+        { "name": "last_name", "required": "not documented", "type": "string", "rule": "The contact's last name", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "last_name|The contact's last name." }] },
+        { "name": "email", "required": "not documented", "type": "string", "rule": "The contact's email ID", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "email|The contact's email ID." }] },
+        { "name": "assigned", "required": "not documented", "type": "boolean", "rule": "Indicates whether the resource is one of the assigned contacts under the contract", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response body parameters", "quote": "Indicates whether the resource is one of the assigned contacts under the contract." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "0001784868",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "contract_contacts",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "username",
-      "required": false,
-      "type": "string",
-      "description": "testtenant_bmp2tcm",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "first_name",
-      "required": false,
-      "type": "string",
-      "description": "George",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "last_name",
-      "required": false,
-      "type": "string",
-      "description": "Wickham",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "email",
-      "required": false,
-      "type": "string",
-      "description": "george.w@example.com",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "assigned",
-      "required": false,
-      "type": "string",
-      "description": "true",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "search-contacts-by-contract",
+      "name": "Search contacts associated with a contract",
+      "api_path": "POST /api/configuration/v1/contract_contacts/search",
+      "operates_on": ["contract-contact"],
+      "creates": [],
+      "steps": [
+        "Send a POST request to contract_contacts/search",
+        "Set Accept and Content-Type headers to application/json",
+        "In the request body specify a unique contract ID in search.id",
+        "Page through results using the links section (self, first, prev, next, last)"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "search.id", "in": "body", "required": true, "type": "string", "description": "Unique contract ID.", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Request body", "quote": "In the request body, specify a unique contract ID." }] }
+      ],
+      "preconditions": [
+        { "needs": "contract-id-known", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Request body Tip", "quote": "you can retrieve the contract ID of an account from the response of a POST subscriptions/search request." }] }
+      ],
+      "constraints": [
+        { "text": "Response is paginated; page links are under the links section.", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response", "quote": "As the response of this request is paginated" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful; data array with id, type and contact attributes (username, first_name, last_name, email, assigned)", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response table", "quote": "200|Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Response table", "quote": "406|Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contacts/contact-contract-search.md", "locator": "Intro", "quote": "Use a POST request to search all contacts associated with a contract." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"search\": {\n    \"id\": string\n\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body",
-      "code": "{\n  \"search\": {\n    \"id\": \"0001784868\"\n\n  }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response body",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"username\": string,\n                \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"assigned\": boolean\n            }\n        }\n\n      ]\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example response body",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n      {\n        \"id\": \"0001784868\",\n        \"type\": \"contract_contacts\",\n        \"attributes\": {\n              \"username\": \"testtenant_bmp2tcm\",\n              \"first_name\": \"George\",\n              \"last_name\": \"Wickham\",\n              \"email\": \"george.w@example.com\",\n              \"assigned\": true\n            }\n        },\n      {\n          \"id\": \"0001784868\",\n          \"type\": \"contract_contacts\",\n          \"attributes\": {\n                \"username\": \"testtenant_cmc8zyq\",\n                \"first_name\": \"Emma\",\n                \"last_name\": \"Woodhouse\",\n                \"email\": \"emma.w@example.com\",\n                \"assigned\": false\n            }\n      }\n  ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Intro says the search returns all contacts associated with a contract, but the example response includes a contact with assigned false; the meaning of 'associated' versus 'assigned' is not documented.",
+    "In the response, id is described as the identifier of the contract (same value repeated per contact), while username is the contact ID; this differs from contacts/search where id is the contact ID.",
+    "Tip says contract ID is visible in the 'classic Flex UI'; the sibling link/unlink pages say 'Flex UI'. Not resolved.",
+    "Required status of headers is not documented."
+  ]
 }

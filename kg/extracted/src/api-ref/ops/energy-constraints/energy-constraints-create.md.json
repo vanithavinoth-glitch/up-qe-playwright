@@ -1,428 +1,140 @@
 {
   "source": "src/api-ref/ops/energy-constraints/energy-constraints-create.md",
   "title": "Create a new energy constraint",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [
     {
-      "id": "new",
+      "id": "energy_constraint",
       "fields": [
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "The start time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format."
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "The end time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format."
-        },
-        {
-          "name": "priority",
-          "required": true,
-          "type": "string",
-          "description": "The priority of the constraint. If two constraints have overlapping times, the constraint with the higher value takes priority."
-        },
-        {
-          "name": "time_zone",
-          "required": true,
-          "type": "string",
-          "description": "The time zone of the periodic constraint in the tz database format."
-        },
-        {
-          "name": "day_of_week",
-          "required": false,
-          "type": "string",
-          "description": "This parameter is required only when the constraint recurrence is `weekly`. The parameter determines on which day of the week the constraint is valid. `0` indicates Sunday, `6` indicates Saturday."
-        },
-        {
-          "name": "day_of_month",
-          "required": false,
-          "type": "string",
-          "description": "This parameter is required only when the constraint recurrence is `monthly` or `yearly`. It determines on which day of the month the constraint is valid. Possible values: 1-31. Months that don't have days 29-31 are ignored for the constraints where `day_of_month` is 29-31."
-        },
-        {
-          "name": "month",
-          "required": false,
-          "type": "string",
-          "description": "This parameter is required only when the constraint recurrence is `yearly`. It determines in which month the constraint is valid. Possible values: 1-11."
-        },
-        {
-          "name": "min_kwh",
-          "required": true,
-          "type": "string",
-          "description": "The minimum energy value for the constraint in kWh."
-        },
-        {
-          "name": "max_kwh",
-          "required": true,
-          "type": "string",
-          "description": "The maximum energy value for the constraint in kWh."
-        }
+        { "name": "id", "required": true, "type": "string", "rule": "Unique ID of the energy constraint.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row id", "quote": "id|Y|Unique ID of the energy constraint." }] },
+        { "name": "type", "required": true, "type": "string", "rule": "Always set to energy_constraints.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row type", "quote": "type|Y|The type of the constraint. Always set this parameter to energy_constraints." }] },
+        { "name": "resource_type", "required": true, "type": "int (body schema) / devices (table)", "rule": "Always set to devices.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row resource_type", "quote": "Always set this parameter to devices." }, { "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body (schema)", "quote": "\"resource_type\": int," }] },
+        { "name": "resource_id", "required": true, "type": "string", "rule": "Unique ID of the device for which the constraint is created.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row resource_id", "quote": "resource_id|Y|The unique ID of the device for which you want to create the energy constraint." }] },
+        { "name": "market_product_id", "required": false, "type": "string", "rule": "ID of the market product associated with the constraint.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row market_product_id", "quote": "market_product_id|N|The ID of the market product associated with this constraint." }] },
+        { "name": "recurrence_type", "required": true, "type": "string", "rule": "One of daily, weekly, monthly, yearly, time. time makes the constraint non-periodic and requires start_utc and end_utc.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row recurrence_type", "quote": "recurrence_type|Y|The periodicity of the constraint. Possible values: daily, weekly, monthly, yearly, time." }] },
+        { "name": "start_time", "required": "conditional: required except when recurrence_type is time", "type": "dateTime (body schema); hhh:mm:ss (table)", "rule": "Start of the availability period, hhh:mm:ss; 00:00:00 is the beginning of the day.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row start_time", "quote": "start_time|Y (except when recurrence_type is time)|The start time of the availability period of the constraint in the hhh:mm:ss format." }] },
+        { "name": "end_time", "required": "conditional: required except when recurrence_type is time", "type": "dateTime (body schema); hhh:mm:ss (table)", "rule": "End of the availability period, hhh:mm:ss; must be greater than start_time; 24:00:00 is the beginning of the next day.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row end_time", "quote": "Its value must be greater than start_time, with 24:00:00 indicating the beginning of the next day." }] },
+        { "name": "start_utc", "required": "conditional: required only when recurrence_type is time", "type": "dateTime", "rule": "Start time of a non-periodic constraint, Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row start_utc", "quote": "start_utc|Y only when recurrence_type is time|The start time of the constraint when recurrence_type is time." }] },
+        { "name": "end_utc", "required": "conditional: required only when recurrence_type is time", "type": "dateTime", "rule": "End time of a non-periodic constraint, Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row end_utc", "quote": "end_utc|Y only when recurrence_type is time|The end time of the constraint when recurrence_type is time." }] },
+        { "name": "priority", "required": true, "type": "int", "rule": "If two constraints have overlapping times, the one with the higher value takes priority.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row priority", "quote": "If two constraints have overlapping times, the constraint with the higher value takes priority." }] },
+        { "name": "time_zone", "required": true, "type": "string", "rule": "Time zone of the periodic constraint in tz database format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row time_zone", "quote": "time_zone|Y|The time zone of the periodic constraint in the tz database format." }] },
+        { "name": "day_of_week", "required": "table says N; description says required only when recurrence is weekly", "type": "int", "rule": "0 is Sunday, 6 is Saturday.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row day_of_week", "quote": "day_of_week|N|This parameter is required only when the constraint recurrence is weekly." }, { "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row day_of_week", "quote": "0 indicates Sunday, 6 indicates Saturday." }] },
+        { "name": "day_of_month", "required": "table says N; description says required only when recurrence is monthly or yearly", "type": "int", "rule": "Possible values 1-31; months without days 29-31 are ignored for those values.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row day_of_month", "quote": "day_of_month|N|This parameter is required only when the constraint recurrence is monthly or yearly." }, { "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row day_of_month", "quote": "Months that don't have days 29-31 are ignored for the constraints where day_of_month is 29-31." }] },
+        { "name": "month", "required": "table says N; description says required only when recurrence is yearly", "type": "int", "rule": "Possible values 1-11.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row month", "quote": "month|N|This parameter is required only when the constraint recurrence is yearly." }, { "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row month", "quote": "Possible values: 1-11." }] },
+        { "name": "min_kwh", "required": true, "type": "number", "rule": "Minimum energy value for the constraint in kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row min_kwh", "quote": "min_kwh|Y|The minimum energy value for the constraint in kWh." }] },
+        { "name": "max_kwh", "required": true, "type": "number", "rule": "Maximum energy value for the constraint in kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters for creating an energy constraint, row max_kwh", "quote": "max_kwh|Y|The maximum energy value for the constraint in kWh." }] }
       ]
     }
   ],
   "tasks": [
     {
-      "id": "api-energy-constraints-create",
+      "id": "create-energy-constraint",
       "name": "Create a new energy constraint",
-      "operates_on": [
-        "new"
-      ],
-      "creates": [
-        "new"
-      ],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/energy_constraints",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/energy_constraints",
+      "operates_on": ["energy_constraint"],
+      "creates": ["energy_constraint"],
       "steps": [
-        "POST /api/operations/v1/energy_constraints with request body"
+        "Send a POST request to the energy_constraints endpoint with Accept and Content-Type set to application/json",
+        "In the body set data.id, data.type (energy_constraints) and data.attributes including resource_type (devices), resource_id, recurrence_type, time_zone, priority, min_kwh and max_kwh",
+        "For recurrence_type time supply start_utc and end_utc; for other recurrence types supply start_time and end_time, plus day_of_week, day_of_month or month as applicable",
+        "Optionally add up to 10 constraints by adding multiple JSON blocks to the data object"
       ],
       "parameters": [
-        {
-          "name": "id",
-          "required": true,
-          "type": "string",
-          "description": "Unique ID of the energy constraint.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": true,
-          "type": "string",
-          "description": "The type of the constraint. Always set this parameter to `energy_constraints`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "resource_type",
-          "required": true,
-          "type": "string",
-          "description": "The resource type for which you want to create the energy constraint. Always set this parameter to `devices`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "resource_id",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the device for which you want to create the energy constraint.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_id",
-          "required": false,
-          "type": "string",
-          "description": "The ID of the market product associated with this constraint.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "recurrence_type",
-          "required": true,
-          "type": "string",
-          "description": "The periodicity of the constraint. Possible values: `daily`, `weekly`, `monthly`, `yearly`, `time`. When you choose `time`, the constraint becomes non-periodic in nature and the request requires the `start_utc` and `end_utc` parameters to define the time window of the constraint.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "The start time of the availability period of the constraint in the `hhh:mm:ss` format. The value `00:00:00` indicates the beginning of the day.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "The end time of the availability period of the constraint in the `hhh:mm:ss` format. Its value must be greater than `start_time`, with `24:00:00` indicating the beginning of the next day.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "The start time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "The end time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "priority",
-          "required": true,
-          "type": "string",
-          "description": "The priority of the constraint. If two constraints have overlapping times, the constraint with the higher value takes priority.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "time_zone",
-          "required": true,
-          "type": "string",
-          "description": "The time zone of the periodic constraint in the tz database format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "day_of_week",
-          "required": false,
-          "type": "string",
-          "description": "This parameter is required only when the constraint recurrence is `weekly`. The parameter determines on which day of the week the constraint is valid. `0` indicates Sunday, `6` indicates Saturday.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "day_of_month",
-          "required": false,
-          "type": "string",
-          "description": "This parameter is required only when the constraint recurrence is `monthly` or `yearly`. It determines on which day of the month the constraint is valid. Possible values: 1-31. Months that don't have days 29-31 are ignored for the constraints where `day_of_month` is 29-31.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "month",
-          "required": false,
-          "type": "string",
-          "description": "This parameter is required only when the constraint recurrence is `yearly`. It determines in which month the constraint is valid. Possible values: 1-11.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "min_kwh",
-          "required": true,
-          "type": "string",
-          "description": "The minimum energy value for the constraint in kWh.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "max_kwh",
-          "required": true,
-          "type": "string",
-          "description": "The maximum energy value for the constraint in kWh.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json. Required status not stated.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json. Required status not stated.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the energy constraint. Example qcfa-867fa095.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row id", "quote": "id|Y|Unique ID of the energy constraint." }] },
+        { "name": "type", "in": "body", "required": true, "type": "string", "description": "Always energy_constraints.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row type", "quote": "Always set this parameter to energy_constraints." }] },
+        { "name": "resource_type", "in": "body", "required": true, "type": "int (schema) / string devices (table, examples)", "description": "Resource type; always devices.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row resource_type", "quote": "resource_type|Y|The resource type for which you want to create the energy constraint." }] },
+        { "name": "resource_id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the device. Example battery_001.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row resource_id", "quote": "The unique ID of the device for which you want to create the energy constraint." }] },
+        { "name": "market_product_id", "in": "body", "required": false, "type": "string", "description": "ID of the associated market product.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row market_product_id", "quote": "market_product_id|N|The ID of the market product associated with this constraint." }] },
+        { "name": "recurrence_type", "in": "body", "required": true, "type": "string", "description": "daily, weekly, monthly, yearly or time.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row recurrence_type", "quote": "recurrence_type|Y|The periodicity of the constraint. Possible values: daily, weekly, monthly, yearly, time." }] },
+        { "name": "start_time", "in": "body", "required": "conditional: not required when recurrence_type is time", "type": "dateTime (schema)", "description": "Start of availability period, hhh:mm:ss.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row start_time", "quote": "start_time|Y (except when recurrence_type is time)|The start time of the availability period of the constraint in the hhh:mm:ss format." }] },
+        { "name": "end_time", "in": "body", "required": "conditional: not required when recurrence_type is time", "type": "dateTime (schema)", "description": "End of availability period, hhh:mm:ss.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row end_time", "quote": "end_time|Y (except when recurrence_type is time)|The end time of the availability period of the constraint in the hhh:mm:ss format." }] },
+        { "name": "start_utc", "in": "body", "required": "conditional: only when recurrence_type is time", "type": "dateTime", "description": "Start of non-periodic constraint, Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row start_utc", "quote": "start_utc|Y only when recurrence_type is time|The start time of the constraint when recurrence_type is time." }] },
+        { "name": "end_utc", "in": "body", "required": "conditional: only when recurrence_type is time", "type": "dateTime", "description": "End of non-periodic constraint, Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row end_utc", "quote": "end_utc|Y only when recurrence_type is time|The end time of the constraint when recurrence_type is time." }] },
+        { "name": "priority", "in": "body", "required": true, "type": "int", "description": "Higher value wins when constraints overlap in time.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row priority", "quote": "priority|Y|The priority of the constraint." }] },
+        { "name": "time_zone", "in": "body", "required": true, "type": "string", "description": "Time zone in tz database format. Example America/Los_Angeles.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row time_zone", "quote": "time_zone|Y|The time zone of the periodic constraint in the tz database format." }] },
+        { "name": "day_of_week", "in": "body", "required": "table says N; required only when recurrence is weekly", "type": "int", "description": "0 is Sunday, 6 is Saturday.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row day_of_week", "quote": "This parameter is required only when the constraint recurrence is weekly." }] },
+        { "name": "day_of_month", "in": "body", "required": "table says N; required only when recurrence is monthly or yearly", "type": "int", "description": "Day of month, 1-31.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row day_of_month", "quote": "This parameter is required only when the constraint recurrence is monthly or yearly." }] },
+        { "name": "month", "in": "body", "required": "table says N; required only when recurrence is yearly", "type": "int", "description": "Month, possible values 1-11.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row month", "quote": "This parameter is required only when the constraint recurrence is yearly." }] },
+        { "name": "min_kwh", "in": "body", "required": true, "type": "number", "description": "Minimum energy value in kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row min_kwh", "quote": "min_kwh|Y|The minimum energy value for the constraint in kWh." }] },
+        { "name": "max_kwh", "in": "body", "required": true, "type": "number", "description": "Maximum energy value in kWh.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row max_kwh", "quote": "max_kwh|Y|The maximum energy value for the constraint in kWh." }] }
       ],
-      "preconditions": [],
+      "preconditions": [
+        { "needs": "Flex gateway FQDN known", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request URL note", "quote": "<flex_gateway_fqdn> is the fully qualified domain name of the Flex gateway server." }] },
+        { "needs": "A device in the Flex environment whose ID is used as resource_id", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row resource_id", "quote": "The unique ID of the device for which you want to create the energy constraint." }] }
+      ],
       "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        }
+        { "text": "Up to 10 constraints can be created in one request.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body", "quote": "You can create up to 10 constraints with the request by adding multiple JSON blocks to the data object" }] },
+        { "text": "recurrence_type time makes the constraint non-periodic and requires start_utc and end_utc.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row recurrence_type", "quote": "the constraint becomes non-periodic in nature and the request requires the start_utc and end_utc parameters" }] },
+        { "text": "end_time must be greater than start_time.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row end_time", "quote": "Its value must be greater than start_time" }] },
+        { "text": "Overlapping constraints are resolved by priority; higher value wins.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request body parameters table, row priority", "quote": "the constraint with the higher value takes priority" }] },
+        { "text": "API client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
       ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/energy_constraints"
-      ]
+      "outcomes": [
+        { "code": "200", "meaning": "Successful",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Intro and request line", "quote": "You can create new energy constraints with POST requests." }, { "file": "src/api-ref/ops/energy-constraints/energy-constraints-create.md", "locator": "Request line", "quote": "POST https://<flex_gateway_fqdn>/api/operations/v1/energy_constraints" }]
     }
   ],
-  "parameters": [
-    {
-      "name": "id",
-      "required": true,
-      "type": "string",
-      "description": "Unique ID of the energy constraint.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": true,
-      "type": "string",
-      "description": "The type of the constraint. Always set this parameter to `energy_constraints`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "resource_type",
-      "required": true,
-      "type": "string",
-      "description": "The resource type for which you want to create the energy constraint. Always set this parameter to `devices`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "resource_id",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the device for which you want to create the energy constraint.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_id",
-      "required": false,
-      "type": "string",
-      "description": "The ID of the market product associated with this constraint.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "recurrence_type",
-      "required": true,
-      "type": "string",
-      "description": "The periodicity of the constraint. Possible values: `daily`, `weekly`, `monthly`, `yearly`, `time`. When you choose `time`, the constraint becomes non-periodic in nature and the request requires the `start_utc` and `end_utc` parameters to define the time window of the constraint.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "The start time of the availability period of the constraint in the `hhh:mm:ss` format. The value `00:00:00` indicates the beginning of the day.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "The end time of the availability period of the constraint in the `hhh:mm:ss` format. Its value must be greater than `start_time`, with `24:00:00` indicating the beginning of the next day.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "The start time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "The end time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "priority",
-      "required": true,
-      "type": "string",
-      "description": "The priority of the constraint. If two constraints have overlapping times, the constraint with the higher value takes priority.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "time_zone",
-      "required": true,
-      "type": "string",
-      "description": "The time zone of the periodic constraint in the tz database format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "day_of_week",
-      "required": false,
-      "type": "string",
-      "description": "This parameter is required only when the constraint recurrence is `weekly`. The parameter determines on which day of the week the constraint is valid. `0` indicates Sunday, `6` indicates Saturday.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "day_of_month",
-      "required": false,
-      "type": "string",
-      "description": "This parameter is required only when the constraint recurrence is `monthly` or `yearly`. It determines on which day of the month the constraint is valid. Possible values: 1-31. Months that don't have days 29-31 are ignored for the constraints where `day_of_month` is 29-31.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "month",
-      "required": false,
-      "type": "string",
-      "description": "This parameter is required only when the constraint recurrence is `yearly`. It determines in which month the constraint is valid. Possible values: 1-11.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "min_kwh",
-      "required": true,
-      "type": "string",
-      "description": "The minimum energy value for the constraint in kWh.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "max_kwh",
-      "required": true,
-      "type": "string",
-      "description": "The maximum energy value for the constraint in kWh.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    }
-  ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n    \"data\": {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n                \"resource_id\": string,\n                \"resource_type\": int,\n                \"market_product_id\": string,\n                \"recurrence_type\": string,\n                \"start_time\": dateTime,\n                \"end_time\": dateTime,\n                \"start_utc\": dateTime,\n                \"end_utc\": dateTime,\n                \"day_of_week\": int,\n                \"day_of_month\": int,\n                \"month\": int,\n\t\t\"time_zone\": string,\n                \"priority\": int,\n                \"min_kwh\": number,\n                \"max_kwh\": number                 \n        }\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example 1 - Recurrence type: weekly",
-      "code": "{\n    \"data\": {\n        \"id\": \"09202023-tst-dd-071933c\",\n        \"type\": \"energy_constraints\",\n        \"attributes\": {\n                \"resource_id\": \"00_storage4\",\n                \"resource_type\": \"devices\",\n                \"recurrence_type\": \"weekly\",\n                \"day_of_week\": 1,\n                \"start_time\": \"10:00:00\",\n                \"end_time\": \"13:00:00\",\n                \"time_zone\": \"America/Los_Angeles\",\n                \"priority\": 0,\n                \"min_kwh\": 0,\n                \"max_kwh\": 100                \n        }\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example 2 - Recurrence type: time",
-      "code": "{\n    \"data\": {\n        \"id\": \"09202023-tst-dd-071933d\",\n        \"type\": \"energy_constraints\",\n        \"attributes\": {\n                \"resource_id\": \"00_17_SP_battery\",\n                \"resource_type\": \"devices\",\n                \"recurrence_type\": \"time\",\n\t\t        \"start_utc\": \"2023-09-25T15:00:00Z\",\n                \"end_utc\": \"2023-09-25T23:00:00Z\",\n                \"time_zone\": \"America/Los_Angeles\",\n                \"priority\": 1,\n                \"min_kwh\": 0,\n                \"max_kwh\": 55                \n        }\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Type conflict: the Request body schema shows \"resource_type\": int but the parameter table and both examples use the string devices.",
+    "Type conflict: the schema shows start_time and end_time as dateTime but the table describes them in hhh:mm:ss format (examples use 10:00:00).",
+    "Required vs optional: day_of_week, day_of_month and month are marked N in the Required? column but their descriptions say 'required only when' the recurrence is weekly / monthly or yearly / yearly.",
+    "month possible values are written as 1-11 (not 1-12); not explained in the source.",
+    "The text says up to 10 constraints can be created by adding multiple JSON blocks to the data object, but the schema shows data as a single object; the exact array/multi-block syntax is not documented.",
+    "Header table lists Accept and Content-Type but does not say whether they are required.",
+    "Response body for 200 (created resource, partial failure for multi-constraint requests) is not documented.",
+    "Validation of min_kwh versus max_kwh (e.g. min <= max), negative values, and behaviour for equal priorities on overlapping constraints are not documented.",
+    "Whether the device identified by resource_id must already exist is not stated explicitly; only 'the unique ID of the device' is described.",
+    "Example 1 and Example 2 use different ids (09202023-tst-dd-071933c and 09202023-tst-dd-071933d); no conflict with the table example qcfa-867fa095 beyond being different sample values.",
+    "Relationship to device output bounds not documented."
+  ]
 }

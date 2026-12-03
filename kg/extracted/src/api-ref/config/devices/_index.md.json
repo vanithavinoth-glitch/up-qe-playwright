@@ -1,12 +1,12 @@
 {
   "source": "src/api-ref/config/devices/_index.md",
   "title": "devices API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Pure index page: it lists four task areas (view, add, update, remove devices) but gives no endpoints, parameters or response codes. Evidence: \"The devices APIs help you perform the following tasks:\" (heading: devices API).",
+    "The index mentions 'Remove devices from the Flex UI' (evidence: \"Remove devices from the Flex UI\"); the delete page describes a permanent API delete. Whether this is the same operation is not documented here.",
+    "The index does not mention the search, devices-in-events or transfer operations that have their own pages in this folder."
+  ]
 }

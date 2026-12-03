@@ -1,385 +1,87 @@
 {
   "source": "src/api-ref/config/devices/devices_viewall.md",
   "title": "View all devices",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-devices-viewall",
-      "name": "View all devices",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/devices?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;",
-      "steps": [
-        "GET /api/configuration/v1/devices?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of devices displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of devices shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the devices in the sets of 20 devices, and then shows the first page with the first 20 devices. The `links` section of the output provides the URI to view the next page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID) and `device_model_id` (the model of the device).    Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_model_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_point_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_protocol_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "device_functions",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "mac_address",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_device_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "non_export_restriction",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_params",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "heartbeat_params",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "custom_attributes",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "child_devices_count",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/devices?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;"
+      "id": "device",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "Unique device identifier", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row id", "quote": "Unique device identifier." }] },
+        { "name": "type", "required": null, "type": "enum", "rule": "The resource type", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row type", "quote": "The resource type." }] },
+        { "name": "status", "required": null, "type": "string", "rule": "Active or Inactive", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row status", "quote": "Status of the device. Possible values: Active, Inactive." }] },
+        { "name": "device_model_id", "required": null, "type": "string", "rule": "Short name for the device model", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row device_model_id", "quote": "The short name for the device model." }] },
+        { "name": "service_point_id", "required": null, "type": "string", "rule": "Unique ID of the service point where the device is added", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row service_point_id", "quote": "Unique ID of the service point where the device is added." }] },
+        { "name": "device_protocol_id", "required": null, "type": "string", "rule": "Identifier of the device's protocol", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row device_protocol_id", "quote": "The identifier of the device's protocol." }] },
+        { "name": "device_type", "required": null, "type": "string", "rule": "The type of the device (in the parameters table and example, not in the JSON template)", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row device_type", "quote": "The type of the device." }] },
+        { "name": "device_functions", "required": null, "type": "array of strings", "rule": "Functions the device supports; read-only", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "NOTE under Response body parameters", "quote": "The values of device_functions parameters are read-only and cannot be changed with any POST or PATCH requests." }] },
+        { "name": "mac_address", "required": null, "type": "string", "rule": "Unique MAC address of the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row mac_address", "quote": "Unique MAC address of the device." }] },
+        { "name": "parent_device_id", "required": null, "type": "string", "rule": "Unique identifier of the parent device", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row parent_device_id", "quote": "The unique identifier of the parent device." }] },
+        { "name": "non_export_restriction", "required": null, "type": "number", "rule": "null, 0, positive or negative; controls whether batteries/DERs can export based on net site load", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row non_export_restriction", "quote": "Flex can accept null, 0, positive, or negative values in this field:" }] },
+        { "name": "market_product_params", "required": null, "type": "object", "rule": "Parameters for market product eligibility", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row market_product_params", "quote": "Parameters for market product eligibility." }] },
+        { "name": "heartbeat_params", "required": null, "type": "object", "rule": "Varies based on device model", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row heartbeat_params", "quote": "Heartbeat parameters vary based on device model, and may be different for each device." }] },
+        { "name": "custom_attributes", "required": null, "type": "object", "rule": "Custom attributes assigned to the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row custom_attributes", "quote": "An object of custom attributes assigned to the device." }] },
+        { "name": "child_devices_count", "required": null, "type": "number", "rule": "Number of child devices associated with the device", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row child_devices_count", "quote": "Number of child devices associated with the device." }] },
+        { "name": "updated_at", "required": null, "type": "string", "rule": "Last update time in ISO 8601 format", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body parameters, row updated_at", "quote": "The time when the device was last updated. The value is specified in the ISO 8601 format." }] }
+      ]
+    },
+    {
+      "id": "device-function",
+      "fields": [
+        { "name": "Asset", "required": null, "type": "string", "rule": "Device can accept custom parameters with the params JSON while adding or modifying the device via the devices API", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "List of device functions, row Asset", "quote": "Indicates the device can accept custom parameters with the params JSON" }] },
+        { "name": "Electric Metering", "required": null, "type": "string", "rule": "Device provides metering functionality", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "List of device functions, row Electric Metering", "quote": "Indicates that the device provides the metering functionality." }] },
+        { "name": "Opt Out", "required": null, "type": "string", "rule": "Device can opt out of an event", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "List of device functions, row Opt Out", "quote": "Indicates that the device can opt out of an event." }] },
+        { "name": "Parenting", "required": null, "type": "string", "rule": "Device can be a parent device to another device", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "List of device functions, row Parenting", "quote": "Indicates the device can be used as a parent device to another device." }] },
+        { "name": "Storage", "required": null, "type": "string", "rule": "Device provides energy storage functionality", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "List of device functions, row Storage", "quote": "Indicates that the device provides the energy storage functionality." }] },
+        { "name": "Flex Resource", "required": null, "type": "string", "rule": "Device can generate flexibility", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "List of device functions, row Flex Resource", "quote": "Indicates that the device can generate flexibility." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of devices displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of devices shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the devices in the sets of 20 devices, and then shows the first page with the first 20 devices. The `links` section of the output provides the URI to view the next page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID) and `device_model_id` (the model of the device).    Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_model_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_point_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_protocol_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "device_functions",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "mac_address",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_device_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "non_export_restriction",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_params",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "heartbeat_params",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "custom_attributes",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "child_devices_count",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "api-view-all-devices",
+      "name": "View all existing devices (paginated)",
+      "variants": { "ui": "api" },
+      "api_path": "GET /api/configuration/v1/devices?page[size]={page_size}&page[number]={page_number}&sort={sorting_parameter}",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to https://<flex_gateway_fqdn>/api/configuration/v1/devices with optional page[size], page[number] and sort query parameters",
+        "Set the Accept header to application/json",
+        "Use the links section (self, first, prev, next, last) at the end of each page to navigate pages",
+        "Example: GET .../devices?page[size]=50&page[number]=2&sort=account_name"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "number", "description": "Number of devices displayed on a single page; up to 100; default 20; example 10", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Query parameters, row page[size]", "quote": "You can view up to 100 devices on a page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "number", "description": "The specific page in the series of pages to view; default 1; example 15", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Query parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Sort ascending by id or device_model_id; prefix with - for descending; default id; examples id, -device_model_id", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Query parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Removed devices are not shown", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Intro", "quote": "The request does not show removed devices." }] },
+        { "text": "Up to 100 devices per page", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Query parameters, row page[size]", "quote": "You can view up to 100 devices on a page." }] },
+        { "text": "Without page size and number, devices are arranged in sets of 20 and the first page is shown", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Query parameters, row page[number]", "quote": "Flex arranges all the devices in the sets of 20 devices, and then shows the first page with the first 20 devices." }] },
+        { "text": "Sortable fields are id and device_model_id", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Query parameters, row sort", "quote": "id (unique device ID) and device_model_id (the model of the device)" }] },
+        { "text": "device_functions values are read-only", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "NOTE under Response body parameters", "quote": "cannot be changed with any POST or PATCH requests." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful; paginated data array of devices", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response table, 200", "quote": "Successful" }] },
+        { "code": "406", "text": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response table, 406", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "200", "text": "Page navigation URIs (self, first, prev, next, last) under the links section", "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "Response body", "quote": "prev: URI to the previous page" }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/config/devices/devices_viewall.md", "locator": "View all devices (intro)", "quote": "You can view all the existing devices with the help of the GET request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": [\n    {\n      \"id\": string,\n      \"type\": enum,\n      \"attributes\": {\n        \"status\": string,\n        \"device_model_id\": string,\n        \"service_point_id\": string,\n        \"device_protocol_id\": string,\n        \"device_functions\": [\n            string,\n            string,\n            string\n        ],\n        \"mac_address\": string,\n        \"parent_device_id\": string,\n        \"non_export_restriction\": number,\n        \"market_product_params\": {},\n        \"heartbeat_params\": {\n          \"stream\": string,\n          \"horizon\": number\n        },\n        \"params\": {\n          \"device_ids\": string\n        },\n        \"custom_attributes\": {\n            \"attr_1\": string,\n            \"attr_2\": string\n\n        },\n        \"child_devices_count\": number,\n        \"created_at\": string,\n        \"updated_at\": string\n      }\n    },\n    ...,\n    ...\n  ]",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response body",
-      "code": "\"data\": [\n    {\n      \"id\": \"device_uid01\",\n      \"type\": \"devices\",\n      \"attributes\": {\n        \"device_model_id\": \"Smart Meter\",\n        \"service_point_id\": \"sp_uid01\",\n        \"device_protocol_id\": \"SCADA\",\n        \"device_type\": \"METER\",\n        \"device_functions\": [\n          \"Opt Out\",\n          \"Electric Metering\",\n          \"Parenting\",\n          \"Storage\"\n        ],\n        \"mac_address\": \"A0-21-00-A0-00\",\n        \"parent_device_id\": \"parent_device01\",\n        \"market_product_params\": {\n          \"market_product_1\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          },\n          \"market_product_2\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          }\n        },\n        \"heartbeat_params\": {\n          \"stream\": \"device_hearbeat_scada_1\",\n          \"horizon\": 10\n        },\n        \"params\": {\n          \"api_token\": \"MjY10NjV5NzC8OWJjuE9a1\",\n          \"device_ids\": \"ES012209D4\",\n          \"remote_group_id\": \"group-009178\"\n        },\n        \"non_export_restriction\": 10.5,\n        \"custom_attributes\": {\"attr1\":\"2017889\"},\n        \"child_devices_count\": 2,\n        \"created_at\": \"2022-08-25T14:03:39Z\",\n        \"updated_at\": \"2022-09-05T15:00:00Z\"\n      },\n      \"meta\": {\n        \"zoneinfo_name\": \"America/Los_Angeles\"\n      }\n    }\n  ]",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Conflict in page[size] description: 'The number of devices shown on each page matches the number specified with the page[number] parameter' contradicts page[size] defining devices per page. Not resolved.",
+    "The intro says page[size] 'specifies the number service points displayed on each page' (wording refers to service points, likely copied text).",
+    "The Example uses sort=account_name, but the sort parameter documents only id and device_model_id as sortable.",
+    "The Response body parameters table is garbled: the created_at row is missing and a fragment 'specified in the ISO 8601 format.' is followed by two updated_at rows, one of which describes the creation time.",
+    "The response JSON template omits device_type (documented in the table and shown in the example), while the example omits status (in the template and table).",
+    "device_functions list on this page defines Asset, Electric Metering, Opt Out, Parenting, Storage, Flex Resource; the view-single page's battery example also shows 'Other' and 'Power Resource', which are not defined here.",
+    "The response template and example have 'data' as an array wrapped without an enclosing object; the example success body includes a meta.zoneinfo_name attribute that is not documented in the parameters table.",
+    "Example response shows params keys (api_token, device_ids, remote_group_id) that are not documented in a table here; cross-check with DITA device outputs needed (not copied).",
+    "Behaviour for sort values other than id/device_model_id and for page numbers out of range is not documented."
+  ]
 }

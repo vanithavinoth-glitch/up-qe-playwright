@@ -1,31 +1,13 @@
 {
   "source": "src/api-ref/ops/events-v2/_index.md",
   "title": "Events API - V2",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
-  "tasks": [
-    {
-      "id": "api--index",
-      "name": "Events API - V2",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "NOTE The `events` API - `V2` cannot create or update events. To create or update events, use the V1 version of the `events` API. For more information, see *events API - V1*.",
-      "steps": [
-        "NOTE The `events` API - `V2` cannot create or update events. To create or update events, use the V1 version of the `events` API. For more information, see *events API - V1*. with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "NOTE The `events` API - `V2` cannot create or update events. To create or update events, use the V1 version of the `events` API. For more information, see *events API - V1*."
-      ]
-    }
-  ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [],
+  "open_questions": [
+    "Pure index page: lists task areas (View the details of events; Search events; Cancel events) without request details. Evidence: src/api-ref/ops/events-v2/_index.md, intro list, 'Search events'.",
+    "Index states a limitation: 'The events API - V2 cannot create or update events. To create or update events, use the V1 version of the events API.' (src/api-ref/ops/events-v2/_index.md, NOTE; quote: \"cannot create or update events\").",
+    "The index lists only view, search and cancel, but the folder also documents baseline view/update, account/device/service point views and reports; the index does not list these.",
+    "The V1 events API reference is mentioned as 'events API - V1' without a link; not documented where."
+  ]
 }

@@ -1,12 +1,19 @@
 {
   "source": "src/api-ref/config/contacts/_index.md",
   "title": "contacts API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Index/navigation page: no operations, paths, parameters or entity fields are documented here; it only lists task categories (evidence: 'Search and retrieve contacts', 'Perform contact-contract mapping operations').",
+    "The index lists 'Delete an existing contact' as a task, but no dedicated delete-contact page exists in this folder's listed files; contacts-unlink-accounts.md says unlinking all accounts deletes the contact. Whether a separate delete operation exists is not documented here.",
+    "Gateway base path, authentication and permissions for the contacts API are not documented on this page."
+  ],
+  "index_topics": [
+    { "label": "Search and retrieve contacts", "evidence": [{ "file": "src/api-ref/config/contacts/_index.md", "locator": "bullet list", "quote": "Search and retrieve contacts" }] },
+    { "label": "Create a new contact", "evidence": [{ "file": "src/api-ref/config/contacts/_index.md", "locator": "bullet list", "quote": "Create a new contact" }] },
+    { "label": "Update an existing contact", "evidence": [{ "file": "src/api-ref/config/contacts/_index.md", "locator": "bullet list", "quote": "Update an existing contact" }] },
+    { "label": "Delete an existing contact", "evidence": [{ "file": "src/api-ref/config/contacts/_index.md", "locator": "bullet list", "quote": "Delete an existing contact" }] },
+    { "label": "Perform contact-contract mapping operations", "evidence": [{ "file": "src/api-ref/config/contacts/_index.md", "locator": "bullet list", "quote": "Perform contact-contract mapping operations" }] }
+  ]
 }

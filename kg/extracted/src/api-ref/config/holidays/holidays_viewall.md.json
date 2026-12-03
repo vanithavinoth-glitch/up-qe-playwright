@@ -1,223 +1,59 @@
 {
   "source": "src/api-ref/config/holidays/holidays_viewall.md",
   "title": "View all holidays",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-holidays-viewall",
-      "name": "View all holidays",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/holidays?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;",
-      "steps": [
-        "GET /api/configuration/v1/holidays?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of holidays displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of holidays shown on each page matches the number specified with the `page[number]` parameter.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the holidays in the sets of 20 holidays, and then shows the first page with the first 20 holidays. The `links` section of the output provides the URI to view the next page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique holiday ID), `program_id`, and `date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "0577c8ca-46c7-11ea-bf41-dfa7a443611e",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "holidays",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "name",
-          "required": false,
-          "type": "string",
-          "description": "Labor Day",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "date",
-          "required": false,
-          "type": "string",
-          "description": "2022-09-01",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "is_active",
-          "required": false,
-          "type": "string",
-          "description": "true",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_id",
-          "required": false,
-          "type": "string",
-          "description": "Americas_DR_program",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/holidays/holidays_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/holidays/holidays_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/holidays?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;"
+      "id": "holiday",
+      "fields": [
+        { "name": "id", "required": false, "type": "string", "rule": "The unique ID of the holiday.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response body parameters, id", "quote": "The unique ID of the holiday." }] },
+        { "name": "type", "required": false, "type": "string", "rule": "This parameter is always shown as holidays.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response body parameters, type", "quote": "This parameter is always shown as holidays." }] },
+        { "name": "name", "required": false, "type": "string", "rule": "The name of the holiday.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response body parameters, name", "quote": "The name of the holiday." }] },
+        { "name": "date", "required": false, "type": "string", "rule": "The date of the holiday in the YYYY-MM--DD format (as written in the source).", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response body parameters, date", "quote": "The date of the holiday in the YYYY-MM--DD format." }] },
+        { "name": "is_active", "required": false, "type": "boolean", "rule": "Indicates whether the holidays is enabled.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response body parameters, is_active", "quote": "This parameter indicates whether the holidays is enabled." }] },
+        { "name": "program_id", "required": false, "type": "string", "rule": "The unique ID of the Flex program for which the holiday was defined.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response body parameters, program_id", "quote": "The unique ID of the Flex program for which the holiday was defined." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of holidays displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of holidays shown on each page matches the number specified with the `page[number]` parameter.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the holidays in the sets of 20 holidays, and then shows the first page with the first 20 holidays. The `links` section of the output provides the URI to view the next page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique holiday ID), `program_id`, and `date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "0577c8ca-46c7-11ea-bf41-dfa7a443611e",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "holidays",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "name",
-      "required": false,
-      "type": "string",
-      "description": "Labor Day",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "date",
-      "required": false,
-      "type": "string",
-      "description": "2022-09-01",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "is_active",
-      "required": false,
-      "type": "string",
-      "description": "true",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_id",
-      "required": false,
-      "type": "string",
-      "description": "Americas_DR_program",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-holidays",
+      "name": "View all holidays",
+      "operates_on": ["holiday"],
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/holidays?page[size]={page_size}&page[number]={page_number}&sort={sorting_parameter}",
+      "steps": [
+        "Send a GET request to the holidays endpoint, optionally with page[size], page[number] and sort query parameters.",
+        "Use the links section (self, first, prev, next, last) at the end of each page to navigate the paginated output."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "The number of holidays displayed on a single page. Default 20; example 10.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Query parameters, page[size]", "quote": "The number of holidays displayed on a single page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "The specific page in the series of pages that you want to view. Default 1; example 15.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Query parameters, page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Sorting parameter; ascending by id, program_id, or date; prefix with - for descending. Default id.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Query parameters, sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "When page size and page number are not provided, holidays are arranged in sets of 20 and the first page is shown.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Query parameters, page[number]", "quote": "Flex arranges all the holidays in the sets of 20 holidays, and then shows the first page with the first 20 holidays." }] },
+        { "text": "Sorting is supported on id, program_id and date.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Query parameters, sort", "quote": "`id` (unique holiday ID), `program_id`, and `date`" }] },
+        { "text": "Output is paginated; the links section provides self, first, prev, next, last URIs.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "After Response body", "quote": "As the response of this request is paginated" }] },
+        { "text": "API client programs must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful; response data is an array of holidays.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response table", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/holidays/holidays_viewall.md", "locator": "Intro", "quote": "You can view all the existing holidays with the help of the GET request." }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": [\n    {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"date\": string,\n        \"is_active\": boolean,\n        \"program_id\": string,\n\n        }\n    },\n    ...,\n    ...\n  ]",
-      "evidence": {}
-    },
-    {
-      "title": "Response body parameters",
-      "code": "{\n  \"jsonapi\": {\n    \"version\": \"1.0\"\n  },\n  \"data\": [\n    {\n      \"id\": \"0577c8ca-46c7-11ea-bf41-dfa7a443611e\",\n      \"type\": \"holidays\",\n      \"attributes\": {\n        \"name\": \"Labor Day\",\n        \"date\": \"2022-09-01\",\n        \"is_active\": true,\n        \"program_id\": \"Americas_DR_program\"\n      }\n    },\n    {\n      \"id\": \"0597d8ca-46c7-15ec-bf41-mqd7a523611t\",\n      \"type\": \"holidays\",\n      \"attributes\": {\n        \"name\": \"Veterans Day\",\n        \"date\": \"2022-11-11\",\n        \"is_active\": true,\n        \"program_id\": \"Americas_DR_program\"\n      }\n    }\n  ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Intro says page[size] 'specifies the number service points displayed on each page' (copy-paste wording; entity is holidays).",
+    "page[size] description says the number of holidays on each page 'matches the number specified with the page[number] parameter', contradicting the intended meaning of page[size] vs page[number].",
+    "Example shows 'sort=program_id' but the query table's example column shows 'id, date'; the sort default is 'id'.",
+    "The date format is written 'YYYY-MM--DD' (double hyphen) in the response table; the example shows 2022-09-01.",
+    "The Response body template is shown without enclosing braces; the example includes jsonapi.version 1.0.",
+    "Front matter has parentDocSlug 'contacts-api' although the topic is under holidays; not resolved.",
+    "Sorting by several fields at once is not documented."
+  ]
 }

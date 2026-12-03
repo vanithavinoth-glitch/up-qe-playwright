@@ -1,200 +1,70 @@
 {
   "source": "src/api-ref/config/devices/devices_transfer.md",
   "title": "Transfer a device",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-devices-transfer",
-      "name": "Transfer a device",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /api/configuration/v1/devices/&lbrace;device_id&rbrace;/transfer",
-      "steps": [
-        "PATCH /api/configuration/v1/devices/&lbrace;device_id&rbrace;/transfer with request body"
-      ],
-      "parameters": [
-        {
-          "name": "parent_type",
-          "required": true,
-          "type": "string",
-          "description": "The resource type of the parent that the device is transferred to. Set this parameter to `Device` or `ServicePoint`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_identifier",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the device or service point that the device is transferred to.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": true,
-          "type": "string",
-          "description": "The start time of the new relationship between the device and the parent in the `MM/DD/7777` format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "The end time of the new relationship between the device and the parent in the `MM/DD/7777` format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_type",
-          "required": false,
-          "type": "string",
-          "description": "ServicePoint",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_identifier",
-          "required": false,
-          "type": "string",
-          "description": "new_service_point_id",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "02/01/2026",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_transfer.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect header.",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_transfer.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        },
-        {
-          "limit": "HTTP 422: Failed because the request could not be processed (for example, the specified service point or parent device doesn't exist in Flex).",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_transfer.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because the reques"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /api/configuration/v1/devices/&lbrace;device_id&rbrace;/transfer"
+      "id": "device",
+      "fields": [
+        { "name": "device_id", "required": null, "type": "string", "rule": "Device to transfer, given in URL path; requiredness not documented", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request line", "quote": "/api/configuration/v1/devices/{device_id}/transfer" }] }
+      ]
+    },
+    {
+      "id": "device-parent-relationship",
+      "fields": [
+        { "name": "parent_type", "required": true, "type": "string", "rule": "Device or ServicePoint", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row parent_type", "quote": "Set this parameter to Device or ServicePoint." }] },
+        { "name": "parent_identifier", "required": true, "type": "string", "rule": "Unique ID of the device or service point the device is transferred to", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row parent_identifier", "quote": "The unique ID of the device or service point that the device is transferred to." }] },
+        { "name": "start_time", "required": true, "type": "string", "rule": "Start of the new relationship, format MM/DD/7777", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row start_time", "quote": "The start time of the new relationship between the device and the parent in the MM/DD/7777 format." }] },
+        { "name": "end_time", "required": false, "type": "string", "rule": "End of the new relationship, format MM/DD/7777", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row end_time", "quote": "The end time of the new relationship between the device and the parent in the MM/DD/7777 format." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "parent_type",
-      "required": true,
-      "type": "string",
-      "description": "The resource type of the parent that the device is transferred to. Set this parameter to `Device` or `ServicePoint`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_identifier",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the device or service point that the device is transferred to.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": true,
-      "type": "string",
-      "description": "The start time of the new relationship between the device and the parent in the `MM/DD/7777` format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "The end time of the new relationship between the device and the parent in the `MM/DD/7777` format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_type",
-      "required": false,
-      "type": "string",
-      "description": "ServicePoint",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_identifier",
-      "required": false,
-      "type": "string",
-      "description": "new_service_point_id",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "02/01/2026",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "api-transfer-device",
+      "name": "Transfer a device to another service point or parent device",
+      "variants": { "ui": "api" },
+      "api_path": "PATCH /api/configuration/v1/devices/{device_id}/transfer",
+      "operates_on": ["device"],
+      "creates": ["device-parent-relationship"],
+      "steps": [
+        "Send a PATCH request to https://<flex_gateway_fqdn>/api/configuration/v1/devices/{device_id}/transfer",
+        "Set the Accept and Content-Type headers to application/json",
+        "Send a data object with parent_type, parent_identifier, start_time and optionally end_time"
+      ],
+      "parameters": [
+        { "name": "device_id", "in": "path", "required": null, "type": "string", "description": "ID of the device to transfer; requiredness not documented", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request line", "quote": "/api/configuration/v1/devices/{device_id}/transfer" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "parent_type", "in": "body", "required": true, "type": "string", "description": "Resource type of the parent the device is transferred to: Device or ServicePoint. Example: ServicePoint", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row parent_type", "quote": "The resource type of the parent that the device is transferred to." }] },
+        { "name": "parent_identifier", "in": "body", "required": true, "type": "string", "description": "Unique ID of the device or service point that the device is transferred to. Example: new_service_point_id", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row parent_identifier", "quote": "The unique ID of the device or service point that the device is transferred to." }] },
+        { "name": "start_time", "in": "body", "required": true, "type": "string", "description": "Start time of the new relationship between device and parent in MM/DD/7777 format. Example: 02/01/2026", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row start_time", "quote": "The start time of the new relationship between the device and the parent in the MM/DD/7777 format." }] },
+        { "name": "end_time", "in": "body", "required": false, "type": "string", "description": "End time of the new relationship between device and parent in MM/DD/7777 format. Example: 02/01/2026", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row end_time", "quote": "The end time of the new relationship between the device and the parent in the MM/DD/7777 format." }] }
+      ],
+      "preconditions": [
+        { "needs": "device-exists", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Intro", "quote": "transfer an existing device to another service point or parent device." }] },
+        { "needs": "target-service-point-or-parent-device-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Response table, 422", "quote": "the specified service point or parent device doesn't exist in Flex" }] }
+      ],
+      "constraints": [
+        { "text": "parent_type must be Device or ServicePoint", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Request body parameters, row parent_type", "quote": "Set this parameter to Device or ServicePoint." }] },
+        { "text": "API client programs must not assign incorrect default header values", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Header, NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful; response data echoes parent_type, parent_identifier, start_time, end_time", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Response table, 200", "quote": "Successful" }] },
+        { "code": "406", "text": "Failed because of incorrect header", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Response table, 406", "quote": "Failed because of incorrect header." }] },
+        { "code": "422", "text": "Failed because the request could not be processed, e.g. the target service point or parent device doesn't exist", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Response table, 422", "quote": "Failed because the request could not be processed" }] },
+        { "code": "200", "text": "Response parent_identifier: ID of the device or service point the device was transferred to", "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Response body parameters, row parent_identifier", "quote": "The unique ID of the device or service point that the device was transferred to." }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/config/devices/devices_transfer.md", "locator": "Transfer a device (intro)", "quote": "A PATCH request helps you transfer an existing device to another service point or parent device." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n    \"data\": {\n        \"parent_type\": string,\n        \"parent_identifier\": string,\n        \"start_time\": string,\n        \"end_time\": string\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example",
-      "code": "{\n    \"data\": {\n        \"parent_type\": \"ServicePoint\",\n        \"parent_identifier\": \"new_service_point_id\",\n        \"start_time\": \"02/01/2026\",\n        \"end_time\": \"02/01/2026\"\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Response body",
-      "code": "{\n    \"data\": {\n        \"parent_type\": string,\n        \"parent_identifier\": string,\n        \"start_time\": string,\n        \"end_time\": string\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Date format is written 'MM/DD/7777' (likely a placeholder or typo for the year); the example uses 02/01/2026. Not resolved.",
+    "The example sets start_time and end_time to the same date (02/01/2026); the meaning of an equal start and end is not documented.",
+    "What happens when end_time is omitted (open-ended relationship?) is not documented.",
+    "Whether transferring affects existing subscriptions, accounts or child devices of the device is not documented.",
+    "Whether parent_identifier must match parent_type (e.g. a service point ID when parent_type is ServicePoint) is not stated explicitly.",
+    "Required flag for device_id path parameter and for headers is not documented."
+  ]
 }

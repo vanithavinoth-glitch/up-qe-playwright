@@ -26,6 +26,8 @@
 
 **API operation:** `POST /api/configuration/v1/subscriptions`.
 
+**Other subscription API operations (stage 5 redo, mapped by resource name):** `POST /api/configuration/v1/subscriptions/search` and `PATCH /api/configuration/v1/subscriptions/{subscription_id}` (medium); `DELETE` and `GET` subscription operations (medium); contract-commitments operations (`POST/PATCH /api/configuration/v1/contract-commitments`, `GET`/`DELETE` by id; low, only a resource-name parallel). `program_id` is required in the create request. No step or prerequisite change.
+
 **Outcome check:** API specifies a successful response; the UI procedure's Subscribe action has no explicit success assertion in the extracted topic. UI check is undocumented.
 
 ## Flow

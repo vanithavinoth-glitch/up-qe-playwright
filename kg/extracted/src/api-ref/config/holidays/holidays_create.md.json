@@ -1,143 +1,58 @@
 {
   "source": "src/api-ref/config/holidays/holidays_create.md",
   "title": "Create a holiday",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-holidays-create",
-      "name": "Create a holiday",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/configuration/v1/holidays",
-      "steps": [
-        "POST /api/configuration/v1/holidays with request body"
-      ],
-      "parameters": [
-        {
-          "name": "type",
-          "required": true,
-          "type": "string",
-          "description": "Type of the object. Set this to `holidays`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "name",
-          "required": true,
-          "type": "string",
-          "description": "The name of the holiday.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "date",
-          "required": true,
-          "type": "string",
-          "description": "The date of the holiday in the `YYYY-MM-DD` format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "is_active",
-          "required": true,
-          "type": "string",
-          "description": "This parameter indicates whether the holiday is active.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_id",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the program for which you want to create the holiday.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/holidays/holidays_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/configuration/v1/holidays"
+      "id": "holiday",
+      "fields": [
+        { "name": "type", "required": true, "type": "string", "rule": "Type of the object. Set this to holidays.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, type", "quote": "Type of the object. Set this to holidays." }] },
+        { "name": "name", "required": true, "type": "string", "rule": "The name of the holiday.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, name", "quote": "The name of the holiday." }] },
+        { "name": "date", "required": true, "type": "string", "rule": "The date of the holiday in the YYYY-MM-DD format.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, date", "quote": "The date of the holiday in the YYYY-MM-DD format." }] },
+        { "name": "is_active", "required": true, "type": "boolean", "rule": "Indicates whether the holiday is active.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, is_active", "quote": "This parameter indicates whether the holiday is active." }] },
+        { "name": "program_id", "required": true, "type": "string", "rule": "The unique ID of the program for which you want to create the holiday.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, program_id", "quote": "The unique ID of the program for which you want to create the holiday." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "type",
-      "required": true,
-      "type": "string",
-      "description": "Type of the object. Set this to `holidays`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "name",
-      "required": true,
-      "type": "string",
-      "description": "The name of the holiday.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "date",
-      "required": true,
-      "type": "string",
-      "description": "The date of the holiday in the `YYYY-MM-DD` format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "is_active",
-      "required": true,
-      "type": "string",
-      "description": "This parameter indicates whether the holiday is active.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_id",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the program for which you want to create the holiday.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "create-holiday",
+      "name": "Create a holiday",
+      "operates_on": ["holiday"],
+      "creates": ["holiday"],
+      "api_path": "POST https://<flex_gateway_fqdn>/api/configuration/v1/holidays",
+      "steps": [
+        "Send a POST request to the holidays endpoint with a JSON body containing data.type and data.attributes (name, date, is_active, program_id)."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "type", "in": "body", "required": true, "type": "string", "description": "Type of the object. Set this to holidays.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, type", "quote": "Type of the object. Set this to holidays." }] },
+        { "name": "name", "in": "body", "required": true, "type": "string", "description": "The name of the holiday.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, name", "quote": "The name of the holiday." }] },
+        { "name": "date", "in": "body", "required": true, "type": "string", "description": "The date of the holiday in the YYYY-MM-DD format.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, date", "quote": "The date of the holiday in the YYYY-MM-DD format." }] },
+        { "name": "is_active", "in": "body", "required": true, "type": "boolean", "description": "This parameter indicates whether the holiday is active.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, is_active", "quote": "This parameter indicates whether the holiday is active." }] },
+        { "name": "program_id", "in": "body", "required": true, "type": "string", "description": "The unique ID of the program for which you want to create the holiday.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, program_id", "quote": "The unique ID of the program for which you want to create the holiday." }] }
+      ],
+      "preconditions": [
+        { "needs": "program-exists (a program with the given program_id)", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Request body parameters, program_id", "quote": "The unique ID of the program for which you want to create the holiday." }] }
+      ],
+      "constraints": [
+        { "text": "API client programs must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Response table", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/holidays/holidays_create.md", "locator": "Intro", "quote": "You can create a new holiday with the help of the POST request." }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n    \"data\": {\n      \"type\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"date\": string,\n        \"is_active\": boolean,\n        \"program_id\": string,\n\n        }\n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Request body parameters",
-      "code": "{\n    \"data\": {\n      \"type\": \"holidays\",\n      \"attributes\": {\n        \"name\": \"Labor Day\",\n        \"date\": \"2022-09-01\",\n        \"is_active\": true,\n        \"program_id\": \"Thermostat_DR_program\",\n\n        }\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Example program_id is 'bdr' in the parameter table but 'Thermostat_DR_program' in the JSON example (example vs table mismatch).",
+    "The request body templates and example contain a trailing comma after program_id and mismatched braces, so the JSON shown is not valid; the intended body shape is not confirmed.",
+    "Front matter has parentDocSlug 'contacts-api' although the topic is under holidays; not resolved.",
+    "Response body for a successful create is not documented; only 200 and 406 are listed.",
+    "Whether duplicate dates/names per program are allowed is not documented."
+  ]
 }

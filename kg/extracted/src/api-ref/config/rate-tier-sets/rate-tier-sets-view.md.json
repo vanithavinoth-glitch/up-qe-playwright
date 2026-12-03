@@ -1,54 +1,73 @@
 {
   "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
   "title": "View the details of a rate tier set",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-rate-tier-sets-view",
-      "name": "View the details of a rate tier set",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
-      "steps": [
-        "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid} with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid}"
+      "id": "rate_tier_set",
+      "fields": [
+        { "name": "rate_tier_uid", "required": true, "type": "string", "rule": "The unique ID of a specific rate tier set (path parameter); example is the composite Energy:Default:Import:default_rate_plan-0600:ee69.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Path parameters, row rate_tier_uid", "quote": "rate_tier_uid|Y|The unique ID of a specific rate tier set." }] },
+        { "name": "name", "required": null, "type": "not documented", "rule": "Returned attribute; example response only.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"name\": \"Default rate plan\"" }] },
+        { "name": "effective_at", "required": null, "type": "not documented", "rule": "Returned attribute; example response only.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"effective_at\": \"2022-01-05\"" }] },
+        { "name": "charge_type", "required": null, "type": "not documented", "rule": "Returned attribute; example value Energy.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"charge_type\": \"Energy\"" }] },
+        { "name": "day_type", "required": null, "type": "not documented", "rule": "Returned attribute; example value Holiday.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"day_type\": \"Holiday\"" }] },
+        { "name": "direction", "required": null, "type": "not documented", "rule": "Returned attribute; example value Import.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"direction\": \"Import\"" }] },
+        { "name": "version", "required": null, "type": "not documented", "rule": "Returned attribute; example response only.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"version\": \"ee69\"" }] },
+        { "name": "rate_plan_uid", "required": null, "type": "not documented", "rule": "Returned attribute linking the tier set to its rate plan.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"rate_plan_uid\": \"default_rate_plan-0600\"" }] },
+        { "name": "rate_tier", "required": null, "type": "array", "rule": "Returned list of tiers with name, start_tod, end_tod and price; example response only.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Example success response", "quote": "\"end_tod\": \"02:05\"" }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Response",
-      "code": "{\n  \"jsonapi\": {\n    \"version\": \"1.0\"\n  },\n  \"data\": {\n    \"type\": \"rate_tier_set\",\n    \"id\": \"Energy:Default:Import:default_rate_plan-0600:ee69\",\n    \"attributes\": {\n      \"name\": \"Default rate plan\",\n      \"effective_at\": \"2022-01-05\",\n      \"charge_type\": \"Energy\",\n      \"day_type\": \"Holiday\",\n      \"direction\": \"Import\",\n      \"version\": \"ee69\",\n      \"rate_plan_uid\": \"default_rate_plan-0600\",\n      \"rate_tier\": [\n        {\n          \"name\": \"Energy - Off Peak\",\n          \"start_tod\": \"01:05\",\n          \"end_tod\": \"02:05\",\n          \"price\": 0.25\n        }\n      ]\n    }\n  }\n}",
-      "evidence": {}
+      "id": "view-rate-tier-set",
+      "name": "View the details of a rate tier set",
+      "api_path": "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
+      "operates_on": ["rate_tier_set"],
+      "creates": [],
+      "steps": [
+        "Set header Accept to application/json",
+        "Send a GET request to the rate-tier-sets endpoint with the rate_tier_uid in the path"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "application/json. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "rate_tier_uid", "in": "path", "required": true, "type": "string", "description": "The unique ID of a specific rate tier set. Example: Energy:Default:Import:default_rate_plan-0600:ee69.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Path parameters, row rate_tier_uid", "quote": "rate_tier_uid|Y|The unique ID of a specific rate tier set." }] }
+      ],
+      "preconditions": [
+        { "needs": "Existing rate tier set identified by rate_tier_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Path parameters, row rate_tier_uid", "quote": "The unique ID of a specific rate tier set." }] },
+        { "needs": "Flex gateway server fully qualified domain name (flex_gateway_fqdn) known", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Intro under request line", "quote": "is the fully qualified domain name of the Flex gateway server." }] }
+      ],
+      "constraints": [
+        { "text": "API client program must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful. The example response returns the rate tier set with its attributes and rate_tier list.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md", "locator": "Intro", "quote": "You can view the details of a specific rate tier set with the help of the GET request." }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Example inconsistency: the id Energy:Default:Import:default_rate_plan-0600:ee69 contains Default but the example response has day_type Holiday.",
+    "The view path example uses a composite id (Energy:Default:Import:...) while the delete/update path examples use uid_01; the canonical rate tier set uid format is not documented.",
+    "This page uses '/api/configuration/v2/...' while the create, update and delete pages of the same resource omit the '/' before 'api'.",
+    "404 for an unknown rate_tier_uid is not documented on this page.",
+    "Whether the Accept header is required is not documented (Key/Value table only)."
+  ]
 }

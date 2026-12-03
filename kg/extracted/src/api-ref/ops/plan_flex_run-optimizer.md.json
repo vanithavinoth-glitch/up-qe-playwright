@@ -1,93 +1,72 @@
 {
   "source": "src/api-ref/ops/plan_flex_run-optimizer.md",
   "title": "Run Planning Optimizer",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-run-optimizer",
-      "name": "Run Planning Optimizer",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/optimize",
-      "steps": [
-        "POST /api/operations/v1/optimize with request body"
-      ],
-      "parameters": [
-        {
-          "name": "pool_uid",
-          "required": false,
-          "type": "string",
-          "description": "program_001",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "2022-03-08T00:00:00Z",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "2023-03-07T00:00:00Z",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/optimize"
+      "id": "planning-optimizer-job",
+      "fields": [
+        { "name": "pool_uid", "required": null, "type": "string", "rule": "A unique identifier of the program.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row pool_uid", "quote": "A unique identifier of the program." }] },
+        { "name": "start_utc", "required": null, "type": "dateTime", "rule": "Start of the simulation period, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row start_utc", "quote": "The timestamp of the start of the simulation period, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "dateTime", "rule": "End of the simulation period, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row end_utc", "quote": "The timestamp of the end of the simulation period, in Zulu format" }] },
+        { "name": "job_type", "required": false, "type": "string", "rule": "vpp_planning_optimization (default) or available_flex_update.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row job_type", "quote": "By default, job_type is set to vpp_planning_optimization." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "pool_uid",
-      "required": false,
-      "type": "string",
-      "description": "program_001",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "2022-03-08T00:00:00Z",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "2023-03-07T00:00:00Z",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "run-planning-optimizer",
+      "name": "Run Planning Optimizer",
+      "api_path": "POST /api/operations/v1/optimize",
+      "operates_on": ["planning-optimizer-job"],
+      "steps": [
+        "Send POST to /api/operations/v1/optimize on the Flex gateway with Accept and Content-Type set to application/json",
+        "Provide pool_uid, start_utc, end_utc and optionally job_type in the request body"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; whether required is not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Header", "quote": "application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Header value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Header", "quote": "Content-Type" }] },
+        { "name": "pool_uid", "in": "body", "required": null, "type": "string", "description": "A unique identifier of the program.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row pool_uid", "quote": "A unique identifier of the program." }] },
+        { "name": "start_utc", "in": "body", "required": null, "type": "dateTime", "description": "The timestamp of the start of the simulation period, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row start_utc", "quote": "The timestamp of the start of the simulation period, in Zulu format." }] },
+        { "name": "end_utc", "in": "body", "required": null, "type": "dateTime", "description": "The timestamp of the end of the simulation period, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row end_utc", "quote": "The timestamp of the end of the simulation period, in Zulu format" }] },
+        { "name": "job_type", "in": "body", "required": false, "type": "string", "description": "Type of Planning Optimizer job: vpp_planning_optimization (standard) or available_flex_update (fast flexibility update); default vpp_planning_optimization.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row job_type", "quote": "(Optional) Indicates the type of Planning Optimizer job that you want to run." }] }
+      ],
+      "preconditions": [
+        { "needs": "a Flex program identified by pool_uid exists", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row pool_uid", "quote": "A unique identifier of the program." }] },
+        { "needs": "available_flex_update requires existing power plans", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row job_type", "quote": "calculates only the available flexibility with the help of the existing power plans" }] }
+      ],
+      "constraints": [
+        { "text": "Do not use available_flex_update without additional guidance from Uplight Client Support.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row job_type", "quote": "Don’t use available_flex_update without additional guidance from Uplight Client Support." }] },
+        { "text": "A standard job generates power plans for resources and calculates available flexibility for the resource pool.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row job_type", "quote": "generates power plans for resources and calculates the available flexibility for the resource pool" }] },
+        { "text": "job_type defaults to vpp_planning_optimization.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Request body parameters, row job_type", "quote": "By default, job_type is set to vpp_planning_optimization." }] }
+      ],
+      "outcomes": [
+        { "code": "not documented", "meaning": "The page has no Response section; success and error codes are not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Whole page", "quote": "Run the following request to run Flex's Planning Optimizer component:" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_run-optimizer.md", "locator": "Intro paragraph", "quote": "Run the following request to run Flex's Planning Optimizer component:" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n\"pool_uid\": string,\n\"start_utc\": dateTime,\n\"end_utc\": dateTime,\n\"job_type\": string\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The page has no Response section: HTTP success and error codes are not documented.",
+    "Required/optional status of pool_uid, start_utc and end_utc and the Accept header is not documented (only job_type is marked Optional).",
+    "Example mismatch: simulation period example spans 2022-03-08 to 2023-03-07 (about one year); any limit on period length is not documented.",
+    "The URL uses a raw <flex_gateway_fqdn> (no HTML entity encoding), unlike other pages; not a content conflict.",
+    "Ordered call sequence: not documented on this page. No statement links this call to POST thresholds or GET power plan; the reservation page separately says the optimizer is run automatically when reservation tiers change."
+  ]
 }

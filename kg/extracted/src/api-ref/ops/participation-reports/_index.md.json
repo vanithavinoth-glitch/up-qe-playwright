@@ -1,31 +1,13 @@
 {
   "source": "src/api-ref/ops/participation-reports/_index.md",
   "title": "Event participation report",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
-  "tasks": [
-    {
-      "id": "api--index",
-      "name": "Event participation report",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "NOTE The `aggregate_participation_report` API isn't available in all Flex tenants. If you need this API, contact your Uplight Client Support representative.",
-      "steps": [
-        "NOTE The `aggregate_participation_report` API isn't available in all Flex tenants. If you need this API, contact your Uplight Client Support representative. with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "NOTE The `aggregate_participation_report` API isn't available in all Flex tenants. If you need this API, contact your Uplight Client Support representative."
-      ]
-    }
-  ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [],
+  "open_questions": [
+    "Pure index page: no HTTP operation, path, parameters or response codes are documented here; the operation is on get_aggr_participation.md.",
+    "Front matter title is \"Event participation report\" while the H1 is \"Event participation\".",
+    "Index lists the Honeywell model as \"Honeywell thermostats (Honeywell TCC)\" and the Sensi model as \"Emerson Sensi thermostats\"; get_aggr_participation.md names them \"Honeywell Thermostat\" and \"Emerson Sensi\". Naming not reconciled.",
+    "Index states the API \"isn't available in all Flex tenants\" and to contact Uplight Client Support; how availability is enabled is not documented."
+  ]
 }

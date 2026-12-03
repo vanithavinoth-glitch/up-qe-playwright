@@ -1,223 +1,62 @@
 {
   "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
   "title": "View all service point - rate plan relationships",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-rate-plans-viewall",
-      "name": "View all service point - rate plan relationships",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v2/service-point-rate-plans",
-      "steps": [
-        "GET /api/configuration/v2/service-point-rate-plans with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 10 results on a page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "`page[last_id]`",
-          "required": false,
-          "type": "string",
-          "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "`c0dfe1c4`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "`service_point_rate_plans`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "service_point_id",
-          "required": false,
-          "type": "string",
-          "description": "`ad-sp1`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "rate_plan_id",
-          "required": false,
-          "type": "string",
-          "description": "`plan_1-142b`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_date",
-          "required": false,
-          "type": "string",
-          "description": "`2022-04-01`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_date",
-          "required": false,
-          "type": "string",
-          "description": "`9999-12-31`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v2/service-point-rate-plans"
+      "id": "service_point_rate_plan",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "The service point - rate plan ID.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response body parameters, row id", "quote": "id|The service point - rate plan ID." }] },
+        { "name": "type", "required": null, "type": "string", "rule": "Returns the type as service_point_rate_plans.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response body parameters, row type", "quote": "This parameter returns the type as service_point_rate_plans." }] },
+        { "name": "service_point_id", "required": null, "type": "string", "rule": "The unique ID of the service point.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response body parameters, row service_point_id", "quote": "service_point_id|The unique ID of the service point." }] },
+        { "name": "rate_plan_id", "required": null, "type": "string", "rule": "The unique ID of the rate plan.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response body parameters, row rate_plan_id", "quote": "rate_plan_id|The unique ID of the rate plan." }] },
+        { "name": "start_date", "required": null, "type": "datetime", "rule": "The start date of the service point - rate plan relationship.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response body parameters, row start_date", "quote": "start_date|The start date of the service point - rate plan relationship." }] },
+        { "name": "end_date", "required": null, "type": "datetime", "rule": "The end date of the service point - rate plan relationship.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response body parameters, row end_date", "quote": "end_date|The end date of the service point - rate plan relationship." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 10 results on a page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "`page[last_id]`",
-      "required": false,
-      "type": "string",
-      "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "`c0dfe1c4`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "`service_point_rate_plans`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "service_point_id",
-      "required": false,
-      "type": "string",
-      "description": "`ad-sp1`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "rate_plan_id",
-      "required": false,
-      "type": "string",
-      "description": "`plan_1-142b`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_date",
-      "required": false,
-      "type": "string",
-      "description": "`2022-04-01`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_date",
-      "required": false,
-      "type": "string",
-      "description": "`9999-12-31`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-service-point-rate-plans",
+      "name": "View all service point - rate plan relationships (paginated)",
+      "api_path": "GET /api/configuration/v2/service-point-rate-plans",
+      "steps": [
+        "Send a GET request to the service-point-rate-plans endpoint with Accept set to application/json",
+        "Optionally set page[size], page[last_id] and sort query parameters",
+        "Read the data array and use the links section to move to the next page"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of resources on a single page; default 10, up to 10 results per page. Example 7.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row page[size]", "quote": "page[size]|N|The number of resources displayed on a single page." }, { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 10 results on a page." }] },
+        { "name": "page[last_id]", "in": "query", "required": false, "type": "string", "description": "Enables keyset pagination; the response shows IDs greater than the specified relationship ID; use an empty string for the first page. Example 0001a0a6.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row page[last_id]", "quote": "page[last_id]|N|Enables keyset pagination for large datasets." }, { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row page[last_id]", "quote": "To obtain the first page of results, use page[last_id] with an empty string." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Sort ascending by service_point_id, rate_plan_id or start_date; prefix with - for descending. Default rate_plan_id; examples rate_plan_id, -start_date.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row sort", "quote": "sort|N|The sorting parameter." }, { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-rate-plan-relationships-exist-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Intro", "quote": "view the list of all service point - rate plan relationships with GET requests" }] }
+      ],
+      "constraints": [
+        { "text": "A page can show up to 10 results (default 10).", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 10 results on a page." }] },
+        { "text": "Sorting is supported only by service_point_id, rate_plan_id and start_date.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row sort", "quote": "service_point_id, rate_plan_id, start_date" }] },
+        { "text": "Keyset pagination uses alphanumeric ordering of IDs, for example 0001a0 < 0001b0 < 0001c1.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request parameters, row page[last_id]", "quote": "For example, 0001a0 < 0001b0 < 0001c1." }] },
+        { "text": "The response is paginated; self, first, prev, next and last URIs appear in the links section.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "End of page", "quote": "As the response of this request is paginated" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; returns a data array of relationships with id, type and attributes (service_point_id, rate_plan_id, start_date, end_date).", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 400, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Response, 400 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Intro", "quote": "You can view the list of all service point - rate plan relationships with GET requests." },
+        { "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/configuration/v2/service-point-rate-plans" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"data\": [\n      {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n            \"service_point_id\": string,\n            \"rate_plan_id\": string,\n            \"start_date\": datetime,\n            \"end_date\": datetime\n            }\n        }\n  ],\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response body",
-      "code": "{\n  \"jsonapi\": {\n      \"version\": \"1.0\"\n  },\n  \"data\": [\n      {\n        \"id\": \"c0dfe1c4\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"ad-sp1\",\n            \"rate_plan_id\": \"plan_1-142b\",\n            \"start_date\": \"2022-04-01\",\n            \"end_date\": \"9999-12-31\"\n            }\n        },\n       {\n        \"id\": \"1cef-455b\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"home-sp1\",\n            \"rate_plan_id\": \"home_1-142b\",\n            \"start_date\": \"2022-06-01\",\n            \"end_date\": \"9999-12-31\"\n            }\n        }\n  ],\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The intro mentions the page[number] query parameter and the page[size] row says results match 'the number specified with the page[number] parameter', but page[number] is not in the request parameter table (page[last_id] is used instead).",
+    "The Example request URL uses page[last_id]={relationship_ID} together with sort, while the viewall table does not say sort is ignored with page[last_id] (the search page says so).",
+    "page[last_id] text refers to 'sorting subscription IDs' (copy-paste residue) where relationship IDs are meant.",
+    "This page documents 400 for bad input whereas the other rate plan pages document 406.",
+    "The response skeleton shows a trailing comma after the data array and omits the jsonapi wrapper that the example success response shows.",
+    "The intro says 'the number list displayed on each page' (unclear wording).",
+    "No header Note about client programs on this page; required status of the Accept header is not documented."
+  ]
 }

@@ -22,3 +22,5 @@ rep --> chk
 q1 -.-> amb
 q2 -.-> beh
 q3 -.-> create
+more["Stage 5 redo further operations (mapped by name, medium)<br/>PATCH /v1/events/{utility_dr_event_ID}, POST /v1/events/cancel<br/>POST /v2/events/search, PATCH /v2/events/{event_id}/cancel<br/>also V1 opt-outs, V2 accounts, devices, performance_report"]:::api
+create -.- more

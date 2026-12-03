@@ -1,114 +1,189 @@
 {
   "source": "src/api-ref/ops/events-v1/events-v1_create.md",
   "title": "Create events",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v1-create",
-      "name": "Create events",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/events",
-      "steps": [
-        "POST /api/operations/v1/events with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 201: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v1/events-v1_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v1/events-v1_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/events"
+      "id": "event",
+      "fields": [
+        { "name": "message", "required": false, "type": "string", "rule": "The message that will be sent to all the participants.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row message", "quote": "The message that will be sent to all the participants." }] },
+        { "name": "utility_program_uid", "required": true, "type": "string", "rule": "ID of the program; only ISO basic Latin letters, digits and underscore; max 255 characters.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row utility_program_uid", "quote": "The maximum length must not exceed 255 characters." }] },
+        { "name": "group_uids", "required": false, "type": "array", "rule": "Array of resource group IDs; program must support group-based dispatch.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row group_uids", "quote": "make sure that the program is configured to support group-based dispatch" }] },
+        { "name": "start_time", "required": false, "type": "string", "rule": "Start time of the event in the ISO 8601 format.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row start_time", "quote": "Start time of the event in the ISO 8601 format." }] },
+        { "name": "end_time", "required": false, "type": "string", "rule": "End time of the event in the ISO 8601 format.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row end_time", "quote": "End time of the event in the ISO 8601 format." }] },
+        { "name": "notification_time", "required": false, "type": "string", "rule": "Time (ISO 8601) when Flex first sends the event notification to all participants.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row notification_time", "quote": "Flex will send the event notification to all participants for the first time" }] },
+        { "name": "reminder_time", "required": false, "type": "string", "rule": "Time (ISO 8601) when Flex first sends the reminder message to all participants.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row reminder_time", "quote": "Flex will send the reminder message to all participants for the first time" }] },
+        { "name": "template_id", "required": false, "type": "string", "rule": "Unique ID of the event template to use.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row template_id", "quote": "Unique ID of the event template that you want to use." }] },
+        { "name": "event_reason", "required": false, "type": "string", "rule": "One of the event reasons already defined in the administrator settings.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row event_reason", "quote": "Specify one of the event reasons that are already defined in the administrator settings." }] },
+        { "name": "market_product_id", "required": false, "type": "string", "rule": "Unique ID of an EVENT_BASED market product; mandatory for absolute power commitment events; do not use a DYNAMIC_FREQUENCY_RESPONSE market product.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row market_product_id", "quote": "The unique ID of an EVENT_BASED market product." }] },
+        { "name": "flexibility_commitments", "required": false, "type": "array of {start_time, end_time, target_power}", "rule": "Only for DERMS - Aggregate Flexible Capacity - Energy Storage programs with forecast method Measured Asset Availability.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row flexibility_commitments", "quote": "The flexibility commitments for the event (specified in an array)." }] },
+        { "name": "event_buy_through_prices", "required": false, "type": "array of {start_time, end_time, price}", "rule": "The buy-through price for a specific time period (if buy-throughs are enabled in the event template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row event_buy_through_prices", "quote": "The buy-through price for a specific time period" }] },
+        { "name": "absolute_power_commitments", "required": false, "type": "array of {start_time, end_time, type, value}", "rule": "Types: ABSOLUTE_POWER_DISPATCH, MAX_POWER_OUTPUT, MAX_POWER_CONSUMPTION.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row absolute_power_commitments", "quote": "You can specify three different types of absolute power commitments" }] }
+      ]
+    },
+    {
+      "id": "event-template",
+      "fields": [
+        { "name": "template_id", "required": false, "type": "string", "rule": "Numeric value after %5Bevent_id%5D= in the browser address bar of the Create Event from Template page (Flex UI).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Determining the template ID, step 3", "quote": "This numeric value is the unique ID of the event template." }] }
+      ]
+    },
+    {
+      "id": "resource-group",
+      "fields": [
+        { "name": "group ID", "required": false, "type": "string", "rule": "Shown in the Identifier field when editing a group under Resources > Select Groups (Flex UI).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Determining the group ID, step 2", "quote": "The Identifier field displays the ID of the selected group." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "**Note:** Multiple events cannot be created with a single request.\n\n\n### Request body parameters\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|message |N |The message that will be sent to all the participants. |\nutility_program_uid |Y |The unique ID of the program for which you want to create an event.<br>The ID must contain only the uppercase and lowercase characters of the ISO basic Latin alphabet and the numbers. The maximum length must not exceed 255 characters. The only allowed special character is the underscore symbol (`_`). |\n|group_uids|N|An array of resource group IDs. Before using this parameter, make sure that the program is configured to support group-based dispatch. You can specify a single group ID with this array. See *Determining-the-group-ID* to know how to determine a group ID. |\n| start_time|N. <br>You can use `template_id` if you omit this parameter. If you specify neither `template_id` nor `start_time``, the request uses the default event template in the program. |Start time of the event in the ISO 8601 format. |\n|end_time |N. You can use `template_id` if you omit this parameter. If you specify neither `template_id` nor `end_time`, the request uses the default event template in the program. |End time of the event in the ISO 8601 format. |\n|notification_time |N. You can use `template_id` if you omit this parameter. If you specify neither `template_id`, `start_time`, `end_time`, nor `notification_time`, the request uses the default event template in the program. |Time (in the ISO 8601 format) when Flex will send the event notification to all participants for the first time. |\n|reminder_time |N. You can use `template_id` if you omit this parameter. If you specify neither `template_id`, `start_time`, `end_time`, `notification_time`, nor `reminder_time`, the request uses the default event template in the program. |Time (in the ISO 8601 format) when Flex will send the reminder message to all participants for the first time. |\n|template_id |N. Skip this parameter if you used `start_time`, `end_time`, `notification_time`, and `reminder_time`. |Unique ID of the event template that you want to use. For more information, see *Determining the template ID*. |\n|event_reason |N |The reason for the event. Specify one of the event reasons that are already defined in the administrator settings. If nothing is specified, Flex uses the event reason associated with the default event template. |\n|market_product_id|N. The parameter is required if you use `absolute power commitment events.|The unique ID of an EVENT_BASED market product. Don't use a DYNAMIC_FREQUENCY_RESPONSE market product with this request. This is a mandatory parameter for an absolute power commitment event.|\n|flexibility_commitments |N |The flexibility commitments for the event (specified in an array). Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs where the resource capacity forecast method is set to Measured Asset Availability.|\n|event_buy_through_prices |N |The buy-through price for a specific time period (if buy-throughs are enabled in the event template). |\n|absolute_power_commitments | N |Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs where you want an explicit power commitment at a program level while scheduling an event.<br>You can specify three different types of absolute power commitments: `ABSOLUTE_POWER_DISPATCH`, `MAX_POWER_OUTPUT`, and `MAX_POWER_CONSUMPTION`. |\n\n\n\n\n#### Specifying absolute power commitments\n\nSpecify explicit power commitments with the `absolute_power_commitments` array in the request body above. Within the array, you can add objects with one of the following three commitment types:\n\n* ABSOLUTE_POWER_DISPATCH: Use this to specify a definite power (kW) output for your pool of resources (program). The power value indicated by `value` in each object reflects the aggregated maximum power (generation or consumption) of all the devices under the program.\n* MAX_POWER_OUTPUT: Use this if you want the resources under the program to generate the maximum power available with the resource pool. As a result of this selection, Flex commands all batteries under the program to discharge to the grid to their maximum potential.\n* MAX_POWER_CONSUMPTION: Use this if you want the program to consume the maximum amount of power available or curtail all production during the course of the event. As a result of this selection, Flex commands all batteries under the program to charge from the grid to their maximum potential and curtail all power generation.\n\n##### ABSOLUTE_POWER_DISPATCH",
-      "evidence": {}
-    },
-    {
-      "title": "ABSOLUTE_POWER_DISPATCH",
-      "code": "**Parameters**\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|start_time|Y|Start time of the commitment in the ISO 8601 format.|2\n|end_time|Y|End time of the commitment in the ISO 8601 format.|\n|type|Y|Set this parameter to `ABSOLUTE_POWER_DISPATCH`.|\n|value|Y|Specify a fixed power (kW) value. The power value indicates the aggregated maximum power-generation capacity of all the devices under the program. |\n\n**Example**",
-      "evidence": {}
-    },
-    {
-      "title": "ABSOLUTE_POWER_DISPATCH",
-      "code": "##### MAX_POWER_OUTPUT",
-      "evidence": {}
-    },
-    {
-      "title": "MAX_POWER_OUTPUT",
-      "code": "**Parameters**\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|start_time|Y|Start time of the commitment in the ISO 8601 format.|\n|end_time|Y|End time of the commitment in the ISO 8601 format.|\n|type|Y|Set this parameter to `MAX_POWER_OUTPUT` to generate maximum potential power of the resources under the program.|\n\n**Example**",
-      "evidence": {}
-    },
-    {
-      "title": "MAX_POWER_OUTPUT",
-      "code": "##### MAX_POWER_CONSUMPTION",
-      "evidence": {}
-    },
-    {
-      "title": "MAX_POWER_CONSUMPTION",
-      "code": "**Parameters**\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|start_time|Y|Start time of the commitment in the ISO 8601 format.|\n|end_time|Y|End time of the commitment in the ISO 8601 format.|\n|type|Y|Set this parameter to `MAX_POWER_CONSUMPTION` to deliver the complete power consumption capacity of the program.|\n\n**Example**",
-      "evidence": {}
-    },
-    {
-      "title": "MAX_POWER_CONSUMPTION",
-      "code": "#### Example request body for an event created with a template",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body for an event created with a template",
-      "code": "To know more on how to determine template ID, see the *Determining the template ID* section.\n\n#### Example request body for an event created without a template",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body for an event created without a template",
-      "code": "#### Example request body for dispatching absolute power",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body for dispatching absolute power",
-      "code": "#### Example request body for dispatching flexibility",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body for dispatching flexibility",
-      "code": "#### Example request body for dispatching buy-through prices",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body for dispatching buy-through prices",
-      "code": "#### Determining the group ID\n\nTo determine the ID of an existing Flex resource group:\n\n1. In the Flex UI, go to **Resources**.\n1. In the **Select Groups** section, click the group of your choice, and then **Edit**. \n    \n    \n    The **Identifier** field displays the ID of the selected group.\n    \n    \n1. Note down the ID, and then click **Cancel**.\n\n\n#### Determining the template ID\n\nTo find out the ID of a template:\n1. In the Flex UI, go to **Programs**, and then click **Schedule Event**. The **Create Event Template** page opens.\n2. Click an event template of your choice. The **Create Event from Template** page opens.\n3. Go to the address bar of the web browser, and then note down the numeric value that appears after `%5Bevent_id%5D=`. This numeric value is the unique ID of the event template.\n\n\n## Response \n\n|HTTP Response Code |Description |\n|:---------|:---------|\n|201|Successful         |\n|400|      Failed because of incorrect input or unsupported format.   |\n\n### Example success response",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response",
-      "code": "### Example failure response",
-      "evidence": {}
+      "id": "create-event",
+      "name": "Create an event (with or without a template, or with absolute power, flexibility or buy-through commitments)",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/events",
+      "operates_on": ["program", "event-template", "resource-group", "event"],
+      "creates": ["event"],
+      "steps": [
+        "Send a POST request to /api/operations/v1/events on the Flex gateway",
+        "Set headers Accept and Content-Type to application/json",
+        "Pass utility_program_uid plus either template_id or start_time/end_time/notification_time/reminder_time in the JSON request body",
+        "Optionally add message, group_uids, event_reason, market_product_id, flexibility_commitments, event_buy_through_prices or absolute_power_commitments",
+        "Check the 201 response for event-identifier, event-start-time and event-end-time"
+      ],
+      "headers": [
+        { "name": "Accept", "value": "application/json", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "value": "application/json", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Header table", "quote": "Content-Type| application/json" }] }
+      ],
+      "parameters": [
+        { "name": "message", "in": "body", "required": false, "type": "string", "description": "The message that will be sent to all the participants.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row message", "quote": "message |N |The message that will be sent to all the participants." }] },
+        { "name": "utility_program_uid", "in": "body", "required": true, "type": "string", "description": "The unique ID of the program for which you want to create an event. Only ISO basic Latin letters, digits and underscore; max length 255 characters.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row utility_program_uid", "quote": "The unique ID of the program for which you want to create an event." }] },
+        { "name": "group_uids", "in": "body", "required": false, "type": "array", "description": "An array of resource group IDs. A single group ID can be specified within the array.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row group_uids", "quote": "You can specify a single group ID with this array." }] },
+        { "name": "start_time", "in": "body", "required": false, "type": "string (ISO 8601)", "description": "Start time of the event in the ISO 8601 format. Optional if template_id is used; if neither template_id nor start_time is specified the default event template is used.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row start_time", "quote": "You can use template_id if you omit this parameter." }] },
+        { "name": "end_time", "in": "body", "required": false, "type": "string (ISO 8601)", "description": "End time of the event in the ISO 8601 format. Optional if template_id is used; otherwise the default event template is used.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row end_time", "quote": "If you specify neither template_id nor end_time" }] },
+        { "name": "notification_time", "in": "body", "required": false, "type": "string (ISO 8601)", "description": "Time when Flex will send the event notification to all participants for the first time. Optional if template_id is used; otherwise the default event template is used.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row notification_time", "quote": "If you specify neither template_id, start_time, end_time, nor notification_time" }] },
+        { "name": "reminder_time", "in": "body", "required": false, "type": "string (ISO 8601)", "description": "Time when Flex will send the reminder message to all participants for the first time. Optional if template_id is used; otherwise the default event template is used.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row reminder_time", "quote": "nor reminder_time, the request uses the default event template in the program." }] },
+        { "name": "template_id", "in": "body", "required": false, "type": "string", "description": "Unique ID of the event template that you want to use. Skip if you used start_time, end_time, notification_time and reminder_time.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row template_id", "quote": "Skip this parameter if you used start_time, end_time, notification_time, and reminder_time." }] },
+        { "name": "event_reason", "in": "body", "required": false, "type": "string", "description": "The reason for the event; one of the reasons defined in administrator settings. If omitted, the reason from the default event template is used.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row event_reason", "quote": "Flex uses the event reason associated with the default event template." }] },
+        { "name": "market_product_id", "in": "body", "required": false, "type": "string", "description": "Unique ID of an EVENT_BASED market product. Required for absolute power commitment events. Do not use a DYNAMIC_FREQUENCY_RESPONSE market product.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row market_product_id", "quote": "This is a mandatory parameter for an absolute power commitment event." }] },
+        { "name": "flexibility_commitments", "in": "body", "required": false, "type": "array of objects", "description": "The flexibility commitments for the event (specified in an array). Only for DERMS - Aggregate Flexible Capacity - Energy Storage programs with forecast method Measured Asset Availability.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row flexibility_commitments", "quote": "the resource capacity forecast method is set to Measured Asset Availability" }] },
+        { "name": "flexibility_commitments[].start_time", "in": "body", "required": false, "type": "string", "description": "Start time of the flexibility commitment (documented only in the request body template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body template, flexibility_commitments", "quote": "\"flexibility_commitments\": [" }] },
+        { "name": "flexibility_commitments[].end_time", "in": "body", "required": false, "type": "string", "description": "End time of the flexibility commitment (documented only in the request body template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Example request body for dispatching flexibility", "quote": "\"end_time\": \"2018-11-01T01:30:00Z\"," }] },
+        { "name": "flexibility_commitments[].target_power", "in": "body", "required": false, "type": "number", "description": "Target power of the flexibility commitment (documented only in the request body template and example).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body template, flexibility_commitments", "quote": "\"target_power\": number" }] },
+        { "name": "event_buy_through_prices", "in": "body", "required": false, "type": "array of objects", "description": "The buy-through price for a specific time period (if buy-throughs are enabled in the event template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row event_buy_through_prices", "quote": "if buy-throughs are enabled in the event template" }] },
+        { "name": "event_buy_through_prices[].start_time", "in": "body", "required": false, "type": "string", "description": "Start of the buy-through price period (documented only in the request body template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Example request body for dispatching buy-through prices", "quote": "\"event_buy_through_prices\": [" }] },
+        { "name": "event_buy_through_prices[].end_time", "in": "body", "required": false, "type": "string", "description": "End of the buy-through price period (documented only in the request body template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Example request body for dispatching buy-through prices", "quote": "\"end_time\": \"2018-11-01T01:30:00Z\"," }] },
+        { "name": "event_buy_through_prices[].price", "in": "body", "required": false, "type": "number", "description": "Buy-through price for the period (documented only in the request body template).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body template, event_buy_through_prices", "quote": "\"price\": number" }] },
+        { "name": "absolute_power_commitments", "in": "body", "required": false, "type": "array of objects", "description": "Explicit program-level power commitment; only for DERMS - Aggregate Flexible Capacity - Energy Storage programs. Types: ABSOLUTE_POWER_DISPATCH, MAX_POWER_OUTPUT, MAX_POWER_CONSUMPTION.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row absolute_power_commitments", "quote": "you want an explicit power commitment at a program level while scheduling an event" }] },
+        { "name": "absolute_power_commitments[].start_time", "in": "body", "required": true, "type": "datetime", "description": "Start time of the commitment in the ISO 8601 format (all three commitment types).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "ABSOLUTE_POWER_DISPATCH, Parameters table", "quote": "Start time of the commitment in the ISO 8601 format." }] },
+        { "name": "absolute_power_commitments[].end_time", "in": "body", "required": true, "type": "datetime", "description": "End time of the commitment in the ISO 8601 format (all three commitment types).", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "ABSOLUTE_POWER_DISPATCH, Parameters table", "quote": "End time of the commitment in the ISO 8601 format." }] },
+        { "name": "absolute_power_commitments[].type", "in": "body", "required": true, "type": "string", "description": "One of ABSOLUTE_POWER_DISPATCH, MAX_POWER_OUTPUT or MAX_POWER_CONSUMPTION.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "ABSOLUTE_POWER_DISPATCH, Parameters table", "quote": "Set this parameter to ABSOLUTE_POWER_DISPATCH." }] },
+        { "name": "absolute_power_commitments[].value", "in": "body", "required": true, "type": "float", "description": "Fixed power (kW) value; documented only for type ABSOLUTE_POWER_DISPATCH. The MAX_POWER_OUTPUT and MAX_POWER_CONSUMPTION request shapes have no value field.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "ABSOLUTE_POWER_DISPATCH, Parameters table", "quote": "Specify a fixed power (kW) value." }] }
+      ],
+      "event_type_variants": [
+        {
+          "name": "ABSOLUTE_POWER_DISPATCH",
+          "description": "Definite power (kW) output for the pool of resources (program); value is the aggregated maximum power of all devices under the program.",
+          "required_fields": ["start_time", "end_time", "type", "value"],
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Specifying absolute power commitments", "quote": "Use this to specify a definite power (kW) output for your pool of resources (program)." }]
+        },
+        {
+          "name": "MAX_POWER_OUTPUT",
+          "description": "Resources generate the maximum power available; Flex commands all batteries under the program to discharge to the grid to their maximum potential. No value field.",
+          "required_fields": ["start_time", "end_time", "type"],
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "MAX_POWER_OUTPUT, Parameters table", "quote": "Set this parameter to MAX_POWER_OUTPUT to generate maximum potential power of the resources under the program." }]
+        },
+        {
+          "name": "MAX_POWER_CONSUMPTION",
+          "description": "Program consumes maximum available power or curtails all production; Flex commands all batteries to charge from the grid to their maximum potential and curtail all power generation. No value field.",
+          "required_fields": ["start_time", "end_time", "type"],
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "MAX_POWER_CONSUMPTION, Parameters table", "quote": "Set this parameter to MAX_POWER_CONSUMPTION to deliver the complete power consumption capacity of the program." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "program identified by utility_program_uid exists",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row utility_program_uid", "quote": "The unique ID of the program for which you want to create an event." }]
+        },
+        {
+          "needs": "program configured to support group-based dispatch (when group_uids is used)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row group_uids", "quote": "make sure that the program is configured to support group-based dispatch" }]
+        },
+        {
+          "needs": "event template exists (when template_id is used); default event template used if no timing parameters or template_id are given",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Example request body for an event created with a template", "quote": "\"template_id\": \"1535\"" }]
+        },
+        {
+          "needs": "event reason already defined in administrator settings (when event_reason is used)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row event_reason", "quote": "Specify one of the event reasons that are already defined in the administrator settings." }]
+        },
+        {
+          "needs": "EVENT_BASED market product exists (required for absolute power commitment events)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row market_product_id", "quote": "The parameter is required if you use absolute power commitment events." }]
+        },
+        {
+          "needs": "DERMS - Aggregate Flexible Capacity - Energy Storage program (for absolute_power_commitments and flexibility_commitments)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row absolute_power_commitments", "quote": "Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs" }]
+        },
+        {
+          "needs": "buy-throughs enabled in the event template (when event_buy_through_prices is used)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row event_buy_through_prices", "quote": "if buy-throughs are enabled in the event template" }]
+        },
+        {
+          "needs": "program maintains active subscriptions to all devices to be dispatched, and targeted devices are not already targeted by another idle, pending or active event",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Event scheduling errors", "quote": "make sure the program maintains active subscriptions to all the devices that you want to dispatch" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Multiple events cannot be created with a single request.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body, Note", "quote": "Multiple events cannot be created with a single request." }]
+        },
+        {
+          "text": "utility_program_uid: only uppercase and lowercase ISO basic Latin letters and numbers; max 255 characters.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row utility_program_uid", "quote": "The maximum length must not exceed 255 characters." }]
+        },
+        {
+          "text": "Do not use a DYNAMIC_FREQUENCY_RESPONSE market product with this request.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row market_product_id", "quote": "Don't use a DYNAMIC_FREQUENCY_RESPONSE market product with this request." }]
+        },
+        {
+          "text": "If no template_id and no timing parameters are given, the default event template in the program is used.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters, row start_time", "quote": "the request uses the default event template in the program." }]
+        },
+        {
+          "text": "Scheduling fails with 'No resources targeted in this event' or 'No Eligible Resources' if all targeted devices are already targeted by another idle, pending or active event.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Event scheduling errors", "quote": "The failure persists if all targeted devices are already targeted by another idle, pending, or active event" }]
+        }
+      ],
+      "outcomes": [
+        { "code": 201, "meaning": "Successful; example body returns result, event-identifier, event-start-time, event-end-time.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Response table, 201", "quote": "201|Successful" }] },
+        { "code": 400, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Response table, 400", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "failure body", "meaning": "Example failure: DROMS-003, Request parameters contains invalid values, start/end times must be in ISO8601 format.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Example failure response", "quote": "\"details\": \"start, end times must be in ISO8601 format\"" }] },
+        { "code": "scheduling error", "meaning": "Event scheduling errors: 'No resources targeted in this event' and 'No Eligible Resources'.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Event scheduling errors", "quote": "No resources targeted in this event" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request", "quote": "POST https://<flex_gateway_fqdn>/api/operations/v1/events" }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Required? column for start_time/end_time/notification_time/reminder_time/template_id is conditional prose ('N. You can use template_id if you omit this parameter'), not a plain Y/N.",
+    "market_product_id: table says 'N. The parameter is required if you use absolute power commitment events' while also saying 'This is a mandatory parameter for an absolute power commitment event'; but the 'Example request body for dispatching absolute power' omits market_product_id (required vs example disagreement).",
+    "The first row of the Request body parameters table (utility_program_uid) is missing its leading pipe in the source (markdown formatting residue).",
+    "Request body JSON template is missing a comma after \"group_uids\": array and has a trailing comma after the last event_buy_through_prices object; the template types timing fields as string while the absolute_power_commitments sub-sections use datetime and float.",
+    "start_time row contains a stray double backtick ('start_time``,'), apparent typo in source.",
+    "ABSOLUTE_POWER_DISPATCH Parameters table: start_time row has a stray trailing '2' cell; the Parameters tables have only Name/Required?/Description headers but this row has an extra cell.",
+    "ABSOLUTE_POWER_DISPATCH example sends \"value\": \"10\" (string) while the template says float and other example uses 55.0.",
+    "Description of ABSOLUTE_POWER_DISPATCH value: the overview says 'aggregated maximum power (generation or consumption)', the parameter table says 'aggregated maximum power-generation capacity'.",
+    "Sub-fields of flexibility_commitments and event_buy_through_prices (start_time, end_time, target_power, price) are documented only in JSON templates/examples; no per-field required flag, description or type table is given.",
+    "The request template shows flexibility_commitments target_power as number; the update page shows float.",
+    "Group ID and template ID are determined via the Flex UI (Resources > Select Groups > Edit; Programs > Schedule Event > template URL), which UI variant (classic or FlexPlus) is not stated; the Programs page path is not documented for FlexPlus.",
+    "Response code 201 documented for create; response example field names use underscores (error_code) here but hyphens (error-code) on the cancel and view pages.",
+    "Authentication/authorization requirements are not documented on this page.",
+    "Interaction between notification_time/reminder_time and a missing start_time is not documented beyond the default-template rule."
+  ]
 }

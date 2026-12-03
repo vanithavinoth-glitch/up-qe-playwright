@@ -1,12 +1,13 @@
 {
   "source": "src/api-ref/config/_index.md",
   "title": "Configuration service",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
+  "purpose": "Section landing page describing the Configuration service of the Flex REST APIs.",
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
+  "evidence": [
+    { "file": "src/api-ref/config/_index.md", "locator": "Intro paragraph", "quote": "The configuration service helps you access the static data about the Flex system" },
+    { "file": "src/api-ref/config/_index.md", "locator": "Intro paragraph", "quote": "their grouping into various aggregate entities such as programs and accounts, and the relationships between them" }
+  ],
   "open_questions": []
 }

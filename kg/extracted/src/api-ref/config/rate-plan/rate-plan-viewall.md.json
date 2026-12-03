@@ -1,110 +1,73 @@
 {
   "source": "src/api-ref/config/rate-plan/rate-plan-viewall.md",
   "title": "View all rate plans",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-rate-plan-viewall",
-      "name": "View all rate plans",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v2/rate-plans",
-      "steps": [
-        "GET /api/configuration/v2/rate-plans with request body"
-      ],
-      "parameters": [
-        {
-          "name": "`page[size]`",
-          "required": false,
-          "type": "string",
-          "description": "The number of results displayed on a single page.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "`page[number]`",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sort",
-          "required": false,
-          "type": "string",
-          "description": "The sorting parameter. The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters > `name`, `plan_currency`, `uid`, `utility_name`, `utility_code`.     Use the `-` character with the sorting parameter to sort in the descending order.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v2/rate-plans"
+      "id": "rate_plan",
+      "fields": [
+        { "name": "name", "required": null, "type": "not documented", "rule": "Returned attribute and sortable value; type is documented only through the example response.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, row sort", "quote": "name, plan_currency, uid, utility_name, utility_code" }] },
+        { "name": "plan_currency", "required": null, "type": "not documented", "rule": "Returned attribute; sortable.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Example success response", "quote": "\"plan_currency\": \"$\"" }] },
+        { "name": "utility_name", "required": null, "type": "not documented", "rule": "Returned attribute; may be null in the example.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Example success response", "quote": "\"utility_name\": null" }] },
+        { "name": "utility_code", "required": null, "type": "not documented", "rule": "Returned attribute; may be null in the example.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Example success response", "quote": "\"utility_code\": null" }] },
+        { "name": "uid", "required": null, "type": "not documented", "rule": "Sortable value; default sort key. The example response shows it as id.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, row sort", "quote": "sort|N|The sorting parameter." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "`page[size]`",
-      "required": false,
-      "type": "string",
-      "description": "The number of results displayed on a single page.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "`page[number]`",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sort",
-      "required": false,
-      "type": "string",
-      "description": "The sorting parameter. The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters > `name`, `plan_currency`, `uid`, `utility_name`, `utility_code`.     Use the `-` character with the sorting parameter to sort in the descending order.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-all-rate-plans",
+      "name": "View all rate plans",
+      "api_path": "GET /api/configuration/v2/rate-plans",
+      "operates_on": ["rate_plan"],
+      "creates": [],
+      "steps": [
+        "Set header Accept to application/json",
+        "Send a GET request to the rate-plans endpoint, optionally with page[size], page[number] and sort query parameters",
+        "Follow the links (self, first, prev, next, last) to navigate pages"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "application/json. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "not documented", "description": "The number of results displayed on a single page. Default 20.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, row page[size]", "quote": "page[size]|N|The number of results displayed on a single page.|20" }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "not documented", "description": "The specific page in the series of pages that you want to view. Default 1.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, row page[number]", "quote": "page[number]|N|The specific page in the series of pages that you want to view.|1" }] },
+        { "name": "sort", "in": "query", "required": false, "type": "not documented", "description": "Ascending sort by name, plan_currency, uid, utility_name or utility_code; prefix with - for descending. Default uid.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, row sort", "quote": "sort|N|The sorting parameter." }] }
+      ],
+      "preconditions": [
+        { "needs": "Flex gateway server fully qualified domain name (flex_gateway_fqdn) known", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Intro under Example", "quote": "is the fully qualified domain name of the Flex gateway server." }] }
+      ],
+      "constraints": [
+        { "text": "API client program must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] },
+        { "text": "Default page size is 20 and default page number is 1.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, rows page[size] and page[number]", "quote": "page[size]|N|The number of results displayed on a single page.|20" }] },
+        { "text": "Results sort ascending by default key uid; a leading - on the sort value gives descending order.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Query parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] },
+        { "text": "The response is paginated and the links section lists self, first, prev, next and last URIs.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Text after example response", "quote": "As the response of this request is paginated" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful. The example response returns a data array of rate plans and meta.total_count.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-viewall.md", "locator": "Intro", "quote": "A GET request helps you retrieve all the existing rate plans." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"type\": \"rate_plan\",\n            \"id\": \"crs_solar_test-5446\",\n            \"attributes\": {\n                \"name\": \"crs_solar_test\",\n                \"plan_currency\": \"$\",\n                \"utility_name\": null,\n                \"utility_code\": null,\n                \"created_at\": \"2022-05-27T23:31:18Z\",\n                \"updated_at\": \"2022-05-31T22:58:36Z\",\n                \"deleted_at\": null\n            }\n        },\n        {\n            \"type\": \"rate_plan\",\n            \"id\": \"crs_test2-acdf\",\n            \"attributes\": {\n                \"name\": \"crs_test2\",\n                \"plan_currency\": \"$\",\n                \"utility_name\": null,\n                \"utility_code\": null,\n                \"created_at\": \"2022-05-31T22:55:53Z\",\n                \"updated_at\": \"2022-05-31T22:58:59Z\",\n                \"deleted_at\": null\n            }\n        },\n        {\n            \"type\": \"rate_plan\",\n            \"id\": \"dcm_and_tou-d9b4\",\n            \"attributes\": {\n                \"name\": \"DCM and TOU\",\n                \"plan_currency\": \"$\",\n                \"utility_name\": null,\n                \"utility_code\": null,\n                \"created_at\": \"2021-07-29T18:43:29Z\",\n                \"updated_at\": \"2021-07-29T18:43:29Z\",\n                \"deleted_at\": null\n            }\n        }\n    ],\n    \"meta\": {\n        \"total_count\": 52\n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Copy-paste residue: the sort description repeats 'The sorting parameter.' twice.",
+    "The documented sort key is uid, but the example response exposes the identifier as id (no uid attribute is shown).",
+    "The example response shows meta.total_count but no links section, although the text says links are displayed at the end of each page.",
+    "Whether the Accept header is required is not documented (Key/Value table only)."
+  ]
 }

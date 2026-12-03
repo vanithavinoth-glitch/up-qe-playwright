@@ -1,12 +1,11 @@
 {
   "source": "src/api-ref/config/rate-plan/_index.md",
   "title": "Rate plans",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Index/navigation page: it lists seven rate-plans tasks (create, update, delete, view all, view one, view rate tier sets, view rate tier sets in a date range) but documents no paths, parameters or responses; see the individual pages.",
+    "Evidence: 'The rate-plans APIs help you perform the following tasks:' (src/api-ref/config/rate-plan/_index.md, intro)."
+  ]
 }

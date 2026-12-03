@@ -1,12 +1,18 @@
 {
   "source": "src/api-ref/ops/ev-charging-sessions/_index.md",
   "title": "ev-charging-sessions API",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "ev-charging-session",
+      "fields": []
+    }
+  ],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Index/overview page: no individual operations, parameters or response codes are documented here; see the sibling create, update, del, view and viewall pages.",
+    "Constraint stated on this page (no task object on an index page to attach it to): \"Don't use this API to ingest charging schedules for devices that are manufactured and managed by Flex-supported EVSE vendors such as ChargePoint, NewMotion, or JET Charge.\" [src/api-ref/ops/ev-charging-sessions/_index.md, Important note]",
+    "Scope stated on this page: \"ingest, view, and modify externally obtained EV charging schedules for an EVSE unit that's managed by the `DER: Electric Vehicle Supply Unit` device model of Flex.\" [src/api-ref/ops/ev-charging-sessions/_index.md, intro paragraph]. Whether the device model must be onboarded before posting sessions is not documented.",
+    "The page refers readers to the device model topic (\"For more information about this device model, see *DER: Electric Vehicle Supply Unit*\") without a link; the target topic is not identified."
+  ]
 }

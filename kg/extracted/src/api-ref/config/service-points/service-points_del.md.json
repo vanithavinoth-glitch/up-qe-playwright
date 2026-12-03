@@ -1,48 +1,58 @@
 {
   "source": "src/api-ref/config/service-points/service-points_del.md",
   "title": "Delete service points",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-del",
-      "name": "Delete service points",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;",
-      "steps": [
-        "DELETE /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_del.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful (the `No Conte"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect header.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_del.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;"
+      "id": "service_point",
+      "fields": [
+        { "name": "service_point_id", "required": null, "type": "string", "rule": "Path identifier of the service point to delete; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Request line", "quote": "/api/configuration/v1/service-points/{service_point_id}" }] },
+        { "name": "dependent data", "required": null, "type": "not documented", "rule": "Dependent data of a service point includes devices, subscriptions (including secondary subscriptions), and event participation details.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Intro", "quote": "The dependent data of a service point includes devices, subscriptions (including all secondary subscriptions), and event participation details." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "delete-service-point",
+      "name": "Delete a service point permanently with its dependent data",
+      "api_path": "DELETE /api/configuration/v1/service-points/{service_point_id}",
+      "steps": [
+        "Send a DELETE request to the service point URL with Accept and Content-Type set to application/json",
+        "Set the delete_all query parameter to true if the service point has dependent data such as devices and subscriptions",
+        "Check for HTTP 204 in the response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "service_point_id", "in": "path", "required": null, "type": "string", "description": "ID of the service point to delete (example flexSP_20200421); required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Request line", "quote": "/api/configuration/v1/service-points/{service_point_id}" }] },
+        { "name": "delete_all", "in": "query", "required": null, "type": "boolean", "description": "Conditionally required: N if the service point has no dependent data; Y if it has dependent data such as devices and subscriptions. true permanently deletes the service point with all dependent data; false is equivalent to omitting it.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Query parameters, row delete_all", "quote": "N if the service point doesn't have any dependent data." }, { "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Query parameters, row delete_all", "quote": "Setting the parameter to false is equivalent to omitting the parameter altogether." }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Response, 422 row", "quote": "the service point ID that does not exist in Flex" }] },
+        { "needs": "delete_all-set-to-true-when-service-point-has-dependent-data", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Query parameters, row delete_all", "quote": "Y if the service point has dependent data such as devices and subscriptions." }] },
+        { "needs": "no-scheduled-event-with-the-service-point-in-progress", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Intro paragraphs", "quote": "You cannot delete a service point if a scheduled event with the service point is already in progress." }] }
+      ],
+      "constraints": [
+        { "text": "Deletion is permanent; the service point, its devices (including child devices) and all program subscriptions (including secondary subscriptions) are deleted, and account associations are removed.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Result list", "quote": "The service point is deleted permanently from Flex." }, { "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Result list", "quote": "All the accounts' associations with the service point are removed." }] },
+        { "text": "Historical records of the deleted service point are not retained and cannot be viewed on event reports.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Paragraph after result list", "quote": "All historical records of the deleted service point are not retained and cannot be viewed on event reports." }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 204, "meaning": "Successful; the No Content alert does not indicate failure.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Response, 204 row", "quote": "Successful (the No Content alert doesn't indicate failure)" }] },
+        { "code": 406, "meaning": "Failed because of incorrect header.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect header." }] },
+        { "code": 422, "meaning": "Failed because an entry could not be processed, for example the service point ID does not exist in Flex.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Response, 422 row", "quote": "Failed because of an entry could not be processed" }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Intro", "quote": "The DELETE request helps you delete a service point permanently, along with all of its dependent data." },
+        { "file": "src/api-ref/config/service-points/service-points_del.md", "locator": "Request", "quote": "DELETE https://<flex_gateway_fqdn>/api/configuration/v1/service-points/{service_point_id}" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "The request line shows only {service_point_id}, while the Example uses ?delete_all=true; the query parameter is not in the request line.",
+    "delete_all required status is conditional (N without dependent data, Y with dependent data); behavior of the request if dependent data exists and delete_all is omitted (error code) is not documented.",
+    "Content-Type header is listed for a DELETE request that has no body; required status of headers is not documented.",
+    "Whether 'a scheduled event ... already in progress' returns a specific error code is not documented (422 text mentions only a non-existent ID).",
+    "The 422 description is grammatically broken ('Failed because of an entry could not be processed')."
+  ]
 }

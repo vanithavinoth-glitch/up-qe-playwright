@@ -1,12 +1,12 @@
 {
   "source": "src/api-ref/cover.md",
-  "title": "Flex<sup>TM</sup> REST API Reference Guide",
-  "variants": {
-    "ui": "api"
-  },
+  "title": "Flex REST API Reference Guide",
+  "variants": { "ui": "api" },
+  "purpose": "Cover page for the Flex REST API Reference Guide; no functional content.",
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "evidence": [
+    { "file": "src/api-ref/cover.md", "locator": "Heading", "quote": "Flex<sup>TM</sup> REST API Reference Guide" }
+  ],
+  "open_questions": ["cover.md has no front-matter title; title taken from its only heading."]
 }

@@ -1,164 +1,82 @@
 {
   "source": "src/api-ref/ops/adjusted-real-time-net-load.md",
   "title": "View adjusted real-time net load",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-adjusted-real-time-net-load",
-      "name": "View adjusted real-time net load",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v2/adjusted-real-time-net-load",
-      "steps": [
-        "GET /api/operations/v2/adjusted-real-time-net-load with request body"
-      ],
-      "parameters": [
-        {
-          "name": "resource_uid",
-          "required": true,
-          "type": "string",
-          "description": "A unique identifier for the Flex service point.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": true,
-          "type": "string",
-          "description": "Start time of the planned net load in the ISO 8601 Zulu format format.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": true,
-          "type": "string",
-          "description": "End time of the planned net load in the ISO 8601 Zulu format format. Make sure the window defined by `start_utc` and `end_utc` doesn't exceed 15 minutes.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "load_kw",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/adjusted-real-time-net-load.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/adjusted-real-time-net-load.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v2/adjusted-real-time-net-load"
+      "id": "adjusted-real-time-net-load",
+      "fields": [
+        { "name": "start_utc", "required": null, "type": "string", "rule": "The starting timestamp of the planned net load interval in the ISO 8601 Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Response body parameters, row start_utc", "quote": "The starting timestamp of the planned net load interval in the ISO 8601 Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "string", "rule": "The ending timestamp of the planned net load interval in the ISO 8601 Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Response body parameters, row end_utc", "quote": "The ending timestamp of the planned net load interval in the ISO 8601 Zulu format." }] },
+        { "name": "load_kw", "required": null, "type": "number", "rule": "Adjusted net load in kW for the service point. Positive = power consumed, negative = power produced.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Response body parameters, row load_kw", "quote": "Positive values indicate power consumed and negative values indicate power produced." }] }
+      ]
+    },
+    {
+      "id": "service-point",
+      "fields": [
+        { "name": "resource_uid", "required": true, "type": "not documented", "rule": "A unique identifier for the Flex service point.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Path parameters, row resource_uid", "quote": "A unique identifier for the Flex service point." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "resource_uid",
-      "required": true,
-      "type": "string",
-      "description": "A unique identifier for the Flex service point.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": true,
-      "type": "string",
-      "description": "Start time of the planned net load in the ISO 8601 Zulu format format.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": true,
-      "type": "string",
-      "description": "End time of the planned net load in the ISO 8601 Zulu format format. Make sure the window defined by `start_utc` and `end_utc` doesn't exceed 15 minutes.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "load_kw",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-adjusted-real-time-net-load",
+      "name": "View adjusted real-time net load",
+      "operates_on": ["service-point"],
+      "creates": [],
+      "api_path": "GET /api/operations/v2/adjusted-real-time-net-load",
+      "steps": [
+        "Obtain the Flex gateway FQDN from Uplight Client Support",
+        "Send GET to /api/operations/v2/adjusted-real-time-net-load with Accept and Content-Type headers set to application/json",
+        "Provide resource_uid (path parameter) and start_utc and end_utc (query parameters), keeping the window within 15 minutes",
+        "Read the data array of start_utc, end_utc and load_kw intervals from the 200 response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Header table, row Accept", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Header value application/json; required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Header table, row Content-Type", "quote": "Content-Type| application/json" }] },
+        { "name": "resource_uid", "in": "path", "required": true, "type": "not documented", "description": "A unique identifier for the Flex service point. Example: sp_storage_001.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Path parameters, row resource_uid", "quote": "A unique identifier for the Flex service point." }] },
+        { "name": "start_utc", "in": "query", "required": true, "type": "string", "description": "Start time of the planned net load in the ISO 8601 Zulu format. Example: 2025-01-01T00:00:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Query parameters, row start_utc", "quote": "Start time of the planned net load in the ISO 8601 Zulu format" }] },
+        { "name": "end_utc", "in": "query", "required": true, "type": "string", "description": "End time of the planned net load in the ISO 8601 Zulu format; window must not exceed 15 minutes. Example: 2025-01-01T00:05:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Query parameters, row end_utc", "quote": "Make sure the window defined by start_utc and end_utc doesn't exceed 15 minutes." }] }
+      ],
+      "preconditions": [
+        { "needs": "Flex gateway server FQDN (obtain from Uplight Client Support)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Request", "quote": "which you can obtain from Uplight Client Support" }] },
+        { "needs": "An existing Flex service point whose ID is passed as resource_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Path parameters, row resource_uid", "quote": "A unique identifier for the Flex service point." }] },
+        { "needs": "Adjusted real-time power plans for devices at the service point", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Introduction", "quote": "consistent with the latest adjusted real-time power plans for devices at that service point" }] }
+      ],
+      "constraints": [
+        { "text": "The time window between start_utc and end_utc must not exceed 15 minutes.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Query parameters, row end_utc", "quote": "doesn't exceed 15 minutes" }] },
+        { "text": "Adjusted real-time net load does not extend far into the future (typically calculated within 15 minutes of control signals); for farther intervals use the timeseries API with PLANNED_NET_LOAD stream type (GET optimization timeseries).",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Introduction", "quote": "use the timeseries API with the PLANNED_NET_LOAD stream type GET optimization timeseries" }] }
+      ],
+      "outcomes": [
+        { "text": "200: Successful; body contains data array of intervals with start_utc, end_utc, load_kw.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "text": "400: Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/adjusted-real-time-net-load.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/operations/v2/adjusted-real-time-net-load" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"data\": [\n    {\n      \"start_utc\": string,\n      \"end_utc\": string,\n      \"load_kw\": number\n    }\n  ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The Request line shows /api/operations/v2/adjusted-real-time-net-load with no path segment, but resource_uid is documented as a path parameter and the example request uses /adjusted-real-time-net-load/sp_storage_001; the exact URL template is not stated.",
+    "Parameter types (path/query) are not documented; they are set to 'string' for timestamps by inference from the format description only, resource_uid type not documented.",
+    "Header table lists Content-Type: application/json on a GET request; whether it is required is not documented.",
+    "Query parameter descriptions repeat 'format format' (copy-paste typo). Query table end_utc example (00:05:00Z) differs from the example request (01:03:00Z); not a conflict but not reconciled.",
+    "The example response JSON appears without a closing code fence in the source; response schema shows 'data' array only.",
+    "Only HTTP 200 and 400 are documented; behaviour for unknown service point (e.g. 404) is not documented.",
+    "Entity fields start_utc/end_utc/load_kw required flags are not documented (response fields)."
+  ]
 }

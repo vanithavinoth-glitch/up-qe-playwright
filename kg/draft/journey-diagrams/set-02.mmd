@@ -34,6 +34,8 @@ q1 -.-> chk
 q3 -.-> chk
 avail["Stage 4 note (not an onboarding step): after a program subscribes to a device,<br/>optional Availability can set device output bounds (daily, weekly or custom)<br/>Flex attempts to honour them; not a guarantee. Energy bounds apply to batteries only"]:::note
 avail -.- start
+dapi["Stage 5 redo device API operations (mapped by name, medium)<br/>POST /devices/search, PATCH /devices (id in body)<br/>GET and DELETE /devices/{device_id}, PATCH .../transfer"]:::api
+ap -.- dapi
 classDef start fill:#1e293b,stroke:#1e293b,color:#fff
 classDef step fill:#fff,stroke:#475569,color:#0f172a
 classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a

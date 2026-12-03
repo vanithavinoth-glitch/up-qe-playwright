@@ -1,12 +1,11 @@
 {
   "source": "src/api-ref/config/accounts/_index.md",
   "title": "accounts API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Index page only lists three tasks (view, create, update accounts); the folder also documents delete, search, search account-contact pairs and accounts-in-events pages that the index does not mention.",
+    "Index page documents no HTTP method, path, parameters or response codes (navigation page only)."
+  ]
 }

@@ -1,236 +1,55 @@
 {
   "source": "src/api-ref/config/contract_commitments/contract_commitments_view.md",
   "title": "View a specific contract commitment",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contract-commitments-view",
-      "name": "View a specific contract commitment",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace;",
-      "steps": [
-        "GET /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "contract_commitment_id",
-          "required": true,
-          "type": "string",
-          "description": "The unique ID of the contract commitment.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_date",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_date",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "contract_id",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "commitment_type",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "capacity",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "incentive",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "firm_demand",
-          "required": false,
-          "type": "string",
-          "description": "",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace;"
+      "id": "contract-commitment",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "Unique ID of the contract commitment.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row id", "quote": "Unique ID of the contract commitment." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "Set to contract_commitments", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row type", "quote": "The type of the resource. This parameter is set to contract_commitments." }] },
+        { "name": "start_date", "required": "not documented", "type": "string", "rule": "YYYY-MM-DD format", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row start_date", "quote": "The contract commitment's start date in the YYYY-MM-DD format." }] },
+        { "name": "end_date", "required": "not documented", "type": "string", "rule": "YYYY-MM-DD format", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row end_date", "quote": "The contract commitment's end date in the YYYY-MM-DD format." }] },
+        { "name": "contract_id", "required": "not documented", "type": "string", "rule": "Available for a primary subscription; returned as NULL for a secondary subscription", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row contract_id", "quote": "is returned as NULL for a secondary subscription." }] },
+        { "name": "commitment_type", "required": "not documented", "type": "string", "allowed": ["reduce_by", "firm_demand"], "rule": "Possible values: reduce_by, firm_demand", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row commitment_type", "quote": "The type of the commitment. Possible values: reduce_by, firm_demand." }] },
+        { "name": "capacity", "required": "not documented", "type": "number", "rule": "The kW value of the committed load shed capacity.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row capacity", "quote": "The kW value of the committed load shed capacity." }] },
+        { "name": "incentive", "required": "not documented", "type": "number", "rule": "The incentive rate of the commitment (incentive per kW).", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row incentive", "quote": "The incentive rate of the commitment (incentive per kW)." }] },
+        { "name": "firm_demand", "required": "not documented", "type": "number", "rule": "Only applicable if the commitment type is firm_demand", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row firm_demand", "quote": "The firm demand (kW) of the commitment. Only applicable if the commitment type is firm_demand." }] },
+        { "name": "expected_load", "required": "not documented", "type": "number", "rule": "Only applicable if the commitment type is firm_demand", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row expected_load", "quote": "The expected load (kW) of the commitment. Only applicable if the commitment type is firm_demand." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "contract_commitment_id",
-      "required": true,
-      "type": "string",
-      "description": "The unique ID of the contract commitment.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_date",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_date",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "contract_id",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "commitment_type",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "capacity",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "incentive",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "firm_demand",
-      "required": false,
-      "type": "string",
-      "description": "",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-contract-commitment",
+      "name": "View a specific contract commitment",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/contract_commitments/{contract_commitment_id}",
+      "operates_on": ["contract-commitment"],
+      "creates": [],
+      "steps": [
+        "Send a GET request with the contract_commitment_id in the path and Accept: application/json.",
+        "Read the contract commitment attributes from data in the response."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value: application/json", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "contract_commitment_id", "in": "path", "required": true, "type": "not documented", "description": "The unique ID of the contract commitment.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Path parameters, row contract_commitment_id", "quote": "contract_commitment_id|Y|The unique ID of the contract commitment." }] }
+      ],
+      "preconditions": [
+        { "needs": "Contract commitment with the given ID exists", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Intro", "quote": "You can view a specific contract commitment with the help of the GET request." }] }
+      ],
+      "constraints": [
+        { "text": "contract_id is NULL for a secondary subscription.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response body parameters, row contract_id", "quote": "is returned as NULL for a secondary subscription." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response table", "quote": "200|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Response table", "quote": "400| Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contract_commitments/contract_commitments_view.md", "locator": "Intro", "quote": "You can view a specific contract commitment with the help of the GET request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n  \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n   \"data\":  {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"start_date\": string,\n        \"end_date\": string,\n        \"contract_id\": string,\n        \"commitment_type\": string,\n        \"capacity\": number,\n        \"incentive\": number,\n        \"firm_demand\": number,\n        \"expected_load\": number\n      }\n    }\n  \n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Required/optional is not documented for header keys.",
+    "Behavior (response code) when the contract commitment ID does not exist is not documented (only 200 and 400 listed)."
+  ]
 }

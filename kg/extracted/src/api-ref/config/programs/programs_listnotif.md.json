@@ -1,79 +1,55 @@
 {
   "source": "src/api-ref/config/programs/programs_listnotif.md",
   "title": "List notification users",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-programs-listnotif",
-      "name": "List notification users",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_users",
-      "steps": [
-        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_users with request body"
-      ],
-      "parameters": [
-        {
-          "name": "program_uid",
-          "required": true,
-          "type": "string",
-          "description": "Unique ID of the program.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_listnotif.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/programs/programs_listnotif.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_users"
+      "id": "program-notification-user",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "Unique ID of the user; chosen at the time of creating the user in Flex.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response body parameters, id", "quote": "This ID was chosen at the time of creating the user in Flex." }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "Set to program_notification_users.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response body parameters, type", "quote": "this is set to program_notification_users" }] },
+        { "name": "first_name", "required": "not documented", "type": "string", "rule": "First name of the user.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response body parameters, first_name", "quote": "First name of the user." }] },
+        { "name": "last_name", "required": "not documented", "type": "string", "rule": "Last name of the user.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response body parameters, last_name", "quote": "Last name of the user." }] },
+        { "name": "email", "required": "not documented", "type": "string", "rule": "Email of the user.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response body parameters, email", "quote": "Email of the user." }] },
+        { "name": "subscription_status", "required": "not documented", "type": "object", "rule": "Booleans no, pre_event_notifications_only, all_notifications indicating the user's notification setting for the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response body parameters, subscription_status", "quote": "receives all notifications, no notifications, or pre-event notifications from this program" }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "program_uid",
-      "required": true,
-      "type": "string",
-      "description": "Unique ID of the program.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "list-program-notification-users",
+      "name": "List notification users of a program",
+      "operates_on": ["program", "program-notification-user"],
+      "creates": [],
+      "api_path": "GET https://<flex_gateway_fqdn>/api/configuration/v1/programs/{program_uid}/notification_users",
+      "steps": [
+        "Send a GET request to the program's /notification_users path with the Accept header.",
+        "Read data[].attributes.subscription_status for each user."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": true, "type": "string", "description": "application/json", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "program_uid", "in": "path", "required": true, "type": "string", "description": "Unique ID of the program.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Path parameters, program_uid", "quote": "program_uid|Y|Unique ID of the program." }] }
+      ],
+      "preconditions": [
+        { "needs": "program exists (identified by program_uid)", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Path parameters, program_uid", "quote": "Unique ID of the program." }] },
+        { "needs": "notification users exist in the Flex tenant", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Intro", "quote": "list each notification user within your Flex tenant" }] }
+      ],
+      "constraints": [
+        { "text": "Notification status per user is one of all notification, no notification, or pre-event notification.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Intro", "quote": "(all notification, no notification, or pre-event notification)" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response table", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/programs/programs_listnotif.md", "locator": "Intro", "quote": "Use this request to list each notification user within your Flex tenant" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"subscription_status\": {\n                    \"no\": boolean,\n                    \"pre_event_notifications_only\": boolean,\n                    \"all_notifications\": boolean\n                }\n            }\n        }\n\n      ]\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example response",
-      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": \"progadmin\",\n            \"type\": \"program_notification_users\",\n            \"attributes\": {\n                \"first_name\": \"Charles\",\n                \"last_name\": \"Bingley\",\n                \"email\": \"charles@example.net\",\n                \"subscription_status\": {\n                    \"no\": false,\n                    \"pre_event_notifications_only\": true,\n                    \"all_notifications\": false\n                }\n            }\n        }\n\n      ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "No pagination parameters are documented for this list endpoint.",
+    "No header note about API client defaults appears on this page, unlike sibling pages.",
+    "How a notification user is created or associated with a program is not documented here (see the update-notification-users page for changing status).",
+    "Whether the list includes all tenant users or only those linked to the program is not documented beyond 'each notification user within your Flex tenant'."
+  ]
 }

@@ -1,93 +1,67 @@
 {
   "source": "src/api-ref/ops/plan_flex_get-threshold.md",
   "title": "GET thresholds",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-plan-flex-get-threshold",
-      "name": "GET thresholds",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/thresholds/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;",
-      "steps": [
-        "GET /api/operations/v1/thresholds/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "resource_uid",
-          "required": false,
-          "type": "string",
-          "description": "\"battery_001\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T01:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc",
-          "required": false,
-          "type": "string",
-          "description": "\"2018-11-01T02:00:00Z\"",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/thresholds/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;"
+      "id": "threshold",
+      "fields": [
+        { "name": "resource_uid", "required": null, "type": "string", "rule": "A unique identifier for the planned resource.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row resource_uid", "quote": "A unique identifier for the planned resource." }] },
+        { "name": "bound_direction", "required": null, "type": "boolean (per JSON schema) / string", "rule": "Must be one of the values UPPER, LOWER.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row bound_direction", "quote": "Must be one of the following values: \"UPPER\", \"LOWER\"." }] },
+        { "name": "start_utc", "required": null, "type": "datetime", "rule": "The starting timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "required": null, "type": "datetime", "rule": "The ending timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row end_utc", "quote": "The ending timestamp of the flexibility interval, in Zulu format" }] },
+        { "name": "price_per_kwh", "required": null, "type": "float", "rule": "The price offered for the flexibility, in dollars per kwh.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row price_per_kwh", "quote": "The price offered for the flexibility, in dollars per kwh." }] },
+        { "name": "load_kw", "required": null, "type": "float", "rule": "The power value of the threshold, in kW.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row load_kw", "quote": "The power value of the threshold, in kW." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "resource_uid",
-      "required": false,
-      "type": "string",
-      "description": "\"battery_001\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T01:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc",
-      "required": false,
-      "type": "string",
-      "description": "\"2018-11-01T02:00:00Z\"",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "get-thresholds",
+      "name": "GET thresholds for a resource",
+      "api_path": "GET /api/operations/v1/thresholds/{resource_uid}?start_utc={start_utc}&end_utc={end_utc}",
+      "operates_on": ["threshold"],
+      "steps": [
+        "Send GET to /api/operations/v1/thresholds/{resource_uid} on the Flex gateway with Accept: application/json",
+        "Supply start_utc and end_utc as query parameters"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Header value application/json; whether required is not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Request > Header", "quote": "application/json" }] },
+        { "name": "resource_uid", "in": "path", "required": null, "type": "string", "description": "A unique identifier for the planned resource.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Request parameters, row resource_uid", "quote": "A unique identifier for the planned resource" }] },
+        { "name": "start_utc", "in": "query", "required": null, "type": "string", "description": "The starting timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Request parameters, row start_utc", "quote": "The starting timestamp of the flexibility interval, in Zulu format." }] },
+        { "name": "end_utc", "in": "query", "required": null, "type": "string", "description": "The end timestamp of the flexibility interval, in Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Request parameters, row end_utc", "quote": "The end timestamp of the flexibility interval, in Zulu format" }] }
+      ],
+      "preconditions": [
+        { "needs": "thresholds previously posted for the resource", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Intro paragraph", "quote": "Flex allows a user to retrieve previously posted thresholds for a resource." }] }
+      ],
+      "constraints": [
+        { "text": "bound_direction must be UPPER or LOWER.",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response fields, row bound_direction", "quote": "Must be one of the following values: \"UPPER\", \"LOWER\"." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Success; returns data with resource_uid and thresholds (bound_direction, start_utc, end_utc, price_per_kwh, load_kw).",
+          "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Response", "quote": "HTTP Success code: 200" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/plan_flex_get-threshold.md", "locator": "Intro paragraph", "quote": "retrieve previously posted thresholds for a resource" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response",
-      "code": "#### Response fields\n\n|Parameter  |Description  |Example |\n|:-------------|:-------------|:-------------|\n|resource_uid  |A unique identifier for the planned resource.|  \"battery_001\"|\n|bound_direction|The direction of the bound, either upper or lower. Must be one of the following values: \"UPPER\", \"LOWER\".|  \"UPPER\"|\n|start_utc|The starting timestamp of the flexibility interval, in Zulu format.|  \"2018-11-01T02:00:00Z\"|\n|end_utc |The ending timestamp of the flexibility interval, in Zulu format| \"2018-11-01T02:00:00Z\" |\n|price_per_kwh|The price offered for the flexibility, in dollars per kwh.|100.0 |\n|load_kw |The power value of the threshold, in kW.| 100.0 |\n\n**Example**",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Type conflict: the response JSON schema declares bound_direction as boolean, but the field table says it must be \"UPPER\" or \"LOWER\".",
+    "Example mismatch: the request example uses <resource_uid> as a placeholder in the path rather than a value such as battery_001.",
+    "Copy-paste residue: the response example contains two identical threshold objects (same bound_direction, interval, price and load).",
+    "Description inconsistency: the table example for end_utc (2018-11-01T02:00:00Z) equals the example for start_utc in the response fields.",
+    "Required/optional status of parameters and Accept header is not documented; error response codes are not documented.",
+    "Ordered call sequence: only 'previously posted thresholds' is stated (a dependency on POST thresholds); no ordered sequence including the optimizer is documented here."
+  ]
 }

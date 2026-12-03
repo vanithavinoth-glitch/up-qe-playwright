@@ -22,6 +22,8 @@
 
 **API operation:** `POST /api/configuration/v1/programs`.
 
+**Other program API operations (stage 5 redo, mapped by resource name, medium):** `PATCH /api/configuration/v1/programs/{program_uid}/enable`, `PATCH .../{program_uid}/disable`, `PATCH /api/configuration/v1/programs/{program_id}`, `POST /api/configuration/v1/programs/search`. Documented conflicts (see gaps.md): enable and disable are PATCH in the request line but their examples show GET, and the path parameter is `{program_uid}` on some pages and `{program_id}` on others. No UI step is tied to these operations; no step or prerequisite change.
+
 **Outcome check:** The API documents a successful response. The cited UI creation topic provides the form submission procedure but no distinct post-create assertion; flag UI verification as undocumented.
 
 ## Flow

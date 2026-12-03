@@ -1,226 +1,107 @@
 {
   "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md",
   "title": "View EV charging schedules",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-ev-charging-sessions-viewall",
-      "name": "View EV charging schedules",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/ev-charging-sessions",
-      "steps": [
-        "GET /api/operations/v1/ev-charging-sessions with request body"
-      ],
-      "parameters": [
-        {
-          "name": "page&lbrack;size&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The number of constraints displayed on a single page. You can view up to 100 records on a page. Default value: 10. You can combine this pagination parameter with any other query parameters.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "page&lbrack;number&rbrack;",
-          "required": false,
-          "type": "string",
-          "description": "The specific page in the series of pages that you want to view. Default value: 1. You can combine this pagination parameter with any other query parameters.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "session_uids",
-          "required": false,
-          "type": "string",
-          "description": "A comma-separated list of unique session IDs. Don't use any spaces in the comma-separated list. If you specify `session_uids`, you can't specify any of these parameters: `evse_uid`, `ev_uid`, `start_utc_window`, `end_utc_window`, `start_utc_cutoff`, and `end_utc_cutoff`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "evse_uid",
-          "required": false,
-          "type": "string",
-          "description": "Unique ID of the port of an EVSE unit.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "ev_uid",
-          "required": false,
-          "type": "string",
-          "description": "Unique ID of an EV.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc_window",
-          "required": false,
-          "type": "string",
-          "description": "Start timestamp (expressed in the Zulu format) of the charging session window. The parameter must be provided with `end_utc_window` to define a window. A request with these two parameters returns all the sessions that either started or concluded within the specified window. A 3-5 PM window returns sessions with duration 3-4 PM, 4-5 PM, as well as those with 1-4 PM and 4-6 PM (since they overlap with the window).",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc_window",
-          "required": false,
-          "type": "string",
-          "description": "End timestamp (expressed in the Zulu format) of the charging session window. The parameter must be provided with `end_utc_window` to define a window. A request with these two parameters returns all the sessions that either started or concluded within the specified window. A 3-5 PM window returns sessions with duration 3-4 PM, 4-5 PM, as well as those with 1-4 PM and 4-6 PM (since they overlap with the window).",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_utc_cutoff",
-          "required": false,
-          "type": "string",
-          "description": "Session start cutoff timestamp (expressed in the Zulu format). You can't specify this parameter if you use the `start_utc_window` and `end_utc_window` parameters. A request with `start_utc_cutoff` returns all sessions that started on or after the specified timestamp.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_utc_cutoff",
-          "required": false,
-          "type": "string",
-          "description": "Session end cutoff timestamp (expressed in the Zulu format). You can't specify this parameter if you use the `start_utc_window` and `end_utc_window` parameters. A request with `end_utc_cutoff` returns all sessions that ended on or before the specified timestamp.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format. Possible causes are: `session_uids` and other non-pagination query parameters are provided in the same request, charging session window and session  cutoff parameters are provided in the same request, duplicate strings with `session_uids`, `start_utc_window` is later than `end_utc_window`.",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        },
-        {
-          "limit": "HTTP 404: Resource not found. This typically occurs when a session ID, EVSE ID, or EV ID specified in the request doesn't exist in Flex.",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md",
-            "locator": "HTTP Response Code",
-            "quote": "Resource not found. This "
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/ev-charging-sessions"
+      "id": "ev-charging-session",
+      "fields": [
+        { "name": "tenant_uid", "required": false, "type": "string", "rule": "Unique ID of the Flex tenant (response field).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row tenant_uid", "quote": "Unique ID of the Flex tenant." }] },
+        { "name": "session_uid", "required": false, "type": "string", "rule": "Unique ID of the EV charging session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row session_uid", "quote": "Unique ID of the EV charging session." }] },
+        { "name": "evse_uid", "required": false, "type": "string", "rule": "Unique ID of the port of an EVSE unit that charged an EV during this session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row evse_uid", "quote": "Unique ID of the port of an EVSE unit that charged an EV during this session." }] },
+        { "name": "ev_uid", "required": false, "type": "string", "rule": "Unique ID of the EV that was charged during this session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row ev_uid", "quote": "Unique ID of the EV that was charged during this session." }] },
+        { "name": "source_job_id", "required": false, "type": "string", "rule": "Possible values are API and an auto-generated UUID.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row source_job_id", "quote": "Possible values are API and an auto-generated UUID." }] },
+        { "name": "start_utc", "required": false, "type": "string", "rule": "Start time of the session (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row start_utc", "quote": "The start time of the session (expressed in the Zulu format)." }] },
+        { "name": "end_utc", "required": false, "type": "string", "rule": "End time of the session (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row end_utc", "quote": "The end time of the session (expressed in the Zulu format)." }] },
+        { "name": "version", "required": false, "type": "string", "rule": "Time an internal Flex process initiated or updated the session (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row version", "quote": "The time when an internal Flex process initiated or updated the charging session (expressed in the Zulu format)." }] },
+        { "name": "start_soc", "required": false, "type": "number", "rule": "State of charge before the session, decimal.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row start_soc", "quote": "The percentage state of charge (SOC) of the EV before the charging session began." }] },
+        { "name": "end_soc", "required": false, "type": "number", "rule": "State of charge at session end, decimal.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row end_soc", "quote": "The percentage SOC of the EV when the charging session ended." }] },
+        { "name": "status", "required": false, "type": "string", "rule": "Possible values: started, scheduled, ended, and infeasible.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row status", "quote": "Possible values: started, scheduled, ended, and infeasible." }] },
+        { "name": "created", "required": false, "type": "string", "rule": "Time the session record was created in Flex (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row created", "quote": "The time when the session record was created in Flex (expressed in the Zulu format)." }] },
+        { "name": "updated", "required": false, "type": "string", "rule": "Time the session record was updated in Flex (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response body parameters, row updated", "quote": "The time when the session record was updated in Flex (expressed in the Zulu format)." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "page&lbrack;size&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The number of constraints displayed on a single page. You can view up to 100 records on a page. Default value: 10. You can combine this pagination parameter with any other query parameters.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "page&lbrack;number&rbrack;",
-      "required": false,
-      "type": "string",
-      "description": "The specific page in the series of pages that you want to view. Default value: 1. You can combine this pagination parameter with any other query parameters.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "session_uids",
-      "required": false,
-      "type": "string",
-      "description": "A comma-separated list of unique session IDs. Don't use any spaces in the comma-separated list. If you specify `session_uids`, you can't specify any of these parameters: `evse_uid`, `ev_uid`, `start_utc_window`, `end_utc_window`, `start_utc_cutoff`, and `end_utc_cutoff`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "evse_uid",
-      "required": false,
-      "type": "string",
-      "description": "Unique ID of the port of an EVSE unit.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "ev_uid",
-      "required": false,
-      "type": "string",
-      "description": "Unique ID of an EV.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc_window",
-      "required": false,
-      "type": "string",
-      "description": "Start timestamp (expressed in the Zulu format) of the charging session window. The parameter must be provided with `end_utc_window` to define a window. A request with these two parameters returns all the sessions that either started or concluded within the specified window. A 3-5 PM window returns sessions with duration 3-4 PM, 4-5 PM, as well as those with 1-4 PM and 4-6 PM (since they overlap with the window).",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc_window",
-      "required": false,
-      "type": "string",
-      "description": "End timestamp (expressed in the Zulu format) of the charging session window. The parameter must be provided with `end_utc_window` to define a window. A request with these two parameters returns all the sessions that either started or concluded within the specified window. A 3-5 PM window returns sessions with duration 3-4 PM, 4-5 PM, as well as those with 1-4 PM and 4-6 PM (since they overlap with the window).",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_utc_cutoff",
-      "required": false,
-      "type": "string",
-      "description": "Session start cutoff timestamp (expressed in the Zulu format). You can't specify this parameter if you use the `start_utc_window` and `end_utc_window` parameters. A request with `start_utc_cutoff` returns all sessions that started on or after the specified timestamp.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_utc_cutoff",
-      "required": false,
-      "type": "string",
-      "description": "Session end cutoff timestamp (expressed in the Zulu format). You can't specify this parameter if you use the `start_utc_window` and `end_utc_window` parameters. A request with `end_utc_cutoff` returns all sessions that ended on or before the specified timestamp.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "view-ev-charging-sessions",
+      "name": "View EV charging schedules",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/operations/v1/ev-charging-sessions",
+      "operates_on": ["ev-charging-session"],
+      "steps": [
+        "Set the Accept header to application/json",
+        "Optionally add query parameters to filter and paginate",
+        "Send the GET request and read the results array from the 200 response"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Header table", "quote": "Accept| application/json|" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Records per page; up to 100; default 10; combinable with any other query parameters.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row page[size]", "quote": "You can view up to 100 records on a page. Default value: 10." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "Page to view; default 1; combinable with any other query parameters.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view. Default value: 1." }] },
+        { "name": "session_uids", "in": "query", "required": false, "type": "string", "description": "Comma-separated list of unique session IDs, no spaces.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row session_uids", "quote": "A comma-separated list of unique session IDs. Don't use any spaces in the comma-separated list." }] },
+        { "name": "evse_uid", "in": "query", "required": false, "type": "string", "description": "Unique ID of the port of an EVSE unit.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row evse_uid", "quote": "Unique ID of the port of an EVSE unit." }] },
+        { "name": "ev_uid", "in": "query", "required": false, "type": "string", "description": "Unique ID of an EV.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row ev_uid", "quote": "Unique ID of an EV." }] },
+        { "name": "start_utc_window", "in": "query", "required": false, "type": "string", "description": "Start timestamp (Zulu) of the charging session window; must be provided with end_utc_window.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row start_utc_window", "quote": "Start timestamp (expressed in the Zulu format) of the charging session window." }] },
+        { "name": "end_utc_window", "in": "query", "required": false, "type": "string", "description": "End timestamp (Zulu) of the charging session window.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row end_utc_window", "quote": "End timestamp (expressed in the Zulu format) of the charging session window." }] },
+        { "name": "start_utc_cutoff", "in": "query", "required": false, "type": "string", "description": "Session start cutoff (Zulu); returns sessions that started on or after the timestamp.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row start_utc_cutoff", "quote": "returns all sessions that started on or after the specified timestamp." }] },
+        { "name": "end_utc_cutoff", "in": "query", "required": false, "type": "string", "description": "Session end cutoff (Zulu); returns sessions that ended on or before the timestamp.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row end_utc_cutoff", "quote": "returns all sessions that ended on or before the specified timestamp." }] }
+      ],
+      "preconditions": [
+        { "needs": "EV charging sessions stored in Flex's database", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Intro", "quote": "view all EV charging schedule details that exist in Flex's database." }] }
+      ],
+      "constraints": [
+        { "text": "If session_uids is specified, evse_uid, ev_uid, start_utc_window, end_utc_window, start_utc_cutoff and end_utc_cutoff cannot be specified.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row session_uids", "quote": "If you specify `session_uids`, you can't specify any of these parameters" }] },
+        { "text": "start_utc_window must be provided together with end_utc_window.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row start_utc_window", "quote": "The parameter must be provided with" }] },
+        { "text": "start_utc_cutoff and end_utc_cutoff cannot be combined with the window parameters.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row start_utc_cutoff", "quote": "You can't specify this parameter if you use the `start_utc_window` and `end_utc_window` parameters." }] },
+        { "text": "Maximum page size is 100 records.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row page[size]", "quote": "You can view up to 100 records on a page." }] },
+        { "text": "Window query returns sessions that overlap the window.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Query parameters, row start_utc_window", "quote": "A 3-5 PM window returns sessions with duration 3-4 PM, 4-5 PM, as well as those with 1-4 PM and 4-6 PM" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful; paginated body with count, next, previous and results array.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response, row 200", "quote": "Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format; causes include session_uids combined with other non-pagination parameters, window combined with cutoff, duplicate session_uids strings, start_utc_window later than end_utc_window.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response, row 400", "quote": "`session_uids` and other non-pagination query parameters are provided in the same request" }] },
+        { "code": "404", "text": "Resource not found; typically a session ID, EVSE ID or EV ID in the request doesn't exist in Flex.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Response, row 404", "quote": "This typically occurs when a session ID, EVSE ID, or EV ID specified in the request doesn't exist in Flex." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-viewall.md", "locator": "Intro", "quote": "Use a GET request to view all EV charging schedule details that exist in Flex's database." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "{\n    \"count\": 1,\n    \"next\": null,\n    \"previous\": null,\n    \"results\": [\n        {\n            \"tenant_uid\": string,\n            \"session_uid\": string,\n            \"evse_uid\": string,\n            \"ev_uid\": string,\n            \"source_job_id\": string,\n            \"start_utc\": string,\n            \"end_utc\": string,\n            \"version\": string,\n            \"start_soc\": number,\n            \"end_soc\": number,\n            \"status\": string,\n            \"created\": string,\n            \"updated\": string\n        }\n    ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Copy-paste residue: the end_utc_window row says \"The parameter must be provided with `end_utc_window` to define a window\" (self-reference); start_utc_window's identical text presumably should reference the other parameter. Not resolved.",
+    "Copy-paste residue: the page[size] description says \"The number of constraints displayed on a single page\" although the resource is charging sessions.",
+    "Conflict: the window rows say a window request \"returns all the sessions that either started or concluded within the specified window\", but the same cell's example says sessions with 1-4 PM and 4-6 PM (overlapping, neither wholly inside) are also returned.",
+    "The window description has no explicit statement of required/optional for pairing beyond 'must be provided with'; both marked N in the table.",
+    "Example URL encodes brackets as page&#91;size&#93; in the source; the query parameter name is documented as page[size] / page[number].",
+    "Response sample shows count 1, next null, previous null; the types of next and previous when non-null are not documented.",
+    "Whether session_uids has a maximum number of entries is not documented."
+  ]
 }

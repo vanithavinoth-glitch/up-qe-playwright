@@ -1,59 +1,79 @@
 {
   "source": "src/api-ref/ops/energy-constraints/energy-constraints-search.md",
   "title": "Search energy constraints",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-energy-constraints-search",
-      "name": "Search energy constraints",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/energy_constraints/search",
-      "steps": [
-        "POST /api/operations/v1/energy_constraints/search with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/energy_constraints/search"
+      "id": "energy_constraint",
+      "fields": [
+        { "name": "id", "required": false, "type": "string", "rule": "Unique ID of an energy constraint; search includes partial matches.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet id", "quote": "id: The unique ID of an energy constraint." }, { "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet id", "quote": "The search result includes partial matches." }] },
+        { "name": "resource_id", "required": false, "type": "string", "rule": "ID of the device; search includes partial matches.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet resource_id", "quote": "resource_id: The ID of the device." }] },
+        { "name": "market_product_id", "required": false, "type": "string", "rule": "ID of a market product.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet market_product_id", "quote": "market_product_id: The ID of a market product." }] },
+        { "name": "recurrence_type", "required": false, "type": "string (array allowed)", "rule": "Recurrence type; multiple values can be given in an array.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet recurrence_type", "quote": "You can specify multiple recurrence types in an array." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "{\n    \"search\": {\n              \"id\": string,\n              \"resource_id\": string,\n              \"market_product_id\": string,\n              \"recurrence_type\": string\n                \n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Request body",
-      "code": "{\n    \"search\": {\n        \"recurrence_type\":[\"weekly\",\"monthly\"]\n    }\n}",
-      "evidence": {}
+      "id": "search-energy-constraints",
+      "name": "Search energy constraints",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/energy_constraints/search",
+      "operates_on": ["energy_constraint"],
+      "creates": [],
+      "steps": [
+        "Send a POST request to the energy_constraints/search endpoint with Accept and Content-Type set to application/json",
+        "In the request body, under search, set any of id, resource_id, market_product_id and recurrence_type",
+        "Page through the results using the links (self, first, prev, next, last) returned at the end of each page"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json. Required status not stated.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json. Required status not stated.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "search.id", "in": "body", "required": false, "type": "string", "description": "Unique ID of an energy constraint; partial matches included.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet id", "quote": "you can specify values for any of the following parameters" }] },
+        { "name": "search.resource_id", "in": "body", "required": false, "type": "string", "description": "ID of the device; partial matches included.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet resource_id", "quote": "resource_id: The ID of the device." }] },
+        { "name": "search.market_product_id", "in": "body", "required": false, "type": "string", "description": "ID of a market product.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet market_product_id", "quote": "market_product_id: The ID of a market product." }] },
+        { "name": "search.recurrence_type", "in": "body", "required": false, "type": "string or array of strings", "description": "Recurrence type(s), e.g. [\"weekly\",\"monthly\"].",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body, bullet recurrence_type", "quote": "recurrence_type: The recurrence type." }] }
+      ],
+      "preconditions": [
+        { "needs": "Flex gateway FQDN known", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request URL note", "quote": "<flex_gateway_fqdn> is the fully qualified domain name of the Flex gateway server." }] }
+      ],
+      "constraints": [
+        { "text": "Search on id and resource_id returns partial matches.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Request body bullets", "quote": "The search result includes partial matches." }] },
+        { "text": "Responses are paginated with self, first, prev, next and last links.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Response", "quote": "As the response of this request is paginated, the following parameters are displayed at the end of each page under the links section" }] },
+        { "text": "API client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "200 (links)", "meaning": "Paginated result: links section lists self (current page), first, prev, next and last page URIs.",
+          "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Response, links list", "quote": "self: URI to the current page" }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/ops/energy-constraints/energy-constraints-search.md", "locator": "Intro", "quote": "The search POST request helps you search and retrieve energy constraints" }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Required status of the search body fields is not documented beyond 'you can specify values for any of the following parameters' (treated as optional).",
+    "Whether multiple criteria combine with AND or OR is not documented.",
+    "Only recurrence_type is stated to accept multiple values in an array; the schema shows recurrence_type: string while the example uses an array.",
+    "Page size, page number and sort parameters for the search request are not documented on this page.",
+    "The response body structure (data attributes) is not documented on this page.",
+    "Header table does not say whether Accept and Content-Type are required.",
+    "Relationship to device output bounds not documented."
+  ]
 }

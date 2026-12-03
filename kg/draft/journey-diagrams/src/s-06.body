@@ -18,3 +18,5 @@ noui -.- d1
 q1 -.-> rest
 q2 -.-> mb
 q3 -.-> rel
+tapi["Stage 5 redo telemetry operations (mapped by name, low)<br/>POST /v1/telemetry/, GET /v1/telemetry/{resource_uid}/<br/>GET /v1/stream-types/"]:::api
+rest -.- tapi

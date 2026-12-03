@@ -1,59 +1,146 @@
 {
   "source": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md",
   "title": "Create an event",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-freq-resp-event-create",
-      "name": "Create an event",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/frequency_response_events",
-      "steps": [
-        "POST /api/operations/v1/frequency_response_events with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: The request is malformed or some mandatory request parameters are missing.",
-          "evidence": {
-            "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md",
-            "locator": "HTTP Response Code",
-            "quote": "The request is malformed "
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/frequency_response_events"
+      "id": "frequency-response-event",
+      "fields": [
+        { "name": "type", "required": true, "type": "string", "rule": "Always set to frequency_response_events.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row type", "quote": "Always set this to frequency_response_events." }] },
+        { "name": "program_id", "required": true, "type": "string", "rule": "The unique ID of the program from which you want to create the event.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row program_id", "quote": "program_id|Y|The unique ID of the program from which you want to create the event." }] },
+        { "name": "notification_time", "required": false, "type": "string", "rule": "Zulu-format time when Flex first sends the event notification to all participants.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row notification_time", "quote": "Time (in the Zulu format) when Flex will send the event notification to all participants for the first time." }] },
+        { "name": "reminder_time", "required": false, "type": "string", "rule": "Zulu-format time when Flex first sends the reminder message to all participants.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row reminder_time", "quote": "Time (in the Zulu format) when Flex will send the reminder message to all participants for the first time." }] },
+        { "name": "start_time", "required": true, "type": "string", "rule": "Start time of the event in the Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row start_time", "quote": "start_time|Y|Start time of the event in the Zulu format." }] },
+        { "name": "end_time", "required": true, "type": "string", "rule": "End time of the event in the Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row end_time", "quote": "end_time|Y|End time of the event in the Zulu format." }] },
+        { "name": "market_product_id", "required": true, "type": "string", "rule": "The unique ID of a DYNAMIC_FREQUENCY_RESPONSE market product.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row market_product_id", "quote": "The unique ID of a DYNAMIC_FREQUENCY_RESPONSE market product." }] },
+        { "name": "droop_curves", "required": null, "type": "array", "rule": "Array of droop curve objects; shown in the request body skeleton with its own parameter table; required status of the array itself not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters", "quote": "droop_curves parameters" }] }
+      ]
+    },
+    {
+      "id": "droop-curve",
+      "fields": [
+        { "name": "start_time", "required": true, "type": "string", "rule": "Start timestamp of the droop curve commitment; must match the event start time.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row start_time", "quote": "This value must match the event start time." }] },
+        { "name": "end_time", "required": true, "type": "string", "rule": "End timestamp of the droop curve commitment; must match the event end time.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row end_time", "quote": "This value must match the event end time." }] },
+        { "name": "nominal_freq_hz", "required": true, "type": "number", "rule": "Nominal frequency of the droop curve associated with the market product; must match the market product's curve.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row nominal_freq_hz", "quote": "The nominal frequency of the droop curve associated with the market product specified by market_product_id." }] },
+        { "name": "low_start_hz", "required": null, "type": "number", "rule": "Required for double-sided droop curves; omit for a single-sided curve with only high frequencies. Frequency threshold that activates the injection droop response, in Hz.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row low_start_hz", "quote": "Frequency threshold that activates the injection droop response, in Hz." }] },
+        { "name": "low_stop_hz", "required": null, "type": "number", "rule": "Required for double-sided droop curves; omit for a single-sided curve with only high frequencies. Threshold at which the maximal power injection is applied, in Hz.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row low_stop_hz", "quote": "Frequency threshold for which the maximal power injection is applied, in Hz." }] },
+        { "name": "high_start_hz", "required": null, "type": "number", "rule": "Required for double-sided droop curves; omit for a single-sided curve with only low frequencies. Frequency threshold that activates the withdrawal droop response, in Hz.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row high_start_hz", "quote": "Frequency threshold that activates the withdrawal droop response, in Hz" }] },
+        { "name": "high_stop_hz", "required": null, "type": "number", "rule": "Required for double-sided droop curves; omit for a single-sided curve with only low frequencies. Threshold at which the maximal power withdrawal is applied, in Hz.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row high_stop_hz", "quote": "Frequency threshold for which the maximal power withdrawal is applied, in Hz." }] },
+        { "name": "low_max_kw", "required": true, "type": "number", "rule": "Droop low maximum power in kW; Flex increases the resource pool power output up to this value to counter frequency excursion.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row low_max_kw", "quote": "The droop low maximum power in kW" }] },
+        { "name": "high_max_kw", "required": true, "type": "number", "rule": "Droop high maximum power in kW; Flex reduces the resource pool power output down to this value to counter frequency excursion.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row high_max_kw", "quote": "The droop high maximum power in kW" }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "{\n  \"data\": {\n    \"type\": string,\n    \"attributes\": {\n      \"program_id\": string,\n      \"notification_time\": string,\n      \"reminder_time\": string,\n      \"start_time\": string,\n      \"end_time\": string,\n      \"market_product_id\": string,\n      \"droop_curves\": [\n        {\n          \"start_time\": string,\n          \"end_time\": string,\n          \"nominal_freq_hz\": number,\n          \"low_max_kw\": number,\n          \"high_max_kw\": number,\n          \"low_start_hz\": number,\n          \"low_stop_hz\": number,\n          \"high_start_hz\": number,\n          \"high_stop_hz\": number\n        }\n      ]\n    }\n  }",
-      "evidence": {}
-    },
-    {
-      "title": "Example",
-      "code": "{\n  \"data\": {\n    \"type\": \"frequency_response_events\",\n    \"attributes\": {\n      \"program_id\": \"afc_storage\",\n      \"notification_time\": \"2018-11-01T00:55:00Z\",\n      \"reminder_time\": \"2018-11-01T00:58:00Z\",\n      \"start_time\": \"2018-11-01T01:00:00Z\",\n      \"end_time\": \"2018-11-01T02:00:00Z\",\n      \"market_product_id\": \"market_product_1\",\n      \"droop_curves\": [\n        {\n          \"start_time\": \"2018-11-01T01:00:00Z\",\n          \"end_time\": \"2018-11-01T02:00:00Z\",\n          \"nominal_freq_hz\": 60,\n          \"low_max_kw\": 20,\n          \"high_max_kw\": -20,\n          \"low_start_hz\": 59.9,\n          \"low_stop_hz\": 59,\n          \"high_start_hz\": 60.1,\n          \"high_stop_hz\": 61\n        }\n      ]\n    }\n  }",
-      "evidence": {}
+      "id": "create-frequency-response-event",
+      "name": "Create an event",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/frequency_response_events",
+      "operates_on": ["frequency-response-event", "droop-curve"],
+      "creates": ["frequency-response-event"],
+      "steps": [
+        "Send a POST request to the frequency_response_events endpoint with Accept and Content-Type set to application/json",
+        "In the request body set data.type to frequency_response_events and provide program_id, start_time, end_time and market_product_id in data.attributes",
+        "Optionally set notification_time and reminder_time",
+        "Provide droop_curves with start_time, end_time, nominal_freq_hz, low_max_kw, high_max_kw and the low/high start and stop frequencies as applicable"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "type", "in": "body", "required": true, "type": "string", "description": "Always frequency_response_events.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row type", "quote": "type|Y|The type of the event." }] },
+        { "name": "program_id", "in": "body", "required": true, "type": "string", "description": "The unique ID of the program from which you want to create the event. Example: afc_storage.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row program_id", "quote": "program_id|Y|The unique ID of the program from which you want to create the event." }] },
+        { "name": "notification_time", "in": "body", "required": false, "type": "string", "description": "Zulu-format time of the first event notification. Example: 2018-11-01T00:55:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row notification_time", "quote": "notification_time|N|Time (in the Zulu format)" }] },
+        { "name": "reminder_time", "in": "body", "required": false, "type": "string", "description": "Zulu-format time of the first reminder message. Example: 2018-11-01T00:58:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row reminder_time", "quote": "reminder_time|N|Time (in the Zulu format)" }] },
+        { "name": "start_time", "in": "body", "required": true, "type": "string", "description": "Start time of the event in the Zulu format. Example: 2018-11-01T01:00:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row start_time", "quote": "start_time|Y|Start time of the event in the Zulu format." }] },
+        { "name": "end_time", "in": "body", "required": true, "type": "string", "description": "End time of the event in the Zulu format. Example: 2018-11-01T02:00:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row end_time", "quote": "end_time|Y|End time of the event in the Zulu format." }] },
+        { "name": "market_product_id", "in": "body", "required": true, "type": "string", "description": "The unique ID of a DYNAMIC_FREQUENCY_RESPONSE market product. Example: market_product_1.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row market_product_id", "quote": "market_product_id|Y|The unique ID of a DYNAMIC_FREQUENCY_RESPONSE market product." }] },
+        { "name": "droop_curves[].start_time", "in": "body", "required": true, "type": "string", "description": "Start timestamp of the droop curve commitment; must match the event start time.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row start_time", "quote": "The start timestamp of the droop curve commitment." }] },
+        { "name": "droop_curves[].end_time", "in": "body", "required": true, "type": "string", "description": "End timestamp of the droop curve commitment; must match the event end time.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row end_time", "quote": "The end timestamp of the droop curve commitment." }] },
+        { "name": "droop_curves[].nominal_freq_hz", "in": "body", "required": true, "type": "number", "description": "Nominal frequency of the droop curve associated with the market product. Example: 60.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row nominal_freq_hz", "quote": "nominal_freq_hz<sup>1</sup>|Y|The nominal frequency of the droop curve" }] },
+        { "name": "droop_curves[].low_start_hz", "in": "body", "required": null, "type": "number", "description": "Y for double-sided droop curves; omit for a single-sided curve with only high frequencies. Example: 59.9.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row low_start_hz", "quote": "Y for double-sided droop curves. Omit the parameter for a single-sided curve with only high frequencies." }] },
+        { "name": "droop_curves[].low_stop_hz", "in": "body", "required": null, "type": "number", "description": "Y for double-sided droop curves; omit for a single-sided curve with only high frequencies. Example: 59.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row low_stop_hz", "quote": "low_stop_hz<sup>1</sup>|Y for double-sided droop curves." }] },
+        { "name": "droop_curves[].high_start_hz", "in": "body", "required": null, "type": "number", "description": "Y for double-sided droop curves; omit for a single-sided curve with only low frequencies. Example: 60.1.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row high_start_hz", "quote": "Y for double-sided droop curves. Omit the parameter for a single-sided curve with only low frequencies." }] },
+        { "name": "droop_curves[].high_stop_hz", "in": "body", "required": null, "type": "number", "description": "Y for double-sided droop curves; omit for a single-sided curve with only low frequencies. Example: 61.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row high_stop_hz", "quote": "high_stop_hz<sup>1</sup>|Y for double-sided droop curves." }] },
+        { "name": "droop_curves[].low_max_kw", "in": "body", "required": true, "type": "number", "description": "Droop low maximum power in kW. Example: 20.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row low_max_kw", "quote": "low_max_kw|Y|The droop low maximum power in kW" }] },
+        { "name": "droop_curves[].high_max_kw", "in": "body", "required": true, "type": "number", "description": "Droop high maximum power in kW. Example: -20.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row high_max_kw", "quote": "high_max_kw|Y|The droop high maximum power in kW" }] }
+      ],
+      "preconditions": [
+        { "needs": "program-exists (program_id identifies an existing program)", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row program_id", "quote": "The unique ID of the program from which you want to create the event." }] },
+        { "needs": "market-product-of-type-DYNAMIC_FREQUENCY_RESPONSE-exists with a droop curve", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row market_product_id", "quote": "The unique ID of a DYNAMIC_FREQUENCY_RESPONSE market product." }] }
+      ],
+      "constraints": [
+        { "text": "Multiple events can't be created with a single request.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body, Note", "quote": "Multiple events can't be created with a single request." }] },
+        { "text": "Droop curve start_time and end_time must match the event start and end times.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, row start_time", "quote": "This value must match the event start time." }] },
+        { "text": "nominal_freq_hz, low_start_hz, low_stop_hz, high_start_hz and high_stop_hz must match the droop curve of the market product specified with market_product_id.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "droop_curves parameters, footnote 1", "quote": "values must match the corresponding values of the droop curve associated with the market product specified with market_product_id." }] },
+        { "text": "Times are in the Zulu format.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row start_time", "quote": "Start time of the event in the Zulu format." }] },
+        { "text": "type must always be frequency_response_events.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request body parameters, row type", "quote": "Always set this to frequency_response_events." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful. Response body is not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Response, 200 row", "quote": "200|Successful" }] },
+        { "code": 400, "meaning": "The request is malformed or some mandatory request parameters are missing.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Response, 400 row", "quote": "The request is malformed or some mandatory request parameters are missing." }] },
+        { "code": 422, "meaning": "The request contains unprocessable entities.",
+          "evidence": [{ "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Response, 422 row", "quote": "The request contains unprocessable entities." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Intro", "quote": "enables you to create a new frequency response event with the help of POST requests." },
+        { "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_create.md", "locator": "Request", "quote": "POST https://<flex_gateway_fqdn>/api/operations/v1/frequency_response_events" }
+      ]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "The request body skeleton and the example JSON are both missing the final closing brace.",
+    "droop_curves appears in the skeleton and example, but there is no row for it in the Request body parameters table; its required status is not documented (individual droop curve fields are documented).",
+    "Whether more than one droop curve object may be supplied in droop_curves is not documented.",
+    "low_max_kw and high_max_kw are marked Y without qualification, although low/high frequency thresholds are omitted for single-sided curves; whether they are still required in that case is not documented.",
+    "The Required? cells for low_start_hz, low_stop_hz, high_start_hz and high_stop_hz contain description-like text in the Required column, and the Description column is shifted accordingly; formatting is ambiguous but recorded as written.",
+    "program_id description reads \"the program from which you want to create the event\" (wording as written).",
+    "Droop curve start_time/end_time must match the event times; behavior on mismatch (e.g. 400 vs 422) is not documented.",
+    "Response body for 200 is not documented; HTTP code 200 rather than 201 is as documented.",
+    "Whether notification_time and reminder_time have a default or ordering constraint relative to start_time is not documented.",
+    "Preconditions about the program type (it must support frequency response events) are not documented."
+  ]
 }

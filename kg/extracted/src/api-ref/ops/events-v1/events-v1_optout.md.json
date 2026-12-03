@@ -1,59 +1,77 @@
 {
   "source": "src/api-ref/ops/events-v1/events-v1_optout.md",
   "title": "Opt out of events",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-events-v1-optout",
-      "name": "Opt out of events",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/opt-outs",
-      "steps": [
-        "POST /api/operations/v1/opt-outs with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 201: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v1/events-v1_optout.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input.",
-          "evidence": {
-            "file": "src/api-ref/ops/events-v1/events-v1_optout.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/opt-outs"
+      "id": "opt-out",
+      "fields": [
+        { "name": "event_uid", "required": true, "type": "string", "rule": "Unique ID of the event", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row event_uid", "quote": "Unique ID of the event" }] },
+        { "name": "resource_type", "required": true, "type": "string", "rule": "Possible values: device, service_point, and participant_account", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row resource_type", "quote": "Possible values: device, service_point, and participant_account" }] },
+        { "name": "resource_identifier", "required": true, "type": "string", "rule": "Unique ID of the device, service point, or account.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row resource_identifier", "quote": "Unique ID of the device, service point, or account." }] },
+        { "name": "opt_status", "required": true, "type": "boolean", "rule": "Always set this value to false.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row opt_status", "quote": "Always set this value to false." }] },
+        { "name": "opt_time", "required": true, "type": "datetime", "rule": "Date and time when the resource will opt out of the event", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row opt_time", "quote": "Date and time when the resource will opt out of the event" }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "### Request body parameters\n\n|Parameter |Required?  |Description |Example  |\n|:---------|:---------|:---------|:---------|\n|event_uid |Y|Unique ID of the event|event-20191202-29-FJGAJ|\n|resource_type|Y|Type of resource that will opt out of the event. Possible values: device, service_point, and participant_account|device|\n|resource_identifier|Y|Unique ID of the device, service point, or account.|Device600192019|\n|opt_status|Y|Always set this value to `false`.|false|\n|opt_time|Y|Date and time when the resource will opt out of the event|2019-12-03T02:55:00Z|\n\n**Example request body**",
-      "evidence": {}
-    },
-    {
-      "title": "Request body parameters",
-      "code": "### Response\n\n|HTTP Response Code |Description |\n|:---------|:---------|\n|201|Successful|\n|400|Failed because of incorrect input.|\n\n**Example response**",
-      "evidence": {}
+      "id": "opt-out-of-event",
+      "name": "Opt a device, service point or participant out of an event",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/opt-outs",
+      "operates_on": ["opt-out", "event"],
+      "steps": [
+        "Send a POST request to /api/operations/v1/opt-outs on the Flex gateway",
+        "Set headers Accept and Content-Type to application/json",
+        "Pass event_uid, resource_type, resource_identifier, opt_status (false) and opt_time in the JSON request body"
+      ],
+      "headers": [
+        { "name": "Accept", "value": "application/json", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "Content-Type", "value": "application/json", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Header table", "quote": "Content-Type| application/json" }] }
+      ],
+      "parameters": [
+        { "name": "event_uid", "in": "body", "required": true, "type": "string", "description": "Unique ID of the event. Example: event-20191202-29-FJGAJ", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row event_uid", "quote": "event_uid |Y|Unique ID of the event" }] },
+        { "name": "resource_type", "in": "body", "required": true, "type": "string", "description": "Type of resource that will opt out of the event. Possible values: device, service_point, and participant_account", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row resource_type", "quote": "Type of resource that will opt out of the event." }] },
+        { "name": "resource_identifier", "in": "body", "required": true, "type": "string", "description": "Unique ID of the device, service point, or account. Example: Device600192019", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row resource_identifier", "quote": "resource_identifier|Y|Unique ID of the device, service point, or account." }] },
+        { "name": "opt_status", "in": "body", "required": true, "type": "boolean", "description": "Always set this value to false.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row opt_status", "quote": "opt_status|Y|Always set this value to false." }] },
+        { "name": "opt_time", "in": "body", "required": true, "type": "datetime", "description": "Date and time when the resource will opt out of the event. Example: 2019-12-03T02:55:00Z", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row opt_time", "quote": "opt_time|Y|Date and time when the resource will opt out of the event" }] }
+      ],
+      "preconditions": [
+        {
+          "needs": "event identified by event_uid exists",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row event_uid", "quote": "Unique ID of the event" }]
+        },
+        {
+          "needs": "device, service point or participant account identified by resource_identifier exists",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row resource_identifier", "quote": "Unique ID of the device, service point, or account." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "opt_status must always be false.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row opt_status", "quote": "Always set this value to false." }]
+        },
+        {
+          "text": "resource_type is limited to device, service_point and participant_account.",
+          "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request body parameters, row resource_type", "quote": "Possible values: device, service_point, and participant_account" }]
+        }
+      ],
+      "outcomes": [
+        { "code": 201, "meaning": "Successful", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Response table, 201", "quote": "201|Successful" }] },
+        { "code": 400, "meaning": "Failed because of incorrect input.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Response table, 400", "quote": "Failed because of incorrect input." }] },
+        { "code": "success body", "meaning": "Example response returns result success.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Example response", "quote": "\"result\": \"success\"" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_optout.md", "locator": "Request", "quote": "https://<flex_gateway_fqdn>/api/operations/v1/opt-outs" }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Path is /opt-outs (not under /events); the index page does not list this operation.",
+    "Event states in which opt-out is allowed are not documented.",
+    "Request body JSON template shows opt_time as 'datetime' while the table gives no format; example uses 2019-12-03T02:55:00Z (ISO 8601 style) but the format is not stated explicitly.",
+    "Example request body uses resource_identifier 'Device60122019' whereas the parameter table example is 'Device600192019' (example vs table mismatch).",
+    "Why opt_status is required if it must always be false is not documented.",
+    "Failure response body is not documented (only the 400 code description)."
+  ]
 }

@@ -23,6 +23,8 @@ prog --> en --> chk --> nxt
 q1 -.-> type
 q2 -.-> en
 q3 -.-> chk
+more["Stage 5 redo API operations (mapped by name, medium)<br/>PATCH /programs/{program_uid}/enable and /disable<br/>PATCH /programs/{program_id}, POST /programs/search<br/>conflict: examples show GET for enable and disable"]:::api
+api -.- more
 classDef start fill:#1e293b,stroke:#1e293b,color:#fff
 classDef step fill:#fff,stroke:#475569,color:#0f172a
 classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a

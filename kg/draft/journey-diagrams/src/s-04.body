@@ -32,3 +32,5 @@ q1 -.-> a1
 q2 -.-> a1
 q3 -.-> d1
 q4 -.-> chk
+more["Stage 5 redo API operations (mapped by name)<br/>POST /subscriptions/search (medium)<br/>PATCH /subscriptions/{subscription_id} (medium)<br/>contract-commitments (low)"]:::api
+a2 -.- more

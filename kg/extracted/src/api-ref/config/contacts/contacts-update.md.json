@@ -1,359 +1,75 @@
 {
   "source": "src/api-ref/config/contacts/contacts-update.md",
   "title": "Update contacts",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contacts-update",
-      "name": "Update contacts",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;",
-      "steps": [
-        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace; with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": true,
-          "type": "string",
-          "description": "Unique ID of the contact that you want to update. The ID itself can't be updated by the request.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": true,
-          "type": "string",
-          "description": "Type of the resource. Always set this to `contacts`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "first_name",
-          "required": false,
-          "type": "string",
-          "description": "First name of the contact.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "last_name",
-          "required": false,
-          "type": "string",
-          "description": "Last name of the contact.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "email",
-          "required": false,
-          "type": "string",
-          "description": "Email address of the contact.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "mobile_phone",
-          "required": false,
-          "type": "string",
-          "description": "The contact's mobile phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "mobile_phone_country_code",
-          "required": false,
-          "type": "string",
-          "description": "Country code of the contact's mobile phone.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "primary_phone",
-          "required": false,
-          "type": "string",
-          "description": "The contact's primary phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "primary_phone_country_code",
-          "required": false,
-          "type": "string",
-          "description": "The country code of the contact's primary phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "primary_phone_extension",
-          "required": false,
-          "type": "string",
-          "description": "The extension number of the contact's primary phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "secondary_phone",
-          "required": false,
-          "type": "string",
-          "description": "The contact's secondary phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "secondary_phone_country_code",
-          "required": false,
-          "type": "string",
-          "description": "The country code of the contact's secondary phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "secondary_phone_extension",
-          "required": false,
-          "type": "string",
-          "description": "The extension number of the contact's secondary phone number.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "voice_notification_enabled",
-          "required": false,
-          "type": "string",
-          "description": "Indicates whether the contact can receive voice notifications.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "sms_notification_enabled",
-          "required": false,
-          "type": "string",
-          "description": "Indicates whether the contact can receive SMS notifications.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "email_notification_enabled",
-          "required": false,
-          "type": "string",
-          "description": "Indicates whether the contact can receive email notifications.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "engage_access",
-          "required": false,
-          "type": "string",
-          "description": "The value indicates whether or not the contact can access the Engage portal.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/contacts/contacts-update.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;"
+      "id": "contact",
+      "fields": [
+        { "name": "id", "required": true, "type": "string", "rule": "Unique ID of the contact; the ID itself can't be updated by the request", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "The ID itself can't be updated by the request." }] },
+        { "name": "type", "required": true, "type": "string", "rule": "Always set to contacts", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "Type of the resource. Always set this to contacts." }] },
+        { "name": "first_name", "required": false, "type": "string", "rule": "First name of the contact", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "first_name|N|First name of the contact." }] },
+        { "name": "last_name", "required": false, "type": "string", "rule": "Last name of the contact", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "last_name|N|Last name of the contact." }] },
+        { "name": "email", "required": false, "type": "string", "rule": "Email address of the contact", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "email|N|Email address of the contact." }] },
+        { "name": "engage_access", "required": false, "type": "boolean", "rule": "Whether or not the contact can access the Engage portal", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "engage_access|N|The value indicates whether or not the contact can access the Engage portal." }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": true,
-      "type": "string",
-      "description": "Unique ID of the contact that you want to update. The ID itself can't be updated by the request.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": true,
-      "type": "string",
-      "description": "Type of the resource. Always set this to `contacts`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "first_name",
-      "required": false,
-      "type": "string",
-      "description": "First name of the contact.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "last_name",
-      "required": false,
-      "type": "string",
-      "description": "Last name of the contact.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "email",
-      "required": false,
-      "type": "string",
-      "description": "Email address of the contact.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "mobile_phone",
-      "required": false,
-      "type": "string",
-      "description": "The contact's mobile phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "mobile_phone_country_code",
-      "required": false,
-      "type": "string",
-      "description": "Country code of the contact's mobile phone.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "primary_phone",
-      "required": false,
-      "type": "string",
-      "description": "The contact's primary phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "primary_phone_country_code",
-      "required": false,
-      "type": "string",
-      "description": "The country code of the contact's primary phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "primary_phone_extension",
-      "required": false,
-      "type": "string",
-      "description": "The extension number of the contact's primary phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "secondary_phone",
-      "required": false,
-      "type": "string",
-      "description": "The contact's secondary phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "secondary_phone_country_code",
-      "required": false,
-      "type": "string",
-      "description": "The country code of the contact's secondary phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "secondary_phone_extension",
-      "required": false,
-      "type": "string",
-      "description": "The extension number of the contact's secondary phone number.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "voice_notification_enabled",
-      "required": false,
-      "type": "string",
-      "description": "Indicates whether the contact can receive voice notifications.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "sms_notification_enabled",
-      "required": false,
-      "type": "string",
-      "description": "Indicates whether the contact can receive SMS notifications.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "email_notification_enabled",
-      "required": false,
-      "type": "string",
-      "description": "Indicates whether the contact can receive email notifications.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "engage_access",
-      "required": false,
-      "type": "string",
-      "description": "The value indicates whether or not the contact can access the Engage portal.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "update-contact",
+      "name": "Update a contact",
+      "api_path": "PATCH /api/configuration/v1/contacts/{contact_id}",
+      "operates_on": ["contact"],
+      "creates": [],
+      "steps": [
+        "Retrieve the contact ID from the contacts/search request",
+        "Send a PATCH request to contacts/{contact_id}",
+        "Set Content-Type and Accept headers to application/json",
+        "In the request body provide data.id, data.type (contacts) and the attributes to change"
+      ],
+      "parameters": [
+        { "name": "contact_id", "in": "path", "required": "not documented", "type": "not documented", "description": "Unique ID of the contact that you want to update.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Intro", "quote": "is the unique ID of the contact that you want to update." }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the contact that you want to update. The ID itself can't be updated by the request.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "id|Y|Unique ID of the contact that you want to update." }] },
+        { "name": "type", "in": "body", "required": true, "type": "string", "description": "Type of the resource. Always set this to contacts.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "type|Y|Type of the resource." }] },
+        { "name": "first_name", "in": "body", "required": false, "type": "string", "description": "First name of the contact.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "first_name|N|First name of the contact." }] },
+        { "name": "last_name", "in": "body", "required": false, "type": "string", "description": "Last name of the contact.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "last_name|N|Last name of the contact." }] },
+        { "name": "email", "in": "body", "required": false, "type": "string", "description": "Email address of the contact.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "email|N|Email address of the contact." }] },
+        { "name": "mobile_phone", "in": "body", "required": false, "type": "string", "description": "The contact's mobile phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "mobile_phone|N|The contact's mobile phone number." }] },
+        { "name": "mobile_phone_country_code", "in": "body", "required": false, "type": "string", "description": "Country code of the contact's mobile phone.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "mobile_phone_country_code|N|Country code of the contact's mobile phone." }] },
+        { "name": "primary_phone", "in": "body", "required": false, "type": "string", "description": "The contact's primary phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "primary_phone|N|The contact's primary phone number." }] },
+        { "name": "primary_phone_country_code", "in": "body", "required": false, "type": "string", "description": "The country code of the contact's primary phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "primary_phone_country_code|N|The country code of the contact's primary phone number." }] },
+        { "name": "primary_phone_extension", "in": "body", "required": false, "type": "string", "description": "The extension number of the contact's primary phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "primary_phone_extension|N|The extension number of the contact's primary phone number." }] },
+        { "name": "secondary_phone", "in": "body", "required": false, "type": "string", "description": "The contact's secondary phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "secondary_phone|N|The contact's secondary phone number." }] },
+        { "name": "secondary_phone_country_code", "in": "body", "required": false, "type": "string", "description": "The country code of the contact's secondary phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "secondary_phone_country_code|N|The country code of the contact's secondary phone number." }] },
+        { "name": "secondary_phone_extension", "in": "body", "required": false, "type": "string", "description": "The extension number of the contact's secondary phone number.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "secondary_phone_extension|N|The extension number of the contact's secondary phone number." }] },
+        { "name": "voice_notification_enabled", "in": "body", "required": false, "type": "boolean", "description": "Indicates whether the contact can receive voice notifications.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "voice_notification_enabled|N|Indicates whether the contact can receive voice notifications." }] },
+        { "name": "sms_notification_enabled", "in": "body", "required": false, "type": "boolean", "description": "Indicates whether the contact can receive SMS notifications.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "sms_notification_enabled|N|Indicates whether the contact can receive SMS notifications." }] },
+        { "name": "email_notification_enabled", "in": "body", "required": false, "type": "boolean", "description": "Indicates whether the contact can receive email notifications.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "email_notification_enabled|N|Indicates whether the contact can receive email notifications." }] },
+        { "name": "engage_access", "in": "body", "required": false, "type": "boolean", "description": "Whether or not the contact can access the Engage portal.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table", "quote": "engage_access|N|The value indicates whether or not the contact can access the Engage portal." }] }
+      ],
+      "preconditions": [
+        { "needs": "contact-exists-and-contact-id-known", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Intro", "quote": "You can retrieve the contact ID of a contact from the contacts/search request." }] }
+      ],
+      "constraints": [
+        { "text": "The contact ID cannot be updated by the request.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table, id", "quote": "The ID itself can't be updated by the request." }] },
+        { "text": "type must always be contacts.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Request body parameters table, type", "quote": "Always set this to contacts." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Response table", "quote": "200|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contacts/contacts-update.md", "locator": "Intro", "quote": "You can update a contact with a PATCH request." }]
     }
   ],
-  "examples": [
-    {
-      "title": "Request body",
-      "code": "{\n  \"data\": {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n            \"first_name\": string,\n            \"last_name\": string,\n            \"email\": string,\n            \"mobile_phone_country_code\": string,\n            \"mobile_phone\": string,\n            \"primary_phone_country_code\": string,\n            \"primary_phone\": string,\n            \"primary_phone_extension\": string,\n            \"secondary_phone_country_code\": string,\n            \"secondary_phone\": string,\n            \"secondary_phone_extension\": string,\n            \"voice_notification_enabled\": boolean,\n            \"sms_notification_enabled\": boolean,\n            \"email_notification_enabled\": boolean,\n            \"engage_access\": boolean\n\n           }\n    \n    }\n}",
-      "evidence": {}
-    },
-    {
-      "title": "Example request body",
-      "code": "{\n  \"data\": {\n    \"id\": \"testtenant__xym5je\",\n    \"type\": \"contacts\",\n    \"attributes\": {\n            \"first_name\": \"Lydia\",\n            \"last_name\": \"Bennet\",\n            \"email\": \"lydia-b@example.com\",\n            \"mobile_phone_country_code\": \"+1\",\n            \"mobile_phone\": \"8005550120\",\n            \"primary_phone_country_code\": \"+1\",\n            \"primary_phone\": \"8005550125\",\n            \"primary_phone_extension\": \"5\",\n            \"secondary_phone_country_code\": \"+1\",\n            \"secondary_phone\": \"8005550126\",\n            \"secondary_phone_extension\": \"7\",\n            \"voice_notification_enabled\": true,\n            \"sms_notification_enabled\": true,\n            \"email_notification_enabled\": true,\n            \"engage_access\": true\n\n           }\n    \n    }\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "CONFLICT: the request body parameter table has a fourth example value only on the id row (testtenant__xym5je) while the example request URL uses contact_id testtenant_zi3nk3w; not resolved.",
+    "The request body schema is wrapped in data.attributes, but the parameter table lists all parameters flat; nesting is shown only in the schema/example.",
+    "Fields documented for create (username, home_phone*, locale, primary_contact) are not documented as updatable here; locale and primary_contact updates are 'not documented' (primary contact has a separate operation).",
+    "Whether the body id must match path contact_id is not documented.",
+    "Required status of path parameter and headers is not documented.",
+    "Response body for 200 is not documented."
+  ]
 }

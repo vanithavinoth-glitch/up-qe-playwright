@@ -1,385 +1,78 @@
 {
   "source": "src/api-ref/config/devices/devices_events.md",
   "title": "Devices in events",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-devices-events",
-      "name": "Devices in events",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/devicess/&lbrace;device_id&rbrace;/events",
-      "steps": [
-        "GET /api/configuration/v1/devicess/&lbrace;device_id&rbrace;/events with request body"
-      ],
-      "parameters": [
-        {
-          "name": "include_control_metadata",
-          "required": false,
-          "type": "string",
-          "description": "Use this boolean query parameter to show each event's control strategy for dispatching the battery device. This parameter is useful only for battery devices. This additional control strategy is retrieved only when the program is of the type `DERMS - Aggregate Flexible Capacity - Energy Storage`. Possible values are `true` and `false`.",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "`event-20200604-17-1NLD06`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "`events`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "original_end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "creation_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T10:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "cancelation_time",
-          "required": false,
-          "type": "string",
-          "description": "`null`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "modification_time",
-          "required": false,
-          "type": "string",
-          "description": "`null`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "notification_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:20:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "reminder_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:25:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "`COMPLETED`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_id",
-          "required": false,
-          "type": "string",
-          "description": "`DR_2020_02T`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_id",
-          "required": false,
-          "type": "string",
-          "description": "`mkt_p01_ztWR4`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_id",
-          "required": false,
-          "type": "string",
-          "description": "tenant-20250405-A09TW",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "group_uids",
-          "required": false,
-          "type": "string",
-          "description": "`[\"drprog-3314\",\"drprog-3318\"]`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "control_strategy",
-          "required": false,
-          "type": "string",
-          "description": "charge",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "target_power",
-          "required": false,
-          "type": "string",
-          "description": "20.5",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_events.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/devices/devices_events.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/devicess/&lbrace;device_id&rbrace;/events"
+      "id": "event",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "The unique ID of the event", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row id", "quote": "The unique ID of the event." }] },
+        { "name": "type", "required": null, "type": "string", "rule": "Value is set to events", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row type", "quote": "The value is set to events." }] },
+        { "name": "start_time", "required": null, "type": "string", "rule": "Start time of the event in the Zulu format", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row start_time", "quote": "The start time of the event in the Zulu format." }] },
+        { "name": "end_time", "required": null, "type": "string", "rule": "End time of the event in the Zulu format", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row end_time", "quote": "The end time of the event in the Zulu format." }] },
+        { "name": "original_end_time", "required": null, "type": "string", "rule": "Original end time when the event was first scheduled", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row original_end_time", "quote": "when it was scheduled for the first time." }] },
+        { "name": "creation_time", "required": null, "type": "string", "rule": "Event creation time in the Zulu format", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row creation_time", "quote": "The event creation time in the Zulu format." }] },
+        { "name": "cancelation_time", "required": null, "type": "string", "rule": "Cancelation time; null if the event isn't canceled", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row cancelation_time", "quote": "The response shows null if the event isn't canceled." }] },
+        { "name": "modification_time", "required": null, "type": "string", "rule": "Modification time; null if the event isn't modified", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row modification_time", "quote": "The response shows null if the event isn't modified." }] },
+        { "name": "notification_time", "required": null, "type": "string", "rule": "Time Flex first sends the event notification to all participants", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row notification_time", "quote": "Time (in the Zulu format) when Flex sends the event notification to all participants for the first time." }] },
+        { "name": "reminder_time", "required": null, "type": "string", "rule": "Time Flex first sends the reminder message to all participants", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row reminder_time", "quote": "Time (in the Zulu format) when Flex sends the reminder message to all participants for the first time" }] },
+        { "name": "status", "required": null, "type": "string", "rule": "Current status of the event. Example: COMPLETED", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row status", "quote": "The current status of the event." }] },
+        { "name": "program_id", "required": null, "type": "string", "rule": "Unique ID of the program that dispatched the event", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row program_id", "quote": "The unique ID of the program that dispatched the event." }] },
+        { "name": "market_product_id", "required": null, "type": "string", "rule": "Unique ID of an EVENT_BASED market product", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row market_product_id", "quote": "The unique ID of an EVENT_BASED market product." }] },
+        { "name": "group_uids", "required": null, "type": "array of strings", "rule": "Resource group UIDs of all resource groups targeted by the event", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row group_uids", "quote": "An array of resource group UIDs." }] },
+        { "name": "parent_id", "required": null, "type": "string", "rule": "ID of a parent Predictive Capacity Dispatch event; null if the event isn't a child of one", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row parent_id", "quote": "The unique ID of a parent Predictive Capacity Dispatch event." }] },
+        { "name": "control_strategy", "required": null, "type": "string", "rule": "Appears only when include_control_metadata is used; for DERMS - Aggregate Flexible Capacity - Energy Storage programs", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row control_strategy", "quote": "The parameter appears only when the include_control_metadata query parameter is used." }] },
+        { "name": "target_power", "required": null, "type": "number", "rule": "Target power value of a battery when the event delivers flexibility; appears only with include_control_metadata", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response body parameters, row target_power", "quote": "The target power value of a battery for an event" }] }
+      ]
+    },
+    {
+      "id": "device",
+      "fields": [
+        { "name": "device_id", "required": null, "type": "string", "rule": "Identifies the device in the URL path; requiredness not documented", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Request line", "quote": "/events" }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "include_control_metadata",
-      "required": false,
-      "type": "string",
-      "description": "Use this boolean query parameter to show each event's control strategy for dispatching the battery device. This parameter is useful only for battery devices. This additional control strategy is retrieved only when the program is of the type `DERMS - Aggregate Flexible Capacity - Energy Storage`. Possible values are `true` and `false`.",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "`event-20200604-17-1NLD06`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "`events`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "original_end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "creation_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T10:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "cancelation_time",
-      "required": false,
-      "type": "string",
-      "description": "`null`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "modification_time",
-      "required": false,
-      "type": "string",
-      "description": "`null`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "notification_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:20:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "reminder_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:25:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "`COMPLETED`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_id",
-      "required": false,
-      "type": "string",
-      "description": "`DR_2020_02T`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_id",
-      "required": false,
-      "type": "string",
-      "description": "`mkt_p01_ztWR4`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_id",
-      "required": false,
-      "type": "string",
-      "description": "tenant-20250405-A09TW",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "group_uids",
-      "required": false,
-      "type": "string",
-      "description": "`[\"drprog-3314\",\"drprog-3318\"]`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "control_strategy",
-      "required": false,
-      "type": "string",
-      "description": "charge",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "target_power",
-      "required": false,
-      "type": "string",
-      "description": "20.5",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "api-list-device-events",
+      "name": "View the list of events in which a device participated",
+      "variants": { "ui": "api" },
+      "api_path": "GET /api/configuration/v1/devicess/{device_id}/events",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to the devices/{device_id}/events path on the Flex gateway server",
+        "Set the Accept header to application/json",
+        "Optionally add include_control_metadata=true to show each event's control strategy for battery devices",
+        "Example: GET .../api/configuration/v1/devices/uid_042020/events"
+      ],
+      "parameters": [
+        { "name": "device_id", "in": "path", "required": null, "type": "string", "description": "ID of the device whose events are listed; requiredness not documented", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Request line", "quote": "list of events in which a specific device participated" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; requiredness not stated", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "include_control_metadata", "in": "query", "required": false, "type": "boolean", "description": "Shows each event's control strategy for dispatching the battery device; possible values true and false", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Query parameter, row include_control_metadata", "quote": "Possible values are true and false." }] }
+      ],
+      "preconditions": [
+        { "needs": "device-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Intro", "quote": "view the list of events in which a specific device participated." }] },
+        { "needs": "device-has-participated-in-events", "basis": "implied", "confidence": "low", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Intro", "quote": "events in which a specific device participated" }] }
+      ],
+      "constraints": [
+        { "text": "include_control_metadata is useful only for battery devices", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Query parameter, row include_control_metadata", "quote": "This parameter is useful only for battery devices." }] },
+        { "text": "Control strategy is retrieved only for DERMS - Aggregate Flexible Capacity - Energy Storage programs", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Query parameter, row include_control_metadata", "quote": "This additional control strategy is retrieved only when the program is of the type DERMS - Aggregate Flexible Capacity - Energy Storage." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful; response data array of event objects with id, type and attributes", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response table, 200", "quote": "Successful" }] },
+        { "code": "406", "text": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Response table, 406", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/api-ref/config/devices/devices_events.md", "locator": "Devices in events (intro)", "quote": "With the help of the GET request, you can view the list of events" }]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": [\n        {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"start_time\": string,\n        \"end_time\": string,\n        \"original_end_time\": string,\n        \"creation_time\": string,\n        \"cancelation_time\": string,\n        \"modification_time\": string,\n        \"notification_time\": string,\n        \"reminder_time\": string,\n        \"status\": string\",\n        \"program_id\": string,\n        \"market_product_id\": string,\n        \"group_uids\": array of strings,\n        \"parent_id\": string,\n        \"control_strategy\": string,\n        \"target_power\": number\n      }\n    }\n    ]",
-      "evidence": {}
-    },
-    {
-      "title": "Example success response body",
-      "code": "{\n  \"data\": [\n    {\n      \"id\": \"20150526-3-47IFB\",\n      \"type\": \"events\",\n      \"attributes\": {\n        \"start_time\": \"2017-12-11T18:17:59Z\",\n        \"end_time\": \"2018-12-11T18:29:59Z\",\n        \"original_end_time\": \"2017-12-11T18:30:00Z\",\n        \"creation_time\": \"2017-12-11T18:00:00Z\",\n        \"cancelation_time\": \"2018-12-11T18:29:59Z\",\n        \"modification_time\": \"2018-12-11T18:29:59Z\",\n        \"notification_time\": \"2017-12-11T18:07:59Z\",\n        \"reminder_time\": \"2017-12-11T17:47:59Z\",\n        \"status\": \"ACTIVE\",\n        \"program_id\": \"cpp_program\"\n      }\n    }\n  ]\n}",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "Path conflict: the request line is written as .../devicess/{device_id}/events (double 's') but the example uses .../devices/uid_042020/events. Not resolved.",
+    "control_strategy possible values are listed as charge, discharge and target_power; 'target_power' is also the name of a separate response attribute, so the third value may be a documentation error. Not resolved.",
+    "The response body JSON template has a stray quote after status and the example success response omits several documented attributes (e.g. market_product_id, group_uids, parent_id, control_strategy, target_power).",
+    "Example success response has end_time 2018-12-11 and cancelation_time before/after other values inconsistent with 'original_end_time'; whether the example is illustrative only is not documented.",
+    "Pagination behaviour of this endpoint is not documented.",
+    "Required flag for Accept header and device_id path parameter is not documented."
+  ]
 }

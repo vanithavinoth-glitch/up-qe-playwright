@@ -1,40 +1,55 @@
 {
   "source": "src/api-ref/config/contacts/contacts-prim-update.md",
   "title": "Update the primary contact of an account",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-contacts-prim-update",
-      "name": "Update the primary contact of an account",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/primary_contact?account_id=&lbrace;account_id&rbrace;",
-      "steps": [
-        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/primary_contact?account_id=&lbrace;account_id&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 204: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/contacts/contacts-prim-update.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/primary_contact?account_id=&lbrace;account_id&rbrace;"
+      "id": "contact",
+      "fields": [
+        { "name": "contact_id", "required": "not documented", "type": "string", "rule": "Unique ID of the contact that you want to update; retrievable from contacts/search", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "is the unique ID of the contact that you want to update." }] }
+      ]
+    },
+    {
+      "id": "account",
+      "fields": [
+        { "name": "account_id", "required": "not documented", "type": "string", "rule": "Unique ID of the Flex account where this contact becomes the primary contact", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "is the unique ID of the Flex account where you want to set this contact as the primary contact." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "update-primary-contact-of-account",
+      "name": "Update the primary contact of an account",
+      "api_path": "PATCH /api/configuration/v1/contacts/{contact_id}/primary_contact?account_id={account_id}",
+      "operates_on": ["contact", "account"],
+      "creates": [],
+      "steps": [
+        "Retrieve the contact ID from the contacts/search request",
+        "Send a PATCH request to primary_contact with contact_id in the path and account_id as a query parameter",
+        "Set Content-Type and Accept headers to application/json"
+      ],
+      "parameters": [
+        { "name": "contact_id", "in": "path", "required": "not documented", "type": "not documented", "description": "Unique ID of the contact that you want to update.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "is the unique ID of the contact that you want to update." }] },
+        { "name": "account_id", "in": "query", "required": "not documented", "type": "not documented", "description": "Unique ID of the Flex account where you want to set this contact as the primary contact.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "is the unique ID of the Flex account where you want to set this contact as the primary contact." }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Header table", "quote": "Content-Type| application/json" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Header table", "quote": "Accept| application/json" }] }
+      ],
+      "preconditions": [
+        { "needs": "contact-exists-and-contact-id-known", "basis": "stated", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "You can retrieve the contact ID of a contact from the contacts/search request." }] },
+        { "needs": "account-exists", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "is the unique ID of the Flex account where you want to set this contact as the primary contact." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "code": "204", "meaning": "Successful", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Response table", "quote": "204|Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/contacts/contacts-prim-update.md", "locator": "Intro", "quote": "Use a PATCH request to update the primary contact of an account." }]
+    }
+  ],
+  "open_questions": [
+    "No request body is documented; the operation is driven by path and query parameters only.",
+    "Whether the contact must already be linked to the account before being set as primary is not documented.",
+    "What happens to the previous primary contact of the account is not documented.",
+    "Required status of contact_id, account_id and headers is not documented."
+  ]
 }

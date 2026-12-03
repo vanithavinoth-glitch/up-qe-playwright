@@ -1,54 +1,80 @@
 {
   "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
   "title": "View a specific EV charging schedule",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-ev-charging-sessions-view",
-      "name": "View a specific EV charging schedule",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;",
-      "steps": [
-        "GET /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace; with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;"
+      "id": "ev-charging-session",
+      "fields": [
+        { "name": "tenant_uid", "required": false, "type": "string", "rule": "Unique ID of the Flex tenant (response field).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row tenant_uid", "quote": "Unique ID of the Flex tenant." }] },
+        { "name": "session_uid", "required": false, "type": "string", "rule": "Unique ID of the EV charging session (response field).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row session_uid", "quote": "Unique ID of the EV charging session." }] },
+        { "name": "evse_uid", "required": false, "type": "string", "rule": "Unique ID of the port of an EVSE unit that charged an EV during this session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row evse_uid", "quote": "Unique ID of the port of an EVSE unit that charged an EV during this session." }] },
+        { "name": "ev_uid", "required": false, "type": "string", "rule": "Unique ID of the EV that was charged during this session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row ev_uid", "quote": "Unique ID of the EV that was charged during this session." }] },
+        { "name": "source_job_id", "required": false, "type": "string", "rule": "Possible values are API and an auto-generated UUID; API means last updated through an ev-charging-sessions API request, a UUID means Flex's optimizer initiated or updated the session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row source_job_id", "quote": "Possible values are API and an auto-generated UUID." }] },
+        { "name": "start_utc", "required": false, "type": "string", "rule": "Start time of the session (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row start_utc", "quote": "The start time of the session (expressed in the Zulu format)." }] },
+        { "name": "end_utc", "required": false, "type": "string", "rule": "End time of the session (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row end_utc", "quote": "The end time of the session (expressed in the Zulu format)." }] },
+        { "name": "version", "required": false, "type": "string", "rule": "Time when an internal Flex process initiated or updated the session (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row version", "quote": "The time when an internal Flex process initiated or updated the charging session (expressed in the Zulu format)." }] },
+        { "name": "start_soc", "required": false, "type": "number", "rule": "State of charge before the session, decimal (0.5 = 50%).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row start_soc", "quote": "The percentage state of charge (SOC) of the EV before the charging session began." }] },
+        { "name": "end_soc", "required": false, "type": "number", "rule": "State of charge at session end, decimal (0.9 = 90%).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row end_soc", "quote": "For example, 0.9 indicates 90%." }] },
+        { "name": "status", "required": false, "type": "string", "rule": "Possible values: started, scheduled, ended, and infeasible; infeasible reflects conflicts caused by duplicate sessions.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row status", "quote": "Possible values: started, scheduled, ended, and infeasible." }] },
+        { "name": "created", "required": false, "type": "string", "rule": "Time the session record was created in Flex (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row created", "quote": "The time when the session record was created in Flex (expressed in the Zulu format)." }] },
+        { "name": "updated", "required": false, "type": "string", "rule": "Time the session record was updated in Flex (Zulu format).",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row updated", "quote": "The time when the session record was updated in Flex (expressed in the Zulu format)." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Response body",
-      "code": "{\n    \"tenant_uid\": string,\n    \"session_uid\": string,\n    \"evse_uid\": string,\n    \"ev_uid\": string,\n    \"source_job_id\": string,\n    \"start_utc\": string,\n    \"end_utc\": string,\n    \"version\": string,\n    \"start_soc\": number,\n    \"end_soc\": number,\n    \"status\": string,\n    \"created\": string,\n    \"updated\": string\n}",
-      "evidence": {}
+      "id": "view-ev-charging-session",
+      "name": "View a specific EV charging schedule",
+      "api_path": "GET https://<flex_gateway_fqdn>/api/operations/v1/ev-charging-sessions/{session_uid}",
+      "operates_on": ["ev-charging-session"],
+      "steps": [
+        "Set the Accept header to application/json",
+        "Send a GET request with the session_uid in the path",
+        "Read the session details from the 200 response body"
+      ],
+      "parameters": [
+        { "name": "session_uid", "in": "path", "required": true, "type": "string", "description": "Unique ID of an EV charging session.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Request > Path parameter", "quote": "is the unique ID of an EV charging session." }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Header table", "quote": "Accept| application/json|" }] }
+      ],
+      "preconditions": [
+        { "needs": "An existing EV charging session with the given session_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Intro; Path parameter", "quote": "view the details of a specific EV charging schedule." }] }
+      ],
+      "constraints": [
+        { "text": "API clients must not assign incorrect header values by default.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Header note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] },
+        { "text": "A UUID in source_job_id indicates Flex's optimizer initiated or updated the session; API indicates the last update came through the ev-charging-sessions API.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response body parameters, row source_job_id", "quote": "A UUID indicates that Flex's optimizer initiated or updated the charging session." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Successful; response body contains the session record.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response, row 200", "quote": "Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Response, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md", "locator": "Intro", "quote": "Use a GET request to view the details of a specific EV charging schedule." }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "No 404 response is documented for this operation, though a non-existent session_uid is plausible; the sibling delete, update and view-all pages document 404. Not documented here.",
+    "Response body fields tenant_uid, source_job_id, version, created and updated are not accepted in the POST/PATCH bodies documented on the create/update pages.",
+    "Response body for 200 is shown directly (no results/count wrapper), unlike the view-all page.",
+    "Field 'version' is described as a time (Zulu format) but typed string in the sample; not otherwise clarified."
+  ]
 }

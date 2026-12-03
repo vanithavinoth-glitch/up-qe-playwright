@@ -1,308 +1,71 @@
 {
   "source": "src/api-ref/config/service-points/service-points_events.md",
   "title": "Service points in events",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-service-points-events",
-      "name": "Service points in events",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "GET /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/events",
-      "steps": [
-        "GET /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/events with request body"
-      ],
-      "parameters": [
-        {
-          "name": "id",
-          "required": false,
-          "type": "string",
-          "description": "`event-20200604-17-1NLD06`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "type",
-          "required": false,
-          "type": "string",
-          "description": "`events`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "start_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "original_end_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T18:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "creation_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T10:29:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "cancelation_time",
-          "required": false,
-          "type": "string",
-          "description": "`null`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "modification_time",
-          "required": false,
-          "type": "string",
-          "description": "`null`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "notification_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:20:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "reminder_time",
-          "required": false,
-          "type": "string",
-          "description": "`2020-06-04T13:25:00Z`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "status",
-          "required": false,
-          "type": "string",
-          "description": "`COMPLETED`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "program_id",
-          "required": false,
-          "type": "string",
-          "description": "`DR_2020_02T`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "market_product_id",
-          "required": false,
-          "type": "string",
-          "description": "`mkt_p01_ztWR4`",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        },
-        {
-          "name": "parent_id",
-          "required": false,
-          "type": "string",
-          "description": "tenant-20250405-A09TW",
-          "in": "body",
-          "schema": {},
-          "evidence": {}
-        }
-      ],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_events.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/service-points/service-points_events.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "GET /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/events"
+      "id": "event",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "The unique ID of the event.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row id", "quote": "id | The unique ID of the event." }] },
+        { "name": "type", "required": null, "type": "string", "rule": "The value is set to events.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row type", "quote": "The value is set to events." }] },
+        { "name": "start_time", "required": null, "type": "string", "rule": "The start time of the event in the Zulu format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row start_time", "quote": "The start time of the event in the Zulu format." }] },
+        { "name": "end_time", "required": null, "type": "string", "rule": "The end time of the event in the Zulu format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row end_time", "quote": "The end time of the event in the Zulu format." }] },
+        { "name": "original_end_time", "required": null, "type": "string", "rule": "The original end time (Zulu format) of the event when it was scheduled for the first time.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row original_end_time", "quote": "The original end time (in the Zulu format) of the event when it was scheduled for the first time." }] },
+        { "name": "creation_time", "required": null, "type": "string", "rule": "The event creation time in the Zulu format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row creation_time", "quote": "The event creation time in the Zulu format." }] },
+        { "name": "cancelation_time", "required": null, "type": "string", "rule": "Event cancelation time in the Zulu format; null if the event isn't canceled.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row cancelation_time", "quote": "The response shows null if the event isn't canceled." }] },
+        { "name": "modification_time", "required": null, "type": "string", "rule": "Event modification time in the Zulu format; null if the event isn't modified.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row modification_time", "quote": "The response shows null if the event isn't modified." }] },
+        { "name": "notification_time", "required": null, "type": "string", "rule": "Time when Flex sends the event notification to all participants for the first time.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row notification_time", "quote": "Time (in the Zulu format) when Flex sends the event notification to all participants for the first time." }] },
+        { "name": "reminder_time", "required": null, "type": "string", "rule": "Time when Flex sends the reminder message to all participants for the first time.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row reminder_time", "quote": "Time (in the Zulu format) when Flex sends the reminder message to all participants for the first time" }] },
+        { "name": "status", "required": null, "type": "string", "rule": "The current status of the event.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row status", "quote": "The current status of the event." }] },
+        { "name": "program_id", "required": null, "type": "string", "rule": "The unique ID of the program that dispatched the event.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row program_id", "quote": "The unique ID of the program that dispatched the event." }] },
+        { "name": "market_product_id", "required": null, "type": "string", "rule": "The unique ID of an EVENT_BASED market product.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row market_product_id", "quote": "The unique ID of an EVENT_BASED market product." }] },
+        { "name": "group_uids", "required": null, "type": "array of strings", "rule": "Resource group UIDs of all resource groups targeted by the event.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row group_uids", "quote": "The response shows the resource group UIDs of all resource groups that are targeted by the event." }] },
+        { "name": "parent_id", "required": null, "type": "string", "rule": "Unique ID of a parent Predictive Capacity Dispatch event; null if the event isn't a child Predictive Capacity Dispatch event.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body parameters, row parent_id", "quote": "The parameter is set to null if the event isn't a child Predictive Capacity Dispatch event." }] }
+      ]
+    },
+    {
+      "id": "service_point",
+      "fields": [
+        { "name": "service_point_id", "required": null, "type": "string", "rule": "Path identifier of the service point whose events are listed; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Request line", "quote": "/api/configuration/v1/service-points/{service_point_id}/events" }] }
       ]
     }
   ],
-  "parameters": [
+  "tasks": [
     {
-      "name": "id",
-      "required": false,
-      "type": "string",
-      "description": "`event-20200604-17-1NLD06`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "type",
-      "required": false,
-      "type": "string",
-      "description": "`events`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "start_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "original_end_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T18:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "creation_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T10:29:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "cancelation_time",
-      "required": false,
-      "type": "string",
-      "description": "`null`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "modification_time",
-      "required": false,
-      "type": "string",
-      "description": "`null`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "notification_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:20:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "reminder_time",
-      "required": false,
-      "type": "string",
-      "description": "`2020-06-04T13:25:00Z`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "status",
-      "required": false,
-      "type": "string",
-      "description": "`COMPLETED`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "program_id",
-      "required": false,
-      "type": "string",
-      "description": "`DR_2020_02T`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "market_product_id",
-      "required": false,
-      "type": "string",
-      "description": "`mkt_p01_ztWR4`",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
-    },
-    {
-      "name": "parent_id",
-      "required": false,
-      "type": "string",
-      "description": "tenant-20250405-A09TW",
-      "in": "body",
-      "schema": {},
-      "evidence": {}
+      "id": "list-service-point-events",
+      "name": "View the events in which a service point participated",
+      "api_path": "GET /api/configuration/v1/service-points/{service_point_id}/events",
+      "steps": [
+        "Send a GET request to the service point's events URL with Accept set to application/json",
+        "Read the paginated data array of events and use the links section to move between pages"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/json; required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "service_point_id", "in": "path", "required": null, "type": "string", "description": "ID of the service point (example flex042020); required status not documented.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Request line", "quote": "/api/configuration/v1/service-points/{service_point_id}/events" }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists-in-flex", "basis": "implied", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Intro", "quote": "view the list of events in which a specific service point participated" }] }
+      ],
+      "constraints": [
+        { "text": "The response is paginated; self, first, prev, next and last URIs appear in the links section.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response body", "quote": "As the response of this request is paginated" }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Header, Note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; returns data array of events with id, type and attributes.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 400, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Response, 400 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Intro", "quote": "With the help of the GET request, you can view the list of events in which a specific service point participated." },
+        { "file": "src/api-ref/config/service-points/service-points_events.md", "locator": "Request", "quote": "GET https://<flex_gateway_fqdn>/api/configuration/v1/service-points/{service_point_id}/events" }
+      ]
     }
   ],
-  "examples": [
-    {
-      "title": "Response body",
-      "code": "\"data\": [\n        {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"start_time\": string,\n        \"end_time\": string,\n        \"original_end_time\": string,\n        \"creation_time\": string,\n        \"cancelation_time\": string,\n        \"modification_time\": string,\n        \"notification_time\": string,\n        \"reminder_time\": string,\n        \"status\": string\",\n        \"program_id\": string,\n        \"market_product_id\": string,\n        \"group_uids\": array of strings,\n        \"parent_id\": string\n      }\n    }\n    ]",
-      "evidence": {}
-    }
-  ],
-  "open_questions": []
+  "open_questions": [
+    "The response skeleton begins with '\"data\": [' without an enclosing object and shows '\"status\": string\"' with a stray quote; the jsonapi, meta and links wrapper is not shown.",
+    "Pagination request parameters (page[size], page[number]) are not documented for this endpoint although the response is described as paginated.",
+    "This page documents 400 for bad input whereas the delete, view and viewall pages document 406; 406 and 422 are not documented here.",
+    "The 'type' row of the response table is documented as always 'events'; the possible values of 'status' (only example COMPLETED) are not documented.",
+    "The group_uids row has no example value.",
+    "Whether events of any status (scheduled, canceled, completed) are returned is not documented."
+  ]
 }

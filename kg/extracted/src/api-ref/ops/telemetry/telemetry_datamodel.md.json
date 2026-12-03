@@ -1,12 +1,41 @@
 {
   "source": "src/api-ref/ops/telemetry/telemetry_datamodel.md",
   "title": "Data model",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "stream",
+      "fields": [
+        { "name": "stream", "required": false, "type": "concept", "rule": "The fundamental primitive of Flex's time series data model: a series of timestamped data describing a specific measurement for a specific device.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Intro", "quote": "A stream is a series of timestamped data describing a specific measurement for a specific device." }] },
+        { "name": "stream type", "required": false, "type": "concept", "rule": "The measurement represented by the stream (for example, power, energy, voltage).",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Intro", "quote": "This is the measurement that is represented by the stream" }] }
+      ]
+    },
+    {
+      "id": "telemetry-stream-type",
+      "fields": [
+        { "name": "GEN_POWER_ACTUAL", "required": false, "type": "stream type", "rule": "Instantaneous real power production: the power production measured by a meter or directly by the device. Unit kW. Sign: Positive for production.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Table row Instantaneous real power production", "quote": "The power production measured by a meter or directly by the device." }] },
+        { "name": "GEN_POWER_FORECAST", "required": false, "type": "stream type", "rule": "Forecasted real power production: the power production forecasted for a device. Unit kW. Sign: Positive for production.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Table row Forecasted real power production", "quote": "The power production forecasted for a device." }] },
+        { "name": "LOAD_POWER_ACTUAL", "required": false, "type": "stream type", "rule": "Instantaneous real power consumption: the power consumption measured by a meter or directly by the device. Unit kW. Sign: Positive for consumption.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Table row Instantaneous real power consumption", "quote": "The power consumption measured by a meter or directly by the device." }] },
+        { "name": "SOE_ABS_ACTUAL", "required": false, "type": "stream type", "rule": "Absolute state of energy: current energy state, in kWh, for any energy-containing device (for example a battery's state-of-charge). Unit kWh. Sign: Positive.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Table row Absolute state of energy", "quote": "Current energy state, in kWh, for any energy-containing device." }] },
+        { "name": "SET_POINT_ABS", "required": false, "type": "stream type", "rule": "Absolute Set Point: the absolute target set-point dispatched to an asset. Unit kW. Sign: Positive for production.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Table row Absolute Set Point", "quote": "The absolute target set-point dispatched to an asset." }] },
+        { "name": "SET_POINT_CONF_ABS", "required": false, "type": "stream type", "rule": "Absolute Set Point Confirmation: the absolute target set-point reported by an asset. Unit kW. Sign: Positive for production.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_datamodel.md", "locator": "Table row Absolute Set Point Confirmation", "quote": "The absolute target set-point reported by an asset." }] }
+      ]
+    }
+  ],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Concept/reference page; no API operation, parameter or response code is documented (tasks empty by design). Reads and posts of these streams are documented in telemetry_view.md and telemetry_post.md.",
+    "The page states the table is only \"a subset of these stream types, that are relevant to a distributed energy resource use case\"; the full set of standard stream types is not listed here (retrieved via the stream-types endpoint in telemetry_streamtype.md).",
+    "Unit mismatch: telemetry_post.md example posts GEN_POWER_ACTUAL with unit \"kwh\" while this table lists GEN_POWER_ACTUAL unit as kW.",
+    "Table column header order is Name, Description, Unit, Stream Type, Sign Convention; the description for SOE_ABS_ACTUAL contains a non-breaking-space entity and an unfinished list ('etc').",
+    "The page says stream types are 'standard'; whether other 'reserved' stream types exist beyond this subset is only addressed on telemetry_streamtype.md."
+  ]
 }

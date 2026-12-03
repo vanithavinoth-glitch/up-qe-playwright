@@ -1,12 +1,12 @@
 {
   "source": "src/api-ref/ops/freq-resp-event/_index.md",
   "title": "frequency_response_events API",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Pure index page: lists create, update and cancel tasks but documents no paths, parameters or response codes.",
+    "Index says \"Cancel an already scheduled frequency response event\" while the corresponding page is titled \"Delete an event\" (DELETE); whether cancel and delete are the same operation is not documented.",
+    "Index uses the phrase \"help you perform\" (grammar) and mentions no view/list operation; not documented whether one exists."
+  ]
 }

@@ -1,48 +1,53 @@
 {
   "source": "src/api-ref/config/rate-plan/rate-plan-delete.md",
   "title": "Delete a rate plan",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-rate-plan-delete",
-      "name": "Delete a rate plan",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid}",
-      "steps": [
-        "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid} with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [
-        {
-          "limit": "HTTP 200: Successful",
-          "evidence": {
-            "file": "src/api-ref/config/rate-plan/rate-plan-delete.md",
-            "locator": "HTTP Response Code",
-            "quote": "Successful"
-          }
-        },
-        {
-          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
-          "evidence": {
-            "file": "src/api-ref/config/rate-plan/rate-plan-delete.md",
-            "locator": "HTTP Response Code",
-            "quote": "Failed because of incorre"
-          }
-        }
-      ],
-      "outcomes": [],
-      "api_ops": [
-        "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid}"
+      "id": "rate_plan",
+      "fields": [
+        { "name": "rate_plan_uid", "required": true, "type": "string", "rule": "The unique ID of a specific rate plan (path parameter).",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Path parameters, row rate_plan_uid", "quote": "rate_plan_uid|Y|The unique ID of a specific rate plan." }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "tasks": [
+    {
+      "id": "delete-rate-plan",
+      "name": "Delete a rate plan",
+      "api_path": "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid}",
+      "operates_on": ["rate_plan"],
+      "creates": [],
+      "steps": [
+        "Set header Accept to application/json",
+        "Send a DELETE request to the rate-plans endpoint with the rate_plan_uid in the path"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "application/json. Required flag not documented.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Header table", "quote": "Accept| application/json" }] },
+        { "name": "rate_plan_uid", "in": "path", "required": true, "type": "string", "description": "The unique ID of a specific rate plan. Example: crs_plan_beeb.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Path parameters, row rate_plan_uid", "quote": "rate_plan_uid|Y|The unique ID of a specific rate plan." }] }
+      ],
+      "preconditions": [
+        { "needs": "Existing rate plan identified by rate_plan_uid", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Path parameters, row rate_plan_uid", "quote": "The unique ID of a specific rate plan." }] },
+        { "needs": "Flex gateway server fully qualified domain name (flex_gateway_fqdn) known", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Intro under request line", "quote": "is the fully qualified domain name of the Flex gateway server." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "code": "200", "text": "Successful.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Response table, row 200", "quote": "200|Successful" }] },
+        { "code": "400", "text": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": "404", "text": "The specified resource was not found.",
+          "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Response table, row 404", "quote": "The specified resource was not found" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/config/rate-plan/rate-plan-delete.md", "locator": "Intro", "quote": "The DELETE request helps you delete a rate plan." }]
+    }
+  ],
+  "open_questions": [
+    "Not documented: whether deleting a rate plan is a soft or hard delete, and what happens to rate tier sets attached to the plan.",
+    "Not documented: any restriction on deleting a rate plan that is in use, and no response body example is given."
+  ]
 }

@@ -1,12 +1,11 @@
 {
   "source": "src/api-ref/config/rate-tier-sets/_index.md",
   "title": "Rate tier sets",
-  "variants": {
-    "ui": "api"
-  },
+  "variants": { "ui": "api" },
   "entities": [],
   "tasks": [],
-  "parameters": [],
-  "examples": [],
-  "open_questions": []
+  "open_questions": [
+    "Index/navigation page: it lists five rate-tier-sets tasks (create, update, delete, view all, view one) but documents no paths, parameters or responses; see the individual pages.",
+    "Evidence: 'The rate-tier-sets APIs help you perform the following tasks:' (src/api-ref/config/rate-tier-sets/_index.md, intro)."
+  ]
 }

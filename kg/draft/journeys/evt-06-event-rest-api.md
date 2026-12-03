@@ -17,6 +17,8 @@
 
 **API operations:** `POST /api/operations/v1/events`; `GET /api/operations/v2/events`; `GET /api/operations/v2/events/{event_id}`; report operation is also documented at `GET /api/operations/v2/events/{event_id}/report` and reviewed in MM-03.
 
+**Further event API operations (stage 5 redo, mapped by resource name, medium):** `PATCH /api/operations/v1/events/{utility_dr_event_ID}`, `POST /api/operations/v1/events/cancel`, `POST /api/operations/v2/events/search`, `PATCH /api/operations/v2/events/{event_id}/cancel`, plus Events V1 `GET /api/operations/v1/events`, `GET .../events/{event_uid}`, `POST /api/operations/v1/opt-outs`, and Events V2 `GET .../{event_id}/accounts`, `/devices`, `/service_points`, `/performance_report` and the resource baselines. They are placed here, not on EVT-01, because the EVT-01 page states that no API operation is linked to its UI scheduling wizard. No step or prerequisite change; the ordered steps above are unchanged.
+
 **Outcome check:** Specification documents successful responses and report data. It does not establish lifecycle parity, dispatch timing, or tenant enablement for every operation; those checks remain open.
 
 ## Flow

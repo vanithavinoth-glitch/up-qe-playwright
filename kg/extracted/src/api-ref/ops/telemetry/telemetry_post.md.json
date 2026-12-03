@@ -1,42 +1,108 @@
 {
   "source": "src/api-ref/ops/telemetry/telemetry_post.md",
   "title": "Post time series telemetry data",
-  "variants": {
-    "ui": "api"
-  },
-  "entities": [],
-  "tasks": [
+  "variants": { "ui": "api" },
+  "entities": [
     {
-      "id": "api-telemetry-post",
-      "name": "Post time series telemetry data",
-      "operates_on": [],
-      "creates": [],
-      "ui_path": null,
-      "api_path": "POST /api/operations/v1/telemetry/",
-      "steps": [
-        "POST /api/operations/v1/telemetry/ with request body"
-      ],
-      "parameters": [],
-      "preconditions": [],
-      "constraints": [],
-      "outcomes": [],
-      "api_ops": [
-        "POST /api/operations/v1/telemetry/"
+      "id": "telemetry-datapoint",
+      "fields": [
+        { "name": "meta.source", "required": true, "type": "string", "rule": "Source identifier of the posted data; the API returns an error if meta.source is not defined.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro NOTE", "quote": "The API will also return error if meta.source is not defined" }] },
+        { "name": "type", "required": false, "type": "string", "rule": "Sample value datapoint; semantics not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"type\": \"datapoint\"" }] },
+        { "name": "id", "required": false, "type": "string", "rule": "Sample value \"1\"; semantics not documented.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"id\": \"1\"" }] },
+        { "name": "resource_uid", "required": false, "type": "string", "rule": "Identifies the resource the measurements belong to.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "By specifying a resource_uid and a json payload that contains the measurements that are to be saved" }] },
+        { "name": "timestamp_utc", "required": false, "type": "string", "rule": "Timestamp of the datapoint; sample 2018-11-01T01:15:00Z.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"timestamp_utc\": \"2018-11-01T01:15:00Z\"" }] },
+        { "name": "measurements[].name", "required": false, "type": "string", "rule": "Measurement (stream type) name, for example LOAD_POWER_ACTUAL or a custom name such as MY_OWN_MEASUREMENT.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"name\": \"MY_OWN_MEASUREMENT\"" }] },
+        { "name": "measurements[].value", "required": false, "type": "number", "rule": "Measured value; must be convertible to the data type supported for that measurement.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro NOTE", "quote": "if the value supplied could not be converted to the data type supported for that measurement" }] },
+        { "name": "measurements[].unit", "required": "conditional", "type": "string", "rule": "Required when the measurement is a standardized measurement that requires pre-defined units; must match a supported unit of measure.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "Unit will be treated as a required field in case the measurement that is being posted is a standardized measurement" }] },
+        { "name": "measurements[].interval", "required": false, "type": "integer", "rule": "Interval length (integer); accompanies value for interval readings.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "the \"value\" field can also be accompanied by a \"interval\" and \"interval_unit\" field" }] },
+        { "name": "measurements[].interval_unit", "required": false, "type": "string", "rule": "Interval unit: 's' second, 'm' minute, 'h' hour, 'D' day; any other unit causes an error.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "'s' for second, 'm' for minute, 'h' for hour, and 'D' for day" }] }
       ]
     }
   ],
-  "parameters": [],
-  "examples": [
+  "tasks": [
     {
-      "title": "Request body",
-      "code": "## Response\n\nIf an error occurred during the parsing or processing of the input data,\na 4XX HTTP Response Code is returned, along with the following general\nerror json payload:",
-      "evidence": {}
-    },
-    {
-      "title": "Response",
-      "code": "If data was parsed and processed correctly, a 200 HTTP Response Code is\nreturned along with the following json payload:",
-      "evidence": {}
+      "id": "post-telemetry-data",
+      "name": "Post time series telemetry data",
+      "api_path": "POST https://<flex_gateway_fqdn>/api/operations/v1/telemetry/",
+      "operates_on": ["telemetry-datapoint"],
+      "creates": ["telemetry-datapoint"],
+      "steps": [
+        "Set Accept and Content-Type headers to application/json",
+        "Send a body with meta.source and a data array of datapoints, each with resource_uid, timestamp_utc and measurements",
+        "Check for a 200 response with the success message, or a 4XX error payload"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request > Header", "quote": "Accept| application/json|" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/json.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request > Header", "quote": "Content-Type| application/json|" }] },
+        { "name": "meta.source", "in": "body", "required": true, "type": "string", "description": "Source identifier; error if not defined.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro NOTE", "quote": "The API will also return error if meta.source is not defined" }] },
+        { "name": "data[].type", "in": "body", "required": "not documented", "type": "string", "description": "Sample value datapoint.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"type\": \"datapoint\"" }] },
+        { "name": "data[].id", "in": "body", "required": "not documented", "type": "string", "description": "Sample value \"1\".",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"id\": \"1\"" }] },
+        { "name": "data[].resource_uid", "in": "body", "required": "not documented", "type": "string", "description": "Resource the measurements are saved for.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "By specifying a resource_uid and a json payload that contains the measurements that are to be saved" }] },
+        { "name": "data[].timestamp_utc", "in": "body", "required": "not documented", "type": "string", "description": "Timestamp of the datapoint.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request body sample", "quote": "\"timestamp_utc\": \"2018-11-01T01:15:00Z\"" }] },
+        { "name": "data[].measurements[].name", "in": "body", "required": "not documented", "type": "string", "description": "Measurement name; any arbitrary set of measurements can be saved.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "this endpoint allows you to save any arbitrary set of measurements into the Flex platform." }] },
+        { "name": "data[].measurements[].value", "in": "body", "required": "not documented", "type": "number", "description": "Value must be convertible to the measurement's data type.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro NOTE", "quote": "if the value supplied could not be converted to the data type supported for that measurement" }] },
+        { "name": "data[].measurements[].unit", "in": "body", "required": "conditional", "type": "string", "description": "Required for standardized measurements with pre-defined units.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "Unit will be treated as a required field in case the measurement that is being posted is a standardized measurement" }] },
+        { "name": "data[].measurements[].interval", "in": "body", "required": false, "type": "integer", "description": "Interval length for interval readings.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "define the interval length (integer), and interval unit (string) respectively." }] },
+        { "name": "data[].measurements[].interval_unit", "in": "body", "required": false, "type": "string", "description": "s, m, h or D.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "'s' for second, 'm' for minute, 'h' for hour, and 'D' for day" }] }
+      ],
+      "preconditions": [
+        { "needs": "For standardized measurements, the measurement name and its supported units known (from the standard measurement names / stream types API)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "please see the GET standardized measurement names API for more details on this." }] },
+        { "needs": "A resource identifier (resource_uid) for the data to be saved", "basis": "implied",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "By specifying a resource_uid" }] },
+        { "needs": "Flex gateway server FQDN (obtainable from Uplight Client Support)", "basis": "stated",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Request", "quote": "which you can obtain from Uplight Client Support." }] }
+      ],
+      "constraints": [
+        { "text": "Supported interval units are s, m, h and D; any other unit causes the API to throw an error.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "any other units specified will cause the API to throw an error." }] },
+        { "text": "The API returns an error if meta.source is not defined, the payload format is incorrect, a value cannot be converted to the measurement's data type, or the unit is not supported for the measurement.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro NOTE", "quote": "or if the unit of measure supplied does not match one of the supported units of measure for a specific measurement." }] },
+        { "text": "The API format is broadly based on the JSON:API spec with Flex-specific capabilities.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "though with some Flex-specific capabilities enabled." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "text": "Data parsed and processed correctly; payload data.message \"Data has been saved successfully\".",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Response", "quote": "If data was parsed and processed correctly, a 200 HTTP Response Code is returned" }] },
+        { "code": "4XX", "text": "Error during parsing or processing of the input data; general error JSON payload with id, title, description.",
+          "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Response", "quote": "a 4XX HTTP Response Code is returned, along with the following general error json payload" }] }
+      ],
+      "evidence": [{ "file": "src/api-ref/ops/telemetry/telemetry_post.md", "locator": "Intro", "quote": "The Flex platform also contains an endpoint that allows for the posting of any telemetry time series data." }]
     }
   ],
-  "open_questions": []
+  "open_questions": [
+    "Required/optional status of every body field except meta.source and (conditionally) unit is not documented; there is no parameter table, only a sample and prose.",
+    "Example vs data model mismatch: sample posts GEN_POWER_ACTUAL with unit \"kwh\" (energy unit, lowercase) while telemetry_datamodel.md lists GEN_POWER_ACTUAL unit as kW.",
+    "Example mismatch: first datapoint uses resource_uid battery_001, second uses battery_01.",
+    "Sample posts MY_OWN_MEASUREMENT without a unit, consistent with the unit-conditional rule; which measurements are 'standardized' is deferred to the GET standardized measurement names API (telemetry_streamtype.md).",
+    "Meaning of data[].type and data[].id is not documented.",
+    "Branding residue: response samples contain \"company\": \"AutoGrid Systems\".",
+    "Sample with interval 900 and interval_unit 's' is for LOAD_POWER_ACTUAL; semantics of interval relative to timestamp_utc (start vs end) is not documented.",
+    "Request-body JSON sample has inconsistent nesting/indentation (second datapoint closes the first outside the array formatting); structure is inferred only from the sample.",
+    "Specific 4XX codes (400, 404, 422, etc.) are not distinguished; only 'a 4XX HTTP Response Code' is documented.",
+    "Request URL ends with a trailing slash (/telemetry/); the GET page explicitly requires a slash after resource_uid, but POST page does not state whether the trailing slash is mandatory.",
+    "Maximum number of datapoints per request is not documented."
+  ]
 }
