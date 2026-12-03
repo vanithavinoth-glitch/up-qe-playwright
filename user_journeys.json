@@ -2001,15 +2001,15 @@
           "step_number": 4,
           "page": "Schedule Event wizard",
           "action": "Choose dispatch scope GROUP (Group Dispatch) in the wizard",
-          "element": null,
-          "observable_result": "UNVERIFIED: 2026-12-01 capped 15-action re-exploration reached the wizard entry point but not the wizard itself. Entry point located: hamburger nav > Dashboard > 'DR Management' link (#/pages/drdispatch-v2/dr) shows a 'DR Management' panel (tabs Programs | Events | Event Templates) with a program table (row select buttons) and a 'Schedule event' button that is disabled until a program row is selected (evidence: .playwright-cli/page-2026-12-01T12-48-32-031Z.yml, page-2026-12-01T14-18-22-229Z.yml). GROUP selection and group picker for QA_AUTO_1796128583000_TC08_GRP were not observed; action cap reached before opening the wizard."
+          "element": "Resources step: 'Dispatch type:' dropdown (button.dropdown-toggle in the dialog; options PROGRAM, RESOURCE, GROUP); GROUP shows a tenant-wide 'Groups' list (1940 groups, 10 per page) with search box data-testid=search-input-box--group-name (placeholder 'Group name') and a row checkbox icon",
+          "observable_result": "OBSERVED 2026-12-03 (probe-tc08/: a2-scope-options, a3-Groupi, g1-group-search, g2-group-selected): choosing GROUP shows the Groups list; typing QA_AUTO_1796128583000_TC08_GRP in the search box narrows it to 1 group; selecting the row moves it under 'Targeted Groups' (count 1). The 'Show Targeted' switch is disabled until a group is selected. Earlier 2026-12-01 note: entry point located: hamburger nav > Dashboard > 'DR Management' link (#/pages/drdispatch-v2/dr) shows a 'DR Management' panel (tabs Programs | Events | Event Templates) with a program table (row select buttons) and a 'Schedule event' button that is disabled until a program row is selected (evidence: .playwright-cli/page-2026-12-01T12-48-32-031Z.yml, page-2026-12-01T14-18-22-229Z.yml)."
         },
         {
           "step_number": 5,
           "page": "Schedule Event wizard",
           "action": "Choose dispatch scope RESOURCE (Individual Resources) in the wizard",
-          "element": null,
-          "observable_result": "UNVERIFIED: 2026-12-01 capped 15-action re-exploration did not reach the wizard Resources step (cap reached at the DR Management entry route #/pages/drdispatch-v2/dr). 'Individual Resources' text appears in 2 earlier snapshots near 'Dispatch type:' but no selection control or selected state was ever captured."
+          "element": "Resources step 'Individual Resources' panel: 'N Accounts' list (table.event-resource-list-table, column 'Account ID', select-all checkbox data-testid=select-all-resource-checkbox, row checkbox icon), 'Upload CSV' button",
+          "observable_result": "OBSERVED 2026-12-03 (probe-tc08/r1-resource.png/.txt/-html.txt): choosing RESOURCE shows the Accounts list of the program's subscribed accounts (probe program: '1 Accounts', row QA_AUTO_1796129233000_TC08_A1, row checkbox unticked); the row checkbox is clicked to select the account."
         },
         {
           "step_number": 6,
@@ -2036,8 +2036,8 @@
           "step_number": 9,
           "page": "Event detail",
           "action": "Attempt to change the dispatch scope after scheduling (Draft and Published)",
-          "element": "Event detail dialog 'Event (demopreview-20261201-2-MM1UZ)' opened from Program Details > Events row MM1UZ; only interactive control is button 'Close' (×)",
-          "observable_result": "VERIFIED 2026-12-01: the event detail dialog for MM1UZ is entirely read-only. It contains a key-value table (ID, Day, Start time, End time, Duration, Status=Idle, Template, Notification time, Dispatch type=PROGRAM, # Targeted resources=1) and a single 'Close' (×) button. No Edit button, no editable field, no disabled edit control, and no action menu exists for the dispatch scope in this dialog (snapshot .playwright-cli/page-2026-12-01T14-19-28-513Z.yml, re-snapshotted after settling with identical content). Dispatch scope is therefore not editable from this event detail view."
+          "element": "Draft: Dispatch type dropdown (button.dropdown-toggle) on the wizard Resources step of a saved Draft; Published: event detail dialog 'Event (demopreview-20261201-2-MM1UZ)' opened from Program Details > Events row MM1UZ; only interactive control is button 'Close' (×)",
+          "observable_result": "OBSERVED 2026-12-03 (probe-tc08/a1, a2, a3, b-list, b-open): on a saved Draft (event IDs 2JP9GD, RXW1R) the Dispatch type is editable on the Resources step (PROGRAM -> GROUP and RESOURCE accepted; wait for the 'Validating Event' spinner to clear first). Draft rows RXW1R and 2YCD0Q in Program Details > Events have no Status and do not open the read-only dialog. SME 2026-12-03 (kg/draft/tc-08-sme-answers.md rows 1-2): Published is immutable across UI and API. Earlier observation 2026-12-01 for the Published event: the event detail dialog for MM1UZ is entirely read-only. It contains a key-value table (ID, Day, Start time, End time, Duration, Status=Idle, Template, Notification time, Dispatch type=PROGRAM, # Targeted resources=1) and a single 'Close' (×) button. No Edit button, no editable field, no disabled edit control, and no action menu exists for the dispatch scope in this dialog (snapshot .playwright-cli/page-2026-12-01T14-19-28-513Z.yml, re-snapshotted after settling with identical content). Dispatch scope is therefore not editable from this event detail view."
         }
       ],
       "pages_visited": [
@@ -2080,7 +2080,7 @@
         }
       ],
       "exploration_status": "PARTIALLY_EXPLORED",
-      "blocked_reason": "2026-12-01 capped re-exploration (15 actions): step 9 (post-schedule scope immutability in the event detail dialog) is now VERIFIED; steps 4 and 5 (GROUP and RESOURCE wizard selection) remain unverified because the action cap was reached before the Schedule Event wizard could be opened. Wizard entry route discovered for the next run: nav > Dashboard > DR Management (#/pages/drdispatch-v2/dr) > select program row > 'Schedule event' button (disabled until a row is selected).",
+      "blocked_reason": "Steps 4, 5, 9 observed 2026-12-03 (probe-tc08). Not covered by UI evidence: TC-08b (GROUP member count, count after a membership change, program-config API evidence) stays BLOCKED_SME; Control Strategy step on a DLC fixture was not probed (MM1UZ passed it with defaults).",
       "testability": "UI_ONLY",
       "data_requirements": [
         "QA_AUTO_ program (DR - Direct Load Control)",

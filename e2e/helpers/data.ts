@@ -388,9 +388,14 @@ async function wizardForward(page: Page): Promise<void> {
  * `app-time-picker .time-text` (popover with 'hours'/'minutes' textboxes and an AM/PM button). The end does NOT
  * follow the start, so start date, start time, end date and end time are all set. If start + 1 h would cross
  * midnight the end is set to 11:59 PM; if the start itself would pass midnight, throw (rerun after midnight).
+ * `latestStartMinutes` (minute of the day, program time) is an optional earlier limit than midnight for the start.
  * The program's own constraints allow it: minimum notification window 0 sec, minimum event gap 15 min.
  */
-export async function setEventTimeSoon(page: Page, leadMinutes = 20): Promise<{ start: string; end: string }> {
+export async function setEventTimeSoon(
+  page: Page,
+  leadMinutes = 20,
+  latestStartMinutes = 23 * 60 + 55,
+): Promise<{ start: string; end: string }> {
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const header = await page.getByText(/\(GMT([+-]\d{2}):(\d{2})\)/).first().innerText();
   const m = header.match(/GMT([+-])(\d{2}):(\d{2})/)!;
@@ -398,8 +403,9 @@ export async function setEventTimeSoon(page: Page, leadMinutes = 20): Promise<{ 
   const nowLocal = new Date(Date.now() + offsetMin * 60_000); // read with getUTC*: wall clock in the program time zone
   const nowMinutes = nowLocal.getUTCHours() * 60 + nowLocal.getUTCMinutes();
   const startMinutes = Math.ceil((nowMinutes + leadMinutes) / 5) * 5;
-  if (startMinutes > 23 * 60 + 55) {
-    throw new Error(`Event start (now + ${leadMinutes} min) would pass midnight program time; rerun after midnight program time.`);
+  if (startMinutes > latestStartMinutes) {
+    const limit = latestStartMinutes >= 23 * 60 + 55 ? 'midnight' : `${String(Math.floor(latestStartMinutes / 60)).padStart(2, '0')}:00`;
+    throw new Error(`Event start (now + ${leadMinutes} min) would pass ${limit} program time; rerun after midnight program time.`);
   }
   const endMinutes = Math.min(startMinutes + 60, 23 * 60 + 59);
   const year = nowLocal.getUTCFullYear();
@@ -467,13 +473,88 @@ export interface ScheduledEventInfo {
   eventId: string;
 }
 
+export type DispatchTarget = 'PROGRAM' | 'RESOURCE' | 'GROUP';
+
+export interface ScheduleOptions {
+  /** Resources-step Dispatch type. Omitted: the wizard default (PROGRAM) is kept untouched. */
+  dispatchTarget?: DispatchTarget;
+  /** Needed for GROUP: the existing group's name (selected through the tenant-wide group search). */
+  groupName?: string;
+  /** Needed for RESOURCE: the account id to select in the Accounts list. */
+  accountId?: string;
+  /** Event start = now + leadMinutes (program time zone). Omitted: 20. */
+  leadMinutes?: number;
+  /** Refuse a start after this minute of the program-time day (for example 17 * 60). Omitted: midnight. */
+  latestStartMinutes?: number;
+  /** Enable the 'Notification' row on the Notifications step. Default true (existing behaviour). */
+  notification?: boolean;
+  /** 'bdr-none' (default, existing behaviour) asserts the BDR 'no device models' text; 'default' only moves on. */
+  controlStrategy?: 'bdr-none' | 'default';
+  /** 'summary' (default) runs the whole wizard; 'resources' returns once the Draft exists and the Resources step is shown. */
+  stopAt?: 'summary' | 'resources';
+}
+
+/** Wait for the 'Validating Event' spinner (shown while the wizard validates a saved Draft) to clear. */
+async function waitForEventValidation(page: Page): Promise<void> {
+  const spinner = page.getByText('Validating Event').filter({ visible: true }).first();
+  await spinner.waitFor({ state: 'hidden', timeout: 60_000 });
+}
+
+/**
+ * Resources step: pick the Dispatch type from `button.dropdown-toggle` (options PROGRAM, RESOURCE, GROUP) and, for
+ * GROUP / RESOURCE, select the target. Works on a fresh draft and on a saved Draft (probe-tc08 evidence).
+ * GROUP: search box `search-input-box--group-name`, tick the row; it moves under 'Targeted Groups'.
+ * RESOURCE: tick the account row in the Accounts list.
+ */
+async function selectDispatchTarget(
+  page: Page,
+  target: DispatchTarget,
+  opts: { groupName?: string; accountId?: string } = {},
+): Promise<void> {
+  const dlg = dialog(page);
+  await waitForEventValidation(page);
+  const toggle = dlg.locator('button.dropdown-toggle').first();
+  await expect(toggle).toBeVisible({ timeout: 20_000 });
+  if (!(await toggle.innerText()).includes(target)) {
+    await toggle.click();
+    await page.locator('.dropdown-menu').filter({ visible: true }).getByText(target, { exact: true }).click();
+    await waitForEventValidation(page);
+  }
+  await expect(toggle).toContainText(target);
+
+  if (target === 'GROUP') {
+    if (!opts.groupName) throw new Error('GROUP needs opts.groupName');
+    const search = dlg.getByTestId('search-input-box--group-name');
+    await search.fill(opts.groupName);
+    await search.press('Enter');
+    const row = dlg.getByRole('row').filter({ hasText: opts.groupName }).first();
+    await expect(row, `group "${opts.groupName}" must be in the Groups list`).toBeVisible({ timeout: 30_000 });
+    await row.locator('td').first().click();
+    await expect(dlg.getByText(/Targeted Groups/)).toBeVisible({ timeout: 20_000 });
+  } else if (target === 'RESOURCE') {
+    if (!opts.accountId) throw new Error('RESOURCE needs opts.accountId');
+    const row = dlg.locator('table.event-resource-list-table tbody tr').filter({ hasText: opts.accountId }).first();
+    await expect(row, `account "${opts.accountId}" must be in the Accounts list`).toBeVisible({ timeout: 30_000 });
+    const tick = row.locator('td').first().locator('i').first();
+    const before = (await tick.getAttribute('class')) ?? '';
+    await row.locator('td').first().click();
+    await expect(tick, 'the account row checkbox must change state after the click').not.toHaveAttribute('class', before);
+  }
+}
+
 /**
  * Schedule a Standard event for `programId` through DR Management > Programs > Schedule event >
  * Continue without template, keeping the wizard-prefilled start (~20 min ahead — observed in
  * preflight.json; satisfies the >15-minute notification lead) and enabling the 'Notification' row
  * (Default template) on the Notifications step. Stops on the Summary step (call publishEvent next).
+ * `opts` (all optional; omitted = the behaviour above): dispatch target, explicit lead, start limit, notification
+ * on/off, control-strategy check, early stop on the Resources step (see ScheduleOptions).
  */
-export async function scheduleEventWithNotification(page: Page, programId: string): Promise<ScheduledEventInfo> {
+export async function scheduleEventWithNotification(
+  page: Page,
+  programId: string,
+  opts: ScheduleOptions = {},
+): Promise<ScheduledEventInfo> {
   await openRoute(page, '/pages/drdispatch-v2/dr');
   await page.waitForLoadState('networkidle');
   await visibleText(page, 'Programs').click();
@@ -497,31 +578,40 @@ export async function scheduleEventWithNotification(page: Page, programId: strin
 
   // Event Time: keep the prefilled start (~20 min ahead) and default 1 h duration.
   await expect(visibleText(page, 'Event start')).toBeVisible({ timeout: 20_000 });
-  await setEventTimeSoon(page);
+  await setEventTimeSoon(page, opts.leadMinutes, opts.latestStartMinutes);
   await wizardForward(page);
   await acceptDraftPromptIfShown(page); // leaving Event Time creates the draft
   const eventId = await readWizardEventId(page);
 
-  // Resources: dispatch type PROGRAM (Entire Program scope).
+  // Resources: dispatch type PROGRAM (Entire Program scope) unless a target is requested.
   await expect(visibleText(page, 'PROGRAM')).toBeVisible({ timeout: 20_000 });
+  if (opts.stopAt === 'resources') return { notificationRowText: '', eventId };
+  if (opts.dispatchTarget && opts.dispatchTarget !== 'PROGRAM') {
+    await selectDispatchTarget(page, opts.dispatchTarget, opts);
+  }
   await wizardForward(page);
 
   // Control Strategy: BDR smart meters — no device models (documented expectation).
-  await expectAnyVisible(
-    page.getByText('No device models found'),
-    page.getByText(/Enabled device models\s*:?\s*None/i),
-  );
+  if ((opts.controlStrategy ?? 'bdr-none') === 'bdr-none') {
+    await expectAnyVisible(
+      page.getByText('No device models found'),
+      page.getByText(/Enabled device models\s*:?\s*None/i),
+    );
+  }
   await wizardForward(page);
 
   // Notifications: enable the first 'Notification' row (Default template); time must schedule (not '-').
-  const notificationRow = page
-    .getByRole('row')
-    .filter({ has: page.getByText('Notification', { exact: true }) })
-    .first();
-  await expect(notificationRow).toBeVisible({ timeout: 20_000 });
-  await notificationRow.getByRole('checkbox').or(notificationRow.getByRole('switch')).first().click();
-  await expect(notificationRow).toContainText(/(AM|PM)/); // scheduled datetime, not '-'
-  const notificationRowText = (await notificationRow.innerText()).replace(/\s+/g, ' ').trim();
+  let notificationRowText = '';
+  if (opts.notification !== false) {
+    const notificationRow = page
+      .getByRole('row')
+      .filter({ has: page.getByText('Notification', { exact: true }) })
+      .first();
+    await expect(notificationRow).toBeVisible({ timeout: 20_000 });
+    await notificationRow.getByRole('checkbox').or(notificationRow.getByRole('switch')).first().click();
+    await expect(notificationRow).toContainText(/(AM|PM)/); // scheduled datetime, not '-'
+    notificationRowText = (await notificationRow.innerText()).replace(/\s+/g, ' ').trim();
+  }
   await wizardForward(page);
 
   // Summary: shows the program; Publish is available.
@@ -541,6 +631,32 @@ export async function publishEvent(page: Page): Promise<void> {
 }
 
 export { addProgramToViewFilter, widenEventsDateRange, findEventRow, openDrEventsRow, readWizardEventId } from './events-view';
+export { readEventDetail, waitForEventDetail, closeEventDetail, type EventDetail } from './events-view';
+
+/**
+ * C1 on a saved Draft: the wizard is on the Resources step (`scheduleEventWithNotification` with `stopAt: 'resources'`).
+ * Change the Dispatch type (and pick the group / account when needed), continue (Next saves the Draft), go back to the
+ * Resources step and return the Dispatch type shown there. Throws on a wizard validation error.
+ * A Draft row does not open the event detail dialog (probe-tc08), so the saved scope is confirmed in the wizard.
+ */
+export async function changeDraftDispatchType(
+  page: Page,
+  target: DispatchTarget,
+  opts: { groupName?: string; accountId?: string } = {},
+): Promise<string> {
+  await selectDispatchTarget(page, target, opts);
+  await wizardForward(page);
+  await waitForEventValidation(page);
+  await assertNoWizardValidationError(page);
+  const dlg = dialog(page);
+  await expect(dlg.locator('li.current')).not.toContainText('Resources', { timeout: 20_000 });
+  await dlg.locator('button.event-arrow-button').click();
+  await expect(dlg.locator('li.current')).toContainText('Resources', { timeout: 20_000 });
+  await waitForEventValidation(page);
+  const toggle = dlg.locator('button.dropdown-toggle').first();
+  await expect(toggle).toContainText(target, { timeout: 20_000 });
+  return (await toggle.innerText()).trim();
+}
 
 /** Open the N-icon Event Notification Report for an event row (icon has no accessible name — CSS class per preflight). */
 export async function openEventNotificationReport(page: Page, eventRow: Locator): Promise<Locator> {
