@@ -144,3 +144,114 @@ export async function readWizardEventId(page: Page): Promise<string> {
     .not.toBe('');
   return id;
 }
+
+export interface EventDetail {
+  /** Every label/value row of the dialog, label as shown (for example 'Dispatch type', '# Targeted resources'). */
+  fields: Record<string, string>;
+  dispatchType: string;
+  targetedResources: string;
+  targetedGroups: string;
+  /** The open event dialog (call `closeEventDetail` when done). */
+  dialog: Locator;
+}
+
+/**
+ * Read the "Status" and "Targeted resources" cells of an event's row in the DR Management > Events table.
+ * The count is a COLUMN of that table (observed 2026-12-03: event with 3 subscribed accounts shows 3). The Program
+ * Details > Events detail dialog has no targeted-resources row at all, so a count must be read here. The cell is empty
+ * while the event is a Draft or before the app has calculated it (asynchronous, SME: about two minutes).
+ */
+export async function readEventTableCount(
+  page: Page,
+  programId: string,
+  eventId: string,
+): Promise<{ status: string; targetedResources: string }> {
+  const row = await findEventRow(page, { where: 'dr', programId, eventId });
+  const clean = (t: string): string => t.replace(/\s+/g, ' ').trim();
+  const headers = (await row.locator('xpath=ancestor::table[1]').locator('th').allInnerTexts()).map(clean);
+  const cells = (await row.locator('td').allInnerTexts()).map(clean);
+  const at = (pattern: RegExp): string => {
+    const i = headers.findIndex((h) => pattern.test(h));
+    return i >= 0 ? (cells[i] ?? '') : '';
+  };
+  return { status: at(/^status$/i), targetedResources: at(/^targeted resources$/i) };
+}
+
+/**
+ * Open a PUBLISHED event's read-only detail dialog: Program Details > Events tab > click the event id cell
+ * (`targetedResources` comes from the DR Management Events table column, see `readEventTableCount`; the dialog has no such row)
+ * (route /pages/programs/program_details/<programId>). Draft rows do not open it (probe-tc08). The dialog is left open.
+ * Label variants seen in the app ('Dispatch type', 'Resource dispatch type'; '# Targeted resources'; 'Targeted group(s)')
+ * are matched by pattern.
+ */
+export async function readEventDetail(page: Page, programId: string, eventId: string): Promise<EventDetail> {
+  const tableCount = await readEventTableCount(page, programId, eventId).catch(() => ({ status: '', targetedResources: '' }));
+  await openRoute(page, `/pages/programs/program_details/${programId}`);
+  await page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => undefined);
+  await page.getByText('Events', { exact: true }).filter({ visible: true }).first().click();
+  const cell = page.getByRole('cell', { name: eventId, exact: true }).filter({ visible: true }).first();
+  await expect(cell, `Program Details > Events must list event ${eventId}`).toBeVisible({ timeout: 30_000 });
+  await cell.click();
+  const dlg = dialog(page);
+  await expect(dlg.getByText(/Dispatch type/i).first()).toBeVisible({ timeout: 20_000 });
+  const rows = await dlg.evaluate((el) =>
+    Array.from(el.querySelectorAll('tr')).map((tr) =>
+      Array.from(tr.querySelectorAll('td,th')).map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim()),
+    ),
+  );
+  const fields: Record<string, string> = {};
+  for (const [label, ...rest] of rows) if (label) fields[label] = rest.join(' ').trim();
+  const pick = (pattern: RegExp): string => {
+    const key = Object.keys(fields).find((k) => pattern.test(k));
+    return key ? fields[key] : '';
+  };
+  return {
+    fields,
+    dispatchType: pick(/dispatch type/i),
+    targetedResources: pick(/targeted resources/i) || tableCount.targetedResources,
+    targetedGroups: pick(/targeted group/i),
+    dialog: dlg,
+  };
+}
+
+/** Close the event detail dialog opened by `readEventDetail`. */
+export async function closeEventDetail(page: Page): Promise<void> {
+  const dlg = dialog(page);
+  await dlg.getByRole('button', { name: /close|×/i }).first().click();
+  await expect(dlg).toBeHidden({ timeout: 10_000 });
+}
+
+/**
+ * Re-read the event detail until `ready(detail)` is true. For values the app calculates asynchronously after Publish
+ * (# Targeted resources: SME says 'a couple of minutes'). Never assert right after Publish; poll up to `timeoutMs`
+ * (default 3 min), reopening the dialog each time. Returns the ready detail (dialog open) and the time spent here.
+ */
+export async function waitForEventDetail(
+  page: Page,
+  programId: string,
+  eventId: string,
+  ready: (detail: EventDetail) => boolean,
+  opts: { timeoutMs?: number; intervalMs?: number } = {},
+): Promise<{ detail: EventDetail; waitedMs: number }> {
+  const timeoutMs = opts.timeoutMs ?? 180_000;
+  const intervalMs = opts.intervalMs ?? 10_000;
+  const started = Date.now();
+  let lastFields: Record<string, string> = {};
+  let lastError = '';
+  for (;;) {
+    try {
+      const detail = await readEventDetail(page, programId, eventId);
+      lastFields = detail.fields;
+      if (ready(detail)) return { detail, waitedMs: Date.now() - started };
+      await closeEventDetail(page);
+    } catch (error) {
+      lastError = (error as Error).message.split('\n')[0];
+    }
+    if (Date.now() - started + intervalMs > timeoutMs) break;
+    await page.waitForTimeout(intervalMs);
+  }
+  throw new Error(
+    `Event ${eventId} detail did not reach the expected state within ${Math.round(timeoutMs / 1000)} s. ` +
+      `Last fields: ${JSON.stringify(lastFields)}${lastError ? `; last error: ${lastError}` : ''}`,
+  );
+}

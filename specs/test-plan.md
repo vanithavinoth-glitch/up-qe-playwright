@@ -314,6 +314,33 @@ At the end of stage 2 (no `TC03_KEEP`): `cleanupCreatedEntities` deletes only th
 - **Wizard entry (verified 2026-12-01):** hamburger nav > Dashboard > **DR Management**
   (`#/pages/drdispatch-v2/dr`) > select a program row > **Schedule event** (enabled only after row selection)
 
+## 0. TC-08a plan (2026-12-03) — SUPERSEDES sections 1-7 below for TC-08a
+
+- **TestRail:** C9082841 (TC-08A). TC-08 overall = **PARTIAL**: TC-08b (GROUP member count, count after a
+  membership change, program-config API evidence) stays **BLOCKED_SME** (kg/draft/tc-08-sme-answers.md rows 3, 4, 6).
+  `target_dispatch` is ignored entirely (SME row 3: not a FlexPlus constraint). Sections 1-7 below are the earlier
+  TC-08 plan, kept for reference only.
+- **Spec:** `e2e/flexplus/event-dispatch-scope.spec.ts`; titles start `C9082841 - `. One program, one fixture, no
+  exploration (evidence: `.qa-memory/working/probe-tc08/`, UJ-013).
+- **Assertions:** A1 PROGRAM: detail Dispatch type PROGRAM, # Targeted resources = subscribed accounts in the fixture (3).
+  A2 GROUP: Dispatch type GROUP, the group under Targeted group(s); no member count. A3 RESOURCE: Dispatch type
+  RESOURCE, # Targeted resources = 1. B1: the three events share one fixture and show three scopes.
+  C1 Draft: change the Dispatch type in the wizard, continue, confirm the new scope saved. C1 Published: no edit
+  control in the event detail; scope and count unchanged.
+- **Timing (standards: Pacific time, events cannot span midnight, 15-min gap):** do not start `@fixture` before
+  13:30 IST (Pacific midnight). `@scopes` events start at now + 120 / 240 / 360 min; the C1 Draft at now + 480 min.
+  The helper refuses any start after 17:00 PST. # Targeted resources is calculated asynchronously (SME row 7): poll
+  up to 3 min, never assert right after Publish, record the observed delay.
+
+| Stage | Tag | Does | Est. | Command (`NODE_EXTRA_CA_CERTS=.qa-pipeline/corp-ca-bundle.pem npx playwright test --project=flexplus e2e/flexplus/event-dispatch-scope.spec.ts`) |
+|---|---|---|---|---|
+| 1 | `@fixture` | DLC program (`DR - Direct Load Control`), eligible type Residential, 3 accounts + service points + smart meters, 3 primary subscriptions; group `QA_AUTO_1796128583000_TC08_GRP` is reused (not created, never cleaned) | ~5 min | `TC08A_KEEP=1 ... --grep @fixture` |
+| 2 | `@scopes` | Three tests, one event each: PROGRAM (lead 120), GROUP (240), RESOURCE (360). Each: wizard, pick scope, Create Draft, Publish, then poll the Program Details > Events dialog up to 3 min for A1/A2/A3. Event ids saved to the fixture file | ~25 min (asks go-ahead: over 5 min) | `TC08A_REUSE=1 TC08A_KEEP=1 ... --grep @scopes` |
+| 3 | `@immutability` | C1 Published: re-open the three published event details, only Close control, scope and count unchanged. C1 Draft: new Draft (lead 480), change PROGRAM to RESOURCE, Next, Back, confirm RESOURCE kept. Cleanup at the end | ~10 min | `TC08A_REUSE=1 ... --grep @immutability` |
+
+C1 Draft limit: Draft rows in Program Details > Events do not open a detail dialog, so the saved scope is confirmed in
+the wizard (Next, then Back to Resources); the Draft is left unpublished.
+
 ## 1. Scope — what this plan honestly verifies
 
 | ID | Assertion | Automation status |
