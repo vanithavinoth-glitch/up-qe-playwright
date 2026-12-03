@@ -38,6 +38,12 @@ flowchart TD
 | REQUIRES modify | Program constraints determine whether rescheduling is enabled. | “check program constraints”; events_inv.dita | stated | high | [ ] approve [ ] reject [ ] needs-info | |
 | REQUIRES report -> MM-02 | M&V calculations precede report generation. | “only after running the M&V calculations”; events_inv.dita | stated | high | [ ] approve [ ] reject [ ] needs-info | |
 
+## Stage 7c pointer (2026-12-03): Flex 4.17 release notes and event snippets
+
+- [release_notes.dita](../../../documentation/src/xmlsrc/release_notes.dita) (Flex 4.17, FlexPlus): rescheduling is done with "Use the pencil icon under Action to change start, end, and notification times of the event." on idle or pending events, and the program setting is named: "enable the Allow event rescheduling constraint under the program settings". This names the constraint the Modify row above leaves generic. An Event Rescheduled notification is sent only if notifications were already sent and "the event was configured to send the Event Rescheduled notification". Whether the constraint is new in 4.17 is not documented.
+- The same notes add historical events (created from the Event Type screen of the DR Management dashboard wizard; they "appear as regular past events and provide for a complete record"). This bears on EVT-01 scheduling (not edited this stage). The OpenADR reporting enhancement entry is incomplete in the source: nothing documented.
+- [flexibility_event_update.dita](../../../documentation/src/xmlsrc/_dita_resources/flexibility_event_update.dita) documents an Update Flex Commitment window (flexibility commitment events, EVT-07); its save action is not documented. [event_snippets.dita](../../../documentation/src/xmlsrc/_dita_resources/event_snippets.dita) lists event stages including Deleted and Canceled; the relationship of Idle cancellation to Deleted is not explicit. No step above changed.
+
 ## Open questions
 
 - What is the supported clone procedure? The source lists Clone without procedural content.

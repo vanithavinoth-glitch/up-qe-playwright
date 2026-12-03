@@ -1,0 +1,212 @@
+{
+  "source": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita",
+  "title": "Schedule flexibility events in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage", "VPP - Aggregate Bidding Capacity - Energy Storage", "VPP - Aggregate Committed Capacity - Energy Storage"],
+          "rule": "Shortdesc names DERMS - Aggregate Flexible Capacity - Energy Storage; Storage Control section also appears for the two VPP programs and not for VPP - Direct Marketing - Renewables",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "shortdesc", "quote": "schedule flexibility events from the DERMS - Aggregate Flexible Capacity - Energy Storage programs" },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7 (Storage Control), parenthetical", "quote": "the VPP - Direct Marketing - Renewables program doesn't present this field" }
+          ]
+        },
+        {
+          "name": "Dispatch Granularity",
+          "required": false,
+          "rule": "Program setting in Options > Constraints; Entire Program disables the Resources link",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 6 (Resources)", "quote": "This link is disabled if the Dispatch Granularity setting in the Options > Constraints tab of the program is set to Entire Program." }]
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "fields": [
+        {
+          "name": "Event start time / end time / duration",
+          "required": true,
+          "rule": "Duration must remain within the event window defined on the program's Constraints page; start change updates notification time and end time; duration update changes end time; end time update changes duration",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5", "quote": "The event duration specified in this screen must remain within the event window defined on the Constraints page of the program" },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5 bullets", "quote": "If you change the event start time at any point in the event set-up process, Flex automatically updates the notification time and event end time." }
+          ]
+        },
+        {
+          "name": "Event notification time",
+          "required": false,
+          "rule": "Time when Flex sends the first notification to event participants",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5", "quote": "event notification time (the time when Flex sends the first notification to event participants about the upcoming event)" }]
+        },
+        {
+          "name": "Event reminder time",
+          "required": false,
+          "rule": "Time when Flex sends the second notification to event participants",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5", "quote": "event reminder time (the time when Flex sends the second notification to event participants about the upcoming event)" }]
+        },
+        {
+          "name": "Storage Control",
+          "required": true,
+          "allowed": ["Power", "Fully charge", "Fully discharge"],
+          "rule": "Only for DERMS - Aggregate Flexible Capacity - Energy Storage programs (and the two VPP storage programs)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7", "quote": "In the Storage Control section, select one of the options:" }]
+        },
+        {
+          "name": "Power (kW target)",
+          "required": false,
+          "rule": "Amount by which the participant must reduce usage; defaults to the total calculated power or the template's power; can be modified; positive = send power to grid (front-of-the-meter) or draw less (behind-the-meter), negative = draw power from grid / draw additional power",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7, Power bullet", "quote": "specify the amount by which the participant must reduce usage to comply with contract commitments." },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7, Power bullet", "quote": "A positive value signifies:" }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "schedule-flex-event-classic",
+      "name": "Schedule a flexibility event in the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event"],
+      "ui_path": "Programs > <program> > Schedule Event (or Programs > <program> > Events tab > Schedule Event)",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the classic Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 1", "quote": "Log on to the classic Flex UI." }]
+        },
+        {
+          "order": 2,
+          "text": "Click Programs",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 2", "quote": "Click Programs." }]
+        },
+        {
+          "order": 3,
+          "text": "Navigate to the program and click Schedule Event; alternatively click the program, go to the Events tab, and click Schedule Event; the Schedule Event - <program_name> page appears",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 3", "quote": "navigate to the program for which you want to schedule an event, and then click Schedule Event." },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 3", "quote": "click the program of your choice, go to the Events tab, and then click Schedule Event." }
+          ]
+        },
+        {
+          "order": 4,
+          "text": "Click one of the available templates; the Create Event from Templates - <template_name> page opens (different layout for DERMS/VPP storage programs)",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 4", "quote": "Click one of the available templates." },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 4", "quote": "The page shows how many resources the event will affect, the next available start and end times" }
+          ]
+        },
+        {
+          "order": 5,
+          "text": "Change event start time, end time, duration, notification time and reminder time as needed; Reset available until dispatch",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5", "quote": "Make necessary changes to the event start time, event end time, event duration" },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5 bullets", "quote": "You can click Reset at any point in this process until you dispatch the event" }
+          ]
+        },
+        {
+          "order": 6,
+          "text": "Click Resources, expand the resource list, uncheck resources that should not be included, click Select",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 6", "quote": "Click Resources to select specific resources to include in your event." }]
+        },
+        {
+          "order": 7,
+          "text": "Only for DERMS - Aggregate Flexible Capacity - Energy Storage programs: in the Storage Control section select Power (with a kW value), Fully charge, or Fully discharge",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7", "quote": "Only for the DERMS - Aggregate Flexible Capacity - Energy Storage programs." }]
+        },
+        {
+          "order": 8,
+          "text": "Click Notifications to modify the default notification settings",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 8", "quote": "Click Notifications to modify the default notification settings." }]
+        },
+        {
+          "order": 9,
+          "text": "Click Event Reason to change the dispatch reason",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 9", "quote": "Click Event Reason to change the dispatch reason." }]
+        }
+      ],
+      "event_types": [
+        {
+          "name": "Storage Control: Power",
+          "parameters": ["power value (kW); positive or negative"],
+          "behavior": "Targets a specific power; positive value sends power to the grid (front-of-the-meter) or draws less (behind-the-meter); negative the reverse",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7, Power bullet", "quote": "Flex will attempt to draw power from the grid during the event in a front-of-the-meter scenario." }]
+        },
+        {
+          "name": "Storage Control: Fully charge",
+          "parameters": [],
+          "behavior": "Flex attempts to fully charge all participating batteries during the event",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7", "quote": "Flex attempts to fully charge all the participating batteries during the event." }]
+        },
+        {
+          "name": "Storage Control: Fully discharge",
+          "parameters": [],
+          "behavior": "Flex attempts to fully discharge all participating batteries during the event",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7", "quote": "Flex attempts to fully discharge all the participating batteries during the event." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-derms-aggregate-flexible-capacity-energy-storage",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "shortdesc", "quote": "You can use the classic Flex UI to schedule flexibility events from the DERMS - Aggregate Flexible Capacity - Energy Storage programs." }]
+        },
+        {
+          "needs": "event-template-available",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 4", "quote": "Click one of the available templates." }]
+        },
+        {
+          "needs": "program-event-window-configured",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5", "quote": "must remain within the event window defined on the Constraints page of the program" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Events can span a whole day (24 hours)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 5", "quote": "Flex supports events spanning a whole day (24 hours)." }]
+        },
+        {
+          "text": "Resources link is disabled when Dispatch Granularity is Entire Program; the resource list shows up to 1000 resources",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 6", "quote": "This link is disabled if the Dispatch Granularity setting" },
+            { "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 6", "quote": "This section of the screen displays up to 1000 resources." }
+          ]
+        },
+        {
+          "text": "When rescheduling, you cannot switch between a preconfigured target power and Fully charge/Fully discharge modes (but can switch between Fully charge and Fully discharge, or change the power value)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 7 note", "quote": "You cannot change a preconfigured target power setting to the Fully charge or Fully discharge mode while rescheduling an event." }]
+        },
+        {
+          "text": "Do not use the classic Flex UI for market-product-dependent event operations (documented in mkt_concept.dita)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "mkt-droms-limitation", "quote": "Don't use the classic Flex UI for any market product operations, such as updating or deleting events that depend on market products." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Event page shows how many resources the event will affect, next available start/end times, and when Flex will notify resources and contacts",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita", "locator": "Step 4", "quote": "the time at which Flex will send notifications to affected resources and contacts." }]
+        }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The final dispatch/submit action is not documented: the steps end at Event Reason and the text mentions 'until you dispatch the event' without naming a button.",
+    "Duplicate/odd ids in source (flex-event-2a used on several list items); no impact on content but step identity is ambiguous.",
+    "Copy-paste residue in Storage Control Power bullet: the sentence 'By default, Flex shows the total calculated power ...' is followed by 'By default, the field displays the quantity of power specified in the event template' with a missing space after 'Flex.'; two default-value statements are not reconciled.",
+    "Notifications step says 'four notifications that can be configured in the step above', but step 5 names only notification time and reminder time (two); count not reconciled.",
+    "Program-type naming: shortdesc names only DERMS - Aggregate Flexible Capacity - Energy Storage, while Storage Control section also names VPP - Aggregate Bidding Capacity - Energy Storage, VPP - Aggregate Committed Capacity - Energy Storage and VPP - Direct Marketing - Renewables.",
+    "Topic is classic only; market-product based events are FlexPlus-only per mkt_concept.dita. How classic events interact with market products is not documented here beyond that limitation."
+  ]
+}

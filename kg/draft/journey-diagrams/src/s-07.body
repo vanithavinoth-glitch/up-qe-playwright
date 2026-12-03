@@ -33,3 +33,6 @@ q1 -.-> p3
 q2 -.-> dev
 q3 -.-> bdr
 q4 -.-> buy
+hlp["Stage 7c: customer help topic adds<br/>vendor sign-in credentials needed for most device workflows<br/>device categories only: thermostats, EVs, EV chargers<br/>a device the utility does not approve is removed with an email<br/>Buy Devices may not appear in some environments; automatic enrollment after purchase not confirmed"]:::note
+hlp -.- dev
+hlp -.- buy

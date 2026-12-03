@@ -1,0 +1,60 @@
+{
+  "source": "src/xmlsrc/uploading/event_participation.dita",
+  "title": "Event participation CSV file",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "event-participation-csv-record",
+      "record_type": "EP (per body text and example) / E (per table type row) - conflict, see open_questions",
+      "variants": { "ui": "unknown" },
+      "version_header": "not documented (no version header in this topic)",
+      "headers": { "event header row": "type,action,resource_type,resource_identifier,event_identifier" },
+      "fields": [
+        { "name": "type", "required": true, "type": "string", "allowed": ["E (table example)", "EP (body text and example)"], "rule": "Indicates that this record represents a past event creation operation", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row type", "quote": "Indicates that this record represents a past event creation operation." }] },
+        { "name": "action", "required": true, "type": "string", "allowed": ["add", "del"], "rule": "Supported actions for this operation: add, del", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row action", "quote": "Supported actions for this operation: add, del." }] },
+        { "name": "resource_type", "required": true, "type": "string", "allowed": ["A", "S", "D"], "rule": "A = account, S = service point, D = device", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row resource_type", "quote": "The type of the participating resource." }] },
+        { "name": "resource_identifier", "required": true, "type": "string", "rule": "The unique identifier of the resource", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row resource_identifier", "quote": "The unique identifier of the resource." }] },
+        { "name": "event_identifier", "required": false, "type": "string", "variants": { "ui": "flexplus" }, "rule": "The unique identifier of the past event; not required when the record is prepared for the event scheduling workflow on the DR Management dashboard in the FlexPlus UI", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row event_identifier", "quote": "This field isn't required when you prepare this record for use with the event scheduling workflow on the DR Management dashboard in the FlexPlus UI." }] }
+      ],
+      "constraints": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "add-event-participants-csv",
+      "name": "Add event participants / historical events by using EP records in a CSV file",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["event-participation-csv-record", "event"],
+      "creates": ["event-participant"],
+      "ui_path": "not documented in this topic; see uploading/_index.dita for upload procedures. For FlexPlus the event scheduling workflow is on the DR Management dashboard",
+      "who_may_upload": "not documented in this topic",
+      "steps": [
+        "Create a CSV file with header type,action,resource_type,resource_identifier,event_identifier",
+        "Add one EP row per participating resource, for example EP,add,A,acct-oadr-5,PE_1844A",
+        "Upload the file by using the upload procedure documented in uploading/_index.dita"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event header row, codeblock", "quote": "type,action,resource_type,resource_identifier,event_identifier" },
+        { "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Example, codeblock", "quote": "EP,add,A,acct-oadr-5,PE_1844A" },
+        { "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Body, paragraph 1", "quote": "The EP type in a Flex-standard CSV file helps you create a participant to a Flex event." }
+      ],
+      "preconditions": [
+        { "needs": "resources (account, service point or device) exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row resource_identifier", "quote": "The unique identifier of the resource." }] },
+        { "needs": "DR event exists with dispatch type RESOURCES (when adding many event participants to a DR event)", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Body, paragraph 2", "quote": "while adding many event participants to a DR event where the dispatch type is set to RESOURCES" }] }
+      ],
+      "constraints": [
+        { "text": "EP records can be used to add historical events to Flex", "evidence": [{ "file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Body, paragraph 2", "quote": "You can use EP records to create a CSV file to add historical events to Flex." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Conflict: body text and example use record type EP, while the data-rows table gives 'E' as the example value for the type field (description 'past event creation operation').",
+    "Conflict: the topic title/shortdesc says the CSV creates 'a list of resources that participate in a specific event', but the table type description says 'a past event creation operation'.",
+    "Copy-paste residue: topic ids are 'past-event-header-row-including-contract-identifier-column' and 'resource-transfer-data-rows'; neither contract_identifier nor resource transfer appears in this topic.",
+    "event_identifier is marked N (optional) but described as the unique identifier of the past event; when it is required for historical-event uploads is not documented.",
+    "Whether the example row (EP,add,A,acct-oadr-5,PE_1844A) needs a version header is not documented; no version header appears in this topic. The example event id (PE_1844A) differs from the table example (PE_1988A).",
+    "UI variant for upload, who may upload and the outcome are not documented; only event_identifier mentions the FlexPlus UI (DR Management dashboard event scheduling workflow)."
+  ]
+}

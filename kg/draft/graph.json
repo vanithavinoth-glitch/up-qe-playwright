@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "scope": "All 19 proposed FlexPlus catalog entries (S-06 added in stage 3); proposals only",
-  "coverage_note": "Based on partial extraction and catalog source review (stage 3: flexuiadmin 18/18 and monitor 9/9 extracted; overall 333/460). This graph is not an exhaustive documentation or API inventory.",
+  "scope": "All 26 proposed FlexPlus catalog entries (26 journeys: S-01 to S-10, SET-02, EVT-01 to EVT-09, MM-01 to MM-03, ADM-01 to ADM-03; S-06 added in stage 3; S-08 in stage 7a; EVT-07, EVT-08, EVT-09, S-09, S-10 in stage 7b); proposals only. Graph holds 296 nodes and 480 edges.",
+  "coverage_note": "Source coverage at stage 8: DITA 431/460 topics extracted (29 deliberate exclusions: 27 classic prog/droms topics, templates/simple-topic, _dita_resources/sp_snippets); API Markdown 182/182 topics evidence-verified; OpenAPI flex_apis.yaml 96 paths / 138 operations. Evidence quotes were repaired and verified against the declared sources in stage 8. This graph is a set of proposed journeys and their prerequisites, not an exhaustive documentation or API inventory.",
   "nodes": [
     {
       "id": "S-01",
@@ -533,11 +533,13 @@
       "evidence": [
         {
           "file": "src/xmlsrc/monitor/monitor_flexdev.dita",
-          "locator": "device monitoring"
+          "locator": "device monitoring",
+          "quote": "The FlexPlus UI provides rich visualization to monitor the flexibility indicators of the devices in a program"
         },
         {
           "file": "src/xmlsrc/monitor/monitor_flexrsp.dita",
-          "locator": "service-point monitoring"
+          "locator": "service-point monitoring",
+          "quote": "The FlexPlus UI provides rich visualization to monitor the actual load and planned load of the service points in a program"
         }
       ]
     },
@@ -569,7 +571,8 @@
       "evidence": [
         {
           "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita",
-          "locator": "job configuration"
+          "locator": "job configuration",
+          "quote": "The Analytics Profiles section enables you to schedule a daily run of the M&V jobs and a daily calculation of meter data availability"
         }
       ]
     },
@@ -613,7 +616,8 @@
       "evidence": [
         {
           "file": "src/xmlsrc/flexuiadmin/flexplusadmin/custatt_fp.dita",
-          "locator": "Add a custom attribute"
+          "locator": "Add a custom attribute",
+          "quote": "Use the Settings section in the FlexPlus UI to manage custom attributes"
         }
       ]
     },
@@ -804,14 +808,21 @@
       "required_fields": [
         "start_date",
         "resource_id",
-        "resource_type"
+        "resource_type",
+        "program_id",
+        "subscription_type"
       ],
-      "optional_field_of_interest": "program_id is present but not listed as required",
+      "note": "Conflict: flex_apis.yaml lists start_date as required, but subscriptions_create.md marks start_date as not required (default applies).",
       "evidence": [
         {
           "file": "src/api-ref/specification/flex_apis.yaml",
-          "locator": "components / requestBodies / SubscriptionCreateRequest",
-          "quote": "required: start_date, resource_id, resource_type"
+          "locator": "components / requestBodies / SubscriptionCreateRequest, data.attributes required list",
+          "quote": "required: - start_date - resource_id - resource_type - program_id - subscription_type"
+        },
+        {
+          "file": "src/api-ref/config/subscriptions/subscriptions_create.md",
+          "locator": "Request body, program_id and subscription_type rows",
+          "quote": "This parameter indicates whether the subscription is a primary or secondary subscription."
         }
       ]
     },
@@ -842,7 +853,12 @@
         {
           "file": "src/api-ref/specification/flex_apis.yaml",
           "locator": "components / schemas / CreateEvent",
-          "quote": "required: utility_program_uid, start_time, end_time"
+          "quote": "required: - utility_program_uid - start_time - end_time"
+        },
+        {
+          "file": "src/api-ref/ops/events-v1/events-v1_create.md",
+          "locator": "Request body, utility_program_uid row",
+          "quote": "The unique ID of the program for which you want to create an event."
         }
       ]
     },
@@ -1906,7 +1922,7 @@
         {
           "file": "src/xmlsrc/devices/wallbox/onboarding.dita",
           "locator": "Smart meter steps, step 3",
-          "quote": "Configure the parent smart meter device to subscribe to the same program"
+          "quote": "Configure the parent smart meter device, which was automatically created by Flex, to subscribe to the same program"
         }
       ],
       "note": "Wait 'a few minutes' for Flex to create the submeter first; the duration is not documented."
@@ -2673,7 +2689,7 @@
       ],
       "evidence": [
         {
-          "file": "src/xmlsrc/devices/pfdrive/onboarding.dita",
+          "file": "src/xmlsrc/devices/pfdrive/prereq.dita",
           "locator": "classic UI procedure",
           "quote": "You can use this device model only if you have a valid subscription of the Power Factors Drive platform"
         },
@@ -2881,7 +2897,7 @@
           "quote": "Create, modify, and delete custom attributes"
         },
         {
-          "file": "src/xmlsrc/flexuiadmin/user/user_permissions.dita",
+          "file": "src/xmlsrc/_dita_resources/security.dita",
           "locator": "FlexPlus note (conref)",
           "quote": "All users except those with the read only or resource aggregator roles have full access to all actions in the FlexPlus UI."
         }
@@ -2979,7 +2995,7 @@
       },
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "Configure",
           "quote": "The new profile appears in the Forecasts section of the Analytics Profiles screen."
         }
@@ -3017,7 +3033,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "The load shed forecast feature isn't enabled in all Flex environments."
         }
@@ -3030,7 +3046,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Load shed forecast is available for the following program types:"
         }
@@ -3044,7 +3060,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Make sure the zip code value is populated for every service point."
         }
@@ -3057,7 +3073,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "The program subscription rules are set to accept primary subscriptions only at the account or service point level."
         }
@@ -3070,7 +3086,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Historical meter interval data for the program participants is already uploaded to Flex."
         }
@@ -3084,7 +3100,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Adequate past events already exist for the program."
         }
@@ -3098,7 +3114,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "M&V reports for past events were run at least once."
         }
@@ -3188,7 +3204,7 @@
       "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_cancel.md", "locator": "Intro, event_id definition", "quote": "{event_id} is the unique ID of the event."}]
     },
     {"id": "api-oauth2-token", "type": "ApiOp", "name": "POST https://<Auth_Server_FQDN>/api/oauth2/token", "status": "proposed", "basis": "extract", "confidence": "high", "note": "Markdown-only (absent from flex_apis.yaml; conflicts array). Authorization server host, not the Flex gateway.",
-      "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, request body", "quote": "<CLIENT_ID> and <CLIENT_SECRET> are the access credentials or client credentials that you received from Uplight Client Support."}]},
+      "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 1", "quote": "Obtain the Flex authentication server FQDN and Oauth 2.0 client credentials from Uplight Client Support."}]},
     {"id": "api-fam-programs-read", "type": "ApiOp", "name": "Programs: read and notification ops (GET programs; GET programs/{program_uid}; GET .../{program_uid}/groups, /accounts, /devices, /service_points, /notification_users; PATCH .../{program_uid}/notification_user/{notification_user_id})", "status": "proposed", "basis": "extract", "confidence": "high", "note": "No catalog journey documents these as a UI procedure; candidate parallel MM-01 not linked (not documented). The PATCH notification path is Markdown-only (spec has notification_users).",
       "evidence": [{"file": "src/api-ref/config/programs/programs_subdev.md", "locator": "Intro", "quote": "currently subscribed devices of a specific program"}]},
     {"id": "api-fam-subscriptions-other", "type": "ApiOp", "name": "Subscriptions: DELETE /api/configuration/v1/subscriptions/{subscription_id}; GET .../{subscription_id}; GET /api/configuration/v1/subscriptions", "status": "proposed", "basis": "extract", "confidence": "high",
@@ -3241,10 +3257,135 @@
       "evidence": [{"file": "src/api-ref/ops/get-group-flex.md", "locator": "Introduction", "quote": "available flexibility designated for one or more service point groups under a program"}]},
     {"id": "api-fam-plan-flex", "type": "ApiOp", "name": "Plan Flex (11 pages, 16 method+path entries): POST/GET thresholds; POST/GET flexibility-tiers; POST power-plans, GET power-plans v1+v2; GET flexibilities v1+v2; PUT/GET/DELETE flexibility-reservations (+/{reservation_uid}); POST optimize; GET timeseries/{resource_uid}", "status": "proposed", "basis": "extract", "confidence": "medium", "note": "Stated dependencies only, no ordered call sequence documented; no journey proposed. Reservation paths and GET flexibilities/{resource_uid} v1 are Markdown-only (conflicts array).",
       "evidence": [{"file": "src/api-ref/ops/plan_flex_get-flex.md", "locator": "Intro paragraph", "quote": "The values returned are generated using previously provided flexibility tiers."}, {"file": "src/api-ref/ops/plan_flex_reservation.md", "locator": "Reserve flexibilities", "quote": "The Planning Optimizer component is automatically run when you create or update flexibility reservation tiers."}]},
+    {"id": "S-08", "type": "Journey", "name": "Bulk CSV upload (Flex-standard CSV): prepare, upload, handle errors", "status": "proposed", "variants": {"ui": "FlexPlus UI (Reports > CSV); REST API (legacy customer_data); classic UI excluded"}, "confidence": "low", "inferred_edge_count": 8, "note": "Added stage 7a (uploading folder, 18 topics). Upload UI path is documented only in uploading/_index.dita; who may upload differs between topics (any role vs administrator); per-record-type topics document no UI path or role."},
+    {"id": "csv-prepare-standard-file", "type": "Task", "name": "Prepare a Flex-standard CSV file (version header, delimiter, UTF-8, 10 MB, header row per group)", "status": "proposed", "basis": "stated", "confidence": "high", "note": "Version header written version:v3,, here but version:v3,,, in sample_csv and uploadcsv_errormsg; required-or-not is stated differently across topics (conflict kept).", "evidence": [{"file": "src/xmlsrc/uploading/std_csvformat.dita", "locator": "General requirements, bullet 1", "quote": "The first row of the file must contain metadata that identifies the CSV version using this flag: version:v3,,"}]},
+    {"id": "csv-choose-record-type", "type": "Task", "name": "Choose the record type code for each group of rows (A, C, S, D/D_2, CT, CT_CC/CT_CC_2, CT_CO/CT_CO_2; legacy CC and P)", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Code collisions in the Record types table (C for Contacts and Resource Subscriptions; A for two types); E, RT, CT_2 not listed. Conflicts kept, see gaps.md.", "evidence": [{"file": "src/xmlsrc/uploading/recordtype_csv.dita", "locator": "Record types table, rows CT_CC_2 and CT_CO_2", "quote": "Select this record type only when your database does not include contract identifiers."}]},
+    {"id": "csv-download-sample", "type": "Task", "name": "Download or consult the sample CSV file (reference for headers per record type and action)", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Download path Resources > Accounts > Manage > Download Sample CSV is not tagged FlexPlus or classic (ui unknown). Sample has swapped values and a status column that sp_csv contradicts (see gaps.md).", "evidence": [{"file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "shortdesc", "quote": "This sample is provided for illustration only."}]},
+    {"id": "csv-upload-flexplus-ui", "type": "Task", "name": "Upload CSV files by using the FlexPlus UI (Reports > CSV, Upload CSV page)", "status": "proposed", "basis": "stated", "confidence": "high", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the FlexPlus UI, step 3", "quote": "Drag and drop the CSV file that you want to upload onto the page. Alternatively, click the arrow button on the page."}]},
+    {"id": "csv-upload-rest-api", "type": "Task", "name": "Upload CSV files by using the REST API (customer_data, legacy)", "status": "proposed", "basis": "stated", "confidence": "medium", "variants": {"ui": "api"}, "note": "Uses webservices username and password, not the OAuth 2.0 token of the configuration API; example URL trailing-slash and file=@<> placeholder inconsistencies recorded in gaps.md.", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 3", "quote": "The user accessing the API must have the Flex webservices user role"}]},
+    {"id": "csv-resolve-upload-errors", "type": "Task", "name": "Interpret and fix CSV upload error messages", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Error table names fields differently from the record-type topics (for example device_model vs model); see gaps.md.", "evidence": [{"file": "src/xmlsrc/uploading/uploadcsv_errormsg.dita", "locator": "Import errors, row 7", "quote": "Each Flex-standard CSV file must contain at least three rows, in the following order:"}]},
+    {"id": "csv-upload-accounts", "type": "Task", "name": "Add or change participant accounts with A records", "status": "proposed", "basis": "stated", "confidence": "high", "evidence": [{"file": "src/xmlsrc/uploading/partacct_csv.dita", "locator": "Body, paragraph 1", "quote": "Subsequent records, such as service points and devices, depend on information that this record contains."}]},
+    {"id": "csv-upload-service-points", "type": "Task", "name": "Add, edit, delete or transfer service points with S records", "status": "proposed", "basis": "stated", "confidence": "high", "evidence": [{"file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Body", "quote": "Service point data is optional for parent accounts but necessary for child accounts."}]},
+    {"id": "csv-upload-devices", "type": "Task", "name": "Add, edit, delete or transfer devices (parent and child) with D or D_2 records", "status": "proposed", "basis": "stated", "confidence": "high", "note": "Record type D or D_2 depends on the device model; per-model onboarding topics say which. Headers are shown with version:v3,,, and version:v3,,,,,,,,, (inconsistent).", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 4", "quote": "must add a service point before you can add devices"}]},
+    {"id": "csv-upload-contacts", "type": "Task", "name": "Add or change contacts with C records", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "CSV path only; API contacts resource is a separate path.", "evidence": [{"file": "src/xmlsrc/uploading/contacts_csv.dita", "locator": "Shortdesc", "quote": "can be added at any time"}]},
+    {"id": "csv-unlink-contact", "type": "Task", "name": "Unlink a contact from a participant account with C records and action unlink", "status": "proposed", "basis": "stated", "confidence": "high", "evidence": [{"file": "src/xmlsrc/uploading/contunlink_csv.dita", "locator": "Shortdesc / Body", "quote": "You can decouple a contact from a participant account without deleting that contact."}]},
+    {"id": "csv-move-account", "type": "Task", "name": "Move a participant account to a new parent account with A records and action move", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Field named last_moved_date here but last_move_date in std_csvformat and sample_csv (conflict kept).", "evidence": [{"file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, type", "quote": "Indicates that this record is for a participant account."}]},
+    {"id": "csv-transfer-resource", "type": "Task", "name": "Transfer a service point or device to a different parent with RT records", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "RT is not listed in the Record types table.", "evidence": [{"file": "src/xmlsrc/uploading/res_transfer.dita", "locator": "Body", "quote": "You can perform this operation only on service points and devices."}]},
+    {"id": "csv-subscribe-with-contract-id", "type": "Task", "name": "Subscribe resources to a program by CSV, way 1: CT records with a contract_identifier column", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Fields that subscribe a resource: resource_type (A, S or D), resource_identifier and program_identifier; start_date and end_date optional. Intro says two ways but lists three bullets.", "evidence": [{"file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription header row including contract_identifier", "quote": "type,action,contract_identifier,resource_type,resource_identifier,"}]},
+    {"id": "csv-subscribe-without-contract-id", "type": "Task", "name": "Subscribe resources to a program by CSV, way 2: omit contract_identifier and identify by resource_identifier plus program_identifier", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Quote is truncated in the extraction (sentence fragment); full sentence is in the source topic. CT_2 supports only edit and del.", "evidence": [{"file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, program_identifier", "quote": "Also required when the"}]},
+    {"id": "csv-upload-contract-commitments", "type": "Task", "name": "Add contract commitments with CT_CC or CT_CC_2 records", "status": "proposed", "basis": "stated", "confidence": "high", "evidence": [{"file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, paragraph after table", "quote": "The contract commitments upload takes effect only if the resource capacity option is set to Commitment-Based Shed."}]},
+    {"id": "csv-upload-contract-contacts", "type": "Task", "name": "Assign contacts to contracts with CT_CO or CT_CO_2 records", "status": "proposed", "basis": "stated", "confidence": "medium", "evidence": [{"file": "src/xmlsrc/uploading/contrcont_csv.dita", "locator": "Body, bullet 4", "quote": "Flex does not support the edit action for contract contacts."}]},
+    {"id": "csv-upload-historical-events", "type": "Task", "name": "Create historical (reference) events with E records", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Topic does not say it relates to EVT-05 or EVT-06; no edge added.", "evidence": [{"file": "src/xmlsrc/uploading/past_event.dita", "locator": "Body", "quote": "Historical events are also referred to as reference events."}]},
+    {"id": "csv-upload-event-participants", "type": "Task", "name": "Add event participants (resource list per event) with EP records", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "EP in body and example but E in the data-rows table type row (conflict kept).", "evidence": [{"file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Body, paragraph 1", "quote": "The EP type in a Flex-standard CSV file helps you create a participant to a Flex event."}]},
+    {"id": "csv-webservices-role", "type": "Prerequisite", "name": "Flex webservices user role (username and password) for the legacy customer_data CSV upload", "status": "proposed", "basis": "stated", "confidence": "high", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 3", "quote": "The user accessing the API must have the Flex webservices user role"}]},
+    {"id": "csv-commitment-based-shed-option", "type": "Prerequisite", "name": "Program Resource Capacity Option set to Commitment-Based Shed (for contract commitment uploads)", "status": "proposed", "basis": "stated", "confidence": "high", "evidence": [{"file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, paragraph after table", "quote": "The contract commitments upload takes effect only if the resource capacity option is set to Commitment-Based Shed."}]},
+    {"id": "api-customer-data-accounts-csv", "type": "ApiOp", "name": "POST https://<Flex_UI_FQDN>/api/v1/customer_data/accounts/csv (multipart/form-data: file, optional username; legacy)", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Documented only in uploading/_index.dita; not checked against flex_apis.yaml in this stage.", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API", "quote": "The customer_data API accepts Flex-standard CSV import files as a (legacy) REST call payload"}]},
+    {"id": "check-csv-upload-acknowledged", "type": "Check", "name": "Flex acknowledges the completed upload on the page (success or not); CSV Upload Result email to the uploading user", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Not tagged FlexPlus or classic in the topic; whether it applies to the REST API upload is not documented.", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Body, paragraph 1", "quote": "Flex acknowledges the completed upload on the page, whether the upload was successful or not."}]},
     {"id": "oauth2-access-token", "type": "Prerequisite", "name": "OAuth 2.0 access token for the Flex REST API (client credentials from Uplight Client Support)", "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Shared prerequisite for every API variant. Open questions: Basic auth header and client_id/client_secret body both listed; credential request process not documented.",
-      "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]}
+      "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]}
+    ,
+    {"id": "EVT-07", "type": "Journey", "name": "Schedule a flexibility commitment event (DERMS flexibility management)", "status": "proposed", "variants": {"ui": "FlexPlus UI (Market VPP dashboard); with or without market products", "program_type": "DERMS - Aggregate Flexible Capacity - Energy Storage"}, "confidence": "low", "inferred_edge_count": 4, "note": "Added stage 7b. Setup half is documented in classic-tagged gsflex2020; FlexPlus equivalence to S-03/S-04 is not stated."},
+    {"id": "EVT-08", "type": "Journey", "name": "Schedule an absolute power commitment event (ABSOLUTE_POWER_DISPATCH)", "status": "proposed", "variants": {"ui": "FlexPlus UI; REST API named in a capability sentence but no operation documented"}, "confidence": "low", "inferred_edge_count": 1, "note": "Added stage 7b. UI path only."},
+    {"id": "EVT-09", "type": "Journey", "name": "Schedule a frequency response event (dynamic frequency response, FCAS)", "status": "proposed", "variants": {"ui": "FlexPlus UI", "market_product": "DYNAMIC_FREQUENCY_RESPONSE", "market": "AEMO-NEM"}, "confidence": "medium", "inferred_edge_count": 1, "note": "Added stage 7b. Uplight-performed steps (parameter sets, contractual droop curves) have no documented UI/API."},
+    {"id": "S-09", "type": "Journey", "name": "Create a market product and make a program and its devices eligible", "status": "proposed", "variants": {"ui": "FlexPlus UI only", "commitment_types": "FLEXIBILITY_BASED; ABSOLUTE_POWER_DISPATCH; DROOP_CURVE_COMMITMENT"}, "confidence": "medium", "inferred_edge_count": 1, "note": "Added stage 7b. Shared sub-journey for EVT-07, EVT-08, EVT-09. Discrete power values are a sub-variant with scheduling not documented."},
+    {"id": "S-10", "type": "Journey", "name": "Simulate site operation with forecast and Planning Optimizer APIs (API-only candidate)", "status": "proposed", "variants": {"ui": "REST API only"}, "confidence": "low", "inferred_edge_count": 4, "note": "Added stage 7b. One topic plus API paths; order taken only as stated. Candidate pending SME answer on whether Plan Flex is a planning journey."},
+    {"id": "flexmgmt-provide-data-sets", "type": "Task", "name": "Provide data sets (telemetry API or Flex Message Bus) so Flex can calculate available flexibility", "status": "proposed", "variants": {"ui": "api"}, "evidence": [{"file": "src/xmlsrc/flex2020/gsflex2020.dita", "locator": "Provide data sets", "quote": "To enable Flex to start calculating the available flexibility capacities"}], "note": "No METHOD /path named in the topic."},
+    {"id": "flexmgmt-check-available-flexibility", "type": "Task", "name": "Check the available flexibility (Dashboard > Market VPP > Flexibility)", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility", "quote": "This prerequisite is relevant only for the DERMS - Aggregate Flexible Capacity - Energy Storage programs."}]},
+    {"id": "flexmgmt-reserve-flexibility", "type": "Task", "name": "Reserve flexibility (optional)", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Prerequisites (optional)", "quote": "Optional. Reserve flexibility."}]},
+    {"id": "flexmgmt-schedule-flex-commitment", "type": "Task", "name": "Create Flex Commitment event on the Flexibility dashboard", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events (FlexPlus UI)", "quote": "The FlexPlus UI enables you to create flexibility commitment events from the DERMS - Aggregate Flexible Capacity - Energy Storage programs."}]},
+    {"id": "check-flex-commitment-on-dashboard", "type": "Check", "name": "Scheduled event appears on the dashboard", "status": "proposed", "documented": true, "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, last step", "quote": "The scheduled event appears on the dashboard."}]},
+    {"id": "abspower-schedule-commitment-event", "type": "Task", "name": "Schedule an event with an absolute power commitment (Dashboard > Market Product selector > cell)", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Schedule events, step 2", "quote": "select the market product that you created in the previous procedure."}], "note": "No API operation named although the topic says FlexPlus UI or REST APIs."},
+    {"id": "check-abspower-event-on-dashboard", "type": "Check", "name": "Event appears on the dashboard (power value, downwards arrow or upwards arrow)", "status": "proposed", "documented": true, "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Schedule events, step 5", "quote": "The newly created event appars on the dashboard."}], "note": "Source typo 'appars'."},
+    {"id": "mktprod-create-droop-curve", "type": "Task", "name": "Create a droop curve (Energy Markets > Droop Curves)", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create a droop curve", "quote": "Create a droop curve"}]},
+    {"id": "mktprod-create-market-product", "type": "Task", "name": "Create a market product (FLEXIBILITY_BASED, ABSOLUTE_POWER_DISPATCH or DYNAMIC_FREQUENCY_RESPONSE)", "status": "proposed", "variants": {"ui": "flexplus"}, "creates": ["market-product"], "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Create a market product", "quote": "After creating a market product, add the product to the program of your interest."}]},
+    {"id": "market-product", "type": "Entity", "name": "Market product", "status": "proposed"},
+    {"id": "mktprod-request-parameter-set", "type": "Task", "name": "Create the parameter set via Uplight Client Success (no UI/API documented)", "status": "proposed", "variants": {"ui": "unknown"}, "note": "Source: discrete_power.dita (create-market-product-parameter-set-via-client-success) and mkt_prod_create.dita (create-market-product-parameters). Verbatim quote not captured in this pass; mechanism and turnaround not documented. Name variants: Uplight Client Success / Uplight Flex Client Success."},
+    {"id": "mktprod-add-to-program", "type": "Task", "name": "Add the market product to the program (Programs > program > Market Products)", "status": "proposed", "variants": {"ui": "flexplus", "program_type": "DERMS - Aggregate Flexible Capacity - Energy Storage"}, "evidence": [{"file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 2", "quote": "Open the DERMS - Aggregate Flexible Capacity - Energy Storage program"}]},
+    {"id": "mktprod-assign-to-devices", "type": "Task", "name": "Assign the market product to each device subscribed to the program", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 1", "quote": "open each device that has subscribed to the program."}]},
+    {"id": "mktprod-set-discrete-power-values-ui", "type": "Task", "name": "Add discrete power values to a battery (device > Market Products > P button > Edit Parameter Set)", "status": "proposed", "variants": {"ui": "flexplus"}, "note": "Source: src/xmlsrc/flex2020/flex_event/discrete_power.dita (task set-discrete-power-values-ui). Verbatim quote not captured in this pass. Scheduling afterwards is not documented."},
+    {"id": "mktprod-set-discrete-power-values-api", "type": "Task", "name": "Add discrete power values to a battery with PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/{device_id}", "status": "proposed", "variants": {"api": "PATCH /api/configuration/v1/devices/{device_id}"}, "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/discrete_power.dita", "locator": "Use Flex REST APIs", "quote": "Run the following PATCH request on the device"}], "note": "Path differs from api-devices-update (id in body); conflict recorded, not resolved."},
+    {"id": "fcas-define-contractual-droop-curves", "type": "Task", "name": "Contractual droop curves defined by Uplight (users cannot do this)", "status": "proposed", "variants": {"ui": "unknown"}, "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, note", "quote": "after completing the tasks listed in the sections above."}]},
+    {"id": "fcas-forecast-wait-24h", "type": "Prerequisite", "name": "Wait at least 24 hours after program configuration and device subscription for forecasts", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, intro", "quote": "wait for at least 24 hours to allow Flex to generate all the necessary forecasts"}]},
+    {"id": "fcas-schedule-frequency-response-event", "type": "Task", "name": "Create Frequency Response Event (Dashboard > Flexibility > Market Product selector > cell)", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events", "quote": "After you complete all the program configuration tasks"}]},
+    {"id": "check-frequency-response-event-created", "type": "Check", "name": "Flex creates a frequency response event for the selected time and duration", "status": "proposed", "documented": true, "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, last step", "quote": "Flex creates a frequency response event for the selected time and duration."}]},
+    {"id": "sitesim-prereqs", "type": "Prerequisite", "name": "Accounts, service points, devices, DER program, rate plan details and API credentials set up", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites", "quote": "Create a DER program in Flex."}], "note": "Topic names no other topic for how."},
+    {"id": "sitesim-post-gross-load", "type": "Task", "name": "Post gross site load forecast", "status": "proposed", "variants": {"api": "POST /api/operations/v1/forecast/results"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load", "quote": "/api/operations/v1/forecast/results"}]},
+    {"id": "sitesim-trigger-pv-forecast", "type": "Task", "name": "Trigger PV forecasting", "status": "proposed", "variants": {"api": "POST /api/operations/v1/forecast"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting", "quote": "/api/operations/v1/forecast"}]},
+    {"id": "sitesim-retrieve-pv-forecast", "type": "Task", "name": "Retrieve PV forecast (wait half an hour after 201)", "status": "proposed", "variants": {"api": "GET /api/operations/v2/forecast/results"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "/api/operations/v2/forecast/results?"}]},
+    {"id": "sitesim-calculate-baseline", "type": "Task", "name": "Calculate real-time baseline outside Flex (gross load minus PV)", "status": "proposed", "variants": {"ui": "offline"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline", "quote": "obtained in the previous task"}]},
+    {"id": "sitesim-post-baseline", "type": "Task", "name": "Post real-time baseline", "status": "proposed", "variants": {"api": "POST /api/operations/v1/forecast/results"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline", "quote": "/api/operations/v1/forecast/results"}]},
+    {"id": "sitesim-run-optimizer", "type": "Task", "name": "Run Planning Optimizer", "status": "proposed", "variants": {"api": "POST /api/operations/v1/optimize"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer, Request", "quote": "/api/operations/v1/optimize"}]},
+    {"id": "sitesim-retrieve-planned-net-load", "type": "Task", "name": "Retrieve planned net load for the site", "status": "proposed", "variants": {"api": "GET /api/operations/v1/timeseries/"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load", "quote": "After the previous request shows a success message (response code 201)"}]},
+    {"id": "sitesim-retrieve-thresholds", "type": "Task", "name": "Retrieve thresholds for each controllable device", "status": "proposed", "variants": {"api": "GET /api/operations/v1/thresholds/{resource_uid}"}, "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Request", "quote": "/api/operations/v1/thresholds/resource_uid"}]},
+    {"id": "api-forecast-trigger-pv", "type": "ApiOp", "name": "POST /api/operations/v1/forecast (trigger PV forecasting)", "status": "proposed", "basis": "extract", "confidence": "low", "note": "Named only in site_sim_yearly.dita; not found in flex_apis.yaml or in the api-fam-forecasting family name. Not resolved.", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting", "quote": "/api/operations/v1/forecast"}]},
+    {"id": "grid-asset-interval-meter-data", "type": "Prerequisite", "name": "15-minute near-real-time interval meter data provided to Flex for grid assets (grid-asset-req)", "status": "proposed", "evidence": [{"file": "src/xmlsrc/grid-asset-req/_index.dita", "locator": "Metering requirements", "quote": "you must provide near-real-time, 15-minute interval meter reading data to Flex."}]},
+    {"id": "grid-asset-edge-internet-gateway", "type": "Prerequisite", "name": "SCADA only: edge internet gateway with static public IP address (grid-asset-req)", "status": "proposed", "evidence": [{"file": "src/xmlsrc/grid-asset-req/_index.dita", "locator": "Requirements for edge internet gateway", "quote": "Flex requires the static public IP address of the edge internet gateway."}]},
+    {"id": "release-4-17-reschedule-constraint", "type": "Prerequisite", "name": "Allow event rescheduling constraint enabled in the program settings (Flex 4.17 release notes)", "status": "proposed", "variants": {"ui": "flexplus"}, "evidence": [{"file": "src/xmlsrc/release_notes.dita", "locator": "New features > Rescheduling DR events", "quote": "enable the Allow event rescheduling constraint under the program settings"}]}
   ],
   "edges": [
+    {"from": "flexmgmt-provide-data-sets", "to": "EVT-07", "type": "PART_OF", "order": 3, "status": "proposed", "basis": "implied", "confidence": "low", "note": "Order is document order only; gsflex2020 states no section order."},
+    {"from": "flexmgmt-check-available-flexibility", "to": "EVT-07", "type": "PART_OF", "order": 4, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "flexmgmt-reserve-flexibility", "to": "EVT-07", "type": "PART_OF", "order": 5, "status": "proposed", "basis": "stated", "confidence": "high", "note": "Optional step."},
+    {"from": "flexmgmt-schedule-flex-commitment", "to": "EVT-07", "type": "PART_OF", "order": 6, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "flexmgmt-schedule-flex-commitment", "to": "flexmgmt-check-available-flexibility", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Prerequisites", "quote": "Check the available flexibility."}]},
+    {"from": "flexmgmt-check-available-flexibility", "to": "flexmgmt-provide-data-sets", "type": "REQUIRES", "basis": "implied", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/gsflex2020.dita", "locator": "Provide data sets", "quote": "To enable Flex to start calculating the available flexibility capacities"}]},
+    {"from": "flexmgmt-reserve-flexibility", "to": "flexmgmt-schedule-flex-commitment", "type": "RELATED_TO", "basis": "stated", "confidence": "high", "status": "proposed", "note": "Optional prerequisite, not required.", "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Prerequisites (optional)", "quote": "Optional. Reserve flexibility."}]},
+    {"from": "flexmgmt-schedule-flex-commitment", "to": "check-flex-commitment-on-dashboard", "type": "VERIFIED_BY", "basis": "stated", "confidence": "high", "status": "proposed"},
+    {"from": "EVT-07", "to": "S-03", "type": "REUSES", "basis": "implied", "confidence": "low", "status": "proposed", "note": "gsflex2020 documents program creation for the classic UI only; FlexPlus equivalence not stated."},
+    {"from": "EVT-07", "to": "S-04", "type": "REUSES", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/gsflex2020.dita", "locator": "Add resources to the program", "quote": "After you add the resources in Flex, configure your Flex program to subscribe to the resources."}]},
+    {"from": "EVT-07", "to": "S-09", "type": "REUSES", "basis": "stated", "confidence": "medium", "status": "proposed", "note": "Only for tenants that contain market products.", "evidence": [{"file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events", "quote": "If your Flex tenant contains market products, follow these steps:"}]},
+    {"from": "EVT-07", "to": "EVT-03", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Same program type; different procedure (Market VPP dashboard vs Standard event). Catalog reading."},
+    {"from": "abspower-schedule-commitment-event", "to": "EVT-08", "type": "PART_OF", "order": 4, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "abspower-schedule-commitment-event", "to": "mktprod-add-to-program", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Schedule events, step 2", "quote": "select the market product that you created in the previous procedure."}]},
+    {"from": "abspower-schedule-commitment-event", "to": "check-abspower-event-on-dashboard", "type": "VERIFIED_BY", "basis": "stated", "confidence": "high", "status": "proposed"},
+    {"from": "EVT-08", "to": "S-09", "type": "REUSES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Create a market product", "quote": "After creating a market product, add the product to the program of your interest."}]},
+    {"from": "EVT-08", "to": "S-03", "type": "REUSES", "basis": "stated", "confidence": "medium", "status": "proposed", "note": "Topic defers program creation to the classic-tagged gsflex2020.", "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Configure a new program", "quote": "by following the instructions in the Get started with flexibility management topic"}]},
+    {"from": "EVT-08", "to": "api-fam-events-v1-other", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "events create documents absolute_power_commitments; abs_power_commit names no operation. UI and API kept separate."},
+    {"from": "mktprod-create-market-product", "to": "market-product", "type": "CREATES", "basis": "stated", "confidence": "high", "status": "proposed"},
+    {"from": "mktprod-create-droop-curve", "to": "S-09", "type": "PART_OF", "order": 1, "status": "proposed", "basis": "stated", "confidence": "medium", "note": "DYNAMIC_FREQUENCY_RESPONSE variant only."},
+    {"from": "mktprod-create-market-product", "to": "S-09", "type": "PART_OF", "order": 2, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "mktprod-request-parameter-set", "to": "S-09", "type": "PART_OF", "order": 3, "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Optional in mkt_prod_create; required in discrete_power. Conflict recorded."},
+    {"from": "mktprod-add-to-program", "to": "S-09", "type": "PART_OF", "order": 4, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "mktprod-assign-to-devices", "to": "S-09", "type": "PART_OF", "order": 5, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "mktprod-create-market-product", "to": "mktprod-create-droop-curve", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "note": "DYNAMIC_FREQUENCY_RESPONSE variant only.", "evidence": [{"file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create a DYNAMIC_FREQUENCY_RESPONSE market product, step 7", "quote": "Select the droop curve that you created in step 1"}]},
+    {"from": "mktprod-add-to-program", "to": "mktprod-create-market-product", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/abs_power_commit.dita", "locator": "Create a market product", "quote": "After creating a market product, add the product to the program of your interest."}]},
+    {"from": "mktprod-assign-to-devices", "to": "mktprod-add-to-program", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 4", "quote": "the market product that you assigned to the program."}]},
+    {"from": "mktprod-assign-to-devices", "to": "S-04", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "note": "Devices must be subscribed to the program first.", "evidence": [{"file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 1", "quote": "open each device that has subscribed to the program."}]},
+    {"from": "mktprod-set-discrete-power-values-ui", "to": "mktprod-assign-to-devices", "type": "REQUIRES", "basis": "implied", "confidence": "low", "status": "proposed", "note": "discrete_power.dita has its own add-market-product-eligibility step before the parameter set (extractor precondition market-product-assigned-to-battery, stated); verbatim quote not captured in this pass, so kept as inferred."},
+    {"from": "mktprod-set-discrete-power-values-api", "to": "api-devices-update", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Same resource; path with {device_id} differs from stage-5 node name. Conflict recorded, not resolved."},
+    {"from": "mktprod-set-discrete-power-values-ui", "to": "S-09", "type": "PART_OF", "order": 6, "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Discrete power sub-variant; scheduling not documented."},
+    {"from": "mktprod-set-discrete-power-values-api", "to": "S-09", "type": "PART_OF", "order": 6, "status": "proposed", "basis": "stated", "confidence": "medium", "note": "Discrete power sub-variant, API path kept separate."},
+    {"from": "fcas-define-contractual-droop-curves", "to": "EVT-09", "type": "PART_OF", "order": 5, "status": "proposed", "basis": "stated", "confidence": "medium"},
+    {"from": "fcas-schedule-frequency-response-event", "to": "EVT-09", "type": "PART_OF", "order": 7, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "fcas-schedule-frequency-response-event", "to": "fcas-forecast-wait-24h", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, intro", "quote": "wait for at least 24 hours to allow Flex to generate all the necessary forecasts"}]},
+    {"from": "fcas-schedule-frequency-response-event", "to": "fcas-define-contractual-droop-curves", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events", "quote": "After you complete all the program configuration tasks"}]},
+    {"from": "fcas-define-contractual-droop-curves", "to": "mktprod-assign-to-devices", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, note", "quote": "after completing the tasks listed in the sections above."}]},
+    {"from": "fcas-schedule-frequency-response-event", "to": "check-frequency-response-event-created", "type": "VERIFIED_BY", "basis": "stated", "confidence": "high", "status": "proposed"},
+    {"from": "EVT-09", "to": "S-09", "type": "REUSES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Assign the market product to the program", "quote": "DYNAMIC_FREQUENCY_RESPONSE market product that you created."}]},
+    {"from": "EVT-09", "to": "S-03", "type": "REUSES", "basis": "stated", "confidence": "medium", "status": "proposed", "note": "Topic defers program creation to the classic-tagged gsflex2020."},
+    {"from": "EVT-09", "to": "api-fam-frequency-response-events", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "No dynamic_freq topic names an API operation; resource-name parallel only."},
+    {"from": "sitesim-post-gross-load", "to": "S-10", "type": "PART_OF", "order": 1, "status": "proposed", "basis": "implied", "confidence": "low", "note": "Document order."},
+    {"from": "sitesim-trigger-pv-forecast", "to": "S-10", "type": "PART_OF", "order": 2, "status": "proposed", "basis": "implied", "confidence": "low", "note": "Document order."},
+    {"from": "sitesim-retrieve-pv-forecast", "to": "S-10", "type": "PART_OF", "order": 3, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "sitesim-calculate-baseline", "to": "S-10", "type": "PART_OF", "order": 4, "status": "proposed", "basis": "implied", "confidence": "medium"},
+    {"from": "sitesim-post-baseline", "to": "S-10", "type": "PART_OF", "order": 5, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "sitesim-run-optimizer", "to": "S-10", "type": "PART_OF", "order": 6, "status": "proposed", "basis": "implied", "confidence": "medium"},
+    {"from": "sitesim-retrieve-planned-net-load", "to": "S-10", "type": "PART_OF", "order": 7, "status": "proposed", "basis": "stated", "confidence": "high"},
+    {"from": "sitesim-retrieve-thresholds", "to": "S-10", "type": "PART_OF", "order": 8, "status": "proposed", "basis": "implied", "confidence": "low", "note": "No order stated; last in document order."},
+    {"from": "sitesim-retrieve-pv-forecast", "to": "sitesim-trigger-pv-forecast", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "The previous task triggers PV forecast calculation in Flex."}]},
+    {"from": "sitesim-post-baseline", "to": "sitesim-calculate-baseline", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline", "quote": "obtained in the previous task"}]},
+    {"from": "sitesim-retrieve-planned-net-load", "to": "sitesim-run-optimizer", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load", "quote": "After the previous request shows a success message (response code 201)"}]},
+    {"from": "sitesim-calculate-baseline", "to": "sitesim-post-gross-load", "type": "REQUIRES", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Extractor recorded gross load posted and PV forecast retrieved as stated inputs; the keyref text in the source is unresolved, so kept as inferred."},
+    {"from": "sitesim-calculate-baseline", "to": "sitesim-retrieve-pv-forecast", "type": "REQUIRES", "basis": "implied", "confidence": "low", "status": "proposed", "note": "See previous edge."},
+    {"from": "sitesim-run-optimizer", "to": "sitesim-post-baseline", "type": "REQUIRES", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer", "quote": "calculate power plans"}]},
+    {"from": "sitesim-post-gross-load", "to": "sitesim-prereqs", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites", "quote": "Create a DER program in Flex."}]},
+    {"from": "sitesim-post-gross-load", "to": "api-fam-forecasting", "type": "USES_API", "basis": "stated", "confidence": "medium", "status": "proposed"},
+    {"from": "sitesim-post-baseline", "to": "api-fam-forecasting", "type": "USES_API", "basis": "stated", "confidence": "medium", "status": "proposed"},
+    {"from": "sitesim-retrieve-pv-forecast", "to": "api-fam-forecasting", "type": "USES_API", "basis": "stated", "confidence": "medium", "status": "proposed", "note": "GET v2 forecast/results is Markdown-only per graph family note."},
+    {"from": "sitesim-trigger-pv-forecast", "to": "api-forecast-trigger-pv", "type": "USES_API", "basis": "stated", "confidence": "low", "status": "proposed"},
+    {"from": "sitesim-run-optimizer", "to": "api-fam-plan-flex", "type": "USES_API", "basis": "stated", "confidence": "medium", "status": "proposed"},
+    {"from": "sitesim-retrieve-planned-net-load", "to": "api-fam-plan-flex", "type": "USES_API", "basis": "stated", "confidence": "low", "status": "proposed", "note": "Topic URL lacks {resource_uid}; spec path is /timeseries/{resource_uid}. Conflict."},
+    {"from": "sitesim-retrieve-thresholds", "to": "api-fam-plan-flex", "type": "USES_API", "basis": "stated", "confidence": "medium", "status": "proposed"},
     {
       "from": "create-service-point",
       "to": "create-account",
@@ -3309,14 +3450,14 @@
       "from": "subscribe-account-ui",
       "to": "create-account",
       "type": "REQUIRES",
-      "basis": "stated",
-      "confidence": "high",
+      "basis": "implied",
+      "confidence": "medium",
       "status": "proposed",
       "evidence": [
         {
           "file": "src/xmlsrc/accounts/create_accounts.dita",
           "locator": "Establish a primary subscription to a program",
-          "quote": "Select an account"
+          "quote": "To configure an account to subscribe to a program via a primary subscription"
         }
       ]
     },
@@ -3324,17 +3465,17 @@
       "from": "subscribe-resource-api",
       "to": "create-program-api",
       "type": "REQUIRES",
-      "basis": "inferred",
-      "confidence": "low",
+      "basis": "stated",
+      "confidence": "high",
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/api-ref/specification/flex_apis.yaml",
-          "locator": "SubscriptionCreateRequest",
-          "quote": "program_id: The unique ID of a program."
+          "file": "src/api-ref/config/subscriptions/subscriptions_create.md",
+          "locator": "Request parameters, program_id row",
+          "quote": "program_id"
         }
       ],
-      "note": "program_id is present in the request schema but is not in its required-field list; the program dependency is inferred from the journey goal and needs SME confirmation."
+      "note": "Corrected 2026-12-03: the SubscriptionCreateRequest `required` list in flex_apis.yaml includes program_id (with start_date, resource_id, resource_type, subscription_type), and subscriptions_create.md marks program_id as required (Y). An earlier note saying it was not required was wrong."
     },
     {
       "from": "subscribe-resource-api",
@@ -3457,7 +3598,7 @@
         {
           "file": "src/xmlsrc/events/portfolio.dita",
           "locator": "portfolio setup",
-          "quote": "up to 20 selected programs"
+          "quote": "You can bundle up to 20 events, each from a unique program, in a portfolio"
         }
       ]
     },
@@ -3540,17 +3681,16 @@
       "from": "configure-mnv-jobs",
       "to": "configure-baseline",
       "type": "RELATED_TO",
-      "basis": "implied",
+      "basis": "inferred",
       "confidence": "low",
       "status": "proposed",
       "evidence": [
         {
           "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita",
-          "locator": "M&V job configuration",
-          "quote": "baseline profile and analytics behavior depends on program configuration"
+          "locator": "M&V job configuration"
         }
       ],
-      "note": "Association is documented at a high level; prerequisite ordering is not established."
+      "note": "Inferred. mnv_data.dita never mentions baselines, so the earlier quote was removed (stage 8 evidence repair); association and ordering are not established by the docs. SME to confirm."
     },
     {
       "from": "review-event-results-ui",
@@ -3578,7 +3718,7 @@
         {
           "file": "src/api-ref/specification/flex_apis.yaml",
           "locator": "GET /api/operations/v2/events/{event_id}/report",
-          "quote": "The GET method retrieves the complete details of a specific event"
+          "quote": "You can retrieve the complete details of a specific event with the help of the GET request"
         }
       ]
     },
@@ -3593,7 +3733,7 @@
         {
           "file": "src/xmlsrc/mgrres/grp_res/autogrp.dita",
           "locator": "tenant setup",
-          "quote": "tenant feature must first be enabled by Uplight Flex Client Success"
+          "quote": "The automatic group creation feature needs to be explicitly enabled for your Flex tenant"
         }
       ]
     },
@@ -5714,7 +5854,7 @@
         {
           "file": "src/xmlsrc/devices/jetcharge/esse.dita",
           "locator": "Step 2",
-          "quote": "Navigate to the automatically created submeter named <JETChargeID>_SubMeter"
+          "quote": "Navigate to the automatically created submeter which follows the naming convention of"
         }
       ]
     },
@@ -6826,7 +6966,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "The load shed forecast feature isn't enabled in all Flex environments."
         }
@@ -6841,7 +6981,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Load shed forecast is available for the following program types:"
         }
@@ -6856,7 +6996,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Make sure the zip code value is populated for every service point."
         }
@@ -6871,7 +7011,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "The program subscription rules are set to accept primary subscriptions only at the account or service point level."
         }
@@ -6886,7 +7026,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Historical meter interval data for the program participants is already uploaded to Flex."
         }
@@ -6901,7 +7041,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "Adequate past events already exist for the program."
         }
@@ -6916,7 +7056,7 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "src/xmlsrc/monitor/view-loadshed-forecast.dita",
+          "file": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
           "locator": "prerequisites",
           "quote": "M&V reports for past events were run at least once."
         }
@@ -6949,8 +7089,9 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "kg/extracted/src/xmlsrc/flexsaver/requirements.dita.json",
-          "quote": "Flex must be set up for the specific tenant"
+          "file": "src/xmlsrc/flexsaver/requirements.dita",
+          "locator": "Prerequisites",
+          "quote": "Set up Flex for the specific tenant"
         }
       ]
     },
@@ -6963,8 +7104,9 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "kg/extracted/src/xmlsrc/flexsaver/fsdevices.dita.json",
-          "quote": "Device vendor models must be supported by Flex"
+          "file": "src/xmlsrc/flexsaver/requirements.dita",
+          "locator": "Prerequisites",
+          "quote": "make sure that the vendor's device models are supported by Flex"
         }
       ]
     },
@@ -6977,8 +7119,9 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "kg/extracted/src/xmlsrc/flexsaver/requirements.dita.json",
-          "quote": "Implement FlexConnect (IdP-based SSO) or Implement FlexSaver Lite"
+          "file": "src/xmlsrc/flexsaver/requirements.dita",
+          "locator": "User management",
+          "quote": "FlexSaver currently supports the following mechanisms for user management"
         }
       ]
     },
@@ -6991,8 +7134,9 @@
       "status": "proposed",
       "evidence": [
         {
-          "file": "kg/extracted/src/xmlsrc/flexsaver/requirements.dita.json",
-          "quote": "UDP or external data-driven account verification required"
+          "file": "src/xmlsrc/flexsaver/requirements.dita",
+          "locator": "FlexSaver Lite account authorization",
+          "quote": "FlexSaver Lite uses two authorization schemes to verify and authorize accounts"
         }
       ]
     },
@@ -7187,13 +7331,52 @@
     {"from": "MM-03", "to": "api-fam-events-v2-other", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/events-v2/events-v2_viewrep.md", "locator": "Intro", "quote": "retrieve the complete details of a specific event"}]},
     {"from": "MM-03", "to": "api-fam-participation-reports", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/participation-reports/get_aggr_participation.md", "locator": "Intro", "quote": "retrieve the participation status of enrolled devices for a Flex event"}]},
     {"from": "S-06", "to": "api-fam-telemetry", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/api-ref/ops/telemetry/telemetry_view.md", "locator": "Intro", "quote": "The `start_utc` (inclusive) and `end_utc` (exclusive) parameters define the time range"}]},
-    {"from": "oauth2-access-token", "to": "api-oauth2-token", "type": "RELATED_TO", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, request body", "quote": "<CLIENT_ID> and <CLIENT_SECRET> are the access credentials or client credentials that you received from Uplight Client Support."}]},
-    {"from": "create-program-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
-    {"from": "subscribe-resource-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
-    {"from": "create-device-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
-    {"from": "create-event-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
-    {"from": "inspect-event-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
-    {"from": "review-event-results-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]},
-    {"from": "read-device-telemetry", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "Procedure, step 3", "quote": "You can use <access_token> to invoke all Flex REST APIs."}]}
+    {"from": "oauth2-access-token", "to": "api-oauth2-token", "type": "RELATED_TO", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "create-program-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "subscribe-resource-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "create-device-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "create-event-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "inspect-event-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "review-event-results-api", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "read-device-telemetry", "to": "oauth2-access-token", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/api-ref/overview.md", "locator": "OAuth 2.0 client credentials flow", "quote": "you must obtain a valid access token from the authorization server, and then include that token in every API request"}]},
+    {"from": "csv-prepare-standard-file", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed", "note": "Grouping by this catalog; sibling topics in uploading/ share the Flex-standard format."},
+    {"from": "csv-choose-record-type", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-download-sample", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-flexplus-ui", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-rest-api", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-resolve-upload-errors", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-accounts", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-service-points", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-devices", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-contacts", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-unlink-contact", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-move-account", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-transfer-resource", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-contract-commitments", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-contract-contacts", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-historical-events", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-upload-event-participants", "to": "S-08", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed"},
+    {"from": "csv-subscribe-with-contract-id", "to": "S-04", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed", "note": "CSV variant of S-04; UI/API variants stay separate."},
+    {"from": "csv-subscribe-without-contract-id", "to": "S-04", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed", "note": "CSV variant of S-04."},
+    {"from": "csv-upload-devices", "to": "SET-02", "type": "PART_OF", "basis": "implied", "confidence": "medium", "status": "proposed", "note": "General devices CSV path; per-vendor CSV notes on the SET-02 page point here."},
+    {"from": "csv-upload-service-points", "to": "csv-upload-accounts", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/std_csvformat.dita", "locator": "Body, NOTE", "quote": "You must add an account before you can add a service point."}]},
+    {"from": "csv-upload-devices", "to": "csv-upload-service-points", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/std_csvformat.dita", "locator": "Body, NOTE", "quote": "Likewise, you must add a service point before you can add devices."}]},
+    {"from": "csv-upload-flexplus-ui", "to": "csv-prepare-standard-file", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "note": "Quote covers the 10 MB size check only; format conformance is the extractor's reading of the same prerequisites list.", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 1", "quote": "Make sure you have checked that no upload file exceeds the 10 MB maximum size."}]},
+    {"from": "csv-upload-rest-api", "to": "csv-prepare-standard-file", "type": "REQUIRES", "basis": "stated", "confidence": "medium", "status": "proposed", "note": "Same prerequisite as the FlexPlus UI upload; size check only is quoted.", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 1", "quote": "Make sure you have checked that no upload file exceeds the 10 MB maximum size."}]},
+    {"from": "csv-upload-rest-api", "to": "csv-webservices-role", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 3", "quote": "The user accessing the API must have the Flex webservices user role"}]},
+    {"from": "csv-upload-contract-commitments", "to": "csv-commitment-based-shed-option", "type": "REQUIRES", "basis": "stated", "confidence": "high", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, paragraph after table", "quote": "The contract commitments upload takes effect only if the resource capacity option is set to Commitment-Based Shed."}]},
+    {"from": "csv-upload-contract-commitments", "to": "S-04", "type": "REQUIRES", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Inferred from the start_date rule; the topic does not say a subscription must exist first.", "evidence": [{"file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row start_date", "quote": "Must be later than or the same as the program subscription date."}]},
+    {"from": "csv-upload-contract-contacts", "to": "csv-upload-contacts", "type": "REQUIRES", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Topic requires an existing email or username; it does not say the contact must come from a CSV upload.", "evidence": [{"file": "src/xmlsrc/uploading/contrcont_csv.dita", "locator": "Data rows, row email", "quote": "the email address must match an existing email address at either the parent account or the subscribed account level"}]},
+    {"from": "csv-upload-flexplus-ui", "to": "check-csv-upload-acknowledged", "type": "VERIFIED_BY", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Body, paragraph 1", "quote": "Flex acknowledges the completed upload on the page, whether the upload was successful or not."}]},
+    {"from": "csv-upload-rest-api", "to": "api-customer-data-accounts-csv", "type": "USES_API", "basis": "stated", "confidence": "medium", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API", "quote": "The customer_data API accepts Flex-standard CSV import files as a (legacy) REST call payload"}]},
+    {"from": "S-08", "to": "S-01", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Same account-before-service-point order appears in the UI and CSV topics; the CSV topics do not cite S-01.", "evidence": [{"file": "src/xmlsrc/uploading/std_csvformat.dita", "locator": "Body, NOTE", "quote": "You must add an account before you can add a service point."}, {"file": "src/xmlsrc/service_points/create_sps.dita", "locator": "closing paragraph", "quote": "You must add an account before you can add a service point."}]},
+    {"from": "S-08", "to": "SET-02", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 4", "quote": "must add a service point before you can add devices"}]},
+    {"from": "S-08", "to": "S-04", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "evidence": [{"file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription header row including contract_identifier", "quote": "type,action,contract_identifier,resource_type,resource_identifier,"}]},
+    {"from": "csv-upload-contacts", "to": "api-fam-contacts", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Resource-name parallel only; CSV and API paths kept separate; neither source cites the other.", "evidence": [{"file": "src/xmlsrc/uploading/contacts_csv.dita", "locator": "Shortdesc", "quote": "can be added at any time"}]},
+    {"from": "csv-upload-contract-commitments", "to": "api-fam-contract-commitments", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "Resource-name parallel only; CSV and API paths kept separate.", "evidence": [{"file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, paragraph after table", "quote": "The contract commitments upload takes effect only if the resource capacity option is set to Commitment-Based Shed."}]},
+    {"from": "csv-upload-event-participants", "to": "EVT-01", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "The topic names the DR Management dashboard event scheduling workflow in the FlexPlus UI; mapping that workflow to EVT-01 is this catalog's reading.", "evidence": [{"file": "src/xmlsrc/uploading/event_participation.dita", "locator": "Event data rows, row event_identifier", "quote": "This field isn't required when you prepare this record for use with the event scheduling workflow on the DR Management dashboard in the FlexPlus UI."}]},
+    {"from": "grid-asset-interval-meter-data", "to": "SET-02", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "The topic says to review its requirements before onboarding grid assets; mapping that to SET-02 is this catalog's reading. No grid-asset onboarding task is documented.", "evidence": [{"file": "src/xmlsrc/grid-asset-req/_index.dita", "locator": "Introduction to grid assets", "quote": "Review the requirements listed in this topic before onboarding grid assets to Flex."}]},
+    {"from": "grid-asset-edge-internet-gateway", "to": "SET-02", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "SCADA scheme only; same reading as the meter-data edge.", "evidence": [{"file": "src/xmlsrc/grid-asset-req/_index.dita", "locator": "Introduction to grid assets", "quote": "Review the requirements listed in this topic before onboarding grid assets to Flex."}]},
+    {"from": "release-4-17-reschedule-constraint", "to": "EVT-05", "type": "RELATED_TO", "basis": "implied", "confidence": "low", "status": "proposed", "note": "EVT-05 says program constraints decide whether rescheduling is allowed; the release notes name the constraint. Whether it is new in 4.17 is not documented.", "evidence": [{"file": "src/xmlsrc/release_notes.dita", "locator": "New features > Rescheduling DR events", "quote": "enable the Allow event rescheduling constraint under the program settings"}]}
   ]
 }

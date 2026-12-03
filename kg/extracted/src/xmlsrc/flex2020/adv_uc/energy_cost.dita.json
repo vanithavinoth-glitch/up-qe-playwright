@@ -1,0 +1,302 @@
+{
+  "source": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita",
+  "title": "Configure wholesale energy cost optimization",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage", "VPP - Aggregate Committed Capacity - Energy Storage"],
+          "rule": "Configure the setting only for DER or VPP programs of these types",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "body, note", "quote": "Configure this setting only for the DERMS - Aggregate Flexible Capacity - Energy Storage (DER) or VPP - Aggregate Committed Capacity" }]
+        }
+      ]
+    },
+    {
+      "id": "price-forecast",
+      "fields": [
+        {
+          "name": "issue_time",
+          "required": false,
+          "rule": "Time at which the forecast was generated, Zulu format; example 2020-09-09T07:00:00Z (Required? column: N)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body parameters table, row issue_time", "quote": "The time at which the forecast was generated, in Zulu format" }]
+        },
+        {
+          "name": "stream_type",
+          "required": true,
+          "allowed": ["price_fcst"],
+          "rule": "Must be price_fcst for price forecast upload (Required? column: Y)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body parameters table, row stream_type", "quote": "The type of data that will be uploaded to Flex by this POST request." }]
+        },
+        {
+          "name": "<forecast_id>",
+          "required": true,
+          "rule": "Unique ID of the forecast; example price_forecast_market_1 (Required? column: Y); this ID is later entered as Price Forecast ID on the service point",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body parameters table, row <forecast_id>", "quote": "A unique ID of the forecast that you want to upload." }]
+        },
+        {
+          "name": "interval_end_utc",
+          "required": true,
+          "rule": "End timestamp of the forecasted interval, Zulu format (Required? column: Y)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body parameters table, row interval_end_utc", "quote": "The end timestamp of the forecasted interval, in Zulu format." }]
+        },
+        {
+          "name": "value",
+          "required": true,
+          "rule": "Forecasted cost of energy during the interval, in a currency configured with Flex; example 300.50 (Required? column: Y)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body parameters table, row value", "quote": "The forecasted cost of the energy during the interval (in a currency configured with Flex)." }]
+        },
+        {
+          "name": "duration_sec",
+          "required": true,
+          "rule": "Duration of the interval; example 3600 (Required? column: Y)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body parameters table, row duration_sec", "quote": "The duration of the interval." }]
+        }
+      ]
+    },
+    {
+      "id": "service-point",
+      "fields": [
+        {
+          "name": "Wholesale Energy Cost Optimization (Local Bill Optimization section)",
+          "required": true,
+          "rule": "Option selected in Edit Service Point; service point must already hold a subscription to a DER or VPP program",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, step 3", "quote": "select the Wholesale Energy Cost Optimization option." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, step 1", "quote": "This service point must already hold a subscription to a DER or VPP program." }
+          ]
+        },
+        {
+          "name": "Price Forecast ID",
+          "required": true,
+          "rule": "ID of the forecast uploaded to Flex",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, step 4", "quote": "type the ID of the forecast that you uploaded to Flex" }]
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "fields": [
+        {
+          "name": "remote control mode",
+          "required": true,
+          "rule": "Every device under the service point configured to run in remote control mode (Flex can control the device 24x7 and send schedules and setpoints)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, after step 5", "quote": "make sure that every device under the service point is configured to run in the remote control mode" }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "upload-price-forecast",
+      "name": "Upload externally generated price forecast to Flex",
+      "variants": { "ui": "api" },
+      "operates_on": ["price-forecast"],
+      "creates": ["price-forecast"],
+      "ui_path": "not applicable (REST API request)",
+      "steps": [
+        {
+          "text": "Run POST on the Flex API server /forecasting/api/v1/result OR POST on the Flex gateway server /api/operations/v1/forecast/results, with the forecast in the request body",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, list", "quote": "Run one of the following requests with the forecasted data in the request body:" },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 1", "quote": "/forecasting/api/v1/result" },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 2", "quote": "/api/operations/v1/forecast/results" }
+          ]
+        },
+        {
+          "text": "Set stream_type to price_fcst and supply data keyed by <forecast_id> with interval_end_utc, value, duration_sec per interval",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Request body note", "quote": "To upload the price forecast data, you must set stream_type to price_fcst." }]
+        },
+        {
+          "text": "Note down the <forecast_id>",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, tip", "quote": "Note down the" }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "flex-api-user-credentials",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 1", "quote": "The user accessing the API must have the Flex API user role." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 1", "quote": "Obtain the credentials of the Flex API user from AutoGrid Customer Success." }
+          ]
+        },
+        {
+          "needs": "externally-computed-price-forecast",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "body, intro", "quote": "The price of energy per interval must be externally computed and uploaded to Flex." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Basic Authentication is required",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 1", "quote": "Basic Authentication is required to use this API." }]
+        },
+        {
+          "text": "Price forecast horizon must exceed the Planning Optimizer horizon (e.g. more than three days for a three-day planning horizon)",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Price forecast horizon", "quote": "The price forecast horizon must exceed the horizon of Flex" },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Price forecast horizon", "quote": "your price forecast must contain more than three days of data" }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Flex registers the forecast when the Planning Optimizer component runs (can be run on demand)",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, after example", "quote": "Flex registers the forecast as soon as the Planning Optimizer component runs." }
+          ]
+        }
+      ],
+      "api_ops": [
+        {
+          "name": "POST /forecasting/api/v1/result (Flex API server)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 1", "quote": "/forecasting/api/v1/result" }]
+        },
+        {
+          "name": "POST /api/operations/v1/forecast/results (Flex gateway server)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, POST 2", "quote": "/api/operations/v1/forecast/results" }]
+        },
+        {
+          "name": "optimize API (runs Planning Optimizer on demand; path/method not named)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Prerequisite task, after example", "quote": "You can run the Planning Optimizer component on-demand with the help of the optimize API." }]
+        }
+      ]
+    },
+    {
+      "id": "check-planning-horizon-classic",
+      "name": "Check the Planning Optimizer planning horizon (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "classic Flex UI > Monitoring > Real-time Data dashboard > Planning Optimizer > Planning Optimizer Runs",
+      "steps": [
+        {
+          "text": "Log on to the classic Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Price forecast horizon, step 1", "quote": "Log on to the classic Flex UI." }]
+        },
+        {
+          "text": "Go to the Monitoring tab and open the Real-time Data dashboard",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 2", "quote": "Go to the Monitoring tab." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 3", "quote": "Open the Real-time Data dashboard." }
+          ]
+        },
+        {
+          "text": "Go to Planning Optimizer > Planning Optimizer Runs",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 4", "quote": "Go to the Planning Optimizer > Planning Optimizer Runs section." }]
+        },
+        {
+          "text": "Subtract Horizon Start from Horizon End",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 5", "quote": "Determine the planning horizon by subtracting the Horizon Start time from the Horizon End time." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-wholesale-energy-cost-optimization-on-service-point",
+      "name": "Enable Wholesale Energy Cost Optimization on a service point",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["service-point"],
+      "creates": [],
+      "ui_path": "Programs tab > <service point> > Service Point - <service_ID> > Edit Service Point > Local Bill Optimization",
+      "steps": [
+        {
+          "text": "In the Flex UI go to the Programs tab and open the service point",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, step 1", "quote": "In the Flex UI, go to the Programs tab, open the service point" }]
+        },
+        {
+          "text": "On the Service Point page click Edit Service Point",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 2", "quote": "click Edit Service Point. The Edit Service Point window opens." }]
+        },
+        {
+          "text": "Under Local Bill Optimization select Wholesale Energy Cost Optimization",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 3", "quote": "Under the Local Bill Optimization section, select the Wholesale Energy Cost Optimization option." }]
+        },
+        {
+          "text": "Type the uploaded forecast ID in the Price Forecast ID box",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 4", "quote": "In the Price Forecast ID box, type the ID of the forecast" }]
+        },
+        {
+          "text": "Click Save",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "step 5", "quote": "Click Save." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "service-point-subscribed-to-der-or-vpp-program",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, step 1", "quote": "This service point must already hold a subscription to a DER or VPP program." }]
+        },
+        {
+          "needs": "price-forecast-uploaded",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, step 4", "quote": "type the ID of the forecast that you uploaded to Flex" }]
+        },
+        {
+          "needs": "devices-in-remote-control-mode",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, after step 5", "quote": "make sure that every device under the service point is configured to run in the remote control mode" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Works best when TOU and DCM are not configured for the service point; TOU/DCM may trigger discharging independent of price",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, after step 5", "quote": "Wholesale energy cost optimization works best when TOU and DCM are not configured for the service point." }]
+        },
+        {
+          "text": "Profitability is not guaranteed; depends on price, load, baseline and PV forecasts, planning horizon and whether devices follow the plan",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Considerations and adjustments", "quote": "it cannot guarantee a profit all year round" }]
+        },
+        {
+          "text": "Check battery device parameters: maximum charge rate, maximum discharge rate, charge efficiency, discharge efficiency, maximum SoC, minimum SoC",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Considerations and adjustments, bullet 3", "quote": "maximum charge rate, maximum discharge rate, charge efficiency, discharge efficiency, maximum SoC, and minimum SoC" }]
+        },
+        {
+          "text": "Upload the price forecast to Flex at regular intervals",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Considerations and adjustments, bullet 2", "quote": "make sure to upload the price forecast to Flex at regular intervals" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "In high-price intervals Flex prepares assets such as batteries to discharge; in low-price intervals followed by a high-price interval it prepares them to charge",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, after step 5", "quote": "During the intervals of high energy price, Flex prepares the assets like batteries to be discharged to minimize the cost of energy purchase." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, after step 5", "quote": "Flex prepares the assets to be charged." }
+          ]
+        },
+        {
+          "text": "Battery Operation dashboards in the Monitoring tab show discharging when wholesale price surges",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, after step 5", "quote": "demonstrates how a surge in wholesale energy price triggers discharging of batteries" }]
+        },
+        {
+          "text": "Monitoring tab of the FlexPlus UI shows the forecasts for the service point and for the battery under the service point",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita", "locator": "Configure service points, end", "quote": "The Monitoring tab of the FlexPlus UI shows these forecasts:" }]
+        }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Prerequisite on another topic/section (same topic): energy_cost.dita, Configure service points step 4: 'type the ID of the forecast that you uploaded to Flex' (xref text: 'Prerequisite task for using external forecasts'); the section is actually titled 'Prerequisite task' and the xref href '#Prerequisite-task-for-using-external-forecasts' does not match its id 'prerequisite-task' (not resolved).",
+    "Prerequisite: 'You can use this feature only if you upload externally generated price forecasts to Flex.' The external engine that computes prices is not documented: 'These intervals are determined by an external engine.'",
+    "Program setup (DER or VPP program, service point subscription) is not linked to another topic; how to create these programs is not documented here.",
+    "UI variant mixed within the topic: the service point configuration says 'In the Flex UI, go to the Programs tab' (images droms_*, classic-style), the planning horizon check says 'classic Flex UI', and the monitoring forecasts say 'The Monitoring tab of the FlexPlus UI shows these forecasts'. Topic and service-point task tagged unknown; no FlexPlus equivalent of the planning-horizon check or of the service point setting is documented.",
+    "The two images under the monitoring bullets (service point vs. battery) use the same file flex2020_mon_whlsalesp.png; the battery-level view is not described in text.",
+    "Two upload endpoints are documented: Flex API server (/forecasting/api/v1/result) and Flex gateway server (/api/operations/v1/forecast/results); which is preferred is not documented. Not verified against flex_apis.yaml in this batch.",
+    "The Wholesale Energy Cost Optimization option is under 'Local Bill Optimization' together with TOU and DCM; the text says it 'works best' without them, but does not say whether combining is blocked (contrast annual-dcm.dita where annual DCM ratchet and monthly DCM are mutually exclusive).",
+    "Support contact is named 'AutoGrid Customer Success' here; annual-dcm.dita uses 'Uplight Flex Client Success' (naming inconsistency, not resolved).",
+    "How a device's remote control mode is set is not documented in this topic."
+  ]
+}

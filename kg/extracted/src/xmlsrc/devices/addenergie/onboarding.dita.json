@@ -11,7 +11,7 @@
       "operates_on": ["flo-device"], "creates": ["flo-device"],
       "ui_path": "Resources > Devices > Add Device; alternatively Resources > Service Points > select service point > Devices > Add Device",
       "steps": ["Enter unique identifier and service point ID", "Select AddEnergie; protocol is set automatically", "Enter the unique station ID", "Submit"],
-      "preconditions": [{ "needs": "customer-enrolled-through-flo-app-and-station-id-known", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/addenergie/prereq.dita", "locator": "Prerequisites", "quote": "customers with FLO devices have signed up for your utility program by using the FLO app" }, { "file": "src/xmlsrc/devices/addenergie/prereq.dita", "locator": "Prerequisites", "quote": "Obtain the station ID of each FLO charging device" }] }],
+      "preconditions": [{ "needs": "customer-enrolled-through-flo-app-and-station-id-known", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/addenergie/prereq.dita", "locator": "Prerequisites", "quote": "customers with FLO devices have signed up for your utility program by using the FLO (FLO) app" }, { "file": "src/xmlsrc/devices/addenergie/prereq.dita", "locator": "Prerequisites", "quote": "Obtain the station ID of each FLO charging device" }] }],
       "constraints": [], "outcomes": [], "api_ops": []
     },
     {

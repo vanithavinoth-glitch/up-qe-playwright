@@ -1,0 +1,67 @@
+{
+  "source": "src/xmlsrc/_dita_resources/program_snippets.dita",
+  "title": "Re-usable snippets for program topics",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "program",
+      "snippet_ids": ["prog-holiday", "periodic-constraints", "el-dev-model-mgmt"],
+      "fields": [
+        { "name": "Holidays section", "required": "not documented", "rule": "At the start of a new year the Holidays section shows an empty pane with the No Holidays Found message; Regenerate generates and adjusts program holidays", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#prog-holiday, para 1", "quote": "the Holidays section reverts the empty pane with the No Holidays Found message" }] },
+        { "name": "per year constraints", "required": "not documented", "rule": "Retained when a new year rolls around; no need to reconfigure them every year", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#periodic-constraints", "quote": "The per year constraints are retained when a new year rolls around." }] },
+        { "name": "eligible device models", "required": "not documented", "rule": "Modifying this setting triggers automatic subscription creation (when models are added) or a blocking error (when models with active subscriptions are removed)", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#el-dev-model-mgmt, para 1", "quote": "When you modify the eligible device models setting, Flex automatically does the following:" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "regenerate-program-holidays",
+      "name": "Regenerate program holidays",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Holidays section of the program (parent path not documented here)",
+      "steps": [
+        "Click Regenerate to generate and adjust program holidays"
+      ],
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#prog-holiday, para 2", "quote": "Click Regenerate to generate and adjust program holidays." }],
+      "preconditions": [
+        { "needs": "new-year-has-started-and-holidays-pane-empty", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#prog-holiday, para 1", "quote": "As a new year rolls around, the Holidays section reverts the empty pane with the No Holidays Found message." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "modify-eligible-device-models",
+      "name": "Modify the eligible device models setting of a program",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program", "device", "subscription"],
+      "creates": ["subscription"],
+      "ui_path": "not documented",
+      "steps": [
+        "Update the list of eligible device models (add and/or remove models)",
+        "If the removal error appears, update device subscriptions to exclude devices of the models being removed, then repeat the task"
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#el-dev-model-mgmt, bullet 2", "quote": "update device subscriptions to exclude the devices of device models that you're trying to treat as ineligible, and then repeat the task" }
+      ],
+      "preconditions": [
+        { "needs": "no-active-device-subscriptions-for-models-being-removed", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#el-dev-model-mgmt, error message", "quote": "Please unsubscribe them before removing." }] }
+      ],
+      "constraints": [
+        { "text": "Removing a model that has active subscriptions is blocked with an error.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#el-dev-model-mgmt, bullet 2", "quote": "Flex shows an error message and prevents you from completing the task." }, { "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#el-dev-model-mgmt, error message", "quote": "Changes could not be saved because following eligible device model still have active subscriptions: <device_model>." }] }
+      ],
+      "outcomes": [
+        { "text": "When models are added, Flex automatically creates subscriptions for previously excluded devices, resolving subscription failures caused by ineligible device models.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/program_snippets.dita", "locator": "div#el-dev-model-mgmt, bullet 1", "quote": "Flex automatically creates subscriptions for any previously excluded devices." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Snippet source: topic id program_snippets; conref ids prog-holiday, periodic-constraints, el-dev-model-mgmt. The snippet text does not name which topics reuse it (not documented).",
+    "UI variant not stated in any of the snippets; tagged unknown. UI paths for Holidays and the eligible device models setting are not documented here.",
+    "prog-holiday: 'reverts the empty pane' wording is unclear; whether holidays must be regenerated manually every year is not stated.",
+    "Whether the automatic subscription creation on adding device models applies to all previously excluded devices or only those with failed subscriptions: the text says 'any previously excluded devices' and also 'subscription failures that were caused by ineligible device models'; not resolved."
+  ]
+}

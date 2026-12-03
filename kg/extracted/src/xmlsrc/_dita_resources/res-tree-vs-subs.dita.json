@@ -1,0 +1,26 @@
+{
+  "source": "src/xmlsrc/_dita_resources/res-tree-vs-subs.dita",
+  "title": "Device in Flex's resource hierarchy",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "resource-hierarchy",
+      "snippet_ids": ["dev-tree"],
+      "fields": [
+        { "name": "account > service point > device", "required": true, "rule": "Each device must be created within the account > service point > device hierarchy, irrespective of the level at which the program accepts primary subscriptions (account, service point or device)", "evidence": [{ "file": "src/xmlsrc/_dita_resources/res-tree-vs-subs.dita", "locator": "p#dev-tree", "quote": "Flex's data model makes it imperative that each device be created within the account > service point > device hierarchy." }] }
+      ]
+    },
+    {
+      "id": "subscription-level",
+      "fields": [
+        { "name": "primary subscription level", "required": "not documented", "rule": "A program may accept primary subscriptions at account, service point, or device level", "evidence": [{ "file": "src/xmlsrc/_dita_resources/res-tree-vs-subs.dita", "locator": "p#dev-tree", "quote": "Irrespective of whether your program accepts primary subscriptions at the level of an account, service point, or device" }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Snippet source: topic id is marginal_cost (title: Device in Flex's resource hierarchy); conref id dev-tree. The snippet text does not name which topics reuse it (not documented). Topic id marginal_cost does not match the title or content; reason not documented.",
+    "UI variant not stated; tagged unknown.",
+    "The snippet contrasts the resource hierarchy with subscription level but does not describe how subscriptions work beyond that single sentence (not documented)."
+  ]
+}

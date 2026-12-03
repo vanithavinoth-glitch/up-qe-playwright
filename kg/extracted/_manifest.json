@@ -3886,12 +3886,792 @@
           "detail_count": 138
         }
       ]
+    },
+    {
+      "id": 62,
+      "status": "complete",
+      "scope": "stage 7a uploading (CSV record types) part 1",
+      "validation": {
+        "files": 9,
+        "files_passing": 9,
+        "evidence_quotes": 214,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/uploading/_index.dita",
+          "output": "src/xmlsrc/uploading/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e163235d2217f14c7bd42dba7cd6b597cf8e81adf526b81234c0bf2679cc51ee"
+        },
+        {
+          "source": "src/xmlsrc/uploading/contacts_csv.dita",
+          "output": "src/xmlsrc/uploading/contacts_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:86db043ba1c8b1784aa28a9989485ca10e97c51c46165f725f511787a5c22769"
+        },
+        {
+          "source": "src/xmlsrc/uploading/contrcommit_csv.dita",
+          "output": "src/xmlsrc/uploading/contrcommit_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:27210a4fe04a545d4fb0b757a0bf5fcad6cbb87d78d8b053a59e7092d6747e4c"
+        },
+        {
+          "source": "src/xmlsrc/uploading/contrcont_csv.dita",
+          "output": "src/xmlsrc/uploading/contrcont_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d9eade41848519d0bb808ca7cda4d4162395b5895446a3d5e701496b16f7bfd1"
+        },
+        {
+          "source": "src/xmlsrc/uploading/contunlink_csv.dita",
+          "output": "src/xmlsrc/uploading/contunlink_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:b4ad2bb78afe8087964f555ee28f2f62589db84f6bd3e9bb60ad23b6cfff2ded"
+        },
+        {
+          "source": "src/xmlsrc/uploading/csv_timezones.dita",
+          "output": "src/xmlsrc/uploading/csv_timezones.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:edbb7c605cd7bf69026a3ae58b8886cf7c5a0f8a935aaf3b298f2f01e2692d88"
+        },
+        {
+          "source": "src/xmlsrc/uploading/devices_csv.dita",
+          "output": "src/xmlsrc/uploading/devices_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:35d5180bd15c35ab6ccf5dfa50903c63327aa369806dd2192078ea23806261d5"
+        },
+        {
+          "source": "src/xmlsrc/uploading/event_participation.dita",
+          "output": "src/xmlsrc/uploading/event_participation.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d5b1068bb0ce683c471e302452d02bdd6625308f927631ba9db4c50f4865738b"
+        },
+        {
+          "source": "src/xmlsrc/uploading/partacct_csv.dita",
+          "output": "src/xmlsrc/uploading/partacct_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:92d4b71a54b1a7ceae0b888f8ce6a671aec9087de92b34f35ad4ce105e1ff04f"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "status": "complete",
+      "scope": "stage 7a uploading (CSV record types) part 2",
+      "validation": {
+        "files": 9,
+        "files_passing": 9,
+        "evidence_quotes": 389,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/uploading/partacctmove_csv.dita",
+          "output": "src/xmlsrc/uploading/partacctmove_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:3c1e29236047c7f3ffbbf764edb45477f029c147ffc6adc407c38bf958aef242"
+        },
+        {
+          "source": "src/xmlsrc/uploading/past_event.dita",
+          "output": "src/xmlsrc/uploading/past_event.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:7ea4c40f1454f46f32c1fb4d58d80bbc2a50cdaa8d3a9339b667d6bd3637a0d6"
+        },
+        {
+          "source": "src/xmlsrc/uploading/recordtype_csv.dita",
+          "output": "src/xmlsrc/uploading/recordtype_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:641f54f05d5d80563b0e1d864f2148adc0c75a74a45f64948ec36ff7e34756fd"
+        },
+        {
+          "source": "src/xmlsrc/uploading/res_transfer.dita",
+          "output": "src/xmlsrc/uploading/res_transfer.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:303afdb6222cf578146dcf11537f70e3330e00cabaa1c8e44e6a7a6a48a01c7e"
+        },
+        {
+          "source": "src/xmlsrc/uploading/ressub_csv.dita",
+          "output": "src/xmlsrc/uploading/ressub_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ff606d6e6f4ef956efecd70b59887652ad25a5a1c49d2e4497ba224b80eca62c"
+        },
+        {
+          "source": "src/xmlsrc/uploading/sample_csv.dita",
+          "output": "src/xmlsrc/uploading/sample_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:a90d2b6cb07f9b4e5f6fad1f85bb3a99bb3e586f3662f91a06dece26b9834017"
+        },
+        {
+          "source": "src/xmlsrc/uploading/sp_csv.dita",
+          "output": "src/xmlsrc/uploading/sp_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:130741ea0b89e0810805658556dc0f7227b62024f1a0dd7f0024d38e0157f7c0"
+        },
+        {
+          "source": "src/xmlsrc/uploading/std_csvformat.dita",
+          "output": "src/xmlsrc/uploading/std_csvformat.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:778e1aaf5fa49f023b01feec9d0fbc16e6ab485a13ae84dca908d447bb5f45e0"
+        },
+        {
+          "source": "src/xmlsrc/uploading/uploadcsv_errormsg.dita",
+          "output": "src/xmlsrc/uploading/uploadcsv_errormsg.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:980ad7aabd781ac3527a3e208c7c7658ea4502ce19305466dc3138c854284bdf"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "status": "complete",
+      "scope": "stage 7b flex2020 events and market products",
+      "validation": {
+        "files": 6,
+        "files_passing": 6,
+        "evidence_quotes": 283,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/flex2020/abs_power_commit.dita",
+          "output": "src/xmlsrc/flex2020/abs_power_commit.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:bfade692ae216edcf313f526f08571b1d07c879de9fd786247596f549c3b65b8"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/flex_event/_index.dita",
+          "output": "src/xmlsrc/flex2020/flex_event/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d663e04ef16efbd0095d5cd442e0affd4e7f2b4ae64537ad3a59efaae2202edf"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/flex_event/discrete_power.dita",
+          "output": "src/xmlsrc/flex2020/flex_event/discrete_power.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:7eefa1bf13d1d3040fefbe80f85dd6f11206d9917471bdac1d7fcef8d67ab291"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita",
+          "output": "src/xmlsrc/flex2020/flex_event/flex_event_classic.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5d8c389c7aee130451ca5fd083c998089d0841ecf509abe137de70cad7dff0be"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/mkt_concept.dita",
+          "output": "src/xmlsrc/flex2020/mkt_concept.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:cd861d0cdf335e209d10a565fc09b995080be01b919513c837e70e16e98e7056"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/mkt_prod_create.dita",
+          "output": "src/xmlsrc/flex2020/mkt_prod_create.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:01d227f6c8054752bb3529816bcfb68048ea2d7959ccd70c18e46d9e9e27a48e"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "status": "complete",
+      "scope": "stage 7b flex2020 advanced use cases part 1",
+      "validation": {
+        "files": 5,
+        "files_passing": 5,
+        "evidence_quotes": 239,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/_index.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:4571e8484d60a4c6da1224db186c6919c2606a54f14806088f9436a222450511"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5e20a3e0d5b9aa9cfa49ef37fe06e0ec650c01df860339f9c020f11a69b9d15b"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/contrdisp.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/contrdisp.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f3fdc3ff2534679b41018c54bc2924e51d2ef4d84a2d985189ffcee1b2528c39"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/energy_cost.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c0748bf775279df32cb0b543d3031493a885d7776b9076ad9807dfad49076cb9"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e22ab2f00c874496f422818a596416321676a620be95a35668ff96695fadeb5c"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "status": "complete",
+      "scope": "stage 7b flex2020 advanced use cases part 2, FCAS, overview",
+      "validation": {
+        "files": 9,
+        "files_passing": 9,
+        "evidence_quotes": 280,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f88214c98abf99d5d94725f56faa116691b3ca39699be29c34df6d2cda34394d"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/precharge_battery.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/precharge_battery.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ce1ae6a53ff9d27e14be93ee97115ee9c3ebfb23826aec39052dbc02406bf3c3"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:663ad868a755459f19f1dbd4de6abf9556e00e086af762fa8ed0b5716ee3fa25"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/_index.dita",
+          "output": "src/xmlsrc/flex2020/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:8d5ce1e46eefcd5e31108a825628d90d5588ab2f0d236c9432b88d286f7a8c20"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/dynamic_freq/_index.dita",
+          "output": "src/xmlsrc/flex2020/dynamic_freq/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:1627f8e6500a1d7b3a115362b130f6d0216293190e4105e333535314a40e1ff0"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/dynamic_freq/fcas.dita",
+          "output": "src/xmlsrc/flex2020/dynamic_freq/fcas.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:3ac486bcc76129391d63e177d96d7478c526181c5e29577abac521e73b0a0ec9"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/dynamic_freq/fcas_add_params.dita",
+          "output": "src/xmlsrc/flex2020/dynamic_freq/fcas_add_params.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f15a8eec3d3fb1ee4453bc2c02933ba7e40b645c355f5dab52e423aef50e8a33"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita",
+          "output": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ae19989f2a287084d28240dd64a1b05ff33acd7e30f33d0235c1645a64929a05"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/dynamic_freq/manage.dita",
+          "output": "src/xmlsrc/flex2020/dynamic_freq/manage.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ed06fd4d91d9aff445f51583ebb5daabb8b2f263bc3882a43c399582f05c0178"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "status": "complete",
+      "scope": "stage 7b flex2020 dashboards, setup guide, simulated site operation",
+      "validation": {
+        "files": 4,
+        "files_passing": 4,
+        "evidence_quotes": 261,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita",
+          "output": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:773c6d521d86a91df4d34258c6388785e68c6ca8be8065d808381d47726a7fff"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/flexibility.dita",
+          "output": "src/xmlsrc/flex2020/flexibility.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:194ceeac70d52190d07db31574984488786a466520a5bec07ac66181f7610430"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/grpflex_dashboard.dita",
+          "output": "src/xmlsrc/flex2020/grpflex_dashboard.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:0b9c3d83870d0dc600567aac69c3e6525bf26581c14f49a0235279364c582362"
+        },
+        {
+          "source": "src/xmlsrc/flex2020/gsflex2020.dita",
+          "output": "src/xmlsrc/flex2020/gsflex2020.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f40e363b0446e87df6c50f848e0f35fc2d593ca247c097b4a1cc7f22051164a9"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "status": "complete",
+      "scope": "stage 7c small folders (help-flex-saver, grid-asset-req, csr_suite, faq, root topics) and first _dita_resources snippets",
+      "validation": {
+        "files": 13,
+        "files_passing": 13,
+        "evidence_quotes": 356,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/help-flex-saver/_index.dita",
+          "output": "src/xmlsrc/help-flex-saver/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:8f00ba5d44bd790da21f510f1ceb45a655fd82c316c4c2c9a4e66e6ec13a1273"
+        },
+        {
+          "source": "src/xmlsrc/grid-asset-req/_index.dita",
+          "output": "src/xmlsrc/grid-asset-req/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:809e0349b97c9bad2275a3c83ca5453ca83f75d809114a0c8b43808cc6e87228"
+        },
+        {
+          "source": "src/xmlsrc/csr_suite/_index.dita",
+          "output": "src/xmlsrc/csr_suite/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:27a5f4a59e8b865f7f160fb8683373db6a802f1a762c256f2ea73fef2badce0f"
+        },
+        {
+          "source": "src/xmlsrc/faq/_index.dita",
+          "output": "src/xmlsrc/faq/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:8414501cdcd2e7ac7e95d06c8eeb1e8c70182d5085e62a8ae4259e9898c3f706"
+        },
+        {
+          "source": "src/xmlsrc/faq/prod.dita",
+          "output": "src/xmlsrc/faq/prod.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:8d95f0f0143387f72449615dc0f6aa058c5b4484a07b913fa508ed62635688cf"
+        },
+        {
+          "source": "src/xmlsrc/faq/prog_mgmt.dita",
+          "output": "src/xmlsrc/faq/prog_mgmt.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:8a4d046b14d726787e30012716be4c48e99332f87a9728dc0a4d03f1a819645e"
+        },
+        {
+          "source": "src/xmlsrc/csv_download_flexplus.dita",
+          "output": "src/xmlsrc/csv_download_flexplus.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f2f3151b21b38799569717a5609018157e4f7200bf6f201e4598ec702eb967e6"
+        },
+        {
+          "source": "src/xmlsrc/navigate.dita",
+          "output": "src/xmlsrc/navigate.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:1dbe5fce734d34301c609fbde3739dfaad8921e007da9e77d7bec4a56d6a2aea"
+        },
+        {
+          "source": "src/xmlsrc/release_notes.dita",
+          "output": "src/xmlsrc/release_notes.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:19e6d823ec7d350592f2d5c53e9c77dddd4cbe593fb8f8042240831eeb9e9046"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/device_snippets.dita",
+          "output": "src/xmlsrc/_dita_resources/device_snippets.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:a567ff58ebc414271c330971c642d6d48cc71f6a0da78402137abd3d372353e8"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/event_snippets.dita",
+          "output": "src/xmlsrc/_dita_resources/event_snippets.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5bb1b5c0aa1307de3be682d638afaaeb179a517cd621d83604a7dadbc3a887ca"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/flexibility_event_update.dita",
+          "output": "src/xmlsrc/_dita_resources/flexibility_event_update.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:76a2b7623d4dd6ded320df70655558cd267006a55da461d0ffefdaea8f8975cc"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/marginal_cost.dita",
+          "output": "src/xmlsrc/_dita_resources/marginal_cost.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f0fe034ace9c11a4bc50702cedac56864352cd36ef5ce302aacea117801ac6f6"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "status": "complete",
+      "scope": "stage 7c remaining cited _dita_resources snippets",
+      "validation": {
+        "files": 13,
+        "files_passing": 13,
+        "evidence_quotes": 177,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/_dita_resources/parent_child_csv.dita",
+          "output": "src/xmlsrc/_dita_resources/parent_child_csv.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c19d447424dd984b6d01249e5ba472018b9293fb7f24e7a9d4269e5d2830964f"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/security.dita",
+          "output": "src/xmlsrc/_dita_resources/security.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:729f0d5f4e4542f28d2d95522790a8dda66fb379241524c401e4a7ad84e4e313"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/res-tree-vs-subs.dita",
+          "output": "src/xmlsrc/_dita_resources/res-tree-vs-subs.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:1f8af0f89b24789045e0d7ae5aad1fe59f07b1c460d5f84d58550d6c3c173072"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/account_snippets.dita",
+          "output": "src/xmlsrc/_dita_resources/account_snippets.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:a81e3712f35e5ec61786706156637eecacc0495f021838c0f43dec8364d23fb6"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/resource_snippets.dita",
+          "output": "src/xmlsrc/_dita_resources/resource_snippets.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:00dad613e8cf5c0e3abb06a4384b8889d6b25d901b15fbb9b076bbf0f537ab00"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/load_shed_forecast.dita",
+          "output": "src/xmlsrc/_dita_resources/load_shed_forecast.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:865feca17eb8dabd74988e5ac33a1eb307454d3e2b29b6665b32427a92499154"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/telemetry-streams.dita",
+          "output": "src/xmlsrc/_dita_resources/telemetry-streams.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d98acd342a3e71cd6d9ad933aed5ec7265bcffb92fc7f69d55e3a4ea1702f355"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/glossterm.dita",
+          "output": "src/xmlsrc/_dita_resources/glossterm.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:cd92fdcb34b06339c9f69fec61c93dd21e69549430cb4a0010fb0729c41b845e"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/market-prod-param.dita",
+          "output": "src/xmlsrc/_dita_resources/market-prod-param.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:5fdb876afddc5f88454f1d8b4cf24f233dc83cea2a4eadd929e4ebe478b491ec"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/flexplus_page_set.dita",
+          "output": "src/xmlsrc/_dita_resources/flexplus_page_set.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:41166eac6990be81807e4fdb4622d9cfeaef36172d66266be7ba5a25b9070574"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/flexplus_tabledata.dita",
+          "output": "src/xmlsrc/_dita_resources/flexplus_tabledata.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e131c6300db63ee8a7f22dfba95fdd2a0502647db9604d363aea3b0ae436ea08"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/program_snippets.dita",
+          "output": "src/xmlsrc/_dita_resources/program_snippets.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:3fdcfba594f32d158f72b0d67be46bffe72f98a2714510fa3c51709044b71413"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/reports_snippets.dita",
+          "output": "src/xmlsrc/_dita_resources/reports_snippets.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:a7ab36f05f9730535cdcffc8bf54a0a1bf07158d394b73e8199a44c64aafd8b2"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "status": "exclusions-recorded",
+      "scope": "stage 7 exclusions (not extracted; listed with reasons)",
+      "topics": [
+        {
+          "source": "src/xmlsrc/templates/simple-topic.dita",
+          "status": "excluded",
+          "reason": "authoring template (placeholder title and shortdesc); no documentation content"
+        },
+        {
+          "source": "src/xmlsrc/_dita_resources/sp_snippets.dita",
+          "status": "excluded",
+          "reason": "snippet file with 0 citations from any other topic"
+        }
+      ],
+      "classic_prog_excluded": {
+        "count": 27,
+        "folder": "src/xmlsrc/prog/droms",
+        "reason": "Classic UI (droms) program topics; plan keeps them out of FlexPlus journeys; tag variants.ui=classic only if extracted"
+      }
+    },
+    {
+      "id": 71,
+      "status": "complete",
+      "scope": "stage 8 repair: amb (5) + evse_data_streams (4) re-extracted; the earlier outputs (batch 58) were non-conforming (source_file key, no variants, no evidence) and had been recorded without independent validation",
+      "replaces_batch": 58,
+      "validation": {
+        "files": 9,
+        "files_passing": 9,
+        "evidence_quotes": 335,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/amb/_index.dita",
+          "output": "src/xmlsrc/amb/_index.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:71f7334f043aa385cc538ef8acba9db4a077b546492b63b6fa3ee8608eb5502e"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-consume.dita",
+          "output": "src/xmlsrc/amb/amb-consume.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:eaf01b9ca43ac7cac14f2843545f2250ea8e73df78e6d85f56835135bd71f109"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-prereq.dita",
+          "output": "src/xmlsrc/amb/amb-prereq.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:36ab8b02616e39f469f21af40442ef1402430cfb3bc94a42e284fd34699446e9"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-prod-meter.dita",
+          "output": "src/xmlsrc/amb/amb-prod-meter.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:5ac72e89ac2bbf2a8757ee2fb8982c14c602d85dd272c9debc33c7b6eb2bd762"
+        },
+        {
+          "source": "src/xmlsrc/amb/amb-prod-tele.dita",
+          "output": "src/xmlsrc/amb/amb-prod-tele.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:0f0d1357c98e1ba772cabc62d38b2c07a45fd78454134f4ac11a61eaf5524d2e"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/_index.dita",
+          "output": "src/xmlsrc/evse_data_streams/_index.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:4cd75c70d90366568406f188b5f842b548694c23dd02bb7791735d8d42f37493"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/inst_data.dita",
+          "output": "src/xmlsrc/evse_data_streams/inst_data.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:b73355394548fc1510af8f471771f5588a7e4dfe03bc91a9bd1db6b6bb4ed8b4"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/interval_data.dita",
+          "output": "src/xmlsrc/evse_data_streams/interval_data.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:3e0051e855395ae72b31811f50b1fa08e98f5b2a4f72d712c18e83b7563842ff"
+        },
+        {
+          "source": "src/xmlsrc/evse_data_streams/session_data.dita",
+          "output": "src/xmlsrc/evse_data_streams/session_data.dita.json",
+          "status": "re-extracted",
+          "content_hash": "sha256:83768f60b4a20d48978ffcbfb5618954bf16cf63f805d3ac901db3b6573804ed"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "status": "complete",
+      "scope": "stage 8 repair: 52 evidence quotes in 26 earlier DITA outputs corrected to verbatim fragments (ellipsis-joined fragments, paraphrases, conref text re-attributed to the snippet file); no tasks/entities added or removed",
+      "validation": {
+        "files": 26,
+        "files_passing": 26,
+        "evidence_quotes": 203,
+        "quotes_not_found": 0
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/devices/addenergie/onboarding.dita",
+          "output": "src/xmlsrc/devices/addenergie/onboarding.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:a50f1a8273a45dab5ad224d4d8482aa24e831810c7b42a61135479c14d73d737"
+        },
+        {
+          "source": "src/xmlsrc/devices/emersonsensi/dispatch.dita",
+          "output": "src/xmlsrc/devices/emersonsensi/dispatch.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:f4bd0088793c019052f3978bb2db77d13cebffc5268ec27f3e01eda53091f149"
+        },
+        {
+          "source": "src/xmlsrc/devices/emersonsensi/onboarding.dita",
+          "output": "src/xmlsrc/devices/emersonsensi/onboarding.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:3aea40a8902cebe0475ea7868929c759428a174eb254db544232b7d94ef8f884"
+        },
+        {
+          "source": "src/xmlsrc/devices/mysa/dispatch.dita",
+          "output": "src/xmlsrc/devices/mysa/dispatch.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:6644804bba4e7e979ab53a94967b0b0924edc90fe87fafb5a1f3dc81b68e6383"
+        },
+        {
+          "source": "src/xmlsrc/devices/openadr/on-boarding/simple_sig_ob.dita",
+          "output": "src/xmlsrc/devices/openadr/on-boarding/simple_sig_ob.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:f2bb9581478b5ced5070bef8df1abeff267a31815d28c09b11d5bb643481c441"
+        },
+        {
+          "source": "src/xmlsrc/devices/sinope/dispatch.dita",
+          "output": "src/xmlsrc/devices/sinope/dispatch.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:f6332247d7dd065a9d87f8de214235e16dfea4112c75f91ee7047caf4d5dc575"
+        },
+        {
+          "source": "src/xmlsrc/devices/sinope/onboarding.dita",
+          "output": "src/xmlsrc/devices/sinope/onboarding.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:6a30a50dd19359ffca769af18588940092f9aa4c32981bd0ed308dab6458bb93"
+        },
+        {
+          "source": "src/xmlsrc/devices/teslapowerwall/concept.dita",
+          "output": "src/xmlsrc/devices/teslapowerwall/concept.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:5f0b6f0be321d9d18d6f0cc85fce0c91d7d08c14c939cfa052d128574696be9a"
+        },
+        {
+          "source": "src/xmlsrc/devices/trane/dispatch.dita",
+          "output": "src/xmlsrc/devices/trane/dispatch.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:5afb03a2b31baab2d29a8f9a119e3f83517798aab473ebc6a1d293430a15b360"
+        },
+        {
+          "source": "src/xmlsrc/devices/trane/onboarding.dita",
+          "output": "src/xmlsrc/devices/trane/onboarding.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:0e0cac60e282aed591f654804620ce49d90b2e7a7b268b3b36599b72a3b3f949"
+        },
+        {
+          "source": "src/xmlsrc/dr-mgmt/_index.dita",
+          "output": "src/xmlsrc/dr-mgmt/_index.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:86caae857f7acbf4c102a8b83f124a79caced5c24d654e663c4cb6d5bb810c13"
+        },
+        {
+          "source": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
+          "output": "src/xmlsrc/dr-mgmt/gs-bdr.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:c60290c31d1d2d87a6c972e211b9ae70950b0182dbabf3809f611bce39358220"
+        },
+        {
+          "source": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
+          "output": "src/xmlsrc/dr-mgmt/gs-dlc.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:b8a573332b1a662cde86f18f66e65413c9a3e38e62d17428920b3c66836a35e3"
+        },
+        {
+          "source": "src/xmlsrc/engage/_index.dita",
+          "output": "src/xmlsrc/engage/_index.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:cfb47bbd4882f3d9a046e781827f47e3a9d451a66118b6c9cd0d52fcd97f6377"
+        },
+        {
+          "source": "src/xmlsrc/engage/implement.dita",
+          "output": "src/xmlsrc/engage/implement.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:9dce4c61d64daa3fdc2573ad02792938da96b9c1a6dbe53d33eb940d843cccaf"
+        },
+        {
+          "source": "src/xmlsrc/engage/sso.dita",
+          "output": "src/xmlsrc/engage/sso.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:752e6822d23e113f88be745d2adb8ddc28183e8705a582b0d67d631f8bafedcf"
+        },
+        {
+          "source": "src/xmlsrc/events/standard_events/schedule_fp.dita",
+          "output": "src/xmlsrc/events/standard_events/schedule_fp.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:e732782f01d2dc7f69d625c1e6167dc2c355eca2d333d63cb10fe8cfe8ca678f"
+        },
+        {
+          "source": "src/xmlsrc/events/standard_events/schedule_fp_temp.dita",
+          "output": "src/xmlsrc/events/standard_events/schedule_fp_temp.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:daf0b6c0307c0f80ba1d4195f0fa03c974ba14fe261f2ad7c8a61d73e475c5d5"
+        },
+        {
+          "source": "src/xmlsrc/measure_analyze/analytics_reports/ecobee.dita",
+          "output": "src/xmlsrc/measure_analyze/analytics_reports/ecobee.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:25ff6392e7938d06e17000fd4138331cc0d95008dca0ed4b3dc6990bc937a2de"
+        },
+        {
+          "source": "src/xmlsrc/measure_analyze/analytics_reports/hourly_solar.dita",
+          "output": "src/xmlsrc/measure_analyze/analytics_reports/hourly_solar.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:cce8bfaedddbfcf7079dc2505232676fe57d56058600a95fe07b7823abc89d92"
+        },
+        {
+          "source": "src/xmlsrc/mgrres/grp_res/grp_classic.dita",
+          "output": "src/xmlsrc/mgrres/grp_res/grp_classic.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:8d9abbfb474d97e2659e86aead0aa9e7e654c424a4ebbfc5f9ce0f0c2cfeb47e"
+        },
+        {
+          "source": "src/xmlsrc/mgrres/oem_cockpit.dita",
+          "output": "src/xmlsrc/mgrres/oem_cockpit.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:ed8af31a860a582592d987a05bcab0634411b0068b444eb402f44b6fc2da25d3"
+        },
+        {
+          "source": "src/xmlsrc/partner_device_extn/config.dita",
+          "output": "src/xmlsrc/partner_device_extn/config.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:4c18778937a52e1f482ab30cbb59e59b62adba22718756ec61c68c3665fe0bbe"
+        },
+        {
+          "source": "src/xmlsrc/partner_oadr/_index.dita",
+          "output": "src/xmlsrc/partner_oadr/_index.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:f77269d105e51006d20fb63b376f3881534779534f5579d05bcc1469a92a51e4"
+        },
+        {
+          "source": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita",
+          "output": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:bfc53b4fa1babf5cde5c0361bad30e50a7b3abe9a6dc82c27873872e1d745835"
+        },
+        {
+          "source": "src/xmlsrc/service_points/create_sps_droms/_index.dita",
+          "output": "src/xmlsrc/service_points/create_sps_droms/_index.dita.json",
+          "status": "quotes-repaired",
+          "content_hash": "sha256:3c3fcb01f08e944d8c96b6866fce4ffc3ded4b1dd55924626bb7abd0d67a8c37"
+        }
+      ]
     }
   ],
   "coverage": {
     "dita_inventory": 460,
-    "dita_outputs": 363,
-    "dita_remaining": 97,
+    "dita_outputs": 431,
+    "dita_remaining": 29,
     "stage_1_folders": {
       "src/xmlsrc/measure_analyze": {
         "processed": 23,
@@ -4018,6 +4798,32 @@
         "processed": 8,
         "total": 8
       }
+    },
+    "stage_7": {
+      "extracted": 68,
+      "excluded_templates_and_uncited": 2,
+      "classic_prog_excluded": 27
+    }
+  },
+  "quality_notes": [
+    "Stage 7 outputs: 32 of 68 files store task steps as objects {text, evidence} instead of plain strings, and some tasks carry extra keys (steps_evidence, step_evidence, actor, who_may_upload, event_types, note); 2 files add top-level keys (concepts, constraints_topic_level). Evidence is verified; shape differs from the reference output."
+  ],
+  "final_validation": {
+    "date": "2026-12-03",
+    "method": "independent scripts (not agent self-reports): every evidence quote must be an exact substring of its declared source file after XML/markdown stripping, entity decoding and whitespace collapsing; <=25 words; no empty evidence",
+    "dita": {
+      "outputs": 431,
+      "passing": 431,
+      "quotes": 4186,
+      "unmatched": 0,
+      "empty": 0
+    },
+    "api_markdown": {
+      "outputs": 182,
+      "passing": 182,
+      "quotes": 4041,
+      "unmatched": 0,
+      "empty": 0
     }
   }
 }

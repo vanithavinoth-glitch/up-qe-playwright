@@ -1,0 +1,126 @@
+{
+  "source": "src/xmlsrc/flex2020/_index.dita",
+  "title": "Flexibility capacity management",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [],
+      "note": "Concept only: a pool is represented in the Flex UI by a program; no fields documented in this topic",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Introduction", "quote": "The Flex UI represents a pool with a program." }]
+    },
+    {
+      "id": "virtual-device",
+      "fields": [],
+      "note": "Concept only: introduced to overcome visibility challenges in layered/decentralized operation; fields not documented in this topic",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Introduction", "quote": "Flex introduces a concept of a virtual device to overcome the challenges mentioned above." }]
+    },
+    {
+      "id": "flexibility",
+      "fields": [],
+      "note": "Expressed in kilowatts; negative flexibility shown for pools whose assets can both produce and consume power",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Flexibility management basics", "quote": "The flexibility, expressed in kilowatts" }]
+    },
+    {
+      "id": "scheduled-flexibility",
+      "fields": [],
+      "note": "Configured by scheduling events that trigger a pool to produce or consume a specific amount of power for a fixed interval",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Scheduled flexibility", "quote": "Flex helps you configure the scheduled flexibilities of a pool by scheduling events" }]
+    },
+    {
+      "id": "flexibility-reservation",
+      "fields": [],
+      "note": "Earmarking an amount of flexibility before scheduling an event so Flex sends signals that optimize assets to deliver it",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Flexibility reservation", "quote": "Flexibility reservation is the process by which you can earmark a certain amount of flexibility before scheduling an event" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "monitor-flexibility-of-pools",
+      "name": "Monitor flexibility of energy resource pools",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "dashboard (exact path not documented in this topic)",
+      "steps": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Positive and negative flexibilities of pools shown in a dashboard with matrix and time series charts", "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Key features table, row 1", "quote": "Flex shows the positive and negative flexibilities of distributed resource pools in a dashboard" }] }
+      ],
+      "api_ops": [],
+      "note": "Steps: not documented in this topic (overview only)"
+    },
+    {
+      "id": "view-and-schedule-events-from-dashboard",
+      "name": "View and schedule events from the dashboard",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": ["event"],
+      "ui_path": "dashboard (exact path not documented in this topic)",
+      "steps": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Events scheduled from the dashboard are listed there", "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Key features table, row 2", "quote": "You can schedule events for a pool of your choice directly from the dashboard" }] }
+      ],
+      "api_ops": [],
+      "note": "Steps: not documented in this topic (overview only)"
+    },
+    {
+      "id": "reserve-flexibility",
+      "name": "Reserve flexibility",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": ["flexibility-reservation"],
+      "ui_path": "not documented",
+      "steps": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Reserving x kW for a dispatch interval makes Flex send commands so assets are charged to deliver at least x kW", "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Flexibility reservation, Typical scenarios", "quote": "ensures that Flex sends necessary commands to the assets to be fully charged to deliver at least" }] }
+      ],
+      "api_ops": [],
+      "note": "Steps: not documented in this topic (overview only)"
+    },
+    {
+      "id": "dispatch-hierarchical-events-overview",
+      "name": "Dispatch hierarchical events (overview)",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["virtual-device", "program"],
+      "creates": ["event"],
+      "ui_path": "not documented",
+      "steps": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Dispatching with a virtual device from a parent program makes Flex dispatch events with physical devices of the child programs", "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Key features table, row 4", "quote": "Flex automatically begins to dispatch events with the physical devices from the underlying child programs." }] }
+      ],
+      "api_ops": [],
+      "note": "Steps: not documented in this topic; see adv_uc/hierarchical.dita"
+    },
+    {
+      "id": "monitor-resources",
+      "name": "Monitor resources on the Monitoring dashboard",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Monitoring dashboard (exact path not documented in this topic)",
+      "steps": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Baseline, forecasted and actual net load of each resource can be monitored", "evidence": [{ "file": "src/xmlsrc/flex2020/_index.dita", "locator": "Key features table, row 5", "quote": "helps you monitor the baseline net load, forecasted net load, and actual net load of each resource" }] }
+      ],
+      "api_ops": [],
+      "note": "Steps: not documented in this topic (overview only)"
+    }
+  ],
+  "open_questions": [
+    "Topic is a conceptual overview; it contains no step-by-step procedures, preconditions, UI paths or API operations. Preconditions: not documented.",
+    "UI variant not stated for any feature; refers generically to 'the Flex UI', 'the portal' and 'the Monitoring dashboard'. Tagged unknown.",
+    "Prerequisite on other topics: none stated in this topic (no sentence directing the reader to complete another topic first).",
+    "Inconsistency in wording: the introduction says 'The Flex UI represents a pool with a program' and 'Flex provides the pooling capability ... under a Program' (repeated paragraph); the term 'pool' vs 'program' mapping is not defined further.",
+    "Not documented: whether flexibility reservation can be done in the FlexPlus UI, and how it is created (steps, fields)."
+  ]
+}

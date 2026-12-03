@@ -1,0 +1,127 @@
+{
+  "source": "src/xmlsrc/uploading/sp_csv.dita",
+  "title": "Service points CSV file",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "csv-record-S-service-point",
+      "fields": [
+        { "name": "type", "required": true, "allowed": ["S"], "rule": "Indicates that this record is a service point",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, type", "quote": "Indicates that this record is a service point" }] },
+        { "name": "action", "required": true, "allowed": ["add", "edit", "add_or_update", "del", "add_or_update_and_transfer", "force_del"], "rule": "del deletes resources not subscribed to any program and not in any event; force_del deletes resources that participated in events or had a subscription",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, action", "quote": "Options are: add, edit, add_or_update, del, add_or_update_and_transfer, force_del." }, { "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref res-force-del (devices_csv.dita#res-force-del)", "quote": "to delete resources that weren't subscribed to any programs and didn't participate in any events." }, { "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref res-force-del (devices_csv.dita#res-force-del)", "quote": "action is available to delete resources that participated in events or had a subscription to a program." }, { "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref res-force-del (devices_csv.dita#res-force-del)", "quote": "Deleting resources that participated in events may impact the M&V and analytics reports." }] },
+        { "name": "account_identifier", "required": true, "rule": "Key participant ID field; must be unique for the Flex tenant; must not contain spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, account_identifier", "quote": "This is the key participant ID field (must be unique for your Flex tenant; must not contain spaces)." }] },
+        { "name": "service_identifier", "required": true, "rule": "Unique within the tenant; must match an existing service point unless action is add; no spaces; no special characters other than hyphen, underscore, period",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, service_identifier", "quote": "The value must be unique for your Flex tenant; must match an existing service point unless the action being performed is add;" }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, service_identifier", "quote": "must not contain spaces; must not contain special characters other than the hyphen" }] },
+        { "name": "service_type", "required": false, "allowed": ["residential", "commercial", "industrial"], "rule": "What kind of service is being provided",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, service_type", "quote": "Options are:residential, commercial, industrial." }] },
+        { "name": "description", "required": false, "rule": "More detail about the service being provided",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, description", "quote": "More detail about the service being provided" }] },
+        { "name": "address", "required": false, "rule": "Street address at which the service point is located",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, address", "quote": "Street address at which this service point is located" }] },
+        { "name": "city", "required": false, "rule": "City where the service point is based",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, city", "quote": "The city where the service point is based." }] },
+        { "name": "zip", "required": false, "rule": "Postal code; specify if you want to use PV solar systems",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, zip", "quote": "Specify this value if you want to use PV solar systems." }] },
+        { "name": "state", "required": false, "rule": "State where the service point is based",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, state", "quote": "The state where the service point is based." }] },
+        { "name": "country", "required": false, "rule": "Country where the service point is based",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, country", "quote": "The country where the service point is based." }] },
+        { "name": "transformer_id", "required": false, "rule": "ID of the transformer to which the service point is connected",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, transformer_id", "quote": "The ID of the transformer to which this service point is connected." }] },
+        { "name": "feeder_id", "required": false, "rule": "ID of the feeder associated with the service point",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, feeder_id", "quote": "The ID of the feeder associated with the service point." }] },
+        { "name": "substation_id", "required": false, "rule": "ID of the substation associated with the service point",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, substation_id", "quote": "The ID of the substation associated with the service point." }] },
+        { "name": "zone", "required": false, "rule": "Dispatch or distribution zone in which the service point is located",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, zone", "quote": "The dispatch or distribution zone in which this service point is located." }] },
+        { "name": "distribution_system_operator", "required": false, "rule": "Name of the distribution system operator",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, distribution_system_operator", "quote": "The name of the distribution system operator for the service point." }] },
+        { "name": "load_serving_entity", "required": false, "rule": "Load-serving entity for the service point",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, load_serving_entity", "quote": "Load-serving entity for the service point." }] },
+        { "name": "system", "required": false, "rule": "not documented (description and example are '-')",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, system", "quote": "system" }] },
+        { "name": "iso_zone", "required": false, "rule": "ISO zone in which the service point is located",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, iso_zone", "quote": "ISO zone in which this service point is located." }] },
+        { "name": "wire_segment_id", "required": false, "rule": "Identifier for the wire segment to which the service point is connected",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, wire_segment_id", "quote": "Identifier for the wire segment to which this service point is connected." }] },
+        { "name": "service_voltage", "required": false, "rule": "Service point service voltage",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, service_voltage", "quote": "Service point service voltage." }] },
+        { "name": "service_characteristics", "required": false, "rule": "Service point attributes",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, service_characteristics", "quote": "Service point attributes" }] },
+        { "name": "phase_id", "required": false, "rule": "Service point phase ID",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, phase_id", "quote": "Service point phase ID" }] },
+        { "name": "time_zone", "required": "conditional", "rule": "Required if Flex is configured with multiple time zones; include the entire time zone exactly as given in the list; do not include if the multiple time zones feature is not enabled; warning if different from program time zone",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, time_zone", "quote": "Y if Flex is configured with multiple time zones. N if Flex is configured with a single time zone." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, time_zone", "quote": "Include the entire time zone, exactly as given in the list." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, time_zone", "quote": "Don't include this field if the multiple time zones feature isn't enabled." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, time_zone", "quote": "If the service point time zone differs from the program time zone, Flex displays a warning message." }] },
+        { "name": "controllable", "required": false, "allowed": ["true", "false"], "rule": "Default false; do not set unless using Flex flexibility management",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, controllable", "quote": "Do not set this parameter if you do not use Flex's flexibility management capability." }] },
+        { "name": "custom_attributes", "required": false, "rule": "Group resources for dispatching, filtering and reporting; list tenant-defined custom attributes separated by commas; keys in header row, values in data row",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, custom_attributes", "quote": "If your Flex Administrator has defined custom attributes for service points, list them here, using commas to separate them." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, custom_attributes", "quote": "In the header row, specify custom attribute keys. In each data row, specify custom attribute values." }] },
+        { "name": "solar_charge_only", "required": false, "rule": "Settable only if local bill optimization is enabled for the tenant; true charges energy storage devices under the service point only when solar energy is produced; usable for add, add_or_update, edit",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, solar_charge_only", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this field can be set." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, solar_charge_only", "quote": "the energy storage devices under the service point are charged only when solar energy is produced." }] },
+        { "name": "tou_enabled", "required": false, "rule": "Settable only if local bill optimization is enabled for the tenant; true moves net energy consumption from high-price to low-price periods per the assigned rate plan",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, tou_enabled", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this field can be set." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, tou_enabled", "quote": "according to the rate plan assigned to the service point." }] },
+        { "name": "dcm_enabled", "required": false, "rule": "Settable only if local bill optimization is enabled for the tenant; true lets the optimizer control flexible energy resources to reduce net power demand",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, dcm_enabled", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this field can be set." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, dcm_enabled", "quote": "Energy consumers' demand charges are reduced according to the rate plan and billing cycle assigned to the service point." }] },
+        { "name": "weco_enabled", "required": false, "rule": "Settable only if local bill optimization is enabled for the tenant; true discharges assets at high-price intervals and charges them at low-price intervals; price per interval must be computed externally and uploaded to Flex",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, weco_enabled", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this field can be set." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, weco_enabled", "quote": "The price of energy per interval must be externally computed and uploaded to Flex." }] },
+        { "name": "price_forecast_id", "required": "conditional", "rule": "Required when weco_enabled is true; ID of the forecast uploaded to Flex",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, price_forecast_id", "quote": "You must set this field to the ID of the forecast that was uploaded to Flex" }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, footnote 1", "quote": "This parameter is required when you configure price forecast-based dispatch." }] }
+      ]
+    },
+    {
+      "id": "csv-custom-attribute-guidelines",
+      "fields": [
+        { "name": "header row keys", "required": null, "rule": "Type custom attribute keys, not names, in the header row; separate multiple keys by commas",
+          "evidence": [{ "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref cust_attr (devices_csv.dita#cust_attr)", "quote": "In the header row, type custom attribute keys and not custom attribute names." }] },
+        { "name": "data row values", "required": null, "rule": "Number of values in the data row must match the number of keys in the header row; keys and values are case-sensitive",
+          "evidence": [{ "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref cust_attr (devices_csv.dita#cust_attr)", "quote": "The number of custom attribute values in the data row must match the number of custom attribute keys in the header row." }, { "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref cust_attr (devices_csv.dita#cust_attr)", "quote": "Custom attribute keys and values are case-sensitive." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "upload-service-points-via-csv",
+      "name": "Add, edit, delete or transfer service points using S records in a Flex-standard CSV file",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["participant-account"],
+      "creates": ["service-point"],
+      "ui_path": "not documented in this topic (no UI navigation or upload procedure is given)",
+      "steps": [
+        { "text": "Add the S header row (service point header row listed in the topic)", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point header row", "quote": "type,action,account_identifier,service_identifier,service_type," }] },
+        { "text": "Add one S data row per service point with at least type, action, account_identifier and service_identifier", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows (intro)", "quote": "Each service point data row typically contains data in at least four columns as follows:" }] },
+        { "text": "Add time_zone when Flex is configured with multiple time zones", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Time zone input", "quote": "is required if Flex is configured with multiple time zones." }] }
+      ],
+      "preconditions": [
+        { "needs": "participant-account-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, account_identifier", "quote": "This is the key participant ID field" }, { "file": "src/xmlsrc/uploading/std_csvformat.dita", "locator": "Body, NOTE", "quote": "You must add an account before you can add a service point." }] },
+        { "needs": "existing-service-point-for-edit-del-add_or_update", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, service_identifier", "quote": "must match an existing service point unless the action being performed is add;" }] },
+        { "needs": "local-bill-optimization-feature-enabled-for-tenant (for solar_charge_only, tou_enabled, dcm_enabled, weco_enabled, price_forecast_id)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, solar_charge_only", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this field can be set." }] },
+        { "needs": "custom-attributes-defined-by-Flex-Administrator (for custom_attributes)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, custom_attributes", "quote": "If your Flex Administrator has defined custom attributes for service points" }] },
+        { "needs": "multiple-time-zones-feature-enabled (for time_zone)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Service point data rows, time_zone", "quote": "Don't include this field if the multiple time zones feature isn't enabled." }] }
+      ],
+      "constraints": [
+        { "text": "Service point data is optional for parent accounts but necessary for child accounts.", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Body", "quote": "Service point data is optional for parent accounts but necessary for child accounts." }] },
+        { "text": "Column headers and data records are case sensitive.", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Body, note", "quote": "Remember that column headers and data records are case sensitive." }] },
+        { "text": "CSV files cannot be used to change the active/inactive status of a service point.", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "After example, note", "quote": "CSV files can't be used to change the status (active or inactive) of a service point." }] },
+        { "text": "Time zone values must use the accepted format, e.g. (GMT-08:00) Pacific Time (US & Canada); (GMT+00:00) UTC", "evidence": [{ "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Time zone input", "quote": "For each time zone, Flex accepts a specific format." }, { "file": "src/xmlsrc/uploading/sp_csv.dita", "locator": "Time zone input, list", "quote": "(GMT+00:00) UTC" }] },
+        { "text": "add_or_update_and_transfer for a service point first adds or updates it, then transfers it to the account in account_identifier if that differs from the current host account", "evidence": [{ "file": "src/xmlsrc/_dita_resources/parent_child_csv.dita", "locator": "conref add-update-transfer-sp (About add_or_update_and_transfer)", "quote": "first adds or updates the service point, and then transfers the service point to the account specified by" }] },
+        { "text": "If the update fails for an existing service point, the entire add_or_update_and_transfer operation fails; a non-existent account_identifier makes the operation fail", "evidence": [{ "file": "src/xmlsrc/_dita_resources/parent_child_csv.dita", "locator": "conref add-update-transfer-sp", "quote": "If the update action fails for an existing service point, the entire" }, { "file": "src/xmlsrc/_dita_resources/parent_child_csv.dita", "locator": "conref add-update-transfer-sp", "quote": "When you specify a non-existent" }] },
+        { "text": "Standard add_or_update fails if the host account does not match account_identifier", "evidence": [{ "file": "src/xmlsrc/_dita_resources/parent_child_csv.dita", "locator": "conref add-update-transfer-sp", "quote": "fails if the host account doesn't match" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The Service point header row lists columns up to time_zone but the data-row table also documents controllable, custom_attributes, solar_charge_only, tou_enabled, dcm_enabled, weco_enabled and price_forecast_id, which are absent from the header row. Not resolved.",
+    "The header row contains spaces after some commas (for example ' description', ' country', ' zone'); whether spaces are tolerated is not documented.",
+    "Example header uses billing_cycle_start_date and test_cust_attribute; billing_cycle_start_date is not documented in the field table (test_cust_attribute illustrates a custom attribute key).",
+    "custom_attributes is documented as a single field with comma-separated values (example 'attribute1,attribute2') while the conref'd guidelines say to put custom attribute keys as header columns and values as separate data columns. Not resolved.",
+    "The system field description and example are '-'; meaning not documented. service_characteristics example is '-'.",
+    "sample_csv.dita shows a service point header with a 'status' column ('status' = active), while this topic says CSV can't change status and does not document a status column. Not resolved.",
+    "account_identifier is 'must be unique for your Flex tenant' here, yet the S record references an existing account; devices_csv.dita says the account 'must already exist' (not extracted here). The topic does not state whether the account must exist; the implied precondition is from std_csvformat.dita's NOTE.",
+    "The action cell says to see the 'About add_or_update_and_transfer' section below; that section is a conref to parent_child_csv.dita#add-update-transfer-sp (evidence cites that snippet file).",
+    "Version header (version:v3), UI path, who may upload, and FlexPlus vs classic applicability are not documented in this topic."
+  ]
+}

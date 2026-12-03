@@ -1,0 +1,167 @@
+{
+  "source": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita",
+  "title": "Optimizing resources for TOU and DCM",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        { "name": "program type", "required": true, "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"], "rule": "Required for TOU and DCM optimization", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Configure a program for TOU and DCM optimization", "quote": "you must create and configure a DERMS - Aggregate Flexible Capacity - Energy Storage program." }] }
+      ]
+    },
+    {
+      "id": "service-point",
+      "fields": [
+        { "name": "Demand Charge Management Enabled", "required": false, "allowed": ["Yes"], "rule": "Set to Yes to enable DCM; both flags must be Yes if the rate plan has both TOU and DCM components", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 3", "quote": "To enable the DCM feature of Flex, set the Demand Charge Management Enabled field to Yes." }] },
+        { "name": "Time-of-Use Energy Shifting Enabled", "required": false, "allowed": ["Yes"], "rule": "Set to Yes to enable TOU", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 4", "quote": "To enable the TOU feature of Flex, set the Time-of-Use Energy Shifting Enabled field to Yes." }] },
+        { "name": "Wholesale Energy Cost Optimization", "required": false, "rule": "Recommended not to select when DCM or TOU is enabled", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 6 tip", "quote": "It's, however, recommended that you don't select the Wholesale Energy Cost Optimization option when DCM or TOU is enabled" }] }
+      ]
+    },
+    {
+      "id": "rate-plan",
+      "fields": [
+        { "name": "name", "required": true, "rule": "Typed when adding the rate plan; ID is auto-generated", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, step 1", "quote": "Flex assigns an auto-generated ID to the newly created rate plan." }] },
+        { "name": "rate tier components", "required": false, "allowed": ["Time Of Use (Energy)", "Demand Charge Management"], "rule": "Both can be configured within a single rate plan", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, Manage Rate Plan Tiers", "quote": "You can configure both TOU and DCM rates within a single rate plan." }] },
+        { "name": "day type", "required": false, "allowed": ["Default", "Weekday", "Weekend", "Saturday", "Sunday", "Holiday"], "rule": "More specific day type takes preference when tiers overlap; holidays are configured within a program", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, TOU step 2", "quote": "Flex gives preference to the more specific rate tier configuration." }] },
+        { "name": "tier name and price", "required": true, "rule": "Default row covers 00:00 to 00:00 (24 h); further tiers adjust start time (TOU) or start and end times (DCM)", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, TOU step 4", "quote": "type a name under the Tier column and type the price under the Price column." }] },
+        { "name": "TOU units", "required": false, "rule": "TOU rates are defined in kWh", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Overview of TOU", "quote": "Utilities define time-of-use rates with the kWh unit." }] }
+      ]
+    },
+    {
+      "id": "device",
+      "fields": [
+        { "name": "controllable", "required": true, "allowed": ["true"], "rule": "For each energy storage or power-producing device under a subscribed service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices", "quote": "The controllable parameter is set to true." }] },
+        { "name": "locally_controlled", "required": true, "allowed": ["false"], "rule": "For each energy storage or power-producing device under a subscribed service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices", "quote": "The locally_controlled parameter is set to false." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "configure-program-for-tou-dcm",
+      "name": "Configure a program for TOU and DCM optimization",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": ["program"],
+      "ui_path": "not documented in this topic (see 'Create a new program' in 'Get started with flexibility management')",
+      "steps": [
+        { "text": "Create a DERMS - Aggregate Flexible Capacity - Energy Storage program per 'Create a new program' in 'Get started with flexibility management'", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Configure a program for TOU and DCM optimization", "quote": "Create a new DERMS - Aggregate Flexible Capacity - Energy Storage program by following the instructions" }] }
+      ],
+      "preconditions": [
+        { "needs": "'Create a new program' section of 'Get started with flexibility management' completed (topic flex2020/gsflex2020.dita)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Configure a program for TOU and DCM optimization", "quote": "by following the instructions in the Create a new program section in the Get started with flexibility management topic" }] }
+      ],
+      "constraints": [
+        { "text": "When one program is used for both TOU/DCM and flexibility delivery, flexibility delivery has priority over all other optimization goals; TOU/DCM comes after", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Configure a program, priority list", "quote": "Flex prioritizes the delivery of flexibility over all other optimization goals." }] },
+        { "text": "If both TOU and DCM are enabled for the service point, Flex prioritizes whichever drives more economic gain", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Configure a program, priority list item 2", "quote": "Flex prioritizes one over the other based on which feature drives more economic gain for the energy consumer." }] },
+        { "text": "TOU/DCM programs may need to send control signals to controllable devices 24x7 (outside of events)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Configure a program, tip", "quote": "programs for TOU and DCM optimization need to send control signals to the controllable devices 24x7 (outside of events), if required." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-rate-plans-tou-dcm",
+      "name": "Create rate plans and tiers (TOU and DCM)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["rate-plan"],
+      "ui_path": "Resources > Rate Plans > plus icon",
+      "steps": [
+        { "text": "Log on to the FlexPlus UI", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, step 1", "quote": "Log on to the FlexPlus UI." }] },
+        { "text": "Click Resources, select Rate Plans, click the plus icon", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, step 1", "quote": "To add a new rate plan, click Resources, and then select Rate Plans." }] },
+        { "text": "In Add Rate Plan type a name and click Submit", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, step 1", "quote": "Type a name, and then click Submit." }] },
+        { "text": "Open the new rate plan from the Rate Plans list and click Manage Tiers", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, step 1", "quote": "Click Manage Tiers." }] },
+        { "text": "For TOU: select Time Of Use (Energy); pick a day type; click the plus icon; fill Tier and Price; Add Tier for more; click Publish", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, To configure TOU rates", "quote": "In the Manage Rate Plan Tiers window, select Time Of Use (Energy)." }] },
+        { "text": "Optionally configure TOU tiers under Exported from site to grid if energy is exported", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, Manage Rate Plan Tiers", "quote": "you can configure additional TOU rate tiers under the Exported from site to grid category." }] },
+        { "text": "For DCM: select Demand Charge Management; pick a day type; click the plus icon; fill Tier and Price; adjust start and end times; click Publish", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, To configure DCM rates", "quote": "In the Manage Rate Plan Tiers window, select Demand Charge Management." }] }
+      ],
+      "preconditions": [
+        { "needs": "both Demand Charge Management Enabled and Time-of-Use Energy Shifting Enabled set to Yes on the service point when the rate plan has both TOU and DCM components", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Create rate plans", "quote": "make sure that both the Demand Charge Management Enabled and Time-of-Use Energy Shifting Enabled fields of the service point are set to Yes." }] }
+      ],
+      "constraints": [
+        { "text": "Rate plans are created in the FlexPlus UI or REST APIs; the classic Flex UI has no rate plan tools", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_note1", "quote": "The classic Flex UI doesn't provide any tools to manage rate plans." }] },
+        { "text": "Multiple rate plans can be added to a program for seasonal variation; existing plans can be updated", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Create rate plans", "quote": "You can add multiple rate plans to a program to support varying TOU and DCM rates across seasons." }] }
+      ],
+      "outcomes": [
+        { "text": "The new rate plan appears in the Rate Plans list", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a, step 1", "quote": "The new rate plan appears in the Rate Plans list." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "enable-dcm-tou-on-service-points-classic",
+      "name": "Enable DCM and TOU on service points (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": [],
+      "ui_path": "<program> > Resources > <service point> > Edit Service Point",
+      "steps": [
+        { "text": "Go to the Resources tab under the program and open a service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 1", "quote": "In the classic Flex UI, go to the Resources tab under the program, and then open a service point." }] },
+        { "text": "Click Edit Service Point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 2", "quote": "The Edit Service Point window opens." }] },
+        { "text": "Set Demand Charge Management Enabled to Yes", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 3", "quote": "set the Demand Charge Management Enabled field to Yes." }] },
+        { "text": "Set Time-of-Use Energy Shifting Enabled to Yes", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 4", "quote": "set the Time-of-Use Energy Shifting Enabled field to Yes." }] },
+        { "text": "Click Save", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 5", "quote": "Click Save." }] },
+        { "text": "Repeat for each service point that Flex should steer for DCM and TOU savings", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 6", "quote": "Repeat the procedure for each service point for which you want Flex to steer the assets" }] }
+      ],
+      "preconditions": [
+        { "needs": "service points subscribed to the newly created program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points", "quote": "For all the service points subscribed to the newly created program" }] }
+      ],
+      "constraints": [
+        { "text": "Both DCM and TOU can be enabled for a service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points, step 6 tip", "quote": "You can enable both the DCM and TOU for a service point." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "associate-rate-plan-with-service-point",
+      "name": "Associate a rate plan with a service point",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point", "rate-plan"],
+      "creates": ["rate-plan-association"],
+      "ui_path": "Resources > Service Points > <service point> > Rate Plans > plus icon",
+      "steps": [
+        { "text": "Log on to the FlexPlus UI", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a, step 1", "quote": "Log on to the FlexPlus UI." }] },
+        { "text": "Click Resources and select Service Points", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a, step 2", "quote": "Click Resources, and then select Service Points." }] },
+        { "text": "Go to the Rate Plans page within the service point", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a, step 4", "quote": "Go to the Rate Plans page within the service point." }] },
+        { "text": "Click the plus icon; in Select Rate Plan click an available rate plan and click Select", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a, steps 5-6", "quote": "Click an available rate plan, and then click Select." }] }
+      ],
+      "preconditions": [
+        { "needs": "rate plan exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a, step 6", "quote": "Click an available rate plan" }] },
+        { "needs": "DCM/TOU enabled on the service point first (local bill optimization settings)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for service points", "quote": "After configuring the local bill optimization settings, associate each service point with rate plans." }] }
+      ],
+      "constraints": [
+        { "text": "Only one rate plan per service point; one rate plan can be used by multiple service points", "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a, step 6", "quote": "You can associate only one rate plan with a service point." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-devices-for-tou-dcm",
+      "name": "Configure devices as remotely controllable for TOU and DCM",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        { "text": "For each energy storage or power-producing device under a subscribed service point, set controllable to true", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices", "quote": "The controllable parameter is set to true." }] },
+        { "text": "Set locally_controlled to false", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices", "quote": "The locally_controlled parameter is set to false." }] }
+      ],
+      "preconditions": [
+        { "needs": "devices under service points that have subscribed to the program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices", "quote": "device under a service point that has subscribed to the program" }] },
+        { "needs": "device on-boarding instructions for device parameters", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices, tip", "quote": "For more information about device parameters, see the Device on-boarding instructions section." }] }
+      ],
+      "constraints": [
+        { "text": "Flex sends control signals to storage and power-producing devices at any time during the day, so each must be remotely controllable", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "Additional configuration for devices", "quote": "it's imperative that each such device be added as a remotely controllable device." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Prerequisite on another topic (program creation): 'Create a new DERMS - Aggregate Flexible Capacity - Energy Storage program by following the instructions in the Create a new program section in the Get started with flexibility management topic.'",
+    "Prerequisite on another topic (device parameters): 'For more information about device parameters, see the Device on-boarding instructions section.'",
+    "Sequence stated in-topic: rate plans created, then service points configured ('After configuring the local bill optimization settings, associate each service point with rate plans.'), then devices configured; overall order beyond this is not stated.",
+    "UI variant is mixed: service-point settings are classic Flex UI; rate plan steps (via conref from rate_planpage.dita) are FlexPlus UI; program and device configuration UI is not stated. Topic tagged unknown.",
+    "Conflict/ambiguity: service point enablement is documented only for the classic Flex UI; no FlexPlus UI procedure for 'Demand Charge Management Enabled' and 'Time-of-Use Energy Shifting Enabled' is documented here.",
+    "The rate plan snippet (rate_planpage.dita) says the classic Flex UI has no rate plan tools, and the topic's service point steps use the classic UI; not documented whether FlexPlus can set the service point flags.",
+    "Rate-plan REST APIs rate-plan, rate-tier-set and service_point_rate_plans are named in the snippet but without METHOD /path; no api_ops recorded.",
+    "Ordering of TOU vs DCM prioritisation is by economic gain; how Flex computes economic gain is not documented."
+  ]
+}

@@ -1,6 +1,6 @@
 # DITA Topic Inventory
 
-Filesystem inventory of `documentation/src/xmlsrc/`, re-enumerated on 2026-11-27 (stage 0 baseline reset). API Markdown and `docs/` counts are included below per the stage-0 scope.
+Filesystem inventory of `documentation/src/xmlsrc/`, re-enumerated on 2026-11-27 (stage 0 baseline reset) and refreshed on 2026-12-03 (stage 8 consolidation) from the filesystem. API Markdown and `docs/` counts are included below per the stage-0 scope.
 
 ## Counting Rules
 
@@ -13,53 +13,55 @@ Filesystem inventory of `documentation/src/xmlsrc/`, re-enumerated on 2026-11-27
 
 | Source area | Extracted / topics (N/M) |
 |---|---:|
-| `xmlsrc/` root | 0/3 |
-| `_dita_resources` | 0/18 |
+| `xmlsrc/` root | 3/3 |
+| `_dita_resources` | 17/18 (`sp_snippets` excluded: 0 citations) |
 | `accounts` | 7/7 |
-| `amb` | 0/5 |
+| `amb` | 5/5 |
 | `amb-pdf` | 0/0 |
-| `concepts` | 0/8 |
-| `csr_suite` | 0/1 |
-| `devices` | 67/201 |
-| `dr-mgmt` | 0/3 |
-| `engage` | 0/3 |
+| `concepts` | 8/8 |
+| `csr_suite` | 1/1 |
+| `devices` | 201/201 |
+| `dr-mgmt` | 3/3 |
+| `engage` | 3/3 |
 | `events` | 13/13 |
-| `evse_data_streams` | 0/4 |
-| `faq` | 0/3 |
-| `flex2020` | 0/24 |
-| `flexsaver` | 0/7 |
-| `flexuiadmin` | 3/18 |
-| `grid-asset-req` | 0/1 |
-| `help-flex-saver` | 0/1 |
+| `evse_data_streams` | 4/4 |
+| `faq` | 3/3 |
+| `flex2020` | 24/24 |
+| `flexsaver` | 7/7 |
+| `flexuiadmin` | 18/18 |
+| `grid-asset-req` | 1/1 |
+| `help-flex-saver` | 1/1 |
 | `measure_analyze` | 23/23 |
 | `mgrres` | 10/10 |
-| `monitor` | 2/9 |
+| `monitor` | 9/9 |
 | `partner_device_extn` | 4/4 |
 | `partner_oadr` | 2/2 |
 | `portals` | 12/12 |
-| `prog` | 15/42 |
+| `prog` | 15/42 (27 classic `droms` topics excluded by plan) |
 | `service_points` | 6/6 |
-| `templates` | 0/1 |
+| `templates` | 0/1 (excluded: authoring template) |
 | `themes` | 0/0 |
-| `uploading` | 0/18 |
+| `uploading` | 18/18 |
 | `upsuite_reports` | 13/13 |
-| **Grand total** | **177/460** |
+| **Grand total** | **431/460** |
+
+The 29 topics not extracted are all deliberate exclusions: 27 classic `prog/droms` topics, `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`. Folders `.settings` and `node_modules` also exist under `xmlsrc/` but contain no `.dita` files.
 
 `amb-pdf` and `themes` are present as source folders but contain no `.dita` files. `_dita_resources` has 18 reusable DITA topic files and `templates` has one DITA topic template; both are included rather than excluded by folder name.
 
 ## API Markdown, Specification, and Docs
 
-Counted on the filesystem on 2026-11-27. `N/M` is extracted outputs / source files.
+Counted on the filesystem on 2026-12-03. `N/M` is extracted outputs / source files.
 
 | Source area | Extracted / files (N/M) |
 |---|---:|
-| `api-ref/config/**/*.md` | 10/104 |
-| `api-ref/ops/**/*.md` | 3/74 |
-| `api-ref/*.md` (root, non-recursive) | 0/4 |
-| `api-ref/**/*.md` total | 13/182 |
+| `api-ref/config/**/*.md` | 104/104 |
+| `api-ref/ops/**/*.md` | 74/74 |
+| `api-ref/*.md` (root, non-recursive) | 4/4 |
+| `api-ref/**/*.md` total | 182/182 (evidence-verified by an independent validator) |
 | `docs/**/*.md` | 1/453 |
 
-`api-ref/specification/flex_apis.yaml` has one aggregate output (`flex_apis.yaml.json`) preserving 96 path templates with operation-level records for 35; it is not a per-topic `.md.json` output and is excluded from the table above. The single `docs/` output is `docs/release_notes.md`; the other 452 `docs/` Markdown files are generated/support material that has not been inventoried for extraction scope beyond this count.
+`api-ref/specification/flex_apis.yaml` has one aggregate output (`flex_apis.yaml.json`, regenerated 2026-12-03 by deterministic parse): 96 path templates and 138 operation records; it is not a per-topic `.md.json` output and is excluded from the table above. The single `docs/` output is `docs/release_notes.md`; the other 452 `docs/` Markdown files are generated/support material that has not been inventoried for extraction scope beyond this count.
 
 ## Useful Nested Areas
 
@@ -116,3 +118,7 @@ The path markers are not a full variant audit: for example, neutral folder names
 A fresh recursive filesystem enumeration finds **460 `.dita` files**, matching the prior inventory exactly; every per-folder topic count also matched, including `flexuiadmin` (18) and `monitor` (9), which were flagged for confirmation. Enumerating source-topic outputs matching `*.dita.json` under `kg/extracted/src/xmlsrc/` finds **170**, matching `_summary.md` and `journey-catalog.md` (116 pre-stage-1 outputs plus 54 stage-1 outputs). The three legacy/aggregate outputs `devices/ecobee.json`, `prog/flexplus.json`, and `api-ref/specification/flex_apis.yaml.json` are not counted as source-topic outputs.
 
 Only `kg/extracted/` files were written for this step. `documentation/` was treated as read-only.
+
+## Final Reconciliation (stage 8, 2026-12-03)
+
+A fresh enumeration finds **460 `.dita` files** (unchanged) and **431 `*.dita.json` source-topic outputs** under `kg/extracted/src/xmlsrc/` (the legacy aggregates `devices/ecobee.json` and `prog/flexplus.json` are not counted). The 29 topics without an output are all deliberate exclusions: 27 classic `prog/droms` topics (out of scope by plan), `templates/simple-topic.dita` (authoring template) and `_dita_resources/sp_snippets.dita` (0 citations). API Markdown: 182 sources, 182 outputs. OpenAPI: `flex_apis.yaml` holds 96 paths and 138 operations, all recorded. Every folder is therefore either extracted N of N or listed above with a reason for exclusion. The in-table totals above match `_summary.md` and `journey-catalog.md`.

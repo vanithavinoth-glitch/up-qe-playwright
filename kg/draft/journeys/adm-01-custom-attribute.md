@@ -53,6 +53,10 @@ flowchart TD
 | REQUIRES open-flexplus-settings | Start at Settings under the profile name. | "Use the FlexPlus UI to perform administration tasks like managing custom attributes"; flexplusadmin/_index.dita | stated | medium | [ ] approve [ ] reject [ ] needs-info | |
 | REQUIRES role-custom-attribute-create | A permitted role is needed; sources conflict. | "Create, modify, and delete custom attributes"; user_permissions.dita | stated | low | [ ] approve [ ] reject [ ] needs-info | |
 
+## Stage 7c pointer (2026-12-03): security snippet
+
+The FlexPlus full-access note cited above is a conref from [_dita_resources/security.dita](../../../documentation/src/xmlsrc/_dita_resources/security.dita): "All users except those with the read only or resource aggregator roles have full access to all actions in the FlexPlus UI." The same snippet says users "with any role" can add, update and delete resources through Upload CSV, so the role conflict above now has a second statement against the two-role list. The snippet names no other role and no role creation or assignment. Conflict recorded, not resolved (see gaps.md).
+
 ## Open questions
 
 - Stage 3: which role may create, edit or delete attributes in FlexPlus (role list vs "full access" note)? Is Application Administrator the same as "Flex administrator" (flexuiadmin/_index.dita)? Not documented.

@@ -1,0 +1,66 @@
+{
+  "source": "src/xmlsrc/uploading/partacctmove_csv.dita",
+  "title": "Participant account moves",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "csv-record-A-customer-move-out",
+      "fields": [
+        { "name": "type", "required": true, "allowed": ["A"], "rule": "Indicates that this record is for a participant account; for participant accounts it is A",
+          "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, type", "quote": "Indicates that this record is for a participant account." }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, type", "quote": "For participant accounts, it is" }] },
+        { "name": "action", "required": true, "allowed": ["move"], "rule": "move is the only option available",
+          "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, action", "quote": "is the only option available." }] },
+        { "name": "account_identifier", "required": true, "rule": "Identifier for the parent account from which you want to remove the child account; unique within the Flex tenant; no spaces; no special characters other than hyphen, underscore, period",
+          "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, account_identifier", "quote": "Identifier for the parent account from which you want to remove the child account." }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, account_identifier", "quote": "Must be unique within your Flex tenant" }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, account_identifier", "quote": "Must not contain spaces" }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, account_identifier", "quote": "Must not contain special characters other than the hyphen" }] },
+        { "name": "new_parent_identifier", "required": true, "rule": "Identifier of the participant account to which this account is linked as a child; unique within the tenant; must exist in the Flex database",
+          "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, new_parent_identifier", "quote": "Identifier for the participant account to which this account will be linked as a child account." }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, new_parent_identifier", "quote": "Must exist in your Flex database" }] },
+        { "name": "move_date", "required": true, "rule": "Effective date for the move; format YYYY-MM-DD; same as or later than the current date; shown in program time zone if the multi-time-zone flag is set for the tenant",
+          "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, move_date", "quote": "Effective date for the move." }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, move_date", "quote": "The format is YYYY-MM-DD" }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, move_date", "quote": "Must be the same as, or later than, the current date" }, { "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, move_date", "quote": "If the multi-time-zone flag is set for the tenant, Flex presents the date in the program time zone." }] }
+      ]
+    },
+    {
+      "id": "participant-account",
+      "fields": [
+        { "name": "last_moved_date", "required": null, "rule": "Set by Flex for the child account to the value of move_date",
+          "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Body, bullet 5", "quote": "for the child account to the date specified in the" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "move-participant-account-via-csv",
+      "name": "Move a participant account (with its service points and devices) to a new parent account using a CSV move-out record",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["participant-account"],
+      "creates": [],
+      "ui_path": "not documented in this topic (no UI navigation or upload procedure is given)",
+      "steps": [
+        { "text": "Group move records separately from other records in the Flex-standard CSV file", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Body, bullet 1", "quote": "Group moves separately, as you would other records in your Flex-standard CSV file." }] },
+        { "text": "Add the header row: type,action,account_identifier,new_parent_identifier,move_date", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out header row", "quote": "type,action,account_identifier,new_parent_identifier,move_date" }] },
+        { "text": "Add one data row per move with type A, action move, account_identifier, new_parent_identifier and move_date", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, action", "quote": "is the only option available." }] }
+      ],
+      "preconditions": [
+        { "needs": "new-parent-participant-account-exists-in-flex", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, new_parent_identifier", "quote": "Must exist in your Flex database" }] },
+        { "needs": "move-date-today-or-later", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, move_date", "quote": "Must be the same as, or later than, the current date" }] }
+      ],
+      "constraints": [
+        { "text": "Flex processes the move at the end of the day for the given date.", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Body, bullet 2", "quote": "Flex processes the move at the end of the day for the given date." }] },
+        { "text": "Move only action value is move", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Customer move-out data rows, action", "quote": "is the only option available." }] }
+      ],
+      "outcomes": [
+        { "text": "Account moved with its service points and devices to the new parent account", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "shortdesc", "quote": "You can move a participant account, along with its service points and devices, to a new parent account." }] },
+        { "text": "Active or future subscriptions are deleted automatically", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Body, bullet 3", "quote": "Flex deletes any active or future subscriptions automatically." }] },
+        { "text": "Associated contacts are unlinked but not deleted", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Body, bullet 4", "quote": "Flex unlinks, but does not delete, any contacts associated with the moving account automatically." }] },
+        { "text": "last_moved_date of the child account is set to move_date", "evidence": [{ "file": "src/xmlsrc/uploading/partacctmove_csv.dita", "locator": "Body, bullet 5", "quote": "for the child account to the date specified in the" }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "account_identifier is described as the 'parent account from which you want to remove the child account', while the topic says a participant account is moved to a new parent; it is not documented whether account_identifier holds the moving (child) account or its current parent. Not resolved.",
+    "The topic says Flex sets 'last_moved_date' from 'move_date'; std_csvformat.dita and sample_csv.dita use the header column 'last_move_date' for participant accounts. Inconsistent names; not resolved.",
+    "Record type code A is also used for Participant Accounts in recordtype_csv.dita; the action value distinguishes them (move vs add/edit/del). Not stated in this topic.",
+    "The version header (version:v3) is not mentioned in this topic; the header row shown omits it. Required by std_csvformat.dita for every file.",
+    "UI path, who may upload and FlexPlus vs classic UI applicability are not documented in this topic."
+  ]
+}

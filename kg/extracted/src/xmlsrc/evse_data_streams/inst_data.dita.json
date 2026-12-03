@@ -1,42 +1,73 @@
 {
-  "source_file": "inst_data.dita",
+  "source": "src/xmlsrc/evse_data_streams/inst_data.dita",
   "title": "Instantaneous data points",
-  "shortdesc": "This section lists all relevant instantaneous data points and associated telemetry data streams.",
+  "variants": { "ui": "api" },
   "entities": [
-    "telemetry",
-    "EVSE",
-    "charging session"
+    {
+      "id": "evse-instantaneous-data-streams",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.telemetry (topic stated in evse_data_streams/_index.dita; not repeated in this topic)",
+      "fields": [
+        { "name": "EVSE_TIMESTAMP_UTC", "required": null, "type": "dateTime", "unit": "UTC, ISO 8601 Zulu", "meaning": "Reading timestamp: the date and time of the reading",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Reading timestamp, Description", "quote": "The date and time (in UTC) of the reading, provided in the ISO 8601 Zulu format." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Reading timestamp, Stream name", "quote": "EVSE_TIMESTAMP_UTC" }
+          ] },
+        { "name": "EVSE_INSTANT_VOLTAGE", "required": null, "type": "float", "unit": "volts", "meaning": "Instantaneous voltage",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous voltage, Description", "quote": "Instantaneous voltage reading in volts." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous voltage, Stream name", "quote": "EVSE_INSTANT_VOLTAGE" }
+          ] },
+        { "name": "EVSE_INSTANT_CURRENT", "required": null, "type": "float", "unit": "amperes", "meaning": "Instantaneous current",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous voltage (topic id instantaneous_current), Description", "quote": "Instantaneous current reading in amperes." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous voltage (topic id instantaneous_current), Stream name", "quote": "EVSE_INSTANT_CURRENT" }
+          ] },
+        { "name": "EVSE_INSTANT_POWER_KW", "required": null, "type": "float", "unit": "kW", "meaning": "Instantaneous power",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous power, Description", "quote": "Instantaneous power (in kW) reading." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous power, Stream name", "quote": "EVSE_INSTANT_POWER_KW" }
+          ] },
+        { "name": "EV_STATE_OF_CHARGE", "required": null, "type": "float", "unit": "percentage", "meaning": "Instantaneous state-of-charge",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous state-of-charge, Description", "quote": "Instantaneous state-of-charge (in percentage) reading." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Instantaneous state-of-charge, Stream name", "quote": "EV_STATE_OF_CHARGE" }
+          ] },
+        { "name": "EV_RANGE", "required": null, "type": "float", "unit": "miles", "meaning": "Estimated distance the EV can cover with the current state-of-charge",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Estimated distance, Description", "quote": "The estimated distance (in miles) the EV can cover with the current state-of-charge." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Estimated distance, Stream name", "quote": "EV_RANGE" }
+          ] },
+        { "name": "EV_PLUG_STATUS", "required": null, "type": "Boolean", "unit": "not documented", "meaning": "Whether the charging cable is plugged into the EV's charging port",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: EV plug status, Description", "quote": "indicates whether the charging cable is plugged into the EV's charging port." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: EV plug status, Stream name", "quote": "EV_PLUG_STATUS" }
+          ] },
+        { "name": "EV_CHARGE_COMPLETION_TIME", "required": null, "type": "dateTime", "unit": "UTC, ISO 8601 Zulu", "meaning": "Time when the EV is expected to be fully charged",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Charge completion time, Description", "quote": "The time (in UTC) when the EV is expected to be fully charged, provided in the ISO 8601 Zulu format." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: Charge completion time, Stream name", "quote": "EV_CHARGE_COMPLETION_TIME" }
+          ] },
+        { "name": "EVSE_CHARGER_TYPE", "required": null, "type": "string", "unit": "not documented", "meaning": "Type of the charger (level 1, level 2, or DC fast charger)",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: EV charger type, Description", "quote": "The type of the charger (level 1, level 2, or DC fast charger)." },
+            { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "Data point: EV charger type, Stream name", "quote": "EVSE_CHARGER_TYPE" }
+          ] }
+      ],
+      "timestamp_semantics": "In the sample messages the payload timestamp_utc indicates the time when the measure was recorded.",
+      "evidence": [
+        { "file": "src/xmlsrc/evse_data_streams/inst_data.dita", "locator": "body", "quote": "These data points are collected at any instant within a charging session." },
+        { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Interval start time > Sample message, note (id measure-timestamp, conref)", "quote": "timestamp_utc indicates the time when the measure was recorded." }
+      ]
+    }
   ],
-  "tasks": [
-    "Query telemetry data"
-  ],
-  "preconditions": {
-    "stated": [],
-    "implied": [
-      "Flex tenant provisioned",
-      "EVSE devices present"
-    ],
-    "inferred": []
-  },
-  "constraints": [],
-  "data_formats": [],
-  "api_links": [],
-  "stream_types": [
-    "EVSE_TIMESTAMP_UTC",
-    "EVSE_INSTANT_VOLTAGE",
-    "EVSE_INSTANT_CURRENT",
-    "EVSE_INSTANT_POWER_KW",
-    "EV_STATE_OF_CHARGE",
-    "EV_RANGE",
-    "EV_PLUG_STATUS",
-    "EV_CHARGE_COMPLETION_TIME",
-    "EVSE_CHARGER_TYPE"
-  ],
-  "variants": {
-    "ui": "api"
-  },
-  "customer_types": [
-    "EVSE Operator"
-  ],
-  "raw_content_summary": "9840 characters of content extracted. Key topics: telemetry, EVSE, charging session"
+  "tasks": [],
+  "open_questions": [
+    "Reference topic only: no procedure, preconditions or outcomes are documented here; the publishing procedure is in evse_data_streams/_index.dita.",
+    "No REST API operation is named: not documented. Direction (Message Bus publish) is stated only in evse_data_streams/_index.dita.",
+    "The topic title for EVSE_INSTANT_CURRENT is 'Data point: Instantaneous voltage' (same as the voltage topic) although the description says current in amperes; recorded as EVSE_INSTANT_CURRENT per Description and Stream name.",
+    "EV_STATE_OF_CHARGE is described as a percentage, but sample values are 1.2 and 0.1; whether values are percent or fractions is not documented.",
+    "Allowed values for EVSE_CHARGER_TYPE are described in text (level 1, level 2, or DC fast charger) but the exact string format is not defined; the sample uses 'level 2'.",
+    "Units for EV_PLUG_STATUS and EVSE_CHARGER_TYPE: not documented (Boolean and string).",
+    "variants.ui set to 'api' because this is Kafka Message Bus telemetry reference content."
+  ]
 }

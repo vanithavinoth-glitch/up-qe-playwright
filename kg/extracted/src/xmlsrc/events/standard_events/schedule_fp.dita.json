@@ -25,7 +25,7 @@
       ],
       "constraints": [
         { "text": "Dashboard applies to DR- programs and battery charge/discharge events only; not flexibility dispatch for DERMS energy storage",
-          "evidence": [{ "file": "src/xmlsrc/events/standard_events/schedule_fp.dita", "locator": "Note", "quote": "relevant only for demand response programs" }] },
+          "evidence": [{ "file": "src/xmlsrc/events/standard_events/_index.dita", "locator": "Note", "quote": "relevant only for demand response programs" }] },
         { "text": "Mandatory events: resources cannot opt out",
           "evidence": [{ "file": "src/xmlsrc/events/standard_events/schedule_fp.dita", "locator": "step 5", "quote": "You can't opt resources out of an event in Flex if the event is a mandatory event." }] }
       ],

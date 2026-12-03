@@ -1,0 +1,506 @@
+{
+  "source": "src/xmlsrc/flex2020/mkt_prod_create.dita",
+  "title": "Create market products",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "droop-curve",
+      "fields": [
+        {
+          "name": "Name",
+          "required": true,
+          "rule": "A name for the droop curve",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create a DYNAMIC_FREQUENCY_RESPONSE market product, step 1.4", "quote": "A name for the droop curve that you are going to define." }]
+        },
+        {
+          "name": "Nominal (Hz)",
+          "required": true,
+          "rule": "The nominal grid frequency",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "The nominal grid frequency." }]
+        },
+        {
+          "name": "Low Start (Hz)",
+          "required": false,
+          "rule": "Injection power starting frequency; omit together with Low Stop for a single-sided curve",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "The injection power starting frequency; when the grid frequency falls below this value" }]
+        },
+        {
+          "name": "Low Stop (Hz)",
+          "required": false,
+          "rule": "Maximum injection power frequency",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "The maximum injection power frequency;" }]
+        },
+        {
+          "name": "High Start (Hz)",
+          "required": false,
+          "rule": "Withdraw power starting frequency; omit together with High Stop for a single-sided curve",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "The withdraw power starting frequency;" }]
+        },
+        {
+          "name": "High Stop (Hz)",
+          "required": false,
+          "rule": "Maximum withdraw power frequency",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "The maximum withdraw power frequency;" }]
+        }
+      ]
+    },
+    {
+      "id": "market-product",
+      "fields": [
+        {
+          "name": "Name",
+          "required": true,
+          "rule": "Unique name",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create an EVENT_BASED market product, step 3", "quote": "Type a unique name in the Name field." }]
+        },
+        {
+          "name": "Market",
+          "required": true,
+          "allowed": ["not documented (one of the available markets)", "AEMO-NEM (for FCAS operations)"],
+          "rule": "Select one of the available markets; AEMO-NEM for Frequency Control Ancillary Services (FCAS) operations",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE, step 2.4 note", "quote": "For Frequency Control Ancillary Services (FCAS) operations, select AEMO-NEM." }]
+        },
+        {
+          "name": "Product type",
+          "required": true,
+          "allowed": ["DYNAMIC_FREQUENCY_RESPONSE", "EVENT_BASED"],
+          "rule": "Select the product type",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE, step 2.5", "quote": "Select DYNAMIC_FREQUENCY_RESPONSE as the product type." },
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "EVENT_BASED, step 5", "quote": "Select EVENT_BASED as the product type." }
+          ]
+        },
+        {
+          "name": "Commitment type",
+          "required": true,
+          "allowed": ["DROOP_CURVE_COMMITMENT", "FLEXIBILITY_BASED", "ABSOLUTE_POWER_DISPATCH"],
+          "rule": "DROOP_CURVE_COMMITMENT for DYNAMIC_FREQUENCY_RESPONSE; FLEXIBILITY_BASED or ABSOLUTE_POWER_DISPATCH for EVENT_BASED",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE, step 2.6", "quote": "Select DROOP_CURVE_COMMITMENT as the commitment type." },
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "EVENT_BASED, step 6", "quote": "Select FLEXIBILITY_BASED as the commitment type." },
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "EVENT_BASED, ABSOLUTE_POWER_DISPATCH step 6", "quote": "Select ABSOLUTE_POWER_DISPATCH as the commitment type." }
+          ]
+        },
+        {
+          "name": "Droop curve",
+          "required": true,
+          "rule": "Only for DYNAMIC_FREQUENCY_RESPONSE: select the droop curve created in step 1",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE, step 2.7", "quote": "Select the droop curve that you created in step 1." }]
+        }
+      ]
+    },
+    {
+      "id": "market-product-eligibility",
+      "fields": [
+        {
+          "name": "Market Product",
+          "required": true,
+          "rule": "Field in Add Market Product Eligibility window (program level and device level)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Add market products to a program", "quote": "Set the Market Product field to the market product that you created." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "create-droop-curve",
+      "name": "Create a droop curve",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["droop-curve"],
+      "ui_path": "Energy Markets > Droop Curves > plus icon > Add Droop Curve",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the FlexPlus UI and click Energy Markets",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE, step 1.1", "quote": "Log on to the FlexPlus UI, and then click Energy Markets." }]
+        },
+        {
+          "order": 2,
+          "text": "Select the Droop Curves option",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.2", "quote": "Select the Droop Curves option." }]
+        },
+        {
+          "order": 3,
+          "text": "Click the plus icon; the Add Droop Curve window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.3", "quote": "The Add Droop Curve window opens." }]
+        },
+        {
+          "order": 4,
+          "text": "Specify Name, Nominal (Hz), Low Start (Hz), Low Stop (Hz), High Start (Hz), High Stop (Hz)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "Specify the following details:" }]
+        },
+        {
+          "order": 5,
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.5", "quote": "Click Submit." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "A single-sided droop curve is created by omitting the Low Start/Low Stop values or the High Start/High Stop values",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 1.4", "quote": "You can create a single-sided droop curve by omitting the" }]
+        },
+        {
+          "text": "Market product capability is FlexPlus UI only; do not use the classic Flex UI for market product operations",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "conbody note", "quote": "You can use the market product capability only with the FlexPlus UI." },
+            { "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "mkt-droms-limitation (conref in note)", "quote": "Don't use the classic Flex UI for any market product operations" }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-dynamic-frequency-response-market-product",
+      "name": "Create a DYNAMIC_FREQUENCY_RESPONSE market product",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["droop-curve"],
+      "creates": ["market-product"],
+      "ui_path": "Energy Markets > Market Products > plus icon > Add Market Product",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Click Energy Markets, and then select the Market Products option",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.1", "quote": "In the FlexPlus UI, click Energy Markets, and then select the Market Products option." }]
+        },
+        {
+          "order": 2,
+          "text": "Click the plus icon; the Add Market Product window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.2", "quote": "The Add Market Product window opens." }]
+        },
+        {
+          "order": 3,
+          "text": "Type a unique name in the Name field",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.3", "quote": "Type a unique name in the Name field." }]
+        },
+        {
+          "order": 4,
+          "text": "Select one of the available markets (AEMO-NEM for FCAS operations)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.4", "quote": "Select one of the available markets." }]
+        },
+        {
+          "order": 5,
+          "text": "Select DYNAMIC_FREQUENCY_RESPONSE as the product type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.5", "quote": "Select DYNAMIC_FREQUENCY_RESPONSE as the product type." }]
+        },
+        {
+          "order": 6,
+          "text": "Select DROOP_CURVE_COMMITMENT as the commitment type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.6", "quote": "Select DROOP_CURVE_COMMITMENT as the commitment type." }]
+        },
+        {
+          "order": 7,
+          "text": "Select the droop curve created in step 1",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.7", "quote": "Select the droop curve that you created in step 1." }]
+        },
+        {
+          "order": 8,
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.8", "quote": "Click Submit." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "droop-curve-created",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.7", "quote": "Select the droop curve that you created in step 1." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "AEMO-NEM selection prompts Flex to use FCAS-tailored optimization logic",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "step 2.4 note", "quote": "This selection prompts Flex to use an optimization logic that has been tailored for FCAS markets." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-flexibility-based-market-product",
+      "name": "Create a FLEXIBILITY_BASED market product",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["market-product"],
+      "ui_path": "Energy Markets > Market Products > plus icon > Add Market Product",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Click Energy Markets, and then select the Market Products option",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 1", "quote": "In the FlexPlus UI, click Energy Markets, and then select the Market Products option." }]
+        },
+        {
+          "order": 2,
+          "text": "Click the plus icon; the Add Market Product window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 2", "quote": "The Add Market Product window opens." }]
+        },
+        {
+          "order": 3,
+          "text": "Type a unique name in the Name field",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 3", "quote": "Type a unique name in the Name field." }]
+        },
+        {
+          "order": 4,
+          "text": "Select one of the available markets",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 4", "quote": "Select one of the available markets." }]
+        },
+        {
+          "order": 5,
+          "text": "Select EVENT_BASED as the product type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 5", "quote": "Select EVENT_BASED as the product type." }]
+        },
+        {
+          "order": 6,
+          "text": "Select FLEXIBILITY_BASED as the commitment type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 6", "quote": "Select FLEXIBILITY_BASED as the commitment type." }]
+        },
+        {
+          "order": 7,
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent1, step 7", "quote": "Click Submit." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Choose FLEXIBILITY_BASED to deliver flexibility relative to a baseline",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create an EVENT_BASED market product, list", "quote": "Choose this type of market product when you want to deliver flexibility relative to a baseline." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-absolute-power-dispatch-market-product",
+      "name": "Create an ABSOLUTE_POWER_DISPATCH market product",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["market-product"],
+      "ui_path": "Energy Markets > Market Products > plus icon > Add Market Product",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Click Energy Markets, and then select the Market Products option",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 1", "quote": "In the FlexPlus UI, click Energy Markets, and then select the Market Products option." }]
+        },
+        {
+          "order": 2,
+          "text": "Click the plus icon; the Add Market Product window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 2", "quote": "The Add Market Product window opens." }]
+        },
+        {
+          "order": 3,
+          "text": "Type a unique name in the Name field",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 3", "quote": "Type a unique name in the Name field." }]
+        },
+        {
+          "order": 4,
+          "text": "Select one of the available markets",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 4", "quote": "Select one of the available markets." }]
+        },
+        {
+          "order": 5,
+          "text": "Select EVENT_BASED as the product type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 5", "quote": "Select EVENT_BASED as the product type." }]
+        },
+        {
+          "order": 6,
+          "text": "Select ABSOLUTE_POWER_DISPATCH as the commitment type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 6", "quote": "Select ABSOLUTE_POWER_DISPATCH as the commitment type." }]
+        },
+        {
+          "order": 7,
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_flexevent2, step 7", "quote": "Click Submit." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Choose ABSOLUTE_POWER_DISPATCH to deliver absolute power values to energy resources without a baseline",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create an EVENT_BASED market product, list", "quote": "Choose this type of market product when you want to deliver absolute power values to your energy resources without a baseline." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-market-product-parameters",
+      "name": "Create market product parameters (optional, via Uplight Flex Client Success)",
+      "variants": { "ui": "unknown", "note": "No UI or API procedure documented; handled by contacting Uplight Flex Client Success." },
+      "operates_on": ["market-product"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        {
+          "order": 1,
+          "text": "After successfully creating a market product, contact Uplight Flex Client Success to check if the product needs additional parameters",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create market product parameters", "quote": "contact Uplight Flex Client Success to check if your market product needs to be configured with additional parameters." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "market-product-created",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create market product parameters", "quote": "After successfully creating a market product" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Optional; complete if the use case requires additional product parameters; Flex does not allow creating parameters without Uplight Flex Client Success",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create market product parameters, note", "quote": "This is an optional procedure." },
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Create market product parameters", "quote": "Flex doesn't allow you to create market product parameters without the help of Uplight Flex Client Success." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-market-product-to-program",
+      "name": "Add market products to a program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "market-product"],
+      "creates": ["market-product-eligibility"],
+      "ui_path": "Programs > <DERMS - Aggregate Flexible Capacity - Energy Storage program> > Market Products > plus icon > Add Market Product Eligibility",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Go to the Programs tab",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 1", "quote": "In the FlexPlus UI, go to the Programs tab." }]
+        },
+        {
+          "order": 2,
+          "text": "Open the DERMS - Aggregate Flexible Capacity - Energy Storage program that represents your resource pool",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 2", "quote": "Open the DERMS - Aggregate Flexible Capacity - Energy Storage program that represents your resource pool." }]
+        },
+        {
+          "order": 3,
+          "text": "Go to the Market Products tab",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 3a", "quote": "Go to the Market Products tab." }]
+        },
+        {
+          "order": 4,
+          "text": "Click the plus icon; the Add Market Product Eligibility window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 3b", "quote": "The Add Market Product Eligibility window opens." }]
+        },
+        {
+          "order": 5,
+          "text": "Set the Market Product field to the market product that you created",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 3c", "quote": "Set the Market Product field to the market product that you created." }]
+        },
+        {
+          "order": 6,
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 3d", "quote": "Click Submit." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "market-product-created",
+          "basis": "implied",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 3c", "quote": "Set the Market Product field to the market product that you created." }]
+        },
+        {
+          "needs": "program-derms-aggregate-flexible-capacity-energy-storage",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, step 2", "quote": "Open the DERMS - Aggregate Flexible Capacity - Energy Storage program" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "You can assign multiple market products to a program",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, tip", "quote": "You can assign multiple market products to a program." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "assign-market-product-to-subscribed-devices",
+      "name": "Assign the market product to the devices subscribed to the program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["device", "market-product", "program"],
+      "creates": ["market-product-eligibility"],
+      "ui_path": "<device> > Market Products tab > plus icon > Add Market Product Eligibility",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Open each device that has subscribed to the program",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 1", "quote": "In the FlexPlus UI, open each device that has subscribed to the program." }]
+        },
+        {
+          "order": 2,
+          "text": "Go to the Market Products tab",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 2", "quote": "Go to the Market Products tab." }]
+        },
+        {
+          "order": 3,
+          "text": "Click the plus icon; the Add Market Product Eligibility window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 3", "quote": "The Add Market Product Eligibility window opens." }]
+        },
+        {
+          "order": 4,
+          "text": "Set the Market Product field to the market product assigned to the program",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 4", "quote": "Set the Market Product field to the market product that you assigned to the program." }]
+        },
+        {
+          "order": 5,
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 5", "quote": "Click Submit." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "market-product-added-to-program",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 4", "quote": "the market product that you assigned to the program." }]
+        },
+        {
+          "needs": "devices-subscribed-to-program",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, devices step 1", "quote": "open each device that has subscribed to the program." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Each device must be associated with at least one of the program's market products; multiple allowed provided they are associated with the program too",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, closing paragraph", "quote": "Each device must be associated with at least one of the market products associated with the program." },
+            { "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_prod_to_prog1, closing paragraph", "quote": "provided those market products are associated with the program too." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "constraints_topic_level": [
+    {
+      "text": "Flex does not support controllable service points with market products; a controllable service point must subscribe only to a program with no market products, and its underlying devices must have no market products",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Additional constraints, bullet 1", "quote": "Flex doesn't support controllable service points with market products." }]
+    },
+    {
+      "text": "Market products do not support a service point subscribed to multiple programs; when it does, none of the programs may have market products",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "Additional constraints, bullet 2", "quote": "However, Flex market products don't support this configuration." }]
+    }
+  ],
+  "open_questions": [
+    "Conref consumers: abs_power_commit.dita reuses mkt_fcr_create_flexevent2 (ABSOLUTE_POWER_DISPATCH steps) and mkt_prod_to_prog1 (program/device assignment) from this file; the FLEXIBILITY_BASED steps (mkt_fcr_create_flexevent1) are not reused there.",
+    "The 'Add market products to a program' block is hard-wired to the 'DERMS - Aggregate Flexible Capacity - Energy Storage' program type even though the same block is conref'd from other topics; support for other program types is not documented.",
+    "Market field values: only 'AEMO-NEM' (for FCAS) is named; the list of available markets is not documented.",
+    "Terminology: 'Uplight Flex Client Success' here vs 'Uplight Client Success' in discrete_power.dita.",
+    "The note says market products are 'only with the FlexPlus UI'; abs_power_commit.dita says absolute power dispatch is 'FlexPlus UI or REST APIs'. No REST operation is named in this topic (not documented).",
+    "The 'Market Products' step for devices says 'open each device that has subscribed to the program' without a UI path to the device (Resources > Devices) - not documented.",
+    "Step 1 label 'Create a droop curve' vs 'Droop Curves option': whether prerequisites such as energy markets existing are required is not documented."
+  ]
+}

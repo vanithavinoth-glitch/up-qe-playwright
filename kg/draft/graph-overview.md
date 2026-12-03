@@ -1,6 +1,6 @@
 # FlexPlus Journey Graph Overview
 
-**Status:** All journeys are proposed. This overview plots the 20 catalog journeys and their reuse/prerequisite relationships; task, API, check, and evidence edges remain in [graph.json](graph.json).
+**Status:** All journeys are proposed. This overview plots the 26 catalog journeys and their reuse/prerequisite relationships; task, API, check, and evidence edges remain in [graph.json](graph.json).
 
 ```mermaid
 flowchart LR
@@ -16,11 +16,14 @@ flowchart LR
     S03["S-03 · Create program"]
     S04["S-04 · Subscribe resources"]
     S05["S-05 · EVSE + SubMeter subscription"]
+    S09["S-09 · Market product"]
   end
 
   subgraph SHARED[Shared and customer]
     S06["S-06 · Read device telemetry"]
     S07["S-07 · Enroll in FlexSaver"]
+    S08["S-08 · Bulk CSV upload"]
+    S10["S-10 · Simulated site operation API"]
   end
 
   subgraph EVENTS[Events]
@@ -30,6 +33,9 @@ flowchart LR
     EVT04["EVT-04 · Event portfolio"]
     EVT05["EVT-05 · Manage events"]
     EVT06["EVT-06 · Event REST API"]
+    EVT07["EVT-07 · Flexibility commitment"]
+    EVT08["EVT-08 · Absolute power commitment"]
+    EVT09["EVT-09 · Frequency response FCAS"]
   end
 
   subgraph MEASURE[Monitor and Measure]
@@ -50,6 +56,18 @@ flowchart LR
   S06 -. "telemetry read, relation implied" .-> SET02
   S07 -. "device enrollment path" .-> SET02
 
+  S09 -- "market product eligibility" --> EVT07
+  S09 --> EVT08
+  S09 --> EVT09
+  S03 -. "implied" .-> EVT07
+  S04 -. "implied" .-> EVT07
+  S03 --> EVT08
+  S03 --> EVT09
+  EVT07 -. "related" .-> EVT03
+  S08 -. "CSV variant" .-> S04
+  S08 -. "devices CSV" .-> SET02
+  S08 -. "accounts and service points CSV" .-> S01
+
   S01 -. "resource setup as needed" .-> EVT01
   SET02 -. "device-target path" .-> EVT01
   S02 -. "Ecobee variant" .-> EVT01
@@ -63,6 +81,7 @@ flowchart LR
   S03 --> EVT04
   S04 -. "when target resources require it" .-> EVT04
   S03 --> EVT06
+  S03 -. "program for the event inventory" .-> EVT05
   S04 -. "API resource subscription as needed" .-> EVT06
 
   EVT01 -. "scheduled/past event inventory" .-> EVT05
@@ -89,4 +108,4 @@ flowchart LR
   ADM03 -. "notification configuration" .-> EVT04
 ```
 
-Solid arrows show documented core prerequisites or report inputs. Dashed arrows show conditional reuse, applicability, or configuration links; they should not be read as universal prerequisites. The graph reflects partial source extraction, as detailed in [the extraction summary](../extracted/_summary.md).
+Solid arrows show documented core prerequisites or report inputs. Dashed arrows show conditional reuse, applicability, or configuration links; they should not be read as universal prerequisites. S-10 has no journey-to-journey edge in graph.json yet, so it is shown without arrows. The S-07 to SET-02 link ("device enrollment path") and the EVT-01..04 to EVT-05 and MM-02 / EVT-06 to MM-03 arrows are drawn from the journey pages; graph.json holds no matching journey-level edge for them. The graph reflects partial source extraction, as detailed in [the extraction summary](../extracted/_summary.md).

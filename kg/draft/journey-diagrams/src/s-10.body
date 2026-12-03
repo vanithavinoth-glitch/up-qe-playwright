@@ -1,0 +1,24 @@
+S-10 · Simulate site operation with forecast and Planning Optimizer APIs (API-only candidate, stage 7b)
+start(["Start"]):::start
+pre["Prerequisites (stated)<br/>accounts, service points and devices set up in Flex<br/>a DER program with rate plan details for DCM charge and TOU cost<br/>API authentication from Uplight Flex Client Success<br/>CHP contrived power values uploaded by Uplight if CHP is used"]:::pre
+ref["How to do these: S-01, S-03, S-04, SET-02 (FlexPlus paths); not documented in the topic"]:::ref
+s1["1 Post gross site load forecast<br/>POST /api/operations/v1/forecast/results"]:::api
+s2["2 Trigger PV forecasting<br/>POST /api/operations/v1/forecast<br/>path not in flex_apis.yaml"]:::api
+s3["3 Retrieve PV forecast, wait half an hour after 201<br/>GET /api/operations/v2/forecast/results"]:::api
+s4["4 Calculate real-time baseline outside Flex<br/>gross load minus PV, sample Python script"]:::note
+s5["5 Post real-time baseline<br/>POST /api/operations/v1/forecast/results"]:::api
+s6["6 Run Planning Optimizer<br/>POST /api/operations/v1/optimize"]:::api
+s7["7 Retrieve planned net load, after the previous request shows 201<br/>GET /api/operations/v1/timeseries/"]:::api
+s8["8 Retrieve thresholds for each controllable device<br/>GET /api/operations/v1/thresholds/{resource_uid}<br/>no order stated"]:::api
+out["Outcome: planned net load per resource<br/>comparison with site load to calculate savings is not documented<br/>wait time after the optimizer not documented"]:::gap
+noui["No UI path exists in the source"]:::note
+cf["Conflicts: pool_uid vs program_uid in request bodies<br/>PV retrieve URL partly garbled, start_utc required but not in the URL<br/>timeseries path with and without a placeholder"]:::gap
+q1["SME Q1: Is this a confirmed journey or only a candidate?<br/>Is Plan Flex a planning journey?"]:::q
+q2["SME Q2: Correct paths and request fields for the forecast trigger and timeseries?"]:::q
+start --> pre --> s1 --> s2 --> s3 --> s4 --> s5 --> s6 --> s7 --> s8
+s7 --> out
+ref -.- pre
+noui -.- start
+cf -.- s6
+q1 -.-> out
+q2 -.-> s2

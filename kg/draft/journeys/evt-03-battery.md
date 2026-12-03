@@ -10,6 +10,8 @@
 
 ## Ordered steps
 
+**Stage 7b pointer (2026-12-03).** Related but separate journeys from `flex2020`: [EVT-07](evt-07-flexibility-commitment.md) (flexibility commitment event on the Market VPP dashboard, same program type), [EVT-08](evt-08-absolute-power-commitment.md), [EVT-09](evt-09-frequency-response-fcas.md) and the shared [S-09](s-09-market-product.md). `flex2020/flex_event/flex_event_classic.dita` also mentions Fully charge / Fully discharge in the classic UI (excluded; its final dispatch action is not documented). No step on this page changed.
+
 1. Select the required energy-storage program.
 2. Schedule a Standard event without a template; set event times and choose PROGRAM, RESOURCE, or GROUP dispatch.
 3. Select Fully charge or Fully discharge, review the summary, and publish.

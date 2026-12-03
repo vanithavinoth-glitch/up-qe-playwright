@@ -16,6 +16,10 @@ q1["SME Q1: How does a user create a subscription in FlexPlus UI?"]:::q
 q2["SME Q2: Is Publish the dispatch? Docs never call it dispatch"]:::q
 q3["SME Q3: Is the post-bulk-add wait required for small QE data sets?"]:::q
 q4["SME Q4: Does a new program need enabling?"]:::q
+catmap["Catalog mapping: EVT-01 variant (EcobeePlus, DR - Direct Load Control)<br/>Composes S-01, S-02, SET-02, S-03, S-04 and EVT-01<br/>No separate catalog ID"]:::ref
+q5["SME Q5: Which event stage follows Publish?<br/>Docs list Draft, Idle, Pending, Active, Completed, Canceled, Deleted<br/>Subscription can be at account, service point or device level:<br/>is a minimal account-level journey enough?"]:::q
+catmap -.- start
+q5 -.-> c8
 start --> c1 --> c2 --> c3
 x -.-> c3
 start --> c4 --> en --> c5

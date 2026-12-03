@@ -87,7 +87,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
               "locator": "Check privileges",
-              "quote": "To create and configure programs in Flex, you need program manager or application administrator permission."
+              "quote": "To create and configure programs in Flex, you need the program manager or application administrator permission."
             }
           ]
         }
@@ -99,7 +99,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
               "locator": "body > note",
-              "quote": "While some tasks can be performed by using the FlexPlus UI, it's recommended that the classic Flex UI be used for DR management."
+              "quote": "it's recommended that the classic Flex UI be used for DR management."
             }
           ]
         }
@@ -143,7 +143,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
               "locator": "Check privileges",
-              "quote": "To create and configure programs in Flex, you need program manager or application administrator permission."
+              "quote": "To create and configure programs in Flex, you need the program manager or application administrator permission."
             }
           ]
         }
@@ -155,7 +155,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
               "locator": "Create a new program (classic) > step 3",
-              "quote": "Program name may contain only alphanumeric characters, hyphens (-), and underscores (_)."
+              "quote": "Program name may contain only alphanumeric characters (numbers, upper-and lower-case letters, hyphens (-), and underscores (_))."
             }
           ]
         },
@@ -188,7 +188,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
               "locator": "Create a new program (classic) > step 7",
-              "quote": "Flex creates the program, opens the Resources tab, and displays: Program created. Now you can change the program options."
+              "quote": "Program created. Now you can change the program options."
             }
           ]
         }
@@ -227,7 +227,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-dlc.dita",
               "locator": "Configure program parameters",
-              "quote": "Multiple tabs under the program present a set of parameters that can be configured."
+              "quote": "Multiple tabs under the program present a set of parameters that can be configured to control how the program works."
             }
           ]
         }

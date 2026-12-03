@@ -1,0 +1,71 @@
+---
+title: "S-08 · Bulk CSV upload, Flex-standard CSV (confidence: low)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+f1["Prepare file<br/>Version header first, comma or pipe, UTF-8,<br/>10 MB max, header row per record type and action"]:::pre
+f2["Choose record type codes<br/>A, S, D/D_2, C, CT, CT_CC/CT_CC_2, CT_CO/CT_CO_2, RT, E, EP"]:::pre
+f3["Optional: sample CSV<br/>UI path not tagged FlexPlus or classic"]:::note
+start --> f1 --> f2
+f3 -.-> f1
+subgraph ORD["Stated record order"]
+  r1["A: participant accounts<br/>create first"]:::step
+  r2["S: service points<br/>after accounts"]:::step
+  r3["D / D_2: devices<br/>after service points<br/>(SET-02 CSV variant)"]:::step
+  rc["C: contacts<br/>any time"]:::step
+  r1 --> r2 --> r3
+end
+f2 --> r1
+f2 --> rc
+rs["CT: resource subscriptions<br/>(S-04 CSV variant)<br/>order not stated"]:::gap
+rx["CT_CC commitments, CT_CO contract contacts,<br/>RT transfers, A move-outs, C unlink,<br/>E and EP event records<br/>order not stated"]:::gap
+r3 -.-> rs
+rs -.-> rx
+d1{"Upload via?"}:::dec
+r3 --> d1
+rs --> d1
+rx --> d1
+subgraph UIP["FlexPlus UI"]
+  u1["Log on, Reports > CSV<br/>Upload CSV page"]:::ui
+  u2["Drag and drop the file<br/>or click the arrow button"]:::ui
+  u1 --> u2
+end
+subgraph APIP["REST API (legacy customer_data)"]
+  pre2["Prerequisite<br/>Flex webservices user role,<br/>username and password"]:::pre
+  a1["POST /api/v1/customer_data/accounts/csv<br/>multipart/form-data: file, optional username"]:::api
+  pre2 --> a1
+end
+cl["Classic UI upload<br/>Resources > Manage > Import from CSV<br/>EXCLUDED (classic)"]:::stop
+d1 -->|FlexPlus UI| u1
+d1 -->|API| pre2
+d1 -.-> cl
+chk["Check<br/>Page acknowledges completion, success or not;<br/>CSV Upload Result email<br/>Not tagged by UI variant; API result not documented"]:::done
+u2 --> chk
+a1 --> chk
+err["Error messages<br/>e.g. ingestion aborted when errors exceed 30% of records"]:::ref
+chk --> err
+c1["Conflict: version header version:v3,, vs ,,, vs none; required or not"]:::gap
+c2["Conflict: type codes, C for contacts and subscriptions,<br/>A for accounts and move-outs; E, RT, CT_2 unlisted;<br/>EP vs E in event_participation"]:::gap
+c3["Conflict: who may upload<br/>any role vs administrator roles"]:::gap
+q1["SME Q1: Which record types does Reports > CSV accept?"]:::q
+q2["SME Q2: Full processing order across all record types?"]:::q
+q3["SME Q3: Is the customer_data API still supported?<br/>How does an API caller see the result?"]:::q
+c1 -.-> f1
+c2 -.-> f2
+c3 -.-> d1
+q1 -.-> u1
+q2 -.-> rx
+q3 -.-> a1
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

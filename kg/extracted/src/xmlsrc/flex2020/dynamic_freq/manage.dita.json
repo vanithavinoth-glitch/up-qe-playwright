@@ -1,0 +1,225 @@
+{
+  "source": "src/xmlsrc/flex2020/dynamic_freq/manage.dita",
+  "title": "Managing dynamic frequency",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "droop-curve",
+      "fields": [
+        { "name": "Name", "required": true, "rule": "A name for the droop curve (from conref snippet)", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1", "quote": "A name for the droop curve that you are going to define." }] },
+        { "name": "Nominal (Hz)", "required": true, "rule": "The nominal grid frequency", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1", "quote": "The nominal grid frequency." }] },
+        { "name": "Low Start (Hz)", "required": false, "rule": "Injection power starting frequency; may be omitted together with Low Stop for a single-sided curve", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1", "quote": "The injection power starting frequency; when the grid frequency falls below this value" }] },
+        { "name": "Low Stop (Hz)", "required": false, "rule": "Maximum injection power frequency; threshold for which Flex caps the increase in power output or decrease in load", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1", "quote": "The maximum injection power frequency; this is the threshold frequency" }] },
+        { "name": "High Start (Hz)", "required": false, "rule": "Withdraw power starting frequency; may be omitted together with High Stop for a single-sided curve", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1", "quote": "The withdraw power starting frequency; when the grid frequency exceeds this value" }] },
+        { "name": "High Stop (Hz)", "required": false, "rule": "Maximum withdraw power frequency; threshold for which Flex caps the decrease in power output or increase in load", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1", "quote": "The maximum withdraw power frequency; this is the threshold frequency" }] }
+      ]
+    },
+    {
+      "id": "market-product-dynamic-frequency-response",
+      "fields": [
+        { "name": "Name", "required": true, "rule": "Unique name", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2", "quote": "Type a unique name in the Name field." }] },
+        { "name": "Market", "required": true, "allowed": ["AEMO-NEM (for FCAS)"], "rule": "Select one of the available markets; for FCAS select AEMO-NEM, which prompts Flex to use FCAS-tailored optimization logic", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2", "quote": "For Frequency Control Ancillary Services (FCAS) operations, select AEMO-NEM." }] },
+        { "name": "Product type", "required": true, "allowed": ["DYNAMIC_FREQUENCY_RESPONSE"], "rule": "Select as product type", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2", "quote": "Select DYNAMIC_FREQUENCY_RESPONSE as the product type." }] },
+        { "name": "Commitment type", "required": true, "allowed": ["DROOP_CURVE_COMMITMENT"], "rule": "Select as commitment type", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2", "quote": "Select DROOP_CURVE_COMMITMENT as the commitment type." }] },
+        { "name": "Droop curve", "required": true, "rule": "Select the droop curve created in step 1", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2", "quote": "Select the droop curve that you created in step 1." }] }
+      ]
+    },
+    {
+      "id": "contractual-droop-curve",
+      "fields": [
+        { "name": "nominal frequency", "required": true, "rule": "Must match the nominal frequency in the market product's droop curve", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "The nominal frequency must match the nominal frequency defined in the market product's droop curve." }] },
+        { "name": "high start frequency", "required": false, "rule": "Higher than or equal to the market product's high start frequency", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "must be higher than or equal to the high start frequency of the market product's droop curve" }] },
+        { "name": "high stop frequency", "required": false, "rule": "Lower than or equal to the market product's high stop frequency", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "must be lower than or equal to the high stop frequency of the market product's droop curve" }] },
+        { "name": "low start frequency", "required": false, "rule": "Lower than or equal to the market product's low start frequency", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "must be lower than or equal to the low start frequency of the market product's droop curve" }] },
+        { "name": "low stop frequency", "required": false, "rule": "Higher than or equal to the market product's low stop frequency", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "must be higher than or equal to the low stop frequency of the market product's droop curve" }] },
+        { "name": "maximum/minimum withdraw and injection power", "required": true, "rule": "Defined for each market product; single-sided high curve defines only max/min withdraw power; single-sided low curve defines only max/min injection power", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "define only the maximum withdraw power and minimum withdraw power values." }] },
+        { "name": "additional parameters", "required": false, "rule": "Must be defined if the market product droop curve contains an additional parameter set", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "must also define values for the additional parameters if the market product droop curve contains an additional parameter set." }] }
+      ]
+    },
+    {
+      "id": "frequency-response-event",
+      "fields": [
+        { "name": "low_max kW", "required": true, "rule": "Droop low maximum power in kW; Flex increases power output of the resource pool by this value", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 7", "quote": "This is the droop low maximum power in kW; Flex increases the power output of the resource pool by this value" }] },
+        { "name": "high_max kW", "required": true, "rule": "Droop high maximum power in kW; Flex decreases power output of the resource pool by this value", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 7", "quote": "This is the droop high maximum power in kW; Flex decreases the power output of the resource pool by this value" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "create-droop-curve",
+      "name": "Create a droop curve",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["droop-curve"],
+      "ui_path": "Energy Markets > Droop Curves > plus icon",
+      "steps": [
+        { "text": "Log on to the FlexPlus UI and click Energy Markets", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1.1", "quote": "Log on to the FlexPlus UI, and then click Energy Markets." }] },
+        { "text": "Select the Droop Curves option", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1.2", "quote": "Select the Droop Curves option." }] },
+        { "text": "Click the plus icon; the Add Droop Curve window opens", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1.3", "quote": "The Add Droop Curve window opens." }] },
+        { "text": "Specify Name, Nominal (Hz), Low Start (Hz), Low Stop (Hz), High Start (Hz), High Stop (Hz)", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1.4", "quote": "Specify the following details:" }] },
+        { "text": "Click Submit", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1.5", "quote": "Click Submit." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "A single-sided droop curve is created by omitting Low Start and Low Stop, or High Start and High Stop", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 1.4", "quote": "You can create a single-sided droop curve by omitting the Low Start (Hz) and Low Stop (Hz) values" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-dynamic-frequency-response-market-product",
+      "name": "Create a DYNAMIC_FREQUENCY_RESPONSE market product",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["droop-curve"],
+      "creates": ["market-product-dynamic-frequency-response"],
+      "ui_path": "Energy Markets > Market Products > plus icon",
+      "steps": [
+        { "text": "Click Energy Markets and select Market Products", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2.1", "quote": "click Energy Markets, and then select the Market Products option." }] },
+        { "text": "Click the plus icon; the Add Market Product window opens", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2.2", "quote": "The Add Market Product window opens." }] },
+        { "text": "Type a unique name; select market (AEMO-NEM for FCAS); product type DYNAMIC_FREQUENCY_RESPONSE; commitment type DROOP_CURVE_COMMITMENT; select the droop curve", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2.3-2.7", "quote": "Select one of the available markets." }] },
+        { "text": "Click Submit", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2.8", "quote": "Click Submit." }] }
+      ],
+      "preconditions": [
+        { "needs": "droop curve created", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_prod_create.dita", "locator": "mkt_fcr_create_freq1, step 2", "quote": "Select the droop curve that you created in step 1." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "assign-market-product-to-program",
+      "name": "Assign the market product to the program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "market-product-dynamic-frequency-response"],
+      "creates": ["market-product-eligibility"],
+      "ui_path": "Programs > <program> > Market Products > plus icon",
+      "steps": [
+        { "text": "In the FlexPlus UI go to the Programs tab", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 1", "quote": "In the FlexPlus UI, go to the Programs tab." }] },
+        { "text": "Open the DERMS - Aggregate Flexible Capacity - Energy Storage program created for dynamic frequency response", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 2", "quote": "that you created for dynamic frequency response management." }] },
+        { "text": "Go to the Market Products tab", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.1", "quote": "Go to the Market Products tab." }] },
+        { "text": "Click the plus icon; the Add Market Product Eligibility window opens", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.2", "quote": "The Add Market Product Eligibility window opens." }] },
+        { "text": "Set the Market Product field to the DYNAMIC_FREQUENCY_RESPONSE market product", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.3", "quote": "Set the Market Product field to the DYNAMIC_FREQUENCY_RESPONSE market product that you created." }] },
+        { "text": "Click Submit", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.4", "quote": "Click Submit." }] },
+        { "text": "Define additional parameter sets (only Uplight Flex Client Success can complete this step)", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.5", "quote": "Only Uplight Flex Client Success can complete this step." }] }
+      ],
+      "preconditions": [
+        { "needs": "market product DYNAMIC_FREQUENCY_RESPONSE created", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.3", "quote": "DYNAMIC_FREQUENCY_RESPONSE market product that you created." }] },
+        { "needs": "program of type DERMS - Aggregate Flexible Capacity - Energy Storage (recommended) or VPP - Aggregate Committed Capacity - Energy Storage created in the FlexPlus UI", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, intro", "quote": "You can use the DERMS - Aggregate Flexible Capacity - Energy Storage (recommended) or VPP - Aggregate Committed Capacity - Energy Storage program" }] },
+        { "needs": "Uplight Flex Client Success review of whether additional parameter sets are needed", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.5", "quote": "review your use cases with Uplight Flex Client Success to determine if your market product needs additional parameter sets." }] }
+      ],
+      "constraints": [
+        { "text": "Multiple market products can be assigned to a program", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 3.4 tip", "quote": "You can assign multiple market products to a program." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "assign-market-product-to-devices",
+      "name": "Assign the market product to the devices subscribed to the program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["device", "market-product-dynamic-frequency-response"],
+      "creates": ["market-product-eligibility"],
+      "ui_path": "Devices > <device> > Market Products > plus icon",
+      "steps": [
+        { "text": "In the FlexPlus UI open each device that has subscribed to the program", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4.1", "quote": "open each device that has subscribed to the program." }] },
+        { "text": "Go to the Market Products tab", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4.2", "quote": "Go to the Market Products tab." }] },
+        { "text": "Click the plus icon; Add Market Product Eligibility window opens", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4.3", "quote": "The Add Market Product Eligibility window opens." }] },
+        { "text": "Set Market Product to the market product assigned to the program", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4.4", "quote": "that you assigned to the program." }] },
+        { "text": "Click Submit", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4.5", "quote": "Click Submit." }] }
+      ],
+      "preconditions": [
+        { "needs": "devices subscribed to the program and market product assigned to the program", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4.4", "quote": "DYNAMIC_FREQUENCY_RESPONSE market product that you assigned to the program." }] }
+      ],
+      "constraints": [
+        { "text": "Each device must be associated with at least one market product associated with the program; multiple allowed if also associated with the program", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4", "quote": "Each device must be associated with at least one of the market products associated with the program." }] },
+        { "text": "For FCAS markets each device must be configured with device-level parameter sets", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, step 4", "quote": "each device must be configured with device-level parameter sets." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "define-contractual-droop-curves",
+      "name": "Define contractual droop curves for devices (by Uplight)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["device", "market-product-dynamic-frequency-response"],
+      "creates": ["contractual-droop-curve"],
+      "ui_path": "not documented; done by Uplight Flex Client Service",
+      "steps": [
+        { "text": "Complete the program, market product and device assignment tasks first", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, note", "quote": "after completing the tasks listed in the sections above." }] },
+        { "text": "Contact Uplight Flex Client Service to define one contractual droop curve per market product per device", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, note", "quote": "Contact Uplight Flex Client Service to define contractual droop curves" }] }
+      ],
+      "preconditions": [
+        { "needs": "market products assigned to program and devices", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, note", "quote": "after completing the tasks listed in the sections above." }] }
+      ],
+      "constraints": [
+        { "text": "Users cannot independently define contractual droop curves", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, note", "quote": "You can't independently define contractual droop curves." }] },
+        { "text": "A contractual droop curve is needed for each market product associated with a device (x market products = x curves)", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves", "quote": "a contractual droop curve must be defined for the device for each market product associated with the device." }] },
+        { "text": "For a single-sided market product droop curve the contractual curve must be single-sided", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Define contractual droop curves, conditions", "quote": "For a single-sided market product droop curve, the contractual droop curve must be a single-sided curve." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "schedule-frequency-response-event",
+      "name": "Check flexibility and schedule a frequency response event",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "market-product-dynamic-frequency-response"],
+      "creates": ["frequency-response-event"],
+      "ui_path": "Dashboard > Flexibility > Market Product selector > chart cell > Create Frequency Response Event",
+      "steps": [
+        { "text": "Log on to the new Flex UI", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 1", "quote": "Log on to the new Flex UI." }] },
+        { "text": "Click Dashboard and select Flexibility", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 2", "quote": "Click Dashboard, and then select Flexibility." }] },
+        { "text": "Select a market product with the Market Product selector", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 3", "quote": "Select a market product of your choice with the Market Product selector." }] },
+        { "text": "Use the day selector to navigate to the event day", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 4", "quote": "Use the day selector to navigate to the day for which you want to schedule an event." }] },
+        { "text": "Against the program, go to a cell for the event duration and check the flexibility value calculated by Flex", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 5", "quote": "check the flexibility value calculated by Flex." }] },
+        { "text": "Click at the blank section of the cell; the Create Frequency Response Event window opens", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 6", "quote": "The Create Frequency Response Event window opens." }] },
+        { "text": "Specify low_max kW and high_max kW", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 7", "quote": "In the low_max kW and high_max kW fields, specify the required values." }] },
+        { "text": "Click Create", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 8", "quote": "Click Create. Flex creates a frequency response event for the selected time and duration." }] }
+      ],
+      "preconditions": [
+        { "needs": "all program configuration tasks complete", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events", "quote": "After you complete all the program configuration tasks" }] },
+        { "needs": "24 hours elapsed after program configuration and device subscription so forecasts exist", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Configure a program, intro", "quote": "wait for at least 24 hours to allow Flex to generate all the necessary forecasts" }] }
+      ],
+      "constraints": [
+        { "text": "For FCAS, Flex doesn't directly steer devices to respond to a droop curve; it computes how to meet low_max and high_max with eligible devices and publishes per-device power values to the Flex Message Bus", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, note", "quote": "Flex doesn't directly steer devices to respond to a droop curve." }] },
+        { "text": "Dashboard shows the sum of available flexibility of devices eligible for the selected market product", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 5", "quote": "the sum total of each eligible device's available flexibility is shown on the dashboard." }] }
+      ],
+      "outcomes": [
+        { "text": "Flex creates a frequency response event for the selected time and duration", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Check flexibility and schedule events, step 8", "quote": "Flex creates a frequency response event for the selected time and duration." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "monitor-frequency-response-with-message-bus",
+      "name": "Monitor control signals and event metadata with the Flex Message Bus",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["frequency-response-event"],
+      "creates": [],
+      "ui_path": "not applicable (Kafka client)",
+      "steps": [
+        { "text": "Configure a kafka client to connect to the Flex Message Bus", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Monitoring with the Flex Message Bus, step 1", "quote": "Configure a kafka client to connect to the Flex Message Bus." }] },
+        { "text": "Subscribe to topic to.<TENANT_ID>.dispatch (command signals; messages with event_type COMMAND show value, event_id, device_uid)", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Monitoring with the Flex Message Bus, step 2", "quote": "This topic provides the details of command signals sent by Flex to the controllable assets." }] },
+        { "text": "Subscribe to topic to.<TENANT_ID>.event (event metadata; messages with event_type EVENT)", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Monitoring with the Flex Message Bus, step 2", "quote": "This topic provides the metadata of every event scheduled in Flex." }] }
+      ],
+      "preconditions": [
+        { "needs": "frequency response event scheduled", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Monitoring with the Flex Message Bus", "quote": "after you schedule a frequency response event." }] }
+      ],
+      "constraints": [
+        { "text": "If multiple market products are used, repeat the procedure for each market", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/manage.dita", "locator": "Monitoring with the Flex Message Bus, tip", "quote": "If you use multiple market products, repeat the procedure for each market where you want to participate." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Prerequisite on another topic (program creation): 'To create a DERMS - Aggregate Flexible Capacity - Energy Storage program, follow the instructions in the Get started with flexibility management section.' (flex2020/gsflex2020.dita)",
+    "Prerequisite on another topic (FCAS parameter sets): 'For information about parameter sets required for Frequency Control Ancillary Services (FCAS), see Parameter set for FCAS markets.' and 'For Frequency Control Ancillary Services (FCAS) markets, each device must be configured with device-level parameter sets.'",
+    "Conflict: the program type recommended is 'DERMS - Aggregate Flexible Capacity - Energy Storage', but a note says 'Use all the supported devices that are typically used for DERMS - Aggregate Capacity Commitment - Energy Storage programs' (different program name; not resolved).",
+    "Conflict: parameter sets and contractual droop curves are said to be handled by 'Uplight Flex Client Success' (parameter sets) and 'Uplight Flex Client Service' (contractual droop curves); the team names differ and may be the same team.",
+    "Conflict: step 'Log on to the new Flex UI' vs the rest of the topic saying 'FlexPlus UI'; assumed same product, not resolved.",
+    "Not documented: how a device is subscribed to the program in this flow; the UI path for the device Market Products tab beyond 'open each device'.",
+    "Not documented: how to verify the contractual droop curves defined by Uplight; no Check or outcome is stated for the market product and eligibility steps.",
+    "Droop function concept text (low start/low stop/high start/high stop behaviour) is conref'd from mkt_concept.dita#mkt_concept_1a/mkt_concept_1ai and the SCADA workflow from this topic; captured only as entity fields, no separate task.",
+    "No API operations are named in this topic."
+  ]
+}
