@@ -1,0 +1,201 @@
+{
+  "source": "src/api-ref/ops/telemetry/telemetry_view.md",
+  "title": "View time series telemetry data",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-telemetry-view",
+      "name": "View time series telemetry data",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/telemetry/&lbrace;resource_uid&rbrace;/?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&measurement-names=&lbrace;list_of_measurements&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/telemetry/&lbrace;resource_uid&rbrace;/?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&measurement-names=&lbrace;list_of_measurements&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "battery_001",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "The starting timestamp of the plan interval, in Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "The end timestamp of the requested plan interval, in Zulu format",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "measurement-names",
+          "required": true,
+          "type": "string",
+          "description": "List of measurements or streams that you are trying to query. You can specify one or more measurements or streams. Specify multiple measurement names in a comma-separated list. Flex can have any number of measurement names or stream types associated with data stored in its data store. For a list of reserved stream types, see the *Telemetry data* section in the Flex documentation.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "timerange_per_page",
+          "required": false,
+          "type": "string",
+          "description": "The time range to return with each call. The value must be greater than or equal to 24 hours (1 day) else less than or equal to 8760 hours (365 days). The units supported by this parameter are: `h` as hours, `w` as weeks, and `d` as days. The API throws an error if any other units are specified. If this parameter isn't specified, the page will return only `24` hours data.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "`page[number]`",
+          "required": false,
+          "type": "string",
+          "description": "The page to retrieve. It starts at 1 for the first page of data and should be incremented in each subsequent call.      If this parameter isn't specified, the page will return only first page data as specified in the `timerange_per_page` parameter above.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "meta",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "jsonapi",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "links",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/telemetry/&lbrace;resource_uid&rbrace;/?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&measurement-names=&lbrace;list_of_measurements&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "battery_001",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "The starting timestamp of the plan interval, in Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "The end timestamp of the requested plan interval, in Zulu format",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "measurement-names",
+      "required": true,
+      "type": "string",
+      "description": "List of measurements or streams that you are trying to query. You can specify one or more measurements or streams. Specify multiple measurement names in a comma-separated list. Flex can have any number of measurement names or stream types associated with data stored in its data store. For a list of reserved stream types, see the *Telemetry data* section in the Flex documentation.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "timerange_per_page",
+      "required": false,
+      "type": "string",
+      "description": "The time range to return with each call. The value must be greater than or equal to 24 hours (1 day) else less than or equal to 8760 hours (365 days). The units supported by this parameter are: `h` as hours, `w` as weeks, and `d` as days. The API throws an error if any other units are specified. If this parameter isn't specified, the page will return only `24` hours data.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "`page[number]`",
+      "required": false,
+      "type": "string",
+      "description": "The page to retrieve. It starts at 1 for the first page of data and should be incremented in each subsequent call.      If this parameter isn't specified, the page will return only first page data as specified in the `timerange_per_page` parameter above.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "meta",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "jsonapi",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "links",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "If data is retrieved successfully, a 200 HTTP Response Code is returned,\nalong with the following payload:",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,47 @@
+{
+  "source": "src/api-ref/ops/forecasting/forecasting_post.md",
+  "title": "Post forecast results",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-forecasting-post",
+      "name": "Post forecast results",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/forecast/results",
+      "steps": [
+        "POST /api/operations/v1/forecast/results with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/forecast/results"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "### Request body parameters\n\n| Parameters | Required?|Description | Example |\n| :--- | :--|:--- | :--- |\n| issue_time | Y|The time at which the forecast was generated, in Zulu format | 2018-11-01T00:00Z |\n| stream_type | Y| The measurement type of the forecast. This identifier can be used later to retrieve the values posted and is referenced by the Flex system to correctly incorporate the forecast into the optimization and control processes. See the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types. | pv_fcst_gen_kwh |\n| source | Y| The source of the forecast; can be used for auditing purposes.| EXTERNAL |\n|version|N<br><br>(Recommended)|A version ID of the forecast; can be used for auditing purposes.<br>If you don't specify this parameter, Flex assigns an automatically generated version ID to the forecast.|ext-20201203|\n| resource_id |Y| The unique identifier of the forecasted resource.<br>`resource_id` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While uploading a price forecast, you must use a unique forecast ID (for example, `price_fcst_001`) instead of a usual resource ID (service point ID, device ID, or program ID) in the request body. | storage_device_001 |\n| interval_end_utc | Y|The end timestamp of the forecasted interval, in Zulu format. | 2018-11-01T01:00:00Z |\n| value | Y|The forecasted value, as a float in terms of kWh. | 2.0 |\n| duration_sec | N|The length of the forecast interval, in seconds. | 900 |\n\n*Example*",
+      "evidence": {}
+    },
+    {
+      "title": "Request body parameters",
+      "code": "## Response",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "### Response body fields\n\n| Field | Description | Example |\n| :--- | :--- | :--- |\n| version | Flex versions all forecasts. When the `version` parameter isn't specified in the request body, Flex automatically generates a version ID for the posted forecast. The automatically generated version has a random 8-character string. | 7197fd96 |\n\n*Example*",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

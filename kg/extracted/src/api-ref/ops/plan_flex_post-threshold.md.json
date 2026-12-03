@@ -1,0 +1,37 @@
+{
+  "source": "src/api-ref/ops/plan_flex_post-threshold.md",
+  "title": "POST thresholds",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-post-threshold",
+      "name": "POST thresholds",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/thresholds",
+      "steps": [
+        "POST /api/operations/v1/thresholds with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/thresholds"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "#### Request body parameters\n\n|Parameter|Description |Example|\n|:-------------|:-------------|:-------------|\n|resource_uid  |A unique identifier for the planned resource.|  \"battery_001\"|\n|bound_direction|The direction of the bound, either upper or lower. Must be one of the following values: \"UPPER\", \"LOWER\".|  \"UPPER\"|\n|start_utc|The starting timestamp of the flexibility interval, in Zulu format.|  \"2018-11-01T02:00:00Z\"|\n|end_utc |The ending timestamp of the flexibility interval, in Zulu format| \"2018-11-01T02:00:00Z\" |\n|price_per_kwh|The price offered for the flexibility, in dollars per kwh.|100.0 |\n|load_kw |The load threshold, in kW.| 100.0 |\n\n**Example**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

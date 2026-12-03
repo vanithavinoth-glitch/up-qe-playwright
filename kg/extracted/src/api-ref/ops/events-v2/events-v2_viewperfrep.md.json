@@ -1,0 +1,79 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
+  "title": "View the event performance report",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-viewperfrep",
+      "name": "View the event performance report",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/performance_report",
+      "steps": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/performance_report with request body"
+      ],
+      "parameters": [
+        {
+          "name": "file_type",
+          "required": false,
+          "type": "string",
+          "description": "Type in which the report needs to be rendered for download. Available supported type is CSV.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewperfrep.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/performance_report"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "file_type",
+      "required": false,
+      "type": "string",
+      "description": "Type in which the report needs to be rendered for download. Available supported type is CSV.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example: Content of the CSV file",
+      "code": "### Downloading binary resource\n\nThe GET `performance_report` request returns a binary resource (a ZIP file) instead of a JSON response. This section shows some examples to help you download the ZIP file effectively. \n\n#### Example: cURL \n\n>**NOTE** <br>This code sample is provided \"as is,\" solely for demonstrative purposes. Uplight recommends that you adopt secure coding practices in line with your organization's security policies for testing this code for your evaluation purposes.\n\nTo download the ZIP file returned by the request, use the following cURL command:",
+      "evidence": {}
+    },
+    {
+      "title": "Example: cURL",
+      "code": "In the example above:\n\n* `flex-tenant-api.example.com` is the fully qualified domain name of the Flex gateway server\n* `eventdr-20220615-2-19L8PT` is the event ID\n* `BaSiCaUtHkEy-base64` is the base-64-encoded format of the authentication credentials\n\nThe cURL command downloads the ZIP file (`perf-rep.zip`) in your current working directory.\n\n#### Example: Python\n\n>**NOTE** <br>This code sample is provided \"as is,\" solely for demonstrative purposes. Uplight recommends that you adopt secure coding practices in line with your organization's security policies for testing this code for your evaluation purposes.\n\nTo download the ZIP file returned by the request, you can use the following Python code:",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

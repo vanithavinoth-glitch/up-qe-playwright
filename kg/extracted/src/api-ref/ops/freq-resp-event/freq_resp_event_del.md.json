@@ -1,0 +1,48 @@
+{
+  "source": "src/api-ref/ops/freq-resp-event/freq_resp_event_del.md",
+  "title": "Delete an event",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-freq-resp-event-del",
+      "name": "Delete an event",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/operations/v1/frequency_response_events/&lbrace;event_id&rbrace;",
+      "steps": [
+        "DELETE /api/operations/v1/frequency_response_events/&lbrace;event_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful.",
+          "evidence": {
+            "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful."
+          }
+        },
+        {
+          "limit": "HTTP 406: Incorrect format.",
+          "evidence": {
+            "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Incorrect format."
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/operations/v1/frequency_response_events/&lbrace;event_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

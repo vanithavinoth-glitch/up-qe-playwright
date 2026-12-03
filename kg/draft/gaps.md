@@ -1,11 +1,13 @@
 # FlexPlus Journey Gaps
 
-All 19 catalog entries are proposed from partial extraction and targeted source review. These gaps are not claims that the documentation has no answer; they mark areas not established by the reviewed material. Ask an SME or inspect the named source before promoting an inferred dependency.
+All 20 catalog entries are proposed from partial extraction and targeted source review. These gaps are not claims that the documentation has no answer; they mark areas not established by the reviewed material. Ask an SME or inspect the named source before promoting an inferred dependency.
 
 ## Needs SME Attention
 
 | Priority | Gap | Why it matters | Suggested SME question |
 |---|---|---|---|
+| Medium | API operations without documented ordered sequence | Stage 5 (API Markdown, batch 60, 182/182 complete) identified 20 single-operation endpoints that do not describe an ordered task sequence: `plan_flex*` (11 ops: flexibility, thresholds, power, reservations, optimizer, V2), job-status (view all / view), `adjusted-real-time-net-load`, `adjusted-real-time-power-plans`, `get-group-flex`, `openadr_comm`. These are telemetry, monitoring, or data-retrieval endpoints, not ordered journeys. | Should any Plan Flex operations (optimize, set thresholds, POST power-plan) constitute a planning/forecasting journey, or are they utility/background APIs? Are job-status and adjusted-real-time operations tied to report generation (MM-03) or M&V execution (MM-02)? |
+| Medium | API schema vs DITA wording on subscriptions | API Markdown `subscriptions_create.md.json` documents `start_date`, `resource_id`, `resource_type` as request parameters; DITA S-04 and prog/_index.dita describe UI subscription flow but do not state whether `program_id` is required API-side. Extracted JSON marks `program_id` as not required but does not confirm resource-level vs program-level subscription variants. | For API subscription POST, is `program_id` mandatory or optional? Do service-point and device subscriptions have separate endpoints or parameters vs resource-level subscription? |
 | High | Event stage after Publish and dispatch timing | EVT-01 through EVT-04 need stable assertions; draft/publish stages are not mapped completely to dispatch. | What stage should each event type reach after Publish, and when are signals actually sent? |
 | High | Subscription requirements by dispatch target | Account-level primary UI subscription is documented, and API resource subscriptions exist, but that does not prove a universal subscription prerequisite across PROGRAM, RESOURCE, and GROUP. | For each event type and dispatch target, what subscription level and resource eligibility are mandatory? |
 | High | Ecobee post-bulk-add waiting period | Pilot evidence says there is a minimum wait, but no duration or applicability to non-bulk additions was established. | What is the required wait after bulk device add, and does it vary by model or environment? |

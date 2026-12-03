@@ -1,0 +1,606 @@
+{
+  "source": "src/api-ref/config/groups/groups_search.md",
+  "title": "Search groups",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-groups-search",
+      "name": "Search groups",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/groups/search",
+      "steps": [
+        "POST /api/configuration/v1/groups/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "The name of the group. You can perform a substring search.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "auto_group",
+          "required": false,
+          "type": "string",
+          "description": "Indicates if the search returns only auto-generated groups or standard groups. Supported values are non-boolean `true` and `false`; the value must be specified within quotes. If set to `true`, the response shows only auto-generated groups. If set to `false`, the response shows only standard groups and excludes all auto-generated groups. If the parameter isn't set, the response shows the universal set of groups including both standard and auto-generated groups.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_cities",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_states",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_type_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_zips",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_models",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_type_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "hcm_uid",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_cities",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_distribution_system_operators",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_feeder_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_iso_zones",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_load_serving_entities",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_phase_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_service_characteristics",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_service_voltages",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_substation_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_systems",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_transformer_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_wire_segment_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_zips",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_zones",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "deleted_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "updated_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/groups/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "The name of the group. You can perform a substring search.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "auto_group",
+      "required": false,
+      "type": "string",
+      "description": "Indicates if the search returns only auto-generated groups or standard groups. Supported values are non-boolean `true` and `false`; the value must be specified within quotes. If set to `true`, the response shows only auto-generated groups. If set to `false`, the response shows only standard groups and excludes all auto-generated groups. If the parameter isn't set, the response shows the universal set of groups including both standard and auto-generated groups.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_cities",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_states",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_type_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_zips",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_models",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_type_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "hcm_uid",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_cities",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_distribution_system_operators",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_feeder_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_iso_zones",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_load_serving_entities",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_phase_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_service_characteristics",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_service_voltages",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_substation_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_systems",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_transformer_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_wire_segment_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_zips",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_zones",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "deleted_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "updated_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"name\": string,\n    \"auto_group\": string\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body example",
+      "code": "{\n  \"search\": {\n    \"name\": \"AUTOGRID-GRP-2022-04-3-22-1\"\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"data\": \n        {\n            \"type\": \"group\",\n            \"id\": \"__gs_ef46\",\n            \"attributes\": {\n                \"name\": string,\n                \"account_cities\": [string],\n                \"account_states\": [string],\n                \"account_type_ids\": [string],\n                \"account_zips\": [int],\n                \"device_models\": [string],\n                \"device_type_ids\": [string],\n                \"hcm_uid\": int,\n                \"service_point_cities\": [string],\n                \"service_point_distribution_system_operators\": [string],\n                \"service_point_feeder_ids\": [string],\n                \"service_point_iso_zones\": [string],\n                \"service_point_load_serving_entities\": [string],\n                \"service_point_phase_ids\": [string],\n                \"service_point_service_characteristics\": [string],\n                \"service_point_service_voltages\": [string],\n                \"service_point_substation_ids\": [string],\n                \"service_point_systems\": [string],\n                \"service_point_transformer_ids\": [string],\n                \"service_point_wire_segment_ids\": [string],\n                \"service_point_zips\": [int],\n                \"service_point_zones\": [string],\n                \"custom_attributes\": {},\n                \"deleted_at\": dateTime,\n                \"created_at\": dateTime,\n                \"updated_at\": dateTime,\n                \"auto_group\": boolean\n            }\n        }\n\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

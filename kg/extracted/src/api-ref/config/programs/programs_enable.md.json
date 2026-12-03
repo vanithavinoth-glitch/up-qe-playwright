@@ -1,0 +1,60 @@
+{
+  "source": "src/api-ref/config/programs/programs_enable.md",
+  "title": "Enable a program",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-enable",
+      "name": "Enable a program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/enable",
+      "steps": [
+        "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/enable with request body"
+      ],
+      "parameters": [
+        {
+          "name": "program_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_enable.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/enable"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "program_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [],
+  "open_questions": []
+}

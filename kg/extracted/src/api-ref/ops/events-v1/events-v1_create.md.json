@@ -1,39 +1,114 @@
 {
   "source": "src/api-ref/ops/events-v1/events-v1_create.md",
   "title": "Create events",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "event", "fields": [
-    { "name": "utility_program_uid", "required": true, "rule": "Up to 255 characters; ISO basic Latin letters, digits, underscore only" },
-    { "name": "message", "required": false },
-    { "name": "group_uids", "required": false },
-    { "name": "start_time", "required": false, "rule": "ISO 8601" },
-    { "name": "end_time", "required": false, "rule": "ISO 8601" },
-    { "name": "notification_time", "required": false, "rule": "ISO 8601" },
-    { "name": "reminder_time", "required": false, "rule": "ISO 8601" },
-    { "name": "template_id", "required": false },
-    { "name": "event_reason", "required": false },
-    { "name": "market_product_id", "required": "required for absolute power commitment events" },
-    { "name": "flexibility_commitments", "required": false },
-    { "name": "event_buy_through_prices", "required": false },
-    { "name": "absolute_power_commitments", "required": false }
-  ] }],
-  "tasks": [{
-    "id": "api-create-event-v1",
-    "name": "Create event using REST API v1",
-    "operates_on": ["program"],
-    "creates": ["event"],
-    "steps": ["POST /api/operations/v1/events with event parameters"],
-    "preconditions": [{ "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters", "quote": "The unique ID of the program for which you want to create an event." }] }],
-    "constraints": [
-      { "text": "A single request cannot create multiple events.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request", "quote": "Multiple events cannot be created with a single request." }] },
-      { "text": "group_uids requires the program to support group-based dispatch.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "group_uids", "quote": "make sure that the program is configured to support group-based dispatch." }] },
-      { "text": "flexibility_commitments and absolute_power_commitments are restricted to specified DERMS energy-storage configurations.", "evidence": [{ "file": "src/api-ref/ops/events-v1/events-v1_create.md", "locator": "Request body parameters", "quote": "Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs" }] }
-    ],
-    "outcomes": [],
-    "api_ops": ["POST /api/operations/v1/events"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v1-create",
+      "name": "Create events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/events",
+      "steps": [
+        "POST /api/operations/v1/events with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v1/events-v1_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v1/events-v1_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/events"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "**Note:** Multiple events cannot be created with a single request.\n\n\n### Request body parameters\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|message |N |The message that will be sent to all the participants. |\nutility_program_uid |Y |The unique ID of the program for which you want to create an event.<br>The ID must contain only the uppercase and lowercase characters of the ISO basic Latin alphabet and the numbers. The maximum length must not exceed 255 characters. The only allowed special character is the underscore symbol (`_`). |\n|group_uids|N|An array of resource group IDs. Before using this parameter, make sure that the program is configured to support group-based dispatch. You can specify a single group ID with this array. See *Determining-the-group-ID* to know how to determine a group ID. |\n| start_time|N. <br>You can use `template_id` if you omit this parameter. If you specify neither `template_id` nor `start_time``, the request uses the default event template in the program. |Start time of the event in the ISO 8601 format. |\n|end_time |N. You can use `template_id` if you omit this parameter. If you specify neither `template_id` nor `end_time`, the request uses the default event template in the program. |End time of the event in the ISO 8601 format. |\n|notification_time |N. You can use `template_id` if you omit this parameter. If you specify neither `template_id`, `start_time`, `end_time`, nor `notification_time`, the request uses the default event template in the program. |Time (in the ISO 8601 format) when Flex will send the event notification to all participants for the first time. |\n|reminder_time |N. You can use `template_id` if you omit this parameter. If you specify neither `template_id`, `start_time`, `end_time`, `notification_time`, nor `reminder_time`, the request uses the default event template in the program. |Time (in the ISO 8601 format) when Flex will send the reminder message to all participants for the first time. |\n|template_id |N. Skip this parameter if you used `start_time`, `end_time`, `notification_time`, and `reminder_time`. |Unique ID of the event template that you want to use. For more information, see *Determining the template ID*. |\n|event_reason |N |The reason for the event. Specify one of the event reasons that are already defined in the administrator settings. If nothing is specified, Flex uses the event reason associated with the default event template. |\n|market_product_id|N. The parameter is required if you use `absolute power commitment events.|The unique ID of an EVENT_BASED market product. Don't use a DYNAMIC_FREQUENCY_RESPONSE market product with this request. This is a mandatory parameter for an absolute power commitment event.|\n|flexibility_commitments |N |The flexibility commitments for the event (specified in an array). Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs where the resource capacity forecast method is set to Measured Asset Availability.|\n|event_buy_through_prices |N |The buy-through price for a specific time period (if buy-throughs are enabled in the event template). |\n|absolute_power_commitments | N |Use this parameter only with the DERMS - Aggregate Flexible Capacity - Energy Storage programs where you want an explicit power commitment at a program level while scheduling an event.<br>You can specify three different types of absolute power commitments: `ABSOLUTE_POWER_DISPATCH`, `MAX_POWER_OUTPUT`, and `MAX_POWER_CONSUMPTION`. |\n\n\n\n\n#### Specifying absolute power commitments\n\nSpecify explicit power commitments with the `absolute_power_commitments` array in the request body above. Within the array, you can add objects with one of the following three commitment types:\n\n* ABSOLUTE_POWER_DISPATCH: Use this to specify a definite power (kW) output for your pool of resources (program). The power value indicated by `value` in each object reflects the aggregated maximum power (generation or consumption) of all the devices under the program.\n* MAX_POWER_OUTPUT: Use this if you want the resources under the program to generate the maximum power available with the resource pool. As a result of this selection, Flex commands all batteries under the program to discharge to the grid to their maximum potential.\n* MAX_POWER_CONSUMPTION: Use this if you want the program to consume the maximum amount of power available or curtail all production during the course of the event. As a result of this selection, Flex commands all batteries under the program to charge from the grid to their maximum potential and curtail all power generation.\n\n##### ABSOLUTE_POWER_DISPATCH",
+      "evidence": {}
+    },
+    {
+      "title": "ABSOLUTE_POWER_DISPATCH",
+      "code": "**Parameters**\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|start_time|Y|Start time of the commitment in the ISO 8601 format.|2\n|end_time|Y|End time of the commitment in the ISO 8601 format.|\n|type|Y|Set this parameter to `ABSOLUTE_POWER_DISPATCH`.|\n|value|Y|Specify a fixed power (kW) value. The power value indicates the aggregated maximum power-generation capacity of all the devices under the program. |\n\n**Example**",
+      "evidence": {}
+    },
+    {
+      "title": "ABSOLUTE_POWER_DISPATCH",
+      "code": "##### MAX_POWER_OUTPUT",
+      "evidence": {}
+    },
+    {
+      "title": "MAX_POWER_OUTPUT",
+      "code": "**Parameters**\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|start_time|Y|Start time of the commitment in the ISO 8601 format.|\n|end_time|Y|End time of the commitment in the ISO 8601 format.|\n|type|Y|Set this parameter to `MAX_POWER_OUTPUT` to generate maximum potential power of the resources under the program.|\n\n**Example**",
+      "evidence": {}
+    },
+    {
+      "title": "MAX_POWER_OUTPUT",
+      "code": "##### MAX_POWER_CONSUMPTION",
+      "evidence": {}
+    },
+    {
+      "title": "MAX_POWER_CONSUMPTION",
+      "code": "**Parameters**\n\n| Name |Required? |Description\t|\n|:---------|:---------|:---------|\n|start_time|Y|Start time of the commitment in the ISO 8601 format.|\n|end_time|Y|End time of the commitment in the ISO 8601 format.|\n|type|Y|Set this parameter to `MAX_POWER_CONSUMPTION` to deliver the complete power consumption capacity of the program.|\n\n**Example**",
+      "evidence": {}
+    },
+    {
+      "title": "MAX_POWER_CONSUMPTION",
+      "code": "#### Example request body for an event created with a template",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body for an event created with a template",
+      "code": "To know more on how to determine template ID, see the *Determining the template ID* section.\n\n#### Example request body for an event created without a template",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body for an event created without a template",
+      "code": "#### Example request body for dispatching absolute power",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body for dispatching absolute power",
+      "code": "#### Example request body for dispatching flexibility",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body for dispatching flexibility",
+      "code": "#### Example request body for dispatching buy-through prices",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body for dispatching buy-through prices",
+      "code": "#### Determining the group ID\n\nTo determine the ID of an existing Flex resource group:\n\n1. In the Flex UI, go to **Resources**.\n1. In the **Select Groups** section, click the group of your choice, and then **Edit**. \n    \n    \n    The **Identifier** field displays the ID of the selected group.\n    \n    \n1. Note down the ID, and then click **Cancel**.\n\n\n#### Determining the template ID\n\nTo find out the ID of a template:\n1. In the Flex UI, go to **Programs**, and then click **Schedule Event**. The **Create Event Template** page opens.\n2. Click an event template of your choice. The **Create Event from Template** page opens.\n3. Go to the address bar of the web browser, and then note down the numeric value that appears after `%5Bevent_id%5D=`. This numeric value is the unique ID of the event template.\n\n\n## Response \n\n|HTTP Response Code |Description |\n|:---------|:---------|\n|201|Successful         |\n|400|      Failed because of incorrect input or unsupported format.   |\n\n### Example success response",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response",
+      "code": "### Example failure response",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

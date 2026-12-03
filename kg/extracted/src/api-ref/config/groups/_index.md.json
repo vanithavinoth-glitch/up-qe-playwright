@@ -1,0 +1,12 @@
+{
+  "source": "src/api-ref/config/groups/_index.md",
+  "title": "groups API",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

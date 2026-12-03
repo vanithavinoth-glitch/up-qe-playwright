@@ -1,0 +1,87 @@
+{
+  "source": "src/api-ref/config/contacts/contact-contract-unlink.md",
+  "title": "Unlink a contract from a contact",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contact-contract-unlink",
+      "name": "Unlink a contract from a contact",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink_contract_contact",
+      "steps": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink_contract_contact with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-unlink.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful (the `No Conte"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-unlink.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because of an entry could not be processed (for example, the device ID that does not exist in Flex).",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-unlink.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of an entr"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink_contract_contact"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"resource_subscription_ids\": array,\n  \"contract_ids\": array\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"resource_subscription_ids\": [\n        \"2fabdc8c-e546-4714-aacd-dee7979bccae\",\n        \"376083ce-ebe6-4637-bee1-69cb6702db9c\"\n    ]\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"contract_ids\": [\"0001521787\",\"0001522787\"]\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body",
+      "code": "{\n  \"resource_subscription_ids\": array,\n  \"contract_ids\": array\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"resource_subscription_ids\": [\n        \"2fabdc8c-e546-4714-aacd-dee7979bccae\",\n        \"376083ce-ebe6-4637-bee1-69cb6702db9c\"\n    ]\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"contract_ids\": [\"0001521787\",\"0001522787\"]\n\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

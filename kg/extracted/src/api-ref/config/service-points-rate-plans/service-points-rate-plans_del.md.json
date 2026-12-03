@@ -1,0 +1,48 @@
+{
+  "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_del.md",
+  "title": "Delete a service point - rate plan relationship",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-rate-plans-del",
+      "name": "Delete a service point - rate plan relationship",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v2/service-point-rate-plans/{id}",
+      "steps": [
+        "DELETE /api/configuration/v2/service-point-rate-plans/{id} with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful (the `No Conte"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v2/service-point-rate-plans/{id}"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

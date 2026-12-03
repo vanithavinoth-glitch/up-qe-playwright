@@ -1,0 +1,380 @@
+{
+  "source": "src/api-ref/ops/plan_flex_reservation.md",
+  "title": "flexibility-reservations",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-reservation",
+      "name": "flexibility-reservations",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PUT /api/operations/v1/flexibility-reservations",
+      "steps": [
+        "PUT /api/operations/v1/flexibility-reservations with request body"
+      ],
+      "parameters": [
+        {
+          "name": "reservation_uid",
+          "required": true,
+          "type": "string",
+          "description": "A unique ID for the reservation.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_uid",
+          "required": false,
+          "type": "string",
+          "description": "The unique ID of a market prooduct.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "pool_uid",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the DER program in which you want to reserve flexibility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "The start time of the reservation interval in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "The end time of the reservation interval in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "max_duration_sec",
+          "required": false,
+          "type": "string",
+          "description": "The maximum length of the event (in seconds) to deliver the reserved flexibility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flex_up_kw",
+          "required": false,
+          "type": "string",
+          "description": "The measure of the *up* flexibility that you want to reserve, in kilowatts. Specify 0.0 if you do not want to reserve any *up* flexibility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flex_down_kw",
+          "required": false,
+          "type": "string",
+          "description": "The measure of the *down* flexibility that you want to reserve, in kilowatts. Always use the negative (-) sign while specifying this value. Specify 0.0 if you do not want to reserve any *down* flexibility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "pool_uid",
+          "required": false,
+          "type": "string",
+          "description": "program_u012019",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "2020-10-17T14:36:50Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "2020-10-17T16:36:50Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reservation_uid",
+          "required": false,
+          "type": "string",
+          "description": "reservation_01",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "pool_uid",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the DER program for which you want to view the reserved flexibility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "The start time of the reservation window. Specify the value of this parameter in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "The end time of the reservation window. Specify the value of this parameter in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_uid",
+          "required": false,
+          "type": "string",
+          "description": "The unique identifier of a market product. If specified, the request shows only the reservations associated with the market product.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "include_default_reservations",
+          "required": false,
+          "type": "string",
+          "description": "Determines whether or not to include the default flexibility reservation in the response. Possible values: `true` or `false`. Default: `false`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reservation_uid",
+          "required": false,
+          "type": "string",
+          "description": "reservation_01",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/plan_flex_reservation.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Bad request (returned when the request is malformed, required fields are missing, or validations fail).",
+          "evidence": {
+            "file": "src/api-ref/ops/plan_flex_reservation.md",
+            "locator": "HTTP Response Code",
+            "quote": "Bad request (returned whe"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PUT /api/operations/v1/flexibility-reservations"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "reservation_uid",
+      "required": true,
+      "type": "string",
+      "description": "A unique ID for the reservation.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_uid",
+      "required": false,
+      "type": "string",
+      "description": "The unique ID of a market prooduct.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "pool_uid",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the DER program in which you want to reserve flexibility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "The start time of the reservation interval in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "The end time of the reservation interval in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "max_duration_sec",
+      "required": false,
+      "type": "string",
+      "description": "The maximum length of the event (in seconds) to deliver the reserved flexibility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flex_up_kw",
+      "required": false,
+      "type": "string",
+      "description": "The measure of the *up* flexibility that you want to reserve, in kilowatts. Specify 0.0 if you do not want to reserve any *up* flexibility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flex_down_kw",
+      "required": false,
+      "type": "string",
+      "description": "The measure of the *down* flexibility that you want to reserve, in kilowatts. Always use the negative (-) sign while specifying this value. Specify 0.0 if you do not want to reserve any *down* flexibility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "pool_uid",
+      "required": false,
+      "type": "string",
+      "description": "program_u012019",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "2020-10-17T14:36:50Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "2020-10-17T16:36:50Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reservation_uid",
+      "required": false,
+      "type": "string",
+      "description": "reservation_01",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "pool_uid",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the DER program for which you want to view the reserved flexibility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "The start time of the reservation window. Specify the value of this parameter in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "The end time of the reservation window. Specify the value of this parameter in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_uid",
+      "required": false,
+      "type": "string",
+      "description": "The unique identifier of a market product. If specified, the request shows only the reservations associated with the market product.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "include_default_reservations",
+      "required": false,
+      "type": "string",
+      "description": "Determines whether or not to include the default flexibility reservation in the response. Possible values: `true` or `false`. Default: `false`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reservation_uid",
+      "required": false,
+      "type": "string",
+      "description": "reservation_01",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": [\n    {\n      \"reservation_uid\": string,\n      \"market_product_uid\": string,\n      \"pool_uid\": string,\n      \"reservation_intervals\": [\n        {\n          \"start_utc\": datetime,\n          \"end_utc\": datetime,\n          \"max_duration_sec\": int,\n          \"flex_up_kw\": float,\n          \"flex_down_kw\": float\n        }\n      ]\n    }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

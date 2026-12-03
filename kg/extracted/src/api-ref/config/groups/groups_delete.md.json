@@ -1,0 +1,68 @@
+{
+  "source": "src/api-ref/config/groups/groups_delete.md",
+  "title": "Delete a group",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-groups-delete",
+      "name": "Delete a group",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v1/groups/&lbrace;group_id&rbrace;",
+      "steps": [
+        "DELETE /api/configuration/v1/groups/&lbrace;group_id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "group_id",
+          "required": true,
+          "type": "string",
+          "description": "The unique group identifier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_delete.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful (the `No Conte"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_delete.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v1/groups/&lbrace;group_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "group_id",
+      "required": true,
+      "type": "string",
+      "description": "The unique group identifier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [],
+  "open_questions": []
+}

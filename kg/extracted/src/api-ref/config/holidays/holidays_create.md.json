@@ -1,0 +1,143 @@
+{
+  "source": "src/api-ref/config/holidays/holidays_create.md",
+  "title": "Create a holiday",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-holidays-create",
+      "name": "Create a holiday",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/holidays",
+      "steps": [
+        "POST /api/configuration/v1/holidays with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Type of the object. Set this to `holidays`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "description": "The name of the holiday.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "date",
+          "required": true,
+          "type": "string",
+          "description": "The date of the holiday in the `YYYY-MM-DD` format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "is_active",
+          "required": true,
+          "type": "string",
+          "description": "This parameter indicates whether the holiday is active.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_id",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the program for which you want to create the holiday.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/holidays/holidays_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/holidays"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Type of the object. Set this to `holidays`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": true,
+      "type": "string",
+      "description": "The name of the holiday.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "date",
+      "required": true,
+      "type": "string",
+      "description": "The date of the holiday in the `YYYY-MM-DD` format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "is_active",
+      "required": true,
+      "type": "string",
+      "description": "This parameter indicates whether the holiday is active.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_id",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the program for which you want to create the holiday.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": {\n      \"type\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"date\": string,\n        \"is_active\": boolean,\n        \"program_id\": string,\n\n        }\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body parameters",
+      "code": "{\n    \"data\": {\n      \"type\": \"holidays\",\n      \"attributes\": {\n        \"name\": \"Labor Day\",\n        \"date\": \"2022-09-01\",\n        \"is_active\": true,\n        \"program_id\": \"Thermostat_DR_program\",\n\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

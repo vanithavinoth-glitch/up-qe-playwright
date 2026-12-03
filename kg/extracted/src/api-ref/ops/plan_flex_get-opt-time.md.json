@@ -1,0 +1,183 @@
+{
+  "source": "src/api-ref/ops/plan_flex_get-opt-time.md",
+  "title": "GET optimization timeseries",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-get-opt-time",
+      "name": "GET optimization timeseries",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/timeseries/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&stream_type=&lbrace;stream_type&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/timeseries/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&stream_type=&lbrace;stream_type&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "\"battery_001\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T01:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T02:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "stream_type",
+          "required": false,
+          "type": "string",
+          "description": "\"PLANNED_SOC\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T01:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T02:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "unit",
+          "required": false,
+          "type": "string",
+          "description": "kwh",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/timeseries/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&stream_type=&lbrace;stream_type&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "\"battery_001\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T01:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T02:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "stream_type",
+      "required": false,
+      "type": "string",
+      "description": "\"PLANNED_SOC\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T01:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T02:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "value",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "unit",
+      "required": false,
+      "type": "string",
+      "description": "kwh",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "### Response fields\n\n| Parameter |Description |Example|\n|:---------|:---------|:---------|\n|start_utc | The starting timestamp of the plan interval, in Zulu format.\t| \"2018-11-01T01:00:00Z\"|\n|end_utc| The end timestamp of the requested plan interval, in Zulu format\t| \"2018-11-01T02:00:00Z\"|\n|value | The value of the optimization timeseries, in units defined by 'unit' field, for the resource, as a float. Float precision is 5 decimal places\t| 100.0|\n|unit | The unit of the optimization timeseries, as a string.\t| kwh|\n\n\n**Example**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

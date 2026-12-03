@@ -1,0 +1,59 @@
+{
+  "source": "src/api-ref/ops/events-v1/events-v1_cancel.md",
+  "title": "Cancel events",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v1-cancel",
+      "name": "Cancel events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/events/cancel",
+      "steps": [
+        "POST /api/operations/v1/events/cancel with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v1/events-v1_cancel.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because the specified event does not exist or has already been canceled.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v1/events-v1_cancel.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because the specif"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/events/cancel"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "**Request body parameters**\n\n|Parameter |Required?  |Description |Example  |\n|:---------|:---------|:---------|:---------|\n|utility_dr_event_uid| Y | The unique ID of the event that you want to cancel.|event-20160324-57-1C2K7D        |\n\n## Response\n\n|HTTP Response Code |Description |\n|:---------|:---------|\n|201|Successful         |\n|400|      Failed because the specified event does not exist or has already been canceled.   |\n\n**Example success response**",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "**Example failure response**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

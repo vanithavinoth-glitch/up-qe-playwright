@@ -1,0 +1,93 @@
+{
+  "source": "src/api-ref/ops/plan_flex_get-threshold.md",
+  "title": "GET thresholds",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-get-threshold",
+      "name": "GET thresholds",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/thresholds/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/thresholds/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "\"battery_001\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T01:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T02:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/thresholds/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "\"battery_001\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T01:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T02:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "#### Response fields\n\n|Parameter  |Description  |Example |\n|:-------------|:-------------|:-------------|\n|resource_uid  |A unique identifier for the planned resource.|  \"battery_001\"|\n|bound_direction|The direction of the bound, either upper or lower. Must be one of the following values: \"UPPER\", \"LOWER\".|  \"UPPER\"|\n|start_utc|The starting timestamp of the flexibility interval, in Zulu format.|  \"2018-11-01T02:00:00Z\"|\n|end_utc |The ending timestamp of the flexibility interval, in Zulu format| \"2018-11-01T02:00:00Z\" |\n|price_per_kwh|The price offered for the flexibility, in dollars per kwh.|100.0 |\n|load_kw |The power value of the threshold, in kW.| 100.0 |\n\n**Example**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

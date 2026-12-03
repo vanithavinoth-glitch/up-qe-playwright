@@ -1,0 +1,59 @@
+{
+  "source": "src/api-ref/ops/opnadr_comm.md",
+  "title": "Check OpenADR VTN connectivity status",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-opnadr-comm",
+      "name": "Check OpenADR VTN connectivity status",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/openadr/communication_status",
+      "steps": [
+        "GET /api/operations/v1/openadr/communication_status with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/opnadr_comm.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/opnadr_comm.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/openadr/communication_status"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": number\n    },\n    \"meta\": {\n        \"company\": string,\n        \"authors\": string\n    },\n    \"data\": [\n        {\n            \"tenant_uid\": string,\n            \"ven_id\": string,\n            \"vtn_id\": string,\n            \"last_successful_comm\": string\n        }\n   ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"meta\": {\n        \"company\": \"AutoGrid Systems\",\n        \"authors\": \"AutoGrid\"\n    },\n    \"data\": [\n        {\n            \"tenant_uid\": \"test-tenant\",\n            \"ven_id\": \"dr-ven-1\",\n            \"vtn_id\": \"test-tenant-test-openadr-vtn.example.net\",\n            \"last_successful_comm\": \"2024-04-24T11:45:02Z\"\n        },\n        {\n            \"tenant_uid\": \"test-tenant\",\n            \"ven_id\": \"dr-ven-2\",\n            \"vtn_id\": \"test-tenant-test-openadr-vtn.example.net\",\n            \"last_successful_comm\": \"2023-03-16T03:48:26Z\"\n        }\n    ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

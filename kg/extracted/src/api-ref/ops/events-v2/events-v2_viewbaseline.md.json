@@ -1,0 +1,146 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_viewbaseline.md",
+  "title": "View the baseline method",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-viewbaseline",
+      "name": "View the baseline method",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines",
+      "steps": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_type",
+          "required": true,
+          "type": "string",
+          "description": "The type of resource. Available values : `ParticipantAccount`, `ServicePoint`, and `Device`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "Account-Primary1",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "resource_baselines",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "profile_uid",
+          "required": false,
+          "type": "string",
+          "description": "ak8P2z7YN-9Niw",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "assignment_lock",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewbaseline.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewbaseline.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_type",
+      "required": true,
+      "type": "string",
+      "description": "The type of resource. Available values : `ParticipantAccount`, `ServicePoint`, and `Device`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "Account-Primary1",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "resource_baselines",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "profile_uid",
+      "required": false,
+      "type": "string",
+      "description": "ak8P2z7YN-9Niw",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "assignment_lock",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"data\": {\n    \"id\": \"Account-Primary1\",\n    \"type\": \"resource_baselines\",\n    \"attributes\": {\n      \"profile_uid\": \"ak8P2z7YN-9Niw\",\n      \"assignment_lock\": true,\n      \"resource_type\": \"ParticipantAccount\"\n    }\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,12 @@
+{
+  "source": "src/api-ref/ops/ev-charging-sessions/_index.md",
+  "title": "ev-charging-sessions API",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

@@ -1,0 +1,1033 @@
+{
+  "source": "src/api-ref/config/programs/programs_subsp.md",
+  "title": "Service points in a program",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-subsp",
+      "name": "Service points in a program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/service_points",
+      "steps": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/service_points with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of records displayed on a single page. Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter. You can view up to 100 records on a page. Default: 20.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view. When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique service point ID), `account_id` (account ID). Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of a service point with a subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;account_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of an account that contains service points with subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;street&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The street address of service points with subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;state&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The state where service points with subscriptions to the program belong.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;city&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The city where service points with subscriptions to the program belong.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;country&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The country where service points with subscriptions to the program belong.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;zip&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The zip code that's associated with the service points that have subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;start_date&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the service points that obtained subscriptions to the program during the date range.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;end_date&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the service points that obtained subscriptions to the program during the date range.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;group_ids&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "A comma-separated list of group IDs. When specified, the request retrieves all the service points that belong to specified groups and have an active subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "show_member_groups",
+          "required": false,
+          "type": "string",
+          "description": "Toggles the inclusion of the IDs of the associated service point groups in the response. When set to true, the response shows the IDs of all resource groups where each retrieved service point belongs. A service point object in the response shows groups IDs with the `member_group_ids` parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "capacity_commitment",
+          "required": false,
+          "type": "string",
+          "description": "Include capacity commitments information in the response. Possible values: `true`, `false`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "1234567_Test_SP",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "service_points",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "Residential",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "Active",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_id",
+          "required": false,
+          "type": "string",
+          "description": "1234567_Test",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "street",
+          "required": false,
+          "type": "string",
+          "description": "255 Shoreline Drive",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "city",
+          "required": false,
+          "type": "string",
+          "description": "Redwood City",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zip",
+          "required": false,
+          "type": "string",
+          "description": "94065",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "state",
+          "required": false,
+          "type": "string",
+          "description": "California",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "country",
+          "required": false,
+          "type": "string",
+          "description": "USA",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "transformer_id",
+          "required": false,
+          "type": "string",
+          "description": "Tnsf_25",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "feeder_id",
+          "required": false,
+          "type": "string",
+          "description": "Feeder_25",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "substation_id",
+          "required": false,
+          "type": "string",
+          "description": "Sbst_25",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zone",
+          "required": false,
+          "type": "string",
+          "description": "test_zone",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_type",
+          "required": false,
+          "type": "string",
+          "description": "Residential",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "latitude",
+          "required": false,
+          "type": "string",
+          "description": "35.1530014",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "longitude",
+          "required": false,
+          "type": "string",
+          "description": "-101.8985298",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "distribution_system_operator",
+          "required": false,
+          "type": "string",
+          "description": "test_operator",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "load_serving_entity",
+          "required": false,
+          "type": "string",
+          "description": "test_load",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "system",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "iso_zone",
+          "required": false,
+          "type": "string",
+          "description": "California ISO",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "wire_segment_id",
+          "required": false,
+          "type": "string",
+          "description": "seg_25",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_voltage",
+          "required": false,
+          "type": "string",
+          "description": "120V",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_characteristics",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "phase_id",
+          "required": false,
+          "type": "string",
+          "description": "phase_25",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string",
+          "description": "Pacific Time (US & Canada)",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "plannable",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "controllable",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "devices_count",
+          "required": false,
+          "type": "string",
+          "description": "5",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "capacity_commitments",
+          "required": false,
+          "type": "string",
+          "description": "See below",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "`{\"attr1\":\"2017889\"}`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "member_group_ids",
+          "required": false,
+          "type": "string",
+          "description": "`[\"grp_id_1\",\"grp_id_2]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "airport_code",
+          "required": false,
+          "type": "string",
+          "description": "KAMA",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "solar_charge_only",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "tou_enabled",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "dcm_enabled",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "weco_enabled",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "price_forecast_id",
+          "required": false,
+          "type": "string",
+          "description": "pfid_25",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zoneinfo_name",
+          "required": false,
+          "type": "string",
+          "description": "America/Los_Angeles",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_subsp.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_subsp.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/service_points"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of records displayed on a single page. Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter. You can view up to 100 records on a page. Default: 20.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view. When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique service point ID), `account_id` (account ID). Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of a service point with a subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;account_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of an account that contains service points with subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;street&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The street address of service points with subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;state&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The state where service points with subscriptions to the program belong.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;city&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The city where service points with subscriptions to the program belong.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;country&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The country where service points with subscriptions to the program belong.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;zip&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The zip code that's associated with the service points that have subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;start_date&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the service points that obtained subscriptions to the program during the date range.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;end_date&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the service points that obtained subscriptions to the program during the date range.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;group_ids&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "A comma-separated list of group IDs. When specified, the request retrieves all the service points that belong to specified groups and have an active subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "show_member_groups",
+      "required": false,
+      "type": "string",
+      "description": "Toggles the inclusion of the IDs of the associated service point groups in the response. When set to true, the response shows the IDs of all resource groups where each retrieved service point belongs. A service point object in the response shows groups IDs with the `member_group_ids` parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "capacity_commitment",
+      "required": false,
+      "type": "string",
+      "description": "Include capacity commitments information in the response. Possible values: `true`, `false`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "1234567_Test_SP",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "service_points",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string",
+      "description": "Residential",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "Active",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_id",
+      "required": false,
+      "type": "string",
+      "description": "1234567_Test",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "street",
+      "required": false,
+      "type": "string",
+      "description": "255 Shoreline Drive",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "city",
+      "required": false,
+      "type": "string",
+      "description": "Redwood City",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zip",
+      "required": false,
+      "type": "string",
+      "description": "94065",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "state",
+      "required": false,
+      "type": "string",
+      "description": "California",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "country",
+      "required": false,
+      "type": "string",
+      "description": "USA",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "transformer_id",
+      "required": false,
+      "type": "string",
+      "description": "Tnsf_25",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "feeder_id",
+      "required": false,
+      "type": "string",
+      "description": "Feeder_25",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "substation_id",
+      "required": false,
+      "type": "string",
+      "description": "Sbst_25",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zone",
+      "required": false,
+      "type": "string",
+      "description": "test_zone",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_type",
+      "required": false,
+      "type": "string",
+      "description": "Residential",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "latitude",
+      "required": false,
+      "type": "string",
+      "description": "35.1530014",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "longitude",
+      "required": false,
+      "type": "string",
+      "description": "-101.8985298",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "distribution_system_operator",
+      "required": false,
+      "type": "string",
+      "description": "test_operator",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "load_serving_entity",
+      "required": false,
+      "type": "string",
+      "description": "test_load",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "system",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "iso_zone",
+      "required": false,
+      "type": "string",
+      "description": "California ISO",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "wire_segment_id",
+      "required": false,
+      "type": "string",
+      "description": "seg_25",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_voltage",
+      "required": false,
+      "type": "string",
+      "description": "120V",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_characteristics",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "phase_id",
+      "required": false,
+      "type": "string",
+      "description": "phase_25",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": false,
+      "type": "string",
+      "description": "Pacific Time (US & Canada)",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "plannable",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "controllable",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "devices_count",
+      "required": false,
+      "type": "string",
+      "description": "5",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "capacity_commitments",
+      "required": false,
+      "type": "string",
+      "description": "See below",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "`{\"attr1\":\"2017889\"}`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "member_group_ids",
+      "required": false,
+      "type": "string",
+      "description": "`[\"grp_id_1\",\"grp_id_2]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "airport_code",
+      "required": false,
+      "type": "string",
+      "description": "KAMA",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "solar_charge_only",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "tou_enabled",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "dcm_enabled",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "weco_enabled",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "price_forecast_id",
+      "required": false,
+      "type": "string",
+      "description": "pfid_25",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zoneinfo_name",
+      "required": false,
+      "type": "string",
+      "description": "America/Los_Angeles",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n\"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n\"data\": [\n        {\n            \"id\": string,\n            \"type\": enum,\n            \"attributes\": {\n                \"status\": string,\n                \"description\": string,\n                \"street\": string,\n                \"zip\": string,\n                \"city\": string,\n                \"state\": string,\n                \"country\": string,\n                \"transformer_id\": string,\n                \"feeder_id\": string,\n                \"substation_id\": string,\n                \"zone\": string,\n                \"service_type\": string,\n                \"latitude\": string,\n                \"longitude\": string,\n                \"distribution_system_operator\": string,\n                \"load_serving_entity\": string,\n                \"system\": string,\n                \"iso_zone\": string,\n                \"wire_segment_id\": string,\n                \"service_voltage\": string,\n                \"service_characteristics\": string,\n                \"phase_id\": string,\n                \"time_zone\": string,\n                \"plannable\": boolean,\n                \"controllable\": boolean,\n                \"devices_count\": int,\n                \"capacity_commitment\": array,\n                \"custom_attributes\": {\n                    \"attr1\": string,\n                    \"attr2\": string\n                },\n                \"member_group_ids\": array,\n                \"account_id\": string,\n                \"airport_code\": string,\n                \"solar_charge_only\": boolean,\n                \"tou_enabled\": boolean,\n                \"dcm_enabled\": boolean,\n                \"weco_enabled\": boolean,\n                \"price_forecast_id\": string,\n                \"zoneinfo_name\": string\n            }\n        },\n        ...,\n        ...,\n    ],\n  \"meta\": {\n    \"total_count\": number\n  },\n  \"links\": {\n    \"self\": string,\n    \"first\": string,\n    \"prev\": string,\n    \"next\": string,\n    \"last\": string\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body parameters",
+      "code": "[ \n  {\n    \"identifier\": \"28aa4\",\n    \"start_date\": \"2026-09-22T00:00:00-07:00\",\n    \"end_date\": \"2027-01-31T23:59:59-08:00\",\n    \"commitment_type\": \"reduce_by\",\n    \"capacity\": \"30.0\",\n    \"incentive\": null,\n    \"expected_load\": null,\n    \"firm_demand\": null\n  }\n]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

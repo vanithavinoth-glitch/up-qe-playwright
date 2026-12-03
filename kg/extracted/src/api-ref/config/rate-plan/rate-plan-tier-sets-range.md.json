@@ -1,0 +1,54 @@
+{
+  "source": "src/api-ref/config/rate-plan/rate-plan-tier-sets-range.md",
+  "title": "View rate tier sets of a rate plan with date range",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-plan-tier-sets-range",
+      "name": "View rate tier sets of a rate plan with date range",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v2/rate-plans/{rate_plan_uid}/for-range",
+      "steps": [
+        "GET /api/configuration/v2/rate-plans/{rate_plan_uid}/for-range with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-tier-sets-range.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-tier-sets-range.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v2/rate-plans/{rate_plan_uid}/for-range"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"type\": \"rate_tier_set_range\",\n        \"id\": \"crs_test2-acdf\",\n        \"attributes\": [\n            {\n                \"name\": \"crs_test2\",\n                \"effective_at\": \"2022-01-13\",\n                \"effective_end\": \"2022-08-23\",\n                \"charge_type\": \"Energy\",\n                \"day_type\": \"Default\",\n                \"direction\": \"Import\",\n                \"rate_plan_uid\": \"crs_test2-acdf\",\n                \"version\": null,\n                \"rate_tier\": [\n                    {\n                        \"name\": \"all day\",\n                        \"start_tod\": \"00:00\",\n                        \"end_tod\": \"06:00\",\n                        \"price\": 0.01\n                    },\n                    {\n                        \"name\": \"morning \\\"peak\\\" (avoid charging)\",\n                        \"start_tod\": \"06:00\",\n                        \"end_tod\": \"12:00\",\n                        \"price\": 0.1\n                    },\n                    {\n                        \"name\": \"night \\\"peak\\\" (avoid charging)\",\n                        \"start_tod\": \"12:00\",\n                        \"end_tod\": \"00:00\",\n                        \"price\": 10\n                    }\n                ],\n                \"created_at\": \"2022-05-31T22:57:22Z\",\n                \"deleted_at\": null\n            },\n            {\n                \"name\": \"crs_test2-acdf_Energy_Weekend_Import\",\n                \"effective_at\": \"2022-08-13\",\n                \"effective_end\": \"2022-08-23\",\n                \"charge_type\": \"Energy\",\n                \"day_type\": \"Weekend\",\n                \"direction\": \"Import\",\n                \"rate_plan_uid\": \"crs_test2-acdf\",\n                \"version\": null,\n                \"rate_tier\": [\n                    {\n                        \"name\": \"Tier-weeknend-1\",\n                        \"start_tod\": \"00:00\",\n                        \"end_tod\": \"00:00\",\n                        \"price\": 2\n                    }\n                ],\n                \"created_at\": \"2022-08-12T18:27:39Z\",\n                \"deleted_at\": null\n            }\n        ]\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

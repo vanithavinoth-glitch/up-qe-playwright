@@ -1,0 +1,390 @@
+{
+  "source": "src/api-ref/config/devices/devices_update.md",
+  "title": "Update a device",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-devices-update",
+      "name": "Update a device",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/devices",
+      "steps": [
+        "PATCH /api/configuration/v1/devices with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the device that you want to update.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "A specification of the resource type. For devices, set this parameter to `devices`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "Status of the device. Possible values: `Active`, `Inactive`. You can set the parameter to `Inactive` if you want to deactivate the device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_model_id",
+          "required": true,
+          "type": "string",
+          "description": "The device model ID. To determine the correct device model ID for the device of your interest, see the device-specific topics under the *Devices* section in Uplight Flex documentation.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the service point where the device needs to be added.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_protocol_id",
+          "required": true,
+          "type": "string",
+          "description": "Device protocol",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mac_address",
+          "required": false,
+          "type": "string",
+          "description": "Unique MAC address of the device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_device_id",
+          "required": false,
+          "type": "string",
+          "description": "The unique identifier of the parent device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "heartbeat_params",
+          "required": false,
+          "type": "string",
+          "description": "Specify if you want to determine the health of the system. Heartbeat parameters vary based on device model, and may be different for each device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "stream",
+          "required": false,
+          "type": "string",
+          "description": "Specify if determining `heartbeat_params`. The stream to be utilized as device heartbeat, varies based on device model.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "horizon",
+          "required": false,
+          "type": "string",
+          "description": "Specify if determining `heartbeat_params`. Specify the horizon for fault logic activation in seconds.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "An object of custom attributes assigned to the device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "processed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "success",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "failed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "_links",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "errors",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/devices"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the device that you want to update.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "A specification of the resource type. For devices, set this parameter to `devices`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "Status of the device. Possible values: `Active`, `Inactive`. You can set the parameter to `Inactive` if you want to deactivate the device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_model_id",
+      "required": true,
+      "type": "string",
+      "description": "The device model ID. To determine the correct device model ID for the device of your interest, see the device-specific topics under the *Devices* section in Uplight Flex documentation.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the service point where the device needs to be added.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_protocol_id",
+      "required": true,
+      "type": "string",
+      "description": "Device protocol",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mac_address",
+      "required": false,
+      "type": "string",
+      "description": "Unique MAC address of the device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_device_id",
+      "required": false,
+      "type": "string",
+      "description": "The unique identifier of the parent device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "heartbeat_params",
+      "required": false,
+      "type": "string",
+      "description": "Specify if you want to determine the health of the system. Heartbeat parameters vary based on device model, and may be different for each device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "stream",
+      "required": false,
+      "type": "string",
+      "description": "Specify if determining `heartbeat_params`. The stream to be utilized as device heartbeat, varies based on device model.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "horizon",
+      "required": false,
+      "type": "string",
+      "description": "Specify if determining `heartbeat_params`. Specify the horizon for fault logic activation in seconds.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "An object of custom attributes assigned to the device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "processed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "success",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "failed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "message",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "_links",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "errors",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": [\n     {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n      \"status\": string,\n      \"device_model_id\": string,\n      \"service_point_id\": string,\n      \"device_protocol_id\": string,\n      \"mac_address\": string,\n      \"parent_device_id\": string,\n      \"params\": {\n        \n      },\n      \"heartbeat_params\": {\n            \"stream\": string,\n            \"horizon\": number\n      },\n      \"custom_attributes\": {}\n    }\n  }\n ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "About the request body format",
+      "code": "{\n \"data\":\n    {\n       \"id\": \"acct_0410_sp_02_D002\",\n       \"type\": \"devices\",\n       \"attributes\":{\n          \"device_model_id\": \"Aquanta\",\n          \"service_point_id\": \"acct_0410_sp_02\",\n          \"device_protocol_id\": \"aquanta\",\n          \"params\":{\n             \"remote_group_id\": \"8KQPWR\"\n          }\n       }\n    }\n \n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"stats\": {\n        \"processed\": number,\n        \"success\": boolean,\n        \"failed\": number,\n        \"message\": string\n    },\n    \"_links\": array of strings,\n    \"errors\": array of objects\n\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

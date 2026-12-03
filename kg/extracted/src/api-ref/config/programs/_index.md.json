@@ -1,0 +1,12 @@
+{
+  "source": "src/api-ref/config/programs/_index.md",
+  "title": "programs API",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

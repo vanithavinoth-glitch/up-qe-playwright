@@ -1,0 +1,331 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_view.md",
+  "title": "View  the details of a specific event",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-view",
+      "name": "View  the details of a specific event",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;",
+      "steps": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "`event-20200604-17-1NLD06`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "`events`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "original_end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "creation_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T10:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "cancelation_time",
+          "required": false,
+          "type": "string",
+          "description": "`null` if not canceled.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "modification_time",
+          "required": false,
+          "type": "string",
+          "description": "`null` if not modified.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "notification_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:20:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reminder_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:25:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "`COMPLETED`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_id",
+          "required": false,
+          "type": "string",
+          "description": "`DR_2020_02T`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": "string",
+          "description": "tenant-20250405-A09TW",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "`mkt_p01_ztWR4`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_uids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "`event-20200604-17-1NLD06`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "`events`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "original_end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "creation_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T10:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "cancelation_time",
+      "required": false,
+      "type": "string",
+      "description": "`null` if not canceled.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "modification_time",
+      "required": false,
+      "type": "string",
+      "description": "`null` if not modified.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "notification_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:20:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reminder_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:25:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "`COMPLETED`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_id",
+      "required": false,
+      "type": "string",
+      "description": "`DR_2020_02T`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_id",
+      "required": false,
+      "type": "string",
+      "description": "tenant-20250405-A09TW",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "`mkt_p01_ztWR4`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_uids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"data\": \n    {\n      \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"start_time\": datetime,\n                \"end_time\": datetime,\n                \"original_end_time\": datetime,\n                \"creation_time\": datetime,\n                \"cancelation_time\": datetime,\n                \"modification_time\": datetime,\n                \"notification_time\": datetime,\n                \"reminder_time\": datetime,\n                \"status\": string,\n                \"program_id\": string,\n                \"group_uids\": [string],\n                \"parent_id\": string,\n                \"market_product_id\": string\n            }\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response",
+      "code": "{\n    \"data\":\n        {\n            \"id\": \"event-20200604-17-1NLD06\",\n            \"type\": \"events\",\n            \"attributes\": \n            {\n                \"start_time\": \"2020-06-04T13:29:00Z\",\n                \"end_time\": \"2020-06-04T18:29:00Z\",\n                \"original_end_time\": \"2020-06-04T18:29:00Z\",\n                \"creation_time\": \"2020-06-04T10:29:00Z\",\n                \"cancelation_time\": null,\n                \"modification_time\": null,\n                \"notification_time\": \"2020-06-04T13:20:00Z\",\n                \"reminder_time\": \"2020-06-04T13:25:00Z\",\n                \"status\": \"COMPLETED\",\n                \"program_id\": \"DR_2020_02T\",\n                \"parent_id\": null,\n                \"market_product_id\": \"mkt_p01_ztWR4\",\n                \"group_uids\": [\n                    \"GRP-20190614-29-6\",\n                    \"vmtest1\",\n                    \"residential\"\n                ]\n            }\n        }\n\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

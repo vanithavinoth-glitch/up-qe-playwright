@@ -1,0 +1,48 @@
+{
+  "source": "src/api-ref/config/service-points/service-points_del.md",
+  "title": "Delete service points",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-del",
+      "name": "Delete service points",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;",
+      "steps": [
+        "DELETE /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful (the `No Conte"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

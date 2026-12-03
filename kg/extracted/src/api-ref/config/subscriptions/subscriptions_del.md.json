@@ -1,0 +1,31 @@
+{
+  "source": "src/api-ref/config/subscriptions/subscriptions_del.md",
+  "title": "Delete subscriptions",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-subscriptions-del",
+      "name": "Delete subscriptions",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v1/subscriptions/&lbrace;subscription_id&rbrace;",
+      "steps": [
+        "DELETE /api/configuration/v1/subscriptions/&lbrace;subscription_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v1/subscriptions/&lbrace;subscription_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

@@ -1,0 +1,336 @@
+{
+  "source": "src/api-ref/config/contract_commitments/contract_commitments_create.md",
+  "title": "Create new contract commitments",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contract-commitments-create",
+      "name": "Create new contract commitments",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contract-commitments",
+      "steps": [
+        "POST /api/configuration/v1/contract-commitments with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Set this parameter to `contract_commitments`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_date",
+          "required": true,
+          "type": "string",
+          "description": "The contract commitment's start date in the `YYYY-MM-DD` format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_date",
+          "required": true,
+          "type": "string",
+          "description": "The contract commitment's end date in the `YYYY-MM-DD` format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "contract_id",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the contract. The contract ID is generated after a resource subscribes to the program. It's available for a primary subscription.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "commitment_type",
+          "required": false,
+          "type": "string",
+          "description": "The type of the commitment. Possible values: `reduce_by`, `firm_demand`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "capacity",
+          "required": true,
+          "type": "string",
+          "description": "The kW value of the committed load shed capacity.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "incentive",
+          "required": false,
+          "type": "string",
+          "description": "The incentive rate of the commitment (incentive per kW).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "firm_demand",
+          "required": false,
+          "type": "string",
+          "description": "The firm demand (kW) of the commitment. Only applicable if the commitment type is `firm_demand`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "expected_load",
+          "required": false,
+          "type": "string",
+          "description": "The expected load (kW) of the commitment. Only applicable if the commitment type is `firm_demand`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "processed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "success",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "failed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "_links",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "errors",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contract_commitments/contract_commitments_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/contract_commitments/contract_commitments_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contract-commitments"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Set this parameter to `contract_commitments`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_date",
+      "required": true,
+      "type": "string",
+      "description": "The contract commitment's start date in the `YYYY-MM-DD` format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_date",
+      "required": true,
+      "type": "string",
+      "description": "The contract commitment's end date in the `YYYY-MM-DD` format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "contract_id",
+      "required": true,
+      "type": "string",
+      "description": "The ID of the contract. The contract ID is generated after a resource subscribes to the program. It's available for a primary subscription.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "commitment_type",
+      "required": false,
+      "type": "string",
+      "description": "The type of the commitment. Possible values: `reduce_by`, `firm_demand`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "capacity",
+      "required": true,
+      "type": "string",
+      "description": "The kW value of the committed load shed capacity.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "incentive",
+      "required": false,
+      "type": "string",
+      "description": "The incentive rate of the commitment (incentive per kW).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "firm_demand",
+      "required": false,
+      "type": "string",
+      "description": "The firm demand (kW) of the commitment. Only applicable if the commitment type is `firm_demand`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "expected_load",
+      "required": false,
+      "type": "string",
+      "description": "The expected load (kW) of the commitment. Only applicable if the commitment type is `firm_demand`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "processed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "success",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "failed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "message",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "_links",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "errors",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": [\n    {\n    \"type\": string,\n    \"attributes\": {\n      \"start_date\": string,\n      \"end_date\": string,\n      \"contract_id\": string,\n      \"commitment_type\": string,\n      \"capacity\": number,\n      \"incentive\": number,\n      \"firm_demand\": number,\n      \"expected_load\": number\n    }\n\n  }\n  \n ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "About the request body format",
+      "code": "{\n  \"data\": {\n\n    \"type\": \"contract_commitments\",\n    \"attributes\": {\n      \"start_date\": \"2025-12-21\",\n      \"end_date\": \"2025-12-22\",\n      \"contract_id\": \"0000789\",\n      \"commitment_type\": \"reduce_by\",\n      \"capacity\": 100.15,\n      \"incentive\": 1.01,\n      \"firm_demand\": 100,\n      \"expected_load\": 101\n \n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"stats\": {\n        \"processed\": number,\n        \"success\": boolean,\n        \"failed\": number,\n        \"message\": string\n    },\n    \"_links\": array of strings,\n    \"errors\": array of objects\n\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

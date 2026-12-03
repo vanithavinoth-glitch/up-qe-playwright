@@ -1,0 +1,37 @@
+{
+  "source": "src/api-ref/ops/power-constraints/power-constraints_update.md",
+  "title": "Update a power constraint",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-power-constraints-update",
+      "name": "Update a power constraint",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/operations/v1/power_constraints/&lbrace;power_constraint_id&rbrace;",
+      "steps": [
+        "PATCH /api/operations/v1/power_constraints/&lbrace;power_constraint_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/operations/v1/power_constraints/&lbrace;power_constraint_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n                \"resource_id\": string,\n                \"resource_type\": int,\n                \"market_product_id\": string,\n                \"recurrence_type\": string,\n                \"start_time\": dateTime,\n                \"end_time\": dateTime,\n                \"time_zone\": string,\n                \"day_of_week\": int,\n                \"day_of_month\": int,\n                \"month\": int,\n                \"priority\": int,\n                \"min_kw\": number,\n                \"max_kw\": number                 \n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,36 +1,64 @@
 {
   "source": "src/api-ref/config/subscriptions/subscriptions_create.md",
   "title": "Create subscriptions",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "subscription", "fields": [
-    { "name": "type", "required": true, "allowed": ["subscriptions"] },
-    { "name": "resource_id", "required": true },
-    { "name": "resource_type", "required": true, "allowed": ["accounts", "service_points", "devices"] },
-    { "name": "program_id", "required": true },
-    { "name": "subscription_type", "required": true, "allowed": ["Primary", "Secondary"] },
-    { "name": "start_date", "required": false },
-    { "name": "end_date", "required": false },
-    { "name": "parent_subscription_id", "required": "required for secondary; not required for primary" }
-  ] }],
-  "tasks": [{
-    "id": "api-create-subscription",
-    "name": "Create subscription using REST API",
-    "creates": ["subscription"],
-    "steps": ["POST /api/configuration/v1/subscriptions with subscription data"],
-    "preconditions": [
-      { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request body parameters", "quote": "The unique ID of a program." }] },
-      { "needs": "resource-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request body parameters", "quote": "The unique ID of the resource." }] }
-    ],
-    "constraints": [
-      { "text": "A request supports up to 1000 records.", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request", "quote": "You can add up to 1000 records with a single request." }] },
-      { "text": "Subscription start and end dates must fit within the direct parent resource's subscription range; end date must be later than start date.", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "Request body parameters", "quote": "The end date must be later than the start date." }] },
-      { "text": "Unspecified end date defaults to 2999-12-31 for primary subscriptions and to the direct parent's subscription end date for secondary subscriptions.", "evidence": [{ "file": "src/api-ref/config/subscriptions/subscriptions_create.md", "locator": "end_date", "quote": "the default value is set to 2999-12-31 if it's a primary subscription" }] }
-    ],
-    "outcomes": [],
-    "api_ops": ["POST /api/configuration/v1/subscriptions"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-subscriptions-create",
+      "name": "Create subscriptions",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/subscriptions",
+      "steps": [
+        "POST /api/configuration/v1/subscriptions with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/subscriptions"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": \"subscriptions\",\n    \"attributes\": {\n      \"start_date\": datetime,\n      \"end_date\": datetime,\n      \"resource_id\": string,\n      \"resource_type\": string,\n      \"program_id\": string,\n      \"subscription_type\": string,\n      \"parent_subscription_id\": string\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body example",
+      "code": "{\n  \"data\": {\n    \"type\": \"subscriptions\",\n    \"attributes\": {\n        \"start_date\": \"2023-02-15\",\n        \"end_date\": \"2032-11-11\",\n        \"resource_id\": \"sp-flex20200603\",\n        \"resource_type\": \"devices\",\n        \"program_id\": \"Residential-Program-2022-2023\",\n        \"subscription_type\": \"Secondary\",\n        \"parent_subscription_id\": \"A0-flex20200619\"\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body example",
+      "code": "{\n  \"data\": [\n            {\n               \"type\": \"subscriptions\",\n               \"attributes\": {\n                              \"start_date\": \"2023-02-15\",\n                              \"end_date\": \"2032-11-11\",\n                              \"resource_id\": \"sp-flex20200603\",\n                              \"resource_type\": \"devices\",\n                              \"program_id\": \"Residential-Program-2022-2023\",\n                              \"subscription_type\": \"Secondary\"\n\n                            }\n            },\n            {\n               \"type\": \"subscriptions\",\n               \"attributes\": {\n                              \"start_date\": \"2023-02-15\",\n                              \"end_date\": \"2032-11-11\",\n                              \"resource_id\": \"sp-flex20200604\",\n                              \"resource_type\": \"devices\",\n                              \"program_id\": \"Residential-Program2-2022-2023\",\n                              \"subscription_type\": \"Secondary\"\n\n                            }\n            }\n      ]\n\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

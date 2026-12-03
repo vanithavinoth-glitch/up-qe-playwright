@@ -1,0 +1,416 @@
+{
+  "source": "src/api-ref/ops/job-status-viewall.md",
+  "title": "View the status of all jobs",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-job-status-viewall",
+      "name": "View the status of all jobs",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/job-status",
+      "steps": [
+        "GET /api/operations/v1/job-status with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page_size",
+          "required": false,
+          "type": "string",
+          "description": "Number",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page",
+          "required": false,
+          "type": "string",
+          "description": "Number",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "application",
+          "required": false,
+          "type": "string",
+          "description": "String",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_uid",
+          "required": false,
+          "type": "string",
+          "description": "String",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "job_type",
+          "required": false,
+          "type": "string",
+          "description": "String",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "String",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "updated_after",
+          "required": false,
+          "type": "string",
+          "description": "String",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_after",
+          "required": false,
+          "type": "string",
+          "description": "String",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "updated_inlast",
+          "required": false,
+          "type": "string",
+          "description": "Number",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_inlast",
+          "required": false,
+          "type": "string",
+          "description": "Number",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "job_id",
+          "required": false,
+          "type": "string",
+          "description": "Unique ID of the job.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "The message associated with the job.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "tenant_uid",
+          "required": false,
+          "type": "string",
+          "description": "Unique ID of the Flex tenant.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_uid",
+          "required": false,
+          "type": "string",
+          "description": "Unique ID of the Flex program where the job belongs.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "application",
+          "required": false,
+          "type": "string",
+          "description": "The type of application for which the job was created.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "job_type",
+          "required": false,
+          "type": "string",
+          "description": "The type of the job.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "The status of the job.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string",
+          "description": "The message associated with the job.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "execution_time_sec",
+          "required": false,
+          "type": "string",
+          "description": "Total number of seconds used by Flex to run the job.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created",
+          "required": false,
+          "type": "string",
+          "description": "Time when the job was triggered (Zulu format).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/job-status-viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/job-status-viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/job-status"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page_size",
+      "required": false,
+      "type": "string",
+      "description": "Number",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page",
+      "required": false,
+      "type": "string",
+      "description": "Number",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "application",
+      "required": false,
+      "type": "string",
+      "description": "String",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_uid",
+      "required": false,
+      "type": "string",
+      "description": "String",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "job_type",
+      "required": false,
+      "type": "string",
+      "description": "String",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "String",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "updated_after",
+      "required": false,
+      "type": "string",
+      "description": "String",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_after",
+      "required": false,
+      "type": "string",
+      "description": "String",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "updated_inlast",
+      "required": false,
+      "type": "string",
+      "description": "Number",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_inlast",
+      "required": false,
+      "type": "string",
+      "description": "Number",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "job_id",
+      "required": false,
+      "type": "string",
+      "description": "Unique ID of the job.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string",
+      "description": "The message associated with the job.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "tenant_uid",
+      "required": false,
+      "type": "string",
+      "description": "Unique ID of the Flex tenant.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_uid",
+      "required": false,
+      "type": "string",
+      "description": "Unique ID of the Flex program where the job belongs.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "application",
+      "required": false,
+      "type": "string",
+      "description": "The type of application for which the job was created.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "job_type",
+      "required": false,
+      "type": "string",
+      "description": "The type of the job.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "The status of the job.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "message",
+      "required": false,
+      "type": "string",
+      "description": "The message associated with the job.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "execution_time_sec",
+      "required": false,
+      "type": "string",
+      "description": "Total number of seconds used by Flex to run the job.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created",
+      "required": false,
+      "type": "string",
+      "description": "Time when the job was triggered (Zulu format).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"count\": number,\n  \"next\": string,\n  \"previous\": string,\n  \"results\": [\n           {\n            \"job_id\": string,\n            \"description\": object,\n            \"tenant_uid\": string,\n            \"program_uid\": string, \n            \"application\": string,\n            \"job_type\": string,\n            \"status\": string,\n            \"message\": string,\n            \"profile\": string,\n            \"execution_time_sec\": number,\n            \"created\": string,\n            \"updated\": string\n            \n        }\n   ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

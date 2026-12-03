@@ -1,0 +1,68 @@
+{
+  "source": "src/api-ref/config/holidays/holidays_del.md",
+  "title": "Delete a holiday",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-holidays-del",
+      "name": "Delete a holiday",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v1/holidays/&lbrace;id&rbrace;",
+      "steps": [
+        "DELETE /api/configuration/v1/holidays/&lbrace;id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the holiday.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
+          "evidence": {
+            "file": "src/api-ref/config/holidays/holidays_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful (the `No Conte"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/holidays/holidays_del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v1/holidays/&lbrace;id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the holiday.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [],
+  "open_questions": []
+}

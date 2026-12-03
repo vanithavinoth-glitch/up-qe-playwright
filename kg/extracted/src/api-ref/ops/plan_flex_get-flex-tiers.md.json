@@ -1,0 +1,237 @@
+{
+  "source": "src/api-ref/ops/plan_flex_get-flex-tiers.md",
+  "title": "GET flexibility tiers",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-get-flex-tiers",
+      "name": "GET flexibility tiers",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/flexibility-tiers/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/flexibility-tiers/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "\"program_001\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T01:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T02:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "\"program_001\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T01:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T02:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "price_per_kwh",
+          "required": false,
+          "type": "string",
+          "description": "100.0  -100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flex_kw",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "max_duration_sec",
+          "required": false,
+          "type": "string",
+          "description": "900",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "min_energy_remaining_kwh",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "max_energy_remaining_kwh",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/flexibility-tiers/&lbrace;resource_uid&rbrace;?start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "\"program_001\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T01:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T02:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "\"program_001\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T01:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T02:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "price_per_kwh",
+      "required": false,
+      "type": "string",
+      "description": "100.0  -100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flex_kw",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "max_duration_sec",
+      "required": false,
+      "type": "string",
+      "description": "900",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "min_energy_remaining_kwh",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "max_energy_remaining_kwh",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "### Response fields\n \n | Parameter |Description |Example|\n|:---------|:---------|:---------|\n|resource_uid| A unique identifier for the flexibility resource\t| \"program_001\"|\n|start_utc| The starting timestamp of the flexibility interval, in Zulu format.| \"2018-11-01T01:00:00Z\"|\n|end_utc| The end timestamp of the requested flexibility interval, in Zulu format| \"2018-11-01T02:00:00Z\"|\n|price_per_kwh\t| The price to call the resource in the specified direction.  The currency of the price is not specified and must only be consistent across all assets in the system.| 100.0  -100.0|\n|flex_kw | The available flexibility, in kW, for the resource, as a float. Positive values indicate an increase in power produced (decrease in power consumed) and negative values indicate a decrease in power produced (increase in power consumed). When you specify a program (resource pool), the response returns amount of flexibility that can be delivered in response to an external signal (event). When you specify a device, the response returns the device's capability of a resource to flex its production up or down with respect to its production plan.| 100.0|\n| max_duration_sec| The maximum duration of the call, in seconds, for which the indicated flexibility is available.| 900 |\n| min_energy_remaining_kwh\t| The minimum remaining state of change for a storage asset to be considered for a tier (only relevant for storage resources). This parameter is mutually exclusive with max_duration_sec.| 100.0|\n| max_energy_remaining_kwh | The maximum remaining state of change for a storage asset to be considered for a tier (only relevant for storage resources). This parameter is mutually exclusive with min_duration_sec. | 100.0 |\n\n**Example**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,547 @@
+{
+  "source": "src/api-ref/config/programs/programs_subdev.md",
+  "title": "Devices in a program",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-subdev",
+      "name": "Devices in a program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/devices",
+      "steps": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/devices with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of records displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page. Default: 20.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID), `service_point_id` (service point ID). Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of a device with a subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;parent_device_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of the device that's associated with child devices with a subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;service_point_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of a service point that contains devices with subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;account_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of an account that contains devices with subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;start_date&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;end_date&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;group_ids&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "A comma-separated list of group IDs. When specified, the request retrieves all the devices that belong to specified groups and have an active subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "show_member_groups",
+          "required": false,
+          "type": "string",
+          "description": "Toggles the inclusion of the IDs of the associated device groups in the response. When set to true, the response shows the IDs of all resource groups where each retrieved device belongs. A device object in the response shows groups IDs with the `member_group_ids` parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_model_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_protocol_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_functions",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mac_address",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_device_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "non_export_restriction",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "heartbeat_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "member_group_ids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_devices_count",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_subdev.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_subdev.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/devices"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of records displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page. Default: 20.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID), `service_point_id` (service point ID). Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of a device with a subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;parent_device_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of the device that's associated with child devices with a subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;service_point_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of a service point that contains devices with subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;account_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of an account that contains devices with subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;start_date&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;end_date&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the devices that obtained subscriptions to the program during the date range.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;group_ids&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "A comma-separated list of group IDs. When specified, the request retrieves all the devices that belong to specified groups and have an active subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "show_member_groups",
+      "required": false,
+      "type": "string",
+      "description": "Toggles the inclusion of the IDs of the associated device groups in the response. When set to true, the response shows the IDs of all resource groups where each retrieved device belongs. A device object in the response shows groups IDs with the `member_group_ids` parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_model_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_protocol_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_functions",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mac_address",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_device_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "non_export_restriction",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "heartbeat_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "member_group_ids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_devices_count",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": [\n    {\n      \"id\": string,\n      \"type\": enum,\n      \"attributes\": {\n        \"status\": string,\n        \"device_model_id\": string,\n        \"service_point_id\": string,\n        \"device_protocol_id\": string,\n        \"device_functions\": [\n            string,\n            string,\n            string\n        ],\n        \"mac_address\": string,\n        \"parent_device_id\": string,\n        \"non_export_restriction\": number,\n        \"market_product_params\": {},\n        \"heartbeat_params\": {\n          \"stream\": string,\n          \"horizon\": number\n        },\n        \"params\": {\n          \"device_ids\": string\n        },\n        \"custom_attributes\": {\n            \"attr_1\": string,\n            \"attr_2\": string\n\n        },\n        \"member_group_ids\": array,\n        \"child_devices_count\": number,\n        \"created_at\": string,\n        \"updated_at\": string\n      }\n    },\n    ...,\n    ...\n  ]",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response body",
+      "code": "\"data\": [\n    {\n      \"id\": \"device_uid01\",\n      \"type\": \"devices\",\n      \"attributes\": {\n        \"device_model_id\": \"Smart Meter\",\n        \"service_point_id\": \"sp_uid01\",\n        \"device_protocol_id\": \"SCADA\",\n        \"device_type\": \"METER\",\n        \"device_functions\": [\n          \"Opt Out\",\n          \"Electric Metering\",\n          \"Parenting\",\n          \"Storage\"\n        ],\n        \"mac_address\": \"A0-21-00-A0-00\",\n        \"parent_device_id\": \"parent_device01\",\n        \"market_product_params\": {\n          \"market_product_1\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          },\n          \"market_product_2\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          }\n        },\n        \"heartbeat_params\": {\n          \"stream\": \"device_hearbeat_scada_1\",\n          \"horizon\": 10\n        },\n        \"params\": {\n          \"api_token\": \"MjY10NjV5NzC8OWJjuE9a1\",\n          \"device_ids\": \"ES012209D4\",\n          \"remote_group_id\": \"group-009178\"\n        },\n        \"non_export_restriction\": 10.5,\n        \"custom_attributes\": {\"attr1\":\"2017889\"},\n        \"child_devices_count\": 2,\n        \"created_at\": \"2022-08-25T14:03:39Z\",\n        \"updated_at\": \"2022-09-05T15:00:00Z\"\n      },\n      \"meta\": {\n        \"zoneinfo_name\": \"America/Los_Angeles\"\n      }\n    }\n  ]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

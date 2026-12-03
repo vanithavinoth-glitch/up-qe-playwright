@@ -1,0 +1,273 @@
+{
+  "source": "src/api-ref/ops/get-group-flex.md",
+  "title": "View group-level flexibility",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-get-group-flex",
+      "name": "View group-level flexibility",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/aggregated_flexibilities?program_uid=&lbrace;program_uid&rbrace;&group_uids=&lbrace;group_uid&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/aggregated_flexibilities?program_uid=&lbrace;program_uid&rbrace;&group_uids=&lbrace;group_uid&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "program_uid",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier of a Flex program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_uids",
+          "required": true,
+          "type": "string",
+          "description": "A list of Flex resource group identifiers. You can specify just one group ID or multiple, comma-separated group IDs. This request doesn't support querying aggregated flexibility for *device groups* or *account groups*.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "The starting timestamp of the flexibility interval, in Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "The end timestamp of the flexibility interval, in Zulu format",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "granularity_sec",
+          "required": true,
+          "type": "string",
+          "description": "The time granularity, in seconds, at which the result is returned. Flex re-samples the data for the specified granularity.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "duration_sec",
+          "required": true,
+          "type": "string",
+          "description": "The expected duration of the flexibility call, in seconds. `duration_sec` need not match the interval specified with `start_utc` and `end_utc`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_uid",
+          "required": false,
+          "type": "string",
+          "description": "The unique identifier of a market product.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "group_feeder_1",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_upper_bound",
+          "required": false,
+          "type": "string",
+          "description": "10.05",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_lower_bound",
+          "required": false,
+          "type": "string",
+          "description": "-12.62",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "2024-03-19T01:00:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "2024-03-19T02:00:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "granularity_sec",
+          "required": false,
+          "type": "string",
+          "description": "3600.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/aggregated_flexibilities?program_uid=&lbrace;program_uid&rbrace;&group_uids=&lbrace;group_uid&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&duration_sec=&lbrace;duration_sec&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "program_uid",
+      "required": true,
+      "type": "string",
+      "description": "A unique identifier of a Flex program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_uids",
+      "required": true,
+      "type": "string",
+      "description": "A list of Flex resource group identifiers. You can specify just one group ID or multiple, comma-separated group IDs. This request doesn't support querying aggregated flexibility for *device groups* or *account groups*.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "The starting timestamp of the flexibility interval, in Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "The end timestamp of the flexibility interval, in Zulu format",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "granularity_sec",
+      "required": true,
+      "type": "string",
+      "description": "The time granularity, in seconds, at which the result is returned. Flex re-samples the data for the specified granularity.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "duration_sec",
+      "required": true,
+      "type": "string",
+      "description": "The expected duration of the flexibility call, in seconds. `duration_sec` need not match the interval specified with `start_utc` and `end_utc`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_uid",
+      "required": false,
+      "type": "string",
+      "description": "The unique identifier of a market product.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "group_feeder_1",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_upper_bound",
+      "required": false,
+      "type": "string",
+      "description": "10.05",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_lower_bound",
+      "required": false,
+      "type": "string",
+      "description": "-12.62",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "2024-03-19T01:00:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "2024-03-19T02:00:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "granularity_sec",
+      "required": false,
+      "type": "string",
+      "description": "3600.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "### Response fields\n\n| Parameter | Description | Example |\n| :--- | :--- | :--- |\n| id | The unique ID of a Flex *service point group*. | group_feeder_1 |\n| group_upper_bound | The *up* flexibility for the *service point group*.| 10.05 |\n| group_lower_bound | The *down* flexibility for the *service point group*.| -12.62 |\n| start_utc | The starting timestamp of the flexibility interval, in Zulu format. | 2024-03-19T01:00:00Z |\n| end_utc | The end timestamp of the flexibility interval, in Zulu format | 2024-03-19T02:00:00Z |\n| granularity_sec | The time granularity, in seconds, at which the result is returned.| 3600.0 |\n\n**Example**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

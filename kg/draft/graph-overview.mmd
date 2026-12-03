@@ -9,6 +9,12 @@ flowchart TB
   subgraph PROGRAM[PROGRAM]
     S03["S-03 · Create program"]
     S04["S-04 · Subscribe resources"]
+    S05["S-05 · EVSE + SubMeter subscription"]
+  end
+
+  subgraph SHARED[Shared and customer]
+    S06["S-06 · Read device telemetry"]
+    S07["S-07 · Enroll in FlexSaver"]
   end
 
   subgraph EVENTS[EVENTS]
@@ -34,6 +40,12 @@ flowchart TB
 
   S01 --> SET02
   S02 -.-> SET02
+
+  SET02 -.-> S05
+  S03 -.-> S05
+  S05 -.-> MM02
+  S06 -.-> SET02
+  S07 -.-> SET02
 
   S01 -.-> EVT01
   SET02 -.-> EVT01
@@ -78,9 +90,11 @@ flowchart TB
   classDef events fill:#fff7ed,stroke:#ea580c,stroke-width:1.5px
   classDef measure fill:#faf5ff,stroke:#7c3aed,stroke-width:1.5px
   classDef admin fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px
+  classDef shared fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px
 
   class S01,S02,SET02 setup
-  class S03,S04 program
+  class S03,S04,S05 program
   class EVT01,EVT02,EVT03,EVT04,EVT05,EVT06 events
   class MM01,MM02,MM03 measure
   class ADM01,ADM02,ADM03 admin
+  class S06,S07 shared

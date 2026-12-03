@@ -1,0 +1,51 @@
+{
+  "source": "src/api-ref/config/contacts/contacts-link-accounts.md",
+  "title": "Link a contact with accounts",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contacts-link-accounts",
+      "name": "Link a contact with accounts",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/create_link",
+      "steps": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/create_link with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-link-accounts.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/create_link"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"account_identifiers\": [\n        string\n    ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"account_identifiers\": [\"ev_prog_acct2\",\"ev_prog_acct3\"]\n\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

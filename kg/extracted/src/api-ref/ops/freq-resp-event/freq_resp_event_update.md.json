@@ -1,0 +1,59 @@
+{
+  "source": "src/api-ref/ops/freq-resp-event/freq_resp_event_update.md",
+  "title": "Update an event",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-freq-resp-event-update",
+      "name": "Update an event",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/operations/v1/frequency_response_events/&lbrace;event_id&rbrace;",
+      "steps": [
+        "PATCH /api/operations/v1/frequency_response_events/&lbrace;event_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: The request is malformed or some mandatory request parameters are missing.",
+          "evidence": {
+            "file": "src/api-ref/ops/freq-resp-event/freq_resp_event_update.md",
+            "locator": "HTTP Response Code",
+            "quote": "The request is malformed "
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/operations/v1/frequency_response_events/&lbrace;event_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n      \"program_id\": string,\n      \"notification_time\": string,\n      \"reminder_time\": string,\n      \"start_time\": string,\n      \"end_time\": string,\n      \"market_product_id\": string,\n      \"droop_curves\": [\n        {\n          \"start_time\": string,\n          \"end_time\": string,\n          \"nominal_freq_hz\": number,\n          \"low_max_kw\": number,\n          \"high_max_kw\": number,\n          \"low_start_hz\": number,\n          \"low_stop_hz\": number,\n          \"high_start_hz\": number,\n          \"high_stop_hz\": number\n        }\n      ]\n    }\n  }",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "{\n  \"data\": {\n    \"id\": \"testtenant-20150526-3-47IFB\",\n    \"type\": \"frequency_response_events\",\n    \"attributes\": {\n      \"program_id\": \"afc_storage\",\n      \"notification_time\": \"2018-11-01T00:55:00Z\",\n      \"reminder_time\": \"2018-11-01T00:58:00Z\",\n      \"start_time\": \"2018-11-01T01:00:00Z\",\n      \"end_time\": \"2018-11-01T02:00:00Z\",\n      \"market_product_id\": \"market_product_1\",\n      \"droop_curves\": [\n        {\n          \"start_time\": \"2018-11-01T01:00:00Z\",\n          \"end_time\": \"2018-11-01T02:00:00Z\",\n          \"nominal_freq_hz\": 60,\n          \"low_max_kw\": 20,\n          \"high_max_kw\": -20,\n          \"low_start_hz\": 59.9,\n          \"low_stop_hz\": 59,\n          \"high_start_hz\": 60.1,\n          \"high_stop_hz\": 61\n        }\n      ]\n    }\n  }",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

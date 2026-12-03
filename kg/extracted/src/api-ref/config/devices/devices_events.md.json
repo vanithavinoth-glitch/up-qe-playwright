@@ -1,0 +1,385 @@
+{
+  "source": "src/api-ref/config/devices/devices_events.md",
+  "title": "Devices in events",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-devices-events",
+      "name": "Devices in events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/devicess/&lbrace;device_id&rbrace;/events",
+      "steps": [
+        "GET /api/configuration/v1/devicess/&lbrace;device_id&rbrace;/events with request body"
+      ],
+      "parameters": [
+        {
+          "name": "include_control_metadata",
+          "required": false,
+          "type": "string",
+          "description": "Use this boolean query parameter to show each event's control strategy for dispatching the battery device. This parameter is useful only for battery devices. This additional control strategy is retrieved only when the program is of the type `DERMS - Aggregate Flexible Capacity - Energy Storage`. Possible values are `true` and `false`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "`event-20200604-17-1NLD06`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "`events`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "original_end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "creation_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T10:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "cancelation_time",
+          "required": false,
+          "type": "string",
+          "description": "`null`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "modification_time",
+          "required": false,
+          "type": "string",
+          "description": "`null`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "notification_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:20:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reminder_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:25:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "`COMPLETED`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_id",
+          "required": false,
+          "type": "string",
+          "description": "`DR_2020_02T`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "`mkt_p01_ztWR4`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": "string",
+          "description": "tenant-20250405-A09TW",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_uids",
+          "required": false,
+          "type": "string",
+          "description": "`[\"drprog-3314\",\"drprog-3318\"]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "control_strategy",
+          "required": false,
+          "type": "string",
+          "description": "charge",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "target_power",
+          "required": false,
+          "type": "string",
+          "description": "20.5",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_events.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_events.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/devicess/&lbrace;device_id&rbrace;/events"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "include_control_metadata",
+      "required": false,
+      "type": "string",
+      "description": "Use this boolean query parameter to show each event's control strategy for dispatching the battery device. This parameter is useful only for battery devices. This additional control strategy is retrieved only when the program is of the type `DERMS - Aggregate Flexible Capacity - Energy Storage`. Possible values are `true` and `false`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "`event-20200604-17-1NLD06`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "`events`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "original_end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "creation_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T10:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "cancelation_time",
+      "required": false,
+      "type": "string",
+      "description": "`null`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "modification_time",
+      "required": false,
+      "type": "string",
+      "description": "`null`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "notification_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:20:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reminder_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:25:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "`COMPLETED`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_id",
+      "required": false,
+      "type": "string",
+      "description": "`DR_2020_02T`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "`mkt_p01_ztWR4`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_id",
+      "required": false,
+      "type": "string",
+      "description": "tenant-20250405-A09TW",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_uids",
+      "required": false,
+      "type": "string",
+      "description": "`[\"drprog-3314\",\"drprog-3318\"]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "control_strategy",
+      "required": false,
+      "type": "string",
+      "description": "charge",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "target_power",
+      "required": false,
+      "type": "string",
+      "description": "20.5",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": [\n        {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"start_time\": string,\n        \"end_time\": string,\n        \"original_end_time\": string,\n        \"creation_time\": string,\n        \"cancelation_time\": string,\n        \"modification_time\": string,\n        \"notification_time\": string,\n        \"reminder_time\": string,\n        \"status\": string\",\n        \"program_id\": string,\n        \"market_product_id\": string,\n        \"group_uids\": array of strings,\n        \"parent_id\": string,\n        \"control_strategy\": string,\n        \"target_power\": number\n      }\n    }\n    ]",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response body",
+      "code": "{\n  \"data\": [\n    {\n      \"id\": \"20150526-3-47IFB\",\n      \"type\": \"events\",\n      \"attributes\": {\n        \"start_time\": \"2017-12-11T18:17:59Z\",\n        \"end_time\": \"2018-12-11T18:29:59Z\",\n        \"original_end_time\": \"2017-12-11T18:30:00Z\",\n        \"creation_time\": \"2017-12-11T18:00:00Z\",\n        \"cancelation_time\": \"2018-12-11T18:29:59Z\",\n        \"modification_time\": \"2018-12-11T18:29:59Z\",\n        \"notification_time\": \"2017-12-11T18:07:59Z\",\n        \"reminder_time\": \"2017-12-11T17:47:59Z\",\n        \"status\": \"ACTIVE\",\n        \"program_id\": \"cpp_program\"\n      }\n    }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

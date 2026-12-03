@@ -1,0 +1,228 @@
+{
+  "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-create.md",
+  "title": "Create a new rate tier set",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-tier-sets-create",
+      "name": "Create a new rate tier set",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /configuration/v2/rate-tier-sets",
+      "steps": [
+        "POST /configuration/v2/rate-tier-sets with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "This parameter must always be set to `rate_tier_set`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "description": "Name of the new rate tier set.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "charge_type",
+          "required": true,
+          "type": "string",
+          "description": "Charge type",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "day_type",
+          "required": true,
+          "type": "string",
+          "description": "Day type",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "direction",
+          "required": true,
+          "type": "string",
+          "description": "Direction",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "rate_plan_uid",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the rate plan where you want to create the new rate tier set.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "description": "Name of the rate tier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_tod",
+          "required": true,
+          "type": "string",
+          "description": "Start time of the day in HH:MM (hours:minutes) format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "price",
+          "required": true,
+          "type": "string",
+          "description": "Price of the rate tier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /configuration/v2/rate-tier-sets"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "This parameter must always be set to `rate_tier_set`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": true,
+      "type": "string",
+      "description": "Name of the new rate tier set.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "charge_type",
+      "required": true,
+      "type": "string",
+      "description": "Charge type",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "day_type",
+      "required": true,
+      "type": "string",
+      "description": "Day type",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "direction",
+      "required": true,
+      "type": "string",
+      "description": "Direction",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "rate_plan_uid",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the rate plan where you want to create the new rate tier set.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": true,
+      "type": "string",
+      "description": "Name of the rate tier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_tod",
+      "required": true,
+      "type": "string",
+      "description": "Start time of the day in HH:MM (hours:minutes) format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "price",
+      "required": true,
+      "type": "string",
+      "description": "Price of the rate tier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": string,\n    \"attributes\": {\n      \"name\": string,\n      \"charge_type\": string,\n      \"day_type\": string,\n      \"direction\": string,\n      \"rate_plan_uid\": string,\n      \"rate_tier\": [\n        {\n          \"name\": string,\n          \"start_tod\": string,\n          \"price\": number\n        }\n      ]\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body parameters for creating a new rate tier set",
+      "code": "{\n  \"data\": {\n    \"type\": \"rate_tier_set\",\n    \"attributes\": {\n      \"name\": \"Default rate plan\",\n      \"charge_type\": \"Energy\",\n      \"day_type\": \"Weekday\",\n      \"direction\": \"Import\",\n      \"rate_plan_uid\": \"crs_test2-acdf\",\n      \"rate_tier\": [\n        {\n          \"name\": \"TestRateTier1\",\n          \"start_tod\": \"01:05\",\n          \"price\": 0.26\n        }\n      ]\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "{\n  \"jsonapi\": {\n    \"version\": \"1.0\"\n  },\n  \"data\": {\n    \"type\": \"rate_tier_set\",\n    \"id\": \"default_rate_plan-0600:ee69\",\n    \"attributes\": {\n      \"name\": \"Default rate plan\",\n      \"effective_at\": \"2022-01-05\",\n      \"charge_type\": \"Energy\",\n      \"day_type\": \"Weekday\",\n      \"direction\": \"Import\",\n      \"version\": \"ee69\",\n      \"rate_plan_uid\": \"crs_test2-acdf\",\n      \"rate_tier\": [\n        {\n          \"name\": \"tier_set1\",\n          \"start_tod\": \"00:00\",\n          \"end_tod\": \"00:00\",\n          \"price\": 0.26\n        }\n      ]\n    }\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

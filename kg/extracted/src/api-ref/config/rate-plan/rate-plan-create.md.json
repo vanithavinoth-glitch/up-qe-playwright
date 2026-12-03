@@ -1,0 +1,156 @@
+{
+  "source": "src/api-ref/config/rate-plan/rate-plan-create.md",
+  "title": "Create a new rate plan",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-plan-create",
+      "name": "Create a new rate plan",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v2/rate-plans",
+      "steps": [
+        "POST /api/configuration/v2/rate-plans with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "This parameter must always be set to `rate_plan`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "description": "Name of the new rate plan.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "plan_currency",
+          "required": false,
+          "type": "string",
+          "description": "Currency of the rate plan.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "utility_name",
+          "required": false,
+          "type": "string",
+          "description": "Name of the utility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "utility_code",
+          "required": false,
+          "type": "string",
+          "description": "Unique utility code.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v2/rate-plans"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "This parameter must always be set to `rate_plan`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": true,
+      "type": "string",
+      "description": "Name of the new rate plan.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "plan_currency",
+      "required": false,
+      "type": "string",
+      "description": "Currency of the rate plan.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "utility_name",
+      "required": false,
+      "type": "string",
+      "description": "Name of the utility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "utility_code",
+      "required": false,
+      "type": "string",
+      "description": "Unique utility code.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": \"string\",\n    \"attributes\": {\n      \"name\": \"string\",\n      \"plan_currency\": \"string\",\n      \"utility_name\": \"string\",\n      \"utility_code\": \"string\"\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body parameters for creating a new rate plan",
+      "code": "{\n  \"data\": {\n    \"type\": \"rate_plan\",\n    \"attributes\": {\n      \"name\": \"crs_plan\",\n      \"plan_currency\": \"$\",\n      \"utility_name\": \"acme_utility\",\n      \"utility_code\": \"0001986-200\"\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"type\": \"rate_plan\",\n        \"id\": \"crs_plan_beeb\",\n        \"attributes\": {\n            \"name\": \"crs_plan\",\n            \"plan_currency\": \"$\",\n            \"utility_name\": \"acme_utility\",\n            \"utility_code\": \"0001986-201\",\n            \"created_at\": \"2022-08-23T14:10:04.999523862Z\",\n            \"updated_at\": null,\n            \"deleted_at\": null\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

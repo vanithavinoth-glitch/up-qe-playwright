@@ -1,0 +1,146 @@
+{
+  "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
+  "title": "Create a service point - rate plan relationship",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-rate-plans-create",
+      "name": "Create a service point - rate plan relationship",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v2/service-point-rate-plans",
+      "steps": [
+        "POST /api/configuration/v2/service-point-rate-plans with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Set this parameter to `service_point_rate_plans`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": true,
+          "type": "string",
+          "description": "Service point identifier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "rate_plan_id",
+          "required": false,
+          "type": "string",
+          "description": "Rate plan identifier. You can use a single rate plan with multiple service points that are subscribed to the same program or distributed across multiple programs.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_date",
+          "required": false,
+          "type": "string",
+          "description": "Start date of the relationship. If no start date is specified, the  `start_date` is set to the next day by default.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because an entity could not be processed.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because an entity "
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v2/service-point-rate-plans"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Set this parameter to `service_point_rate_plans`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": true,
+      "type": "string",
+      "description": "Service point identifier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "rate_plan_id",
+      "required": false,
+      "type": "string",
+      "description": "Rate plan identifier. You can use a single rate plan with multiple service points that are subscribed to the same program or distributed across multiple programs.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_date",
+      "required": false,
+      "type": "string",
+      "description": "Start date of the relationship. If no start date is specified, the  `start_date` is set to the next day by default.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": enum,\n    \"attributes\": {\n      \"service_point_id\": string,\n      \"rate_plan_id\": string,\n      \"start_date\": string\n    }\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "{\n  \"data\": {\n    \"type\": \"service_point_rate_plans\",\n    \"attributes\": {\n      \"service_point_id\": \"ad-sp1\",\n      \"rate_plan_id\": \"plan_1-142\",\n      \"start_date\": \"2022-07-01\"\n    }\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response example",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"id\": \"2b8140a4-5e13-4148-9ffa-a3beecf3a2f3\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"ad-sp1\",\n            \"rate_plan_id\": \"plan_1-142b\",\n            \"start_date\": \"2022-07-01\",\n            \"end_date\": \"9999-12-31\"\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,37 @@
+{
+  "source": "src/api-ref/ops/telemetry/telemetry_streamtype.md",
+  "title": "View standard measurement names or reserved stream types",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-telemetry-streamtype",
+      "name": "View standard measurement names or reserved stream types",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/stream-types/",
+      "steps": [
+        "GET /api/operations/v1/stream-types/ with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/stream-types/"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "For a successful response, the API will return a 200 HTTP Response Code,\nwith the following payload:",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

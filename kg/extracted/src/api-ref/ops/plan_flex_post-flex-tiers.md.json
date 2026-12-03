@@ -1,0 +1,183 @@
+{
+  "source": "src/api-ref/ops/plan_flex_post-flex-tiers.md",
+  "title": "POST flexibility tiers",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-post-flex-tiers",
+      "name": "POST flexibility tiers",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/flexibility-tiers",
+      "steps": [
+        "POST /api/operations/v1/flexibility-tiers with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "\"battery_001\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T01:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "\"2018-11-01T02:00:00Z\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "price_per_kwh",
+          "required": false,
+          "type": "string",
+          "description": "100.0 or -100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flex_kw",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "max_duration_sec",
+          "required": false,
+          "type": "string",
+          "description": "900",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "min_energy_remaining_kwh",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "max_energy_remaining_kwh",
+          "required": false,
+          "type": "string",
+          "description": "100.0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/flexibility-tiers"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "\"battery_001\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T01:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "\"2018-11-01T02:00:00Z\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "price_per_kwh",
+      "required": false,
+      "type": "string",
+      "description": "100.0 or -100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flex_kw",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "max_duration_sec",
+      "required": false,
+      "type": "string",
+      "description": "900",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "min_energy_remaining_kwh",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "max_energy_remaining_kwh",
+      "required": false,
+      "type": "string",
+      "description": "100.0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "#### Request body parameters\n\n| Parameter |Description |Example|\n|:---------|:---------|:---------|\n|resource_uid\t| A unique identifier for the flexibility resource. When you specify a program ID (resource pool), the request posts the amount of flexibility that Flex will attempt to deliver in response to an external signal (event). When you specify a device ID, the request posts the amount by which the device will regulate its production capacity with respect to its production plan.| \"battery_001\"|\n| start_utc\t| The starting timestamp of the flexibility interval, in Zulu format.| \"2018-11-01T01:00:00Z\"|\n|end_utc| The end timestamp of the requested flexibility interval, in Zulu format\t| \"2018-11-01T02:00:00Z\"|\n| price_per_kwh\t| The price to call the resource in the specified direction.  The currency of the price is not specified and must only be consistent across all assets in the system.\t| 100.0 or -100.0|\n| flex_kw\t| The available flexibility, in kW, for the resource, as a float.<br>Positive values indicate an increase in power produced (decrease in power consumed) and negative values indicate a decrease in power produced (increase in power consumed).| 100.0|\n|max_duration_sec| The maximum duration of the call, in seconds, for which the indicated flexibility is available. This parameter is mutually exclusive with the energy_remaining_kwh parameters below|900|\n|min_energy_remaining_kwh\t| The minimum energy required to be remaining in a storage device, for a \"up\" flexibility tier to be considered. (Only relevant for storage resources) This parameter is mutually exclusive with max_duration_sec\t| 100.0|\n|max_energy_remaining_kwh\t| The maximum energy required to be remaining in a storage device, for a \"down\" flexibility tier to be considered. (Only relevant for storage resources) This parameter is mutually exclusive with max_duration_sec\t| 100.0|\n\n**Example**",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

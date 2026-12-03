@@ -1,0 +1,40 @@
+{
+  "source": "src/api-ref/config/contacts/contacts-prim-update.md",
+  "title": "Update the primary contact of an account",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contacts-prim-update",
+      "name": "Update the primary contact of an account",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/primary_contact?account_id=&lbrace;account_id&rbrace;",
+      "steps": [
+        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/primary_contact?account_id=&lbrace;account_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-prim-update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/primary_contact?account_id=&lbrace;account_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

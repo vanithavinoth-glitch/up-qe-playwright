@@ -1,0 +1,37 @@
+{
+  "source": "src/api-ref/ops/energy-constraints/energy-constraints-update.md",
+  "title": "Update an energy constraint",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-energy-constraints-update",
+      "name": "Update an energy constraint",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/operations/v1/energy_constraints/&lbrace;energy_constraint_id&rbrace;",
+      "steps": [
+        "PATCH /api/operations/v1/energy_constraints/&lbrace;energy_constraint_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/operations/v1/energy_constraints/&lbrace;energy_constraint_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n                \"resource_id\": string,\n                \"resource_type\": int,\n                \"market_product_id\": string,\n                \"recurrence_type\": string,\n                \"start_time\": dateTime,\n                \"end_time\": dateTime,\n                \"start_utc\": dateTime,\n                \"end_utc\": dateTime,\n                \"day_of_week\": int,\n                \"day_of_month\": int,\n                \"month\": int,\n\t\t\"time_zone\": string,\n                \"priority\": int,\n                \"min_kwh\": number,\n                \"max_kwh\": number                 \n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

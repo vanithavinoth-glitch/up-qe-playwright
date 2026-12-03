@@ -1,0 +1,120 @@
+{
+  "source": "src/api-ref/config/contacts/contact-contract-pair-search.md",
+  "title": "Search contact-contract pairs",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contact-contract-pair-search",
+      "name": "Search contact-contract pairs",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contract_contact_pairs/search",
+      "steps": [
+        "POST /api/configuration/v1/contract_contact_pairs/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "contract_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "contact_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-pair-search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-pair-search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contract_contact_pairs/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "contract_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "contact_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"contract_id\": string,\n    \"contact_id\": string\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"data\": [\n    {\n      \"type\": string,\n      \"attributes\": {\n        \"contract_id\": string,\n        \"contact_id\": string,\n      }\n    }\n  ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example response body",
+      "code": "{\n    {\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"type\": \"contract_contact_pairs\",\n            \"attributes\": {\n                \"contract_id\": \"0000004011\",\n                \"contact_id\": \"demopreview_8kak_i8\"\n            }\n        },\n        {\n            \"type\": \"contract_contact_pairs\",\n            \"attributes\": {\n                \"contract_id\": \"0000004037\",\n                \"contact_id\": \"demopreview_zqqui-0\"\n            }\n        }\n     ],\n   \"meta\": {\n        \"total_count\": 2\n    },\n    \"links\": {\n   }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

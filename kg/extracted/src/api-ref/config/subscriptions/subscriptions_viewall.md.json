@@ -1,0 +1,104 @@
+{
+  "source": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
+  "title": "View all subscriptions",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-subscriptions-viewall",
+      "name": "View all subscriptions",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/subscriptions",
+      "steps": [
+        "GET /api/configuration/v1/subscriptions with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of subscriptions displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of subscriptions shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the subscriptions in the sets of 20 subscriptions, and then shows the first page with the first 20 subscriptions. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (subscription ID), `resource_type`, `start_date`, and `end_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/subscriptions"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of subscriptions displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of subscriptions shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 records on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the subscriptions in the sets of 20 subscriptions, and then shows the first page with the first 20 subscriptions. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (subscription ID), `resource_type`, `start_date`, and `end_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [],
+  "open_questions": []
+}

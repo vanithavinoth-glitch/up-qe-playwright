@@ -1,0 +1,54 @@
+{
+  "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
+  "title": "View the details of a rate tier set",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-tier-sets-view",
+      "name": "View the details of a rate tier set",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid}",
+      "steps": [
+        "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid} with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v2/rate-tier-sets/{rate_tier_uid}"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "{\n  \"jsonapi\": {\n    \"version\": \"1.0\"\n  },\n  \"data\": {\n    \"type\": \"rate_tier_set\",\n    \"id\": \"Energy:Default:Import:default_rate_plan-0600:ee69\",\n    \"attributes\": {\n      \"name\": \"Default rate plan\",\n      \"effective_at\": \"2022-01-05\",\n      \"charge_type\": \"Energy\",\n      \"day_type\": \"Holiday\",\n      \"direction\": \"Import\",\n      \"version\": \"ee69\",\n      \"rate_plan_uid\": \"default_rate_plan-0600\",\n      \"rate_tier\": [\n        {\n          \"name\": \"Energy - Off Peak\",\n          \"start_tod\": \"01:05\",\n          \"end_tod\": \"02:05\",\n          \"price\": 0.25\n        }\n      ]\n    }\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

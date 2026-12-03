@@ -1,0 +1,472 @@
+{
+  "source": "src/api-ref/config/contacts/contacts-search.md",
+  "title": "Search contacts",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contacts-search",
+      "name": "Search contacts",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contacts/search",
+      "steps": [
+        "POST /api/configuration/v1/contacts/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "contact_001",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "contacts",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "first_name",
+          "required": false,
+          "type": "string",
+          "description": "Luis",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": false,
+          "type": "string",
+          "description": "Garcia",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "luis.garcia@example.com",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mobile_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "+1",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mobile_phone",
+          "required": false,
+          "type": "string",
+          "description": "800-555-0120",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "+1",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_phone",
+          "required": false,
+          "type": "string",
+          "description": "800-555-0125",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_phone_extension",
+          "required": false,
+          "type": "string",
+          "description": "124",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "secondary_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "+1",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "secondary_phone",
+          "required": false,
+          "type": "string",
+          "description": "800-555-0130",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "secondary_phone_extension",
+          "required": false,
+          "type": "string",
+          "description": "125",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "voice_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sms_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "participant_account_id",
+          "required": false,
+          "type": "string",
+          "description": "participant_account",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_contact",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "contact_type",
+          "required": false,
+          "type": "string",
+          "description": "Participant",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "engage_access",
+          "required": false,
+          "type": "string",
+          "description": "Participant",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "preferred_language",
+          "required": false,
+          "type": "string",
+          "description": "English",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string",
+          "description": "en",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contacts/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "contact_001",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "contacts",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "first_name",
+      "required": false,
+      "type": "string",
+      "description": "Luis",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": false,
+      "type": "string",
+      "description": "Garcia",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "luis.garcia@example.com",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mobile_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "+1",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mobile_phone",
+      "required": false,
+      "type": "string",
+      "description": "800-555-0120",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "+1",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_phone",
+      "required": false,
+      "type": "string",
+      "description": "800-555-0125",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_phone_extension",
+      "required": false,
+      "type": "string",
+      "description": "124",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "secondary_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "+1",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "secondary_phone",
+      "required": false,
+      "type": "string",
+      "description": "800-555-0130",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "secondary_phone_extension",
+      "required": false,
+      "type": "string",
+      "description": "125",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "voice_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sms_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "participant_account_id",
+      "required": false,
+      "type": "string",
+      "description": "participant_account",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_contact",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "contact_type",
+      "required": false,
+      "type": "string",
+      "description": "Participant",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "engage_access",
+      "required": false,
+      "type": "string",
+      "description": "Participant",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "preferred_language",
+      "required": false,
+      "type": "string",
+      "description": "English",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "locale",
+      "required": false,
+      "type": "string",
+      "description": "en",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"account_ids\": [\n        string\n    ],\n\n  \"email\": string\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n  \"search\": {\n    \"account_ids\": [\n        \"acct_01\",\n        \"acct_02\"\n    ]\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n  \"search\": {\n    \"email\": charles.bingley@example.com\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"data\": [\n    {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"first_name\": string,\n        \"last_name\": string,\n        \"email\": string,\n        \"mobile_phone_country_code\": string,\n        \"mobile_phone\": string,\n        \"primary_phone_country_code\": string,\n        \"primary_phone\": string,\n        \"primary_phone_extension\": string,\n        \"secondary_phone_country_code\": string,\n        \"secondary_phone\": string,\n        \"secondary_phone_extension\": string,\n        \"voice_notification_enabled\": boolean,\n        \"sms_notification_enabled\": boolean,\n        \"email_notification_enabled\": boolean,\n        \"participant_account_id\": string,\n        \"primary_contact\": boolean,\n        \"contact_type\": string,\n        \"engage_access\": boolean,\n        \"preferred_language\": string,\n        \"locale\": string\n      }\n    }\n  ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example response body",
+      "code": "{\n    \"data\": [\n    {\n      \"id\": \"contact_001\",\n      \"type\": \"contacts\",\n      \"attributes\": {\n        \"first_name\": \"Luis\",\n        \"last_name\": \"Garcia\",\n        \"email\": \"luis.garcia@example.com\",\n        \"mobile_phone\": \"800-555-0120\",\n        \"primary_phone\": \"800-555-0125\",\n        \"secondary_phone\": \"800-555-0130\",\n        \"voice_notification_enabled\": true,\n        \"sms_notification_enabled\": false,\n        \"email_notification_enabled\": true,\n        \"participant_account_id\": \"participant_account\",\n        \"primary_contact\": true,\n        \"preferred_language\": \"English\",\n        \"locale\": \"en\"\n      }\n    }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

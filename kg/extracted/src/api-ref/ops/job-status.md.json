@@ -1,0 +1,12 @@
+{
+  "source": "src/api-ref/ops/job-status.md",
+  "title": "job-status",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

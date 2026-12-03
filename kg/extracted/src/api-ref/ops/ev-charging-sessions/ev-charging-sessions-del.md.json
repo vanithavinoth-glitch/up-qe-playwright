@@ -1,0 +1,48 @@
+{
+  "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
+  "title": "Delete an EV charging schedule",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-ev-charging-sessions-del",
+      "name": "Delete an EV charging schedule",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;",
+      "steps": [
+        "DELETE /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

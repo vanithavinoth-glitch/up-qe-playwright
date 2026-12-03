@@ -1,0 +1,164 @@
+{
+  "source": "src/api-ref/ops/adjusted-real-time-power-plans.md",
+  "title": "View adjusted real-time power plan",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-adjusted-real-time-power-plans",
+      "name": "View adjusted real-time power plan",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/adjusted-real-time-power-plans",
+      "steps": [
+        "GET /api/operations/v2/adjusted-real-time-power-plans with request body"
+      ],
+      "parameters": [
+        {
+          "name": "resource_uid",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for the energy resource (a device in Flex).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "Start time of the plan in the ISO 8601 Zulu format format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "End time of the plan in the ISO 8601 Zulu format format. Make sure the window defined by `start_utc` and `end_utc` doesn't exceed 15 minutes.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "power_kw",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/adjusted-real-time-power-plans.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/adjusted-real-time-power-plans.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/adjusted-real-time-power-plans"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "resource_uid",
+      "required": true,
+      "type": "string",
+      "description": "A unique identifier for the energy resource (a device in Flex).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "Start time of the plan in the ISO 8601 Zulu format format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "End time of the plan in the ISO 8601 Zulu format format. Make sure the window defined by `start_utc` and `end_utc` doesn't exceed 15 minutes.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "power_kw",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"data\": [\n    {\n      \"start_utc\": string,\n      \"end_utc\": string,\n      \"power_kw\": number\n    }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

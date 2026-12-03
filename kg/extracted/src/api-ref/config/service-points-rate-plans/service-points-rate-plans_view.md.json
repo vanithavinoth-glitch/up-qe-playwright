@@ -1,0 +1,54 @@
+{
+  "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_view.md",
+  "title": "View a specific service point - rate plan relationship",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-rate-plans-view",
+      "name": "View a specific service point - rate plan relationship",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v2/service-point-rate-plans/{id}",
+      "steps": [
+        "GET /api/configuration/v2/service-point-rate-plans/{id} with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v2/service-point-rate-plans/{id}"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"id\": \"c0dfe1c4\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"ad-sp1\",\n            \"rate_plan_id\": \"plan_1-142b\",\n            \"start_date\": \"2022-04-01\",\n            \"end_date\": \"9999-12-31\"\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,372 @@
+{
+  "source": "src/api-ref/config/devices/devices_view.md",
+  "title": "View the details of a specific device",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-devices-view",
+      "name": "View the details of a specific device",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/devices/&lbrace;device_id&rbrace;",
+      "steps": [
+        "GET /api/configuration/v1/devices/&lbrace;device_id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "devices",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_model_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_protocol_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_functions",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mac_address",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_device_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "non_export_restriction",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "heartbeat_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_devices_count",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "updated_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/devices/&lbrace;device_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "devices",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_model_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_protocol_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_functions",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mac_address",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_device_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "non_export_restriction",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "heartbeat_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_devices_count",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "updated_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": {\n        \"id\": string,\n        \"type\": enum,\n        \"attributes\": {\n            \"status\": string,\n            \"device_model_id\": string,\n            \"service_point_id\": string,\n            \"device_protocol_id\": string,\n            \"device_type\": string,\n            \"device_functions\": [\n                string,\n                string\n            ],\n            \"mac_address\": string,\n            \"parent_device_id\": string,\n            \"params\": {},\n            \"custom_attributes\": {\n                \"attr_1\": string,\n                \"attr_2\": string\n            },\n            \"market_product_params\": {},\n            \"heartbeat_params\": {\n                \"stream\": string,\n                \"horizon\": number\n            },\n            \"child_devices_count\": number,\n            \"created_at\": string,\n            \"updated_at\": string,\n            \"non_export_restriction\": number\n        }\n    }",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response body",
+      "code": "\"data\": [\n        {\n            \"id\": \"000252CC00012F80\",\n            \"type\": \"devices\",\n            \"attributes\": {\n                \"status\": \"Active\",\n                \"device_model_id\": \"OpenADR 2.0b Thermostat\",\n                \"service_point_id\": \"PGE_4104\",\n                \"device_protocol_id\": \"None\",\n                \"device_type\": \"THERMOSTAT\",\n                \"device_functions\": [\n                    \"Electric Metering\",\n                    \"Opt Out\"\n                ],\n                \"mac_address\": \"\",\n                \"params\": {\n                    \"api_token\": \"\",\n                    \"plannable\": true,\n                    \"device_ids\": \"\",\n                    \"controllable\": true,\n                    \"marginal_cost\": 100,\n                    \"max_capacity_mw\": 0,\n                    \"min_capacity_mw\": -0.001,\n                    \"remote_group_id\": \"\",\n                    \"min_run_time_min\": 1,\n                    \"max_starts_per_week\": 1000,\n                    \"max_at_max_capacity_min\": 43200\n                },\n                \"parent_device_id\": \"d8d5b9004734\",\n                \"custom_attributes\": {\n                    \"any_label\": null,\n                    \"bus_route\": null,\n                    \"depot_arrival\": null,\n                    \"depot_departure\": null,\n                    \"aggregator_group\": null,\n                    \"dispatch_control_method\": null,\n                    \"default_soc_percentage_flexibility\": null,\n                    \"default_soc_percentage_full_discharge_dr\": null,\n                    \"default_soc_percentage_full_charge_dr\": null,\n                    \"device_oem\": null,\n                    \"sap_device_id\": null\n                },\n                \"market_product_params\": null,\n                \"child_devices_count\": 0,\n                \"created_at\": \"2022-08-25T14:03:39Z\",\n                \"updated_at\": \"2022-09-05T15:00:00Z\",\n                \"non_export_restriction\": null\n            }\n          }\n    ],",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response body",
+      "code": "\"data\": [\n        {\n            \"id\": \"17162021_SM\",\n            \"type\": \"devices\",\n            \"attributes\": {\n                \"status\": \"Active\",\n                \"device_model_id\": \"Smart Meter\",\n                \"service_point_id\": \"17162021_SP\",\n                \"device_protocol_id\": \"None\",\n                \"device_type\": \"METER\",\n                \"device_functions\": [\n                    \"Electric Metering\",\n                    \"Parenting\"\n                ],\n                \"mac_address\": null,\n                \"params\": {},\n                \"parent_device_id\": null,\n                \"custom_attributes\": {\n                    \"any_label\": null,\n                    \"bus_route\": null,\n                    \"depot_arrival\": null,\n                    \"depot_departure\": null,\n                    \"aggregator_group\": null,\n                    \"dispatch_control_method\": null,\n                    \"default_soc_percentage_flexibility\": null,\n                    \"default_soc_percentage_full_discharge_dr\": null,\n                    \"default_soc_percentage_full_charge_dr\": null,\n                    \"device_oem\": null,\n                    \"sap_device_id\": null\n                },\n                \"market_product_params\": null,\n                \"child_devices_count\": 0,\n                \"created_at\": \"2022-08-25T14:03:39Z\",\n                \"updated_at\": \"2022-09-05T15:00:00Z\",\n                \"non_export_restriction\": null\n            }\n        }\n    ],",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

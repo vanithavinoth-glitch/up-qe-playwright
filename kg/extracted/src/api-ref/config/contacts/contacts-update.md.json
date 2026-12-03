@@ -1,0 +1,359 @@
+{
+  "source": "src/api-ref/config/contacts/contacts-update.md",
+  "title": "Update contacts",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contacts-update",
+      "name": "Update contacts",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;",
+      "steps": [
+        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the contact that you want to update. The ID itself can't be updated by the request.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Type of the resource. Always set this to `contacts`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "first_name",
+          "required": false,
+          "type": "string",
+          "description": "First name of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": false,
+          "type": "string",
+          "description": "Last name of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "Email address of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mobile_phone",
+          "required": false,
+          "type": "string",
+          "description": "The contact's mobile phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mobile_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "Country code of the contact's mobile phone.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_phone",
+          "required": false,
+          "type": "string",
+          "description": "The contact's primary phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "The country code of the contact's primary phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_phone_extension",
+          "required": false,
+          "type": "string",
+          "description": "The extension number of the contact's primary phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "secondary_phone",
+          "required": false,
+          "type": "string",
+          "description": "The contact's secondary phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "secondary_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "The country code of the contact's secondary phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "secondary_phone_extension",
+          "required": false,
+          "type": "string",
+          "description": "The extension number of the contact's secondary phone number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "voice_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "Indicates whether the contact can receive voice notifications.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sms_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "Indicates whether the contact can receive SMS notifications.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "Indicates whether the contact can receive email notifications.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "engage_access",
+          "required": false,
+          "type": "string",
+          "description": "The value indicates whether or not the contact can access the Engage portal.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the contact that you want to update. The ID itself can't be updated by the request.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Type of the resource. Always set this to `contacts`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "first_name",
+      "required": false,
+      "type": "string",
+      "description": "First name of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": false,
+      "type": "string",
+      "description": "Last name of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "Email address of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mobile_phone",
+      "required": false,
+      "type": "string",
+      "description": "The contact's mobile phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mobile_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "Country code of the contact's mobile phone.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_phone",
+      "required": false,
+      "type": "string",
+      "description": "The contact's primary phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "The country code of the contact's primary phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_phone_extension",
+      "required": false,
+      "type": "string",
+      "description": "The extension number of the contact's primary phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "secondary_phone",
+      "required": false,
+      "type": "string",
+      "description": "The contact's secondary phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "secondary_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "The country code of the contact's secondary phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "secondary_phone_extension",
+      "required": false,
+      "type": "string",
+      "description": "The extension number of the contact's secondary phone number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "voice_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "Indicates whether the contact can receive voice notifications.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sms_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "Indicates whether the contact can receive SMS notifications.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "Indicates whether the contact can receive email notifications.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "engage_access",
+      "required": false,
+      "type": "string",
+      "description": "The value indicates whether or not the contact can access the Engage portal.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n            \"first_name\": string,\n            \"last_name\": string,\n            \"email\": string,\n            \"mobile_phone_country_code\": string,\n            \"mobile_phone\": string,\n            \"primary_phone_country_code\": string,\n            \"primary_phone\": string,\n            \"primary_phone_extension\": string,\n            \"secondary_phone_country_code\": string,\n            \"secondary_phone\": string,\n            \"secondary_phone_extension\": string,\n            \"voice_notification_enabled\": boolean,\n            \"sms_notification_enabled\": boolean,\n            \"email_notification_enabled\": boolean,\n            \"engage_access\": boolean\n\n           }\n    \n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n  \"data\": {\n    \"id\": \"testtenant__xym5je\",\n    \"type\": \"contacts\",\n    \"attributes\": {\n            \"first_name\": \"Lydia\",\n            \"last_name\": \"Bennet\",\n            \"email\": \"lydia-b@example.com\",\n            \"mobile_phone_country_code\": \"+1\",\n            \"mobile_phone\": \"8005550120\",\n            \"primary_phone_country_code\": \"+1\",\n            \"primary_phone\": \"8005550125\",\n            \"primary_phone_extension\": \"5\",\n            \"secondary_phone_country_code\": \"+1\",\n            \"secondary_phone\": \"8005550126\",\n            \"secondary_phone_extension\": \"7\",\n            \"voice_notification_enabled\": true,\n            \"sms_notification_enabled\": true,\n            \"email_notification_enabled\": true,\n            \"engage_access\": true\n\n           }\n    \n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

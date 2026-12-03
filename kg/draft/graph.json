@@ -3138,6 +3138,102 @@
       "type": "Prerequisite",
       "name": "Account verification scheme (UDP-assisted or external)",
       "status": "proposed"
+    },
+    {
+      "id": "api-programs-enable",
+      "type": "ApiOp",
+      "name": "POST /api/configuration/v1/programs/{program_uid}/enable",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-programs-disable",
+      "type": "ApiOp",
+      "name": "POST /api/configuration/v1/programs/{program_uid}/disable",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-programs-update",
+      "type": "ApiOp",
+      "name": "PUT /api/configuration/v1/programs/{program_uid}",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-programs-search",
+      "type": "ApiOp",
+      "name": "POST /api/configuration/v1/programs/search",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-subscriptions-search",
+      "type": "ApiOp",
+      "name": "POST /api/configuration/v1/subscriptions/search",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-subscriptions-update",
+      "type": "ApiOp",
+      "name": "PUT /api/configuration/v1/subscriptions/{subscription_uid}",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-devices-search",
+      "type": "ApiOp",
+      "name": "POST /api/configuration/v1/devices/search",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-devices-update",
+      "type": "ApiOp",
+      "name": "PUT /api/configuration/v1/devices/{device_uid}",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-events-v1-update",
+      "type": "ApiOp",
+      "name": "PUT /api/operations/v1/events/{event_uid}",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-events-v1-cancel",
+      "type": "ApiOp",
+      "name": "POST /api/operations/v1/events/{event_uid}/cancel",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-events-v2-search",
+      "type": "ApiOp",
+      "name": "POST /api/operations/v2/events/search",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
+    },
+    {
+      "id": "api-events-v2-cancel",
+      "type": "ApiOp",
+      "name": "POST /api/operations/v2/events/{event_uid}/cancel",
+      "status": "proposed",
+      "basis": "extract",
+      "confidence": "medium"
     }
   ],
   "edges": [

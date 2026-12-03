@@ -1,0 +1,31 @@
+{
+  "source": "src/api-ref/ops/events-v2/_index.md",
+  "title": "Events API - V2",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api--index",
+      "name": "Events API - V2",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "NOTE The `events` API - `V2` cannot create or update events. To create or update events, use the V1 version of the `events` API. For more information, see *events API - V1*.",
+      "steps": [
+        "NOTE The `events` API - `V2` cannot create or update events. To create or update events, use the V1 version of the `events` API. For more information, see *events API - V1*. with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "NOTE The `events` API - `V2` cannot create or update events. To create or update events, use the V1 version of the `events` API. For more information, see *events API - V1*."
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

@@ -1,0 +1,200 @@
+{
+  "source": "src/api-ref/config/service-points/service-points_transfer.md",
+  "title": "Transfer a service point",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-transfer",
+      "name": "Transfer a service point",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/transfer",
+      "steps": [
+        "PATCH /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/transfer with request body"
+      ],
+      "parameters": [
+        {
+          "name": "parent_type",
+          "required": true,
+          "type": "string",
+          "description": "The resource type of the parent that the service point is transferred to. Set this parameter to `ParticipantAccount`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_identifier",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the account that the service point is transferred to.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": true,
+          "type": "string",
+          "description": "The start time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "The end time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_type",
+          "required": false,
+          "type": "string",
+          "description": "ParticipantAccount",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_identifier",
+          "required": false,
+          "type": "string",
+          "description": "new_account_identifier",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "02/01/2026",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_transfer.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_transfer.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because the request could not be processed (for example, the specified account doesn't exist in Flex).",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_transfer.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because the reques"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/service-points/&lbrace;service_point_id&rbrace;/transfer"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "parent_type",
+      "required": true,
+      "type": "string",
+      "description": "The resource type of the parent that the service point is transferred to. Set this parameter to `ParticipantAccount`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_identifier",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the account that the service point is transferred to.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": true,
+      "type": "string",
+      "description": "The start time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "The end time of the new relationship between the service point and the account in the `MM/DD/7777` format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_type",
+      "required": false,
+      "type": "string",
+      "description": "ParticipantAccount",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_identifier",
+      "required": false,
+      "type": "string",
+      "description": "new_account_identifier",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "02/01/2026",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": {\n        \"parent_type\": string,\n        \"parent_identifier\": string,\n        \"start_time\": string,\n        \"end_time\": string\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "{\n    \"data\": {\n        \"parent_type\": \"ParticipantAccount\",\n        \"parent_identifier\": \"new_account_identifier\",\n        \"start_time\": \"02/01/2026\",\n        \"end_time\": \"02/01/2026\"\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"data\": {\n        \"parent_type\": string,\n        \"parent_identifier\": string,\n        \"start_time\": string,\n        \"end_time\": string\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

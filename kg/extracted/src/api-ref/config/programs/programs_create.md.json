@@ -1,30 +1,429 @@
 {
   "source": "src/api-ref/config/programs/programs_create.md",
   "title": "Create a new program",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "program", "fields": [
-    { "name": "id", "required": true },
-    { "name": "type", "required": true, "allowed": ["programs"] },
-    { "name": "name", "required": true },
-    { "name": "program_type", "required": true, "allowed": ["bdr", "cp", "cpp", "dlc", "gdr", "pdr", "tou", "touabdr", "derms_afc_es", "esms_loo", "vpp_abc_es", "vpp_acc_es", "vpp_dm_r"] },
-    { "name": "description", "required": false },
-    { "name": "program_description", "required": false },
-    { "name": "time_zone", "required": "only for environments with multiple time zones" },
-    { "name": "display_on_dashboard", "required": false, "allowed": [true, false] },
-    { "name": "display_on_engage", "required": false, "allowed": [true, false] }
-  ] }],
-  "tasks": [{
-    "id": "api-create-program",
-    "name": "Create program using REST API",
-    "creates": ["program"],
-    "steps": ["POST /api/configuration/v1/programs with program data"],
-    "preconditions": [],
-    "constraints": [{ "text": "time_zone must only be supplied when the Flex tenant has multiple time zones enabled.", "evidence": [{ "file": "src/api-ref/config/programs/programs_create.md", "locator": "Request body parameters", "quote": "Don't use this parameter if your Flex tenant doesn't have multiple time zones enabled." }] }],
-    "outcomes": [{ "text": "A successful response returns the program data, including status and timestamps.", "evidence": [{ "file": "src/api-ref/config/programs/programs_create.md", "locator": "Response body parameters", "quote": "Possible values: enabled, disabled, deleted." }] }],
-    "api_ops": ["POST /api/configuration/v1/programs"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-create",
+      "name": "Create a new program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/programs",
+      "steps": [
+        "POST /api/configuration/v1/programs with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the program that you want to create.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Type of the resource. Always set this to \"`programs`\".",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "description": "The name of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_type",
+          "required": true,
+          "type": "string",
+          "description": "The type of the program. Use one of the short names listed in the *Program type short names* section.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "The short description of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_description",
+          "required": false,
+          "type": "string",
+          "description": "The long description of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string",
+          "description": "Sets the time zone of the program if your Flex tenant has multiple time zones enabled. Don't use this parameter if your Flex tenant doesn't have multiple time zones enabled.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "display_on_dashboard",
+          "required": false,
+          "type": "string",
+          "description": "Determines whether or not to display this program on the classic Flex UI's dashboard. Possible values: `true` or `false` .",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "display_on_engage",
+          "required": false,
+          "type": "string",
+          "description": "Determines whether or not to display this program on the Engage portal. Possible values: `true` or `false` .",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_description",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "display_on_dashboard",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "display_on_engage",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because an entry could not be processed.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because an entry c"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/programs"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the program that you want to create.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Type of the resource. Always set this to \"`programs`\".",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": true,
+      "type": "string",
+      "description": "The name of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_type",
+      "required": true,
+      "type": "string",
+      "description": "The type of the program. Use one of the short names listed in the *Program type short names* section.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string",
+      "description": "The short description of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_description",
+      "required": false,
+      "type": "string",
+      "description": "The long description of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": false,
+      "type": "string",
+      "description": "Sets the time zone of the program if your Flex tenant has multiple time zones enabled. Don't use this parameter if your Flex tenant doesn't have multiple time zones enabled.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "display_on_dashboard",
+      "required": false,
+      "type": "string",
+      "description": "Determines whether or not to display this program on the classic Flex UI's dashboard. Possible values: `true` or `false` .",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "display_on_engage",
+      "required": false,
+      "type": "string",
+      "description": "Determines whether or not to display this program on the Engage portal. Possible values: `true` or `false` .",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_description",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "display_on_dashboard",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "display_on_engage",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n      \"name\": string,\n      \"program_type\": string,\n      \"description\" : string,\n      \"program_description\": string,\n      \"time_zone\": string,\n      \"display_on_dashboard\" : boolean,\n      \"display_on_engage\": boolean\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n            \"name\": string,\n            \"status\": string,\n            \"description\": string,\n            \"program_description\": string,\n            \"display_on_dashboard\": boolean,\n            \"display_on_engage\": boolean,\n            \"time_zone\": string,\n            \"program_type\": string,\n            \"created_at\": string,\n            \"updated_at\": string\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

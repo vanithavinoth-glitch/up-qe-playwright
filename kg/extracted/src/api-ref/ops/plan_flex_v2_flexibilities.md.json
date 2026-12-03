@@ -1,0 +1,290 @@
+{
+  "source": "src/api-ref/ops/plan_flex_v2_flexibilities.md",
+  "title": "View flexibility - V2",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-v2-flexibilities",
+      "name": "View flexibility - V2",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/flexibilities/?program_uid=&lbrace;program_uid&rbrace;&resource_type=&lbrace;resource_type&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&resource_uids=&lbrace;resource_uids&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&min_duration_sec=&lbrace;min_duration_sec&rbrace;&max_price_per_kwh=&lbrace;max_price_per_kwh&rbrace;&market_product_uids=&lbrace;market_product_uids&rbrace;",
+      "steps": [
+        "GET /api/operations/v2/flexibilities/?program_uid=&lbrace;program_uid&rbrace;&resource_type=&lbrace;resource_type&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&resource_uids=&lbrace;resource_uids&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&min_duration_sec=&lbrace;min_duration_sec&rbrace;&max_price_per_kwh=&lbrace;max_price_per_kwh&rbrace;&market_product_uids=&lbrace;market_product_uids&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "programe_uid",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier of the Flex program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page_size",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "total_items",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "total_pages",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_uid",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_uid",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_uid",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flex_up_kw",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flex_down_kw",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/plan_flex_v2_flexibilities.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/plan_flex_v2_flexibilities.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/flexibilities/?program_uid=&lbrace;program_uid&rbrace;&resource_type=&lbrace;resource_type&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&resource_uids=&lbrace;resource_uids&rbrace;&granularity_sec=&lbrace;granularity_sec&rbrace;&min_duration_sec=&lbrace;min_duration_sec&rbrace;&max_price_per_kwh=&lbrace;max_price_per_kwh&rbrace;&market_product_uids=&lbrace;market_product_uids&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "programe_uid",
+      "required": true,
+      "type": "string",
+      "description": "A unique identifier of the Flex program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page_size",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "total_items",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "total_pages",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_uid",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_uid",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_uid",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flex_up_kw",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flex_down_kw",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"success\": boolean,\n  \"message\": string,\n  \"meta\": {\n    \"page\": number,\n    \"page_size\": number,\n    \"total_items\": number,\n    \"total_pages\": number\n\n  },\n  \"data\": [\n      {\n        \"program_uid\": string,\n        \"resource_type\": string,\n        \"resource_uid\": string,\n        \"market_product_uid\": string,\n        \"flexibilities\": {\n            \"start_utc\": string,\n            \"end_utc\": string,\n            \"flex_up_kw\": number,\n            \"flex_down_kw\": number,\n            \"version\": string\n        }\n      }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,596 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_viewacct.md",
+  "title": "View the accounts associated with an  event",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-viewacct",
+      "name": "View the accounts associated with an  event",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/accounts",
+      "steps": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/accounts with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of accounts displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of accounts shown on each page matches the number specified with the `page[number]` parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the accounts in the sets of 20 accounts, and then shows the first page with the first 20 accounts. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (account ID), `account_name` (account name), `first_name` (first name of the utility representative), and `last_name`  (last name of the utility representative).    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific account id to find.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;account_name&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific account name to find.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;street&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The street to find in the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;country&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The country to find in the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;state&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The state to find in the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;city&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The city to find in the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;zip&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The zip to find in the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;proximity&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "This accepts true or false values. If set to `true`, the search will be overridden by geocode search and search for accounts within the radius of 10 miles based on address params passed in. If set to `false` or not present, the search will be based on the exact address database match.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;parent_account_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The parent account identifier where the child accounts belong to. It must be an exact match. The search results will only contain child accounts.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "account01",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "accounts",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "street",
+          "required": false,
+          "type": "string",
+          "description": "California",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zip",
+          "required": false,
+          "type": "string",
+          "description": "94065",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "city",
+          "required": false,
+          "type": "string",
+          "description": "Redwood City",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "state",
+          "required": false,
+          "type": "string",
+          "description": "California",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "country",
+          "required": false,
+          "type": "string",
+          "description": "USA",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_type",
+          "required": false,
+          "type": "string",
+          "description": "Commercial",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "rate_class",
+          "required": false,
+          "type": "string",
+          "description": "my_rate_class",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_name",
+          "required": false,
+          "type": "string",
+          "description": "My test account",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_account_id",
+          "required": false,
+          "type": "string",
+          "description": "ACC01022020T",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "first_name",
+          "required": false,
+          "type": "string",
+          "description": "Jane",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": false,
+          "type": "string",
+          "description": "Smith",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "jane.smith@example.com",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "phone",
+          "required": false,
+          "type": "string",
+          "description": "(800) 555-0121",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_move_in_date",
+          "required": false,
+          "type": "string",
+          "description": "2019-10-20T12:30:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "type": "string",
+          "description": "35.1530014",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "long",
+          "required": false,
+          "type": "string",
+          "description": "-101.8985298",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewacct.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewacct.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/accounts"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of accounts displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of accounts shown on each page matches the number specified with the `page[number]` parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the accounts in the sets of 20 accounts, and then shows the first page with the first 20 accounts. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (account ID), `account_name` (account name), `first_name` (first name of the utility representative), and `last_name`  (last name of the utility representative).    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific account id to find.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;account_name&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific account name to find.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;street&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The street to find in the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;country&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The country to find in the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;state&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The state to find in the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;city&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The city to find in the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;zip&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The zip to find in the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;proximity&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "This accepts true or false values. If set to `true`, the search will be overridden by geocode search and search for accounts within the radius of 10 miles based on address params passed in. If set to `false` or not present, the search will be based on the exact address database match.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;parent_account_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The parent account identifier where the child accounts belong to. It must be an exact match. The search results will only contain child accounts.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "account01",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "accounts",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "street",
+      "required": false,
+      "type": "string",
+      "description": "California",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zip",
+      "required": false,
+      "type": "string",
+      "description": "94065",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "city",
+      "required": false,
+      "type": "string",
+      "description": "Redwood City",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "state",
+      "required": false,
+      "type": "string",
+      "description": "California",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "country",
+      "required": false,
+      "type": "string",
+      "description": "USA",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_type",
+      "required": false,
+      "type": "string",
+      "description": "Commercial",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "rate_class",
+      "required": false,
+      "type": "string",
+      "description": "my_rate_class",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_name",
+      "required": false,
+      "type": "string",
+      "description": "My test account",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_account_id",
+      "required": false,
+      "type": "string",
+      "description": "ACC01022020T",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "first_name",
+      "required": false,
+      "type": "string",
+      "description": "Jane",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": false,
+      "type": "string",
+      "description": "Smith",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "jane.smith@example.com",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "phone",
+      "required": false,
+      "type": "string",
+      "description": "(800) 555-0121",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_move_in_date",
+      "required": false,
+      "type": "string",
+      "description": "2019-10-20T12:30:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "lat",
+      "required": false,
+      "type": "string",
+      "description": "35.1530014",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "long",
+      "required": false,
+      "type": "string",
+      "description": "-101.8985298",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n   \"data\": [\n           {\n            \"id\": string,\n            \"type\": \"accounts\",\n            \"attributes\": {\n                \"street\": string,\n                \"zip\": int,\n                \"city\": string,\n                \"state\": string,\n                \"country\": string,\n                \"account_type\": string,\n                \"rate_class\": string,\n                \"custom_attributes\": {\n                    \"attribute1\": string,\n                    \"attribute2\": string\n                },\n                \"account_name\": string,\n                \"parent_account_id\": null or string,\n                \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"phone\": string,\n                \"last_move_in_date\": null or datetime,\n                \"lat\": number,\n                \"long\": number\n            }\n        },\n        ...,\n        ...,\n        ],\n    \"meta\": {\n    \"total_count\": number\n  },\n\"links\":\n    {\n        \"self\": \"string\",\n        \"first\": \"string\",\n        \"prev\": \"string\",\n        \"next\": \"string\",\n        \"last\": \"string\"\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

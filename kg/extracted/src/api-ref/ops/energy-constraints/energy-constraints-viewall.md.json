@@ -1,0 +1,362 @@
+{
+  "source": "src/api-ref/ops/energy-constraints/energy-constraints-viewall.md",
+  "title": "View energy constraints",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-energy-constraints-viewall",
+      "name": "View energy constraints",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/energy_constraints",
+      "steps": [
+        "GET /api/operations/v1/energy_constraints with request body"
+      ],
+      "parameters": [
+        {
+          "name": "`page[size]`",
+          "required": false,
+          "type": "string",
+          "description": "The number of constraints displayed on a single page. You can view up to 100 records on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "`page[number]`",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters:  `id`, `resource_type`, `resource_id`, `market_product_id`, `recurrence_type`, `priority`, `min_kw`, `max_kw`. For sorting by the descending order, add a minus sign (`-`) before the parameter name.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "qcfa-867fa095",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "energy_constraints",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_type",
+          "required": false,
+          "type": "string",
+          "description": "devices",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_id",
+          "required": false,
+          "type": "string",
+          "description": "battery_001",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "mkt_9012",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "recurrence_type",
+          "required": false,
+          "type": "string",
+          "description": "weekly",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "priority",
+          "required": false,
+          "type": "string",
+          "description": "2",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "20:00:00",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "22:00:00",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string",
+          "description": "America/Los_Angeles",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "day_of_week",
+          "required": false,
+          "type": "string",
+          "description": "3",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "day_of_month",
+          "required": false,
+          "type": "string",
+          "description": "3",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "month",
+          "required": false,
+          "type": "string",
+          "description": "3",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "min_kwh",
+          "required": false,
+          "type": "string",
+          "description": "20",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/energy-constraints/energy-constraints-viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/energy-constraints/energy-constraints-viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/energy_constraints"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "`page[size]`",
+      "required": false,
+      "type": "string",
+      "description": "The number of constraints displayed on a single page. You can view up to 100 records on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "`page[number]`",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters:  `id`, `resource_type`, `resource_id`, `market_product_id`, `recurrence_type`, `priority`, `min_kw`, `max_kw`. For sorting by the descending order, add a minus sign (`-`) before the parameter name.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "qcfa-867fa095",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "energy_constraints",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_type",
+      "required": false,
+      "type": "string",
+      "description": "devices",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_id",
+      "required": false,
+      "type": "string",
+      "description": "battery_001",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "mkt_9012",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "recurrence_type",
+      "required": false,
+      "type": "string",
+      "description": "weekly",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "priority",
+      "required": false,
+      "type": "string",
+      "description": "2",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "20:00:00",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "22:00:00",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": false,
+      "type": "string",
+      "description": "America/Los_Angeles",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "day_of_week",
+      "required": false,
+      "type": "string",
+      "description": "3",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "day_of_month",
+      "required": false,
+      "type": "string",
+      "description": "3",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "month",
+      "required": false,
+      "type": "string",
+      "description": "3",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "min_kwh",
+      "required": false,
+      "type": "string",
+      "description": "20",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"jsnoapi\": {\n    \"version\": \"1.0\"\n  },\n {\n  \"data\": [\n           {\n            \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"resource_id\": string,\n                \"resource_type\": int,\n                \"market_product_id\": string,\n                \"recurrence_type\": string,\n                \"start_time\": dateTime,\n                \"end_time\": dateTime,\n                \"time_zone\": string,\n                \"day_of_week\": int,\n                \"priority\": int,\n                \"min_kwh\": number,\n                \"max_kwh\": number\n            }\n        }\n        ],\n\"links\":\n    {\n        \"self\": \"self_uri\",\n        \"first\": \"firstpage_uri\",\n        \"prev\": \"prevpage_uri\",\n        \"next\": \"nextpage_url\",\n        \"last\": \"lastpage_uri\"\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

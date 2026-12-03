@@ -1,0 +1,264 @@
+{
+  "source": "src/api-ref/config/relationships/_index.md",
+  "title": "Search relationships",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api--index",
+      "name": "Search relationships",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/relationships/search",
+      "steps": [
+        "POST /api/configuration/v1/relationships/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": "string",
+          "description": "The unique ID of the account, service point, or device that must appear as the parent in the relationships included in the response. A parent is always higher up the account-service point-device hierarchy than its child, or at the same level for parent-child account or device relationships.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_type",
+          "required": false,
+          "type": "string",
+          "description": "The resource type of the parent for which you want to retrieve relationships. Set this parameter to `ParticipantAccount`, `ServicePoint`, or `Device`. The value must be an exact match.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_id",
+          "required": false,
+          "type": "string",
+          "description": "The unique ID of the account, service point, or device that must appear as the child in the relationships included in the response.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_type",
+          "required": false,
+          "type": "string",
+          "description": "The resource type of the child for which you want to retrieve relationships. Set this parameter to `ParticipantAccount`, `ServicePoint`, or `Device`. The value must be an exact match.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "a212302-30203-3342-233234",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "relationships",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_type",
+          "required": false,
+          "type": "string",
+          "description": "ParticipantAccount",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_type",
+          "required": false,
+          "type": "string",
+          "description": "ServicePoint",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "2026-05-26T00:58:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "2036-05-26T00:58:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": "string",
+          "description": "account_id",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/relationships/_index.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/relationships/_index.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/relationships/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "parent_id",
+      "required": false,
+      "type": "string",
+      "description": "The unique ID of the account, service point, or device that must appear as the parent in the relationships included in the response. A parent is always higher up the account-service point-device hierarchy than its child, or at the same level for parent-child account or device relationships.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_type",
+      "required": false,
+      "type": "string",
+      "description": "The resource type of the parent for which you want to retrieve relationships. Set this parameter to `ParticipantAccount`, `ServicePoint`, or `Device`. The value must be an exact match.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_id",
+      "required": false,
+      "type": "string",
+      "description": "The unique ID of the account, service point, or device that must appear as the child in the relationships included in the response.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_type",
+      "required": false,
+      "type": "string",
+      "description": "The resource type of the child for which you want to retrieve relationships. Set this parameter to `ParticipantAccount`, `ServicePoint`, or `Device`. The value must be an exact match.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "a212302-30203-3342-233234",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "relationships",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_type",
+      "required": false,
+      "type": "string",
+      "description": "ParticipantAccount",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_type",
+      "required": false,
+      "type": "string",
+      "description": "ServicePoint",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "2026-05-26T00:58:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "2036-05-26T00:58:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_id",
+      "required": false,
+      "type": "string",
+      "description": "account_id",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"search\": {\n        \"parent_id\": string,\n        \"parent_type\": string,\n        \"child_id\": string,\n        \"child_type\": string\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "{\n    \"search\": {\n        \"parent_id\": \"account_01\",\n        \"parent_type\": \"ParticipantAccount\"\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n\"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n\"data\": [\n        {\n            \"id\": string,\n            \"type\": enum,\n            \"attributes\": {\n                \"parent_type\": string,\n                \"child_type\": string,\n                \"start_time\": string,\n                \"end_time\": string,\n                \"parent_id\": string,\n                \"child_id\": string\n            }\n        }\n    ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

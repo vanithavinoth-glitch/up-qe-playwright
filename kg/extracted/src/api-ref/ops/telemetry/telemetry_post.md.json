@@ -1,0 +1,42 @@
+{
+  "source": "src/api-ref/ops/telemetry/telemetry_post.md",
+  "title": "Post time series telemetry data",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-telemetry-post",
+      "name": "Post time series telemetry data",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/telemetry/",
+      "steps": [
+        "POST /api/operations/v1/telemetry/ with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/telemetry/"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "## Response\n\nIf an error occurred during the parsing or processing of the input data,\na 4XX HTTP Response Code is returned, along with the following general\nerror json payload:",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "If data was parsed and processed correctly, a 200 HTTP Response Code is\nreturned along with the following json payload:",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,51 @@
+{
+  "source": "src/api-ref/ops/participation-reports/get_aggr_participation.md",
+  "title": "View the aggregate participation report",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-get-aggr-participation",
+      "name": "View the aggregate participation report",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/aggregate_participation_report/&lbrace;event_id&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/aggregate_participation_report/&lbrace;event_id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "event_id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the Flex event.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/aggregate_participation_report/&lbrace;event_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "event_id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the Flex event.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [],
+  "open_questions": []
+}

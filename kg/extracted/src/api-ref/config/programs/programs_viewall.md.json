@@ -1,21 +1,511 @@
 {
   "source": "src/api-ref/config/programs/programs_viewall.md",
   "title": "View all programs",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "program", "fields": [
-    { "name": "page[size]", "required": false, "default": 20, "rule": "Maximum 100 programs per page" },
-    { "name": "page[number]", "required": false, "default": 1 },
-    { "name": "sort", "required": false, "allowed": ["uid", "name", "utility_program_type"], "rule": "Prefix '-' for descending order" }
-  ] }],
-  "tasks": [{
-    "id": "api-list-programs",
-    "name": "View all programs using REST API",
-    "operates_on": ["program"], "creates": [],
-    "steps": ["GET /api/configuration/v1/programs with optional pagination and sort parameters"],
-    "preconditions": [],
-    "constraints": [{ "text": "The response is paginated; page size can be up to 100. The response includes program attributes and pagination links.", "evidence": [{ "file": "src/api-ref/config/programs/programs_viewall.md", "locator": "Request parameters", "quote": "You can view up to 100 programs on a page." }] }],
-    "outcomes": [{ "text": "A successful response returns program records, total_count, and links for self/first/prev/next/last pages.", "evidence": [{ "file": "src/api-ref/config/programs/programs_viewall.md", "locator": "Response body", "quote": "The following parameters are displayed at the end of each page under the links section" }] }],
-    "api_ops": ["GET /api/configuration/v1/programs"]
-  }],
-  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": ["The example URL uses sort=names, while the parameter documentation lists uid, name, or utility_program_type."]
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-viewall",
+      "name": "View all programs",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/programs?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;",
+      "steps": [
+        "GET /api/configuration/v1/programs?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of programs displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of programs shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 programs on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the programs in the sets of 20 programs, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `uid` (unique program ID), `name` (program name), and `utility_program_type` (the type of the program).    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "1234567_Test_DR",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "programs",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "Test DR",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "enabled",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_type",
+          "required": false,
+          "type": "string",
+          "description": "dlc",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_params",
+          "required": false,
+          "type": "string",
+          "description": "null",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "Demand response program with EVSE.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_description",
+          "required": false,
+          "type": "string",
+          "description": "Demand response program with EVSE during the summer season to achieve the seasonal load reduction goal.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "display_on_dashboard",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "display_on_engage",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string",
+          "description": "Pacific Time (US & Canada)",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "auto_assign_contacts_at_sp_device",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_at",
+          "required": false,
+          "type": "string",
+          "description": "2020-12-11T10:29:59-08:00",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "updated_at",
+          "required": false,
+          "type": "string",
+          "description": "2022-11-11T14:20:00-08:00",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "allow_participant_account_contracts",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "allow_service_point_contracts",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "allow_device_contracts",
+          "required": false,
+          "type": "string",
+          "description": "false",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "enrollment_messaging_template_uid",
+          "required": false,
+          "type": "string",
+          "description": "null",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "eligible_device_models",
+          "required": false,
+          "type": "string",
+          "description": "`[\"Smart Meter\", \"Generic BESS\"]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "programs_compatibilities",
+          "required": false,
+          "type": "string",
+          "description": "`[\"dr-summer-evse\", \"de-critical-thermostat\"]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "eligible_account_types",
+          "required": false,
+          "type": "string",
+          "description": "`[\"Commercial\"]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "eligible_rate_classes",
+          "required": false,
+          "type": "string",
+          "description": "`[\"rate class 1\", \"rate class 2\", \"Test 1\"]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/programs?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of programs displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of programs shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 programs on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the programs in the sets of 20 programs, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `uid` (unique program ID), `name` (program name), and `utility_program_type` (the type of the program).    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "1234567_Test_DR",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "programs",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "Test DR",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "enabled",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_type",
+      "required": false,
+      "type": "string",
+      "description": "dlc",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_params",
+      "required": false,
+      "type": "string",
+      "description": "null",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string",
+      "description": "Demand response program with EVSE.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_description",
+      "required": false,
+      "type": "string",
+      "description": "Demand response program with EVSE during the summer season to achieve the seasonal load reduction goal.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "display_on_dashboard",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "display_on_engage",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": false,
+      "type": "string",
+      "description": "Pacific Time (US & Canada)",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "auto_assign_contacts_at_sp_device",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_at",
+      "required": false,
+      "type": "string",
+      "description": "2020-12-11T10:29:59-08:00",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "updated_at",
+      "required": false,
+      "type": "string",
+      "description": "2022-11-11T14:20:00-08:00",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "allow_participant_account_contracts",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "allow_service_point_contracts",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "allow_device_contracts",
+      "required": false,
+      "type": "string",
+      "description": "false",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "enrollment_messaging_template_uid",
+      "required": false,
+      "type": "string",
+      "description": "null",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "eligible_device_models",
+      "required": false,
+      "type": "string",
+      "description": "`[\"Smart Meter\", \"Generic BESS\"]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "programs_compatibilities",
+      "required": false,
+      "type": "string",
+      "description": "`[\"dr-summer-evse\", \"de-critical-thermostat\"]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "eligible_account_types",
+      "required": false,
+      "type": "string",
+      "description": "`[\"Commercial\"]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "eligible_rate_classes",
+      "required": false,
+      "type": "string",
+      "description": "`[\"rate class 1\", \"rate class 2\", \"Test 1\"]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n\"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n  \"data\": [\n    {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"status\": string,\n        \"description\" : string,\n        \"program_description\": text,\n        \"program_type\": string,\n        \"display_on_dashboard\" : boolean,\n        \"display_on_engage\": boolean,\n        \"time_zone\": string,\n        \"created_at\": string,\n        \"updated_at\": string,\n        \"auto_assign_contacts_at_sp_device\": boolean,\n        \"allow_participant_account_contracts\": boolean,\n        \"allow_service_point_contracts\": boolean,\n        \"allow_device_contracts\": boolean,\n        \"enrollment_messaging_template_uid\": string,\n        \"eligible_device_models\": array,\n        \"programs_compatibilities\": array,\n        \"eligible_account_types\": array,\n        \"eligible_rate_classes\": array\n      }\n    },\n    ...\n    ...\n  ],\n  \"meta\": {\n    \"total_count\": number\n  },\n  \"links\": {\n    \"self\": string,\n    \"first\": string,\n    \"prev\": string,\n    \"next\": string,\n    \"last\": string\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Successful response example",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": \"emergency-program\",\n            \"type\": \"programs\",\n            \"attributes\": {\n                \"name\": \"emergency-program\",\n                \"status\": \"enabled\",\n                \"market_product_params\": null,\n                \"description\": \"\",\n                \"program_description\": \"\",\n                \"display_on_dashboard\": false,\n                \"display_on_engage\": null,\n                \"time_zone\": null,\n                \"auto_assign_contacts_at_sp_device\": false,\n                \"program_type\": \"dlc\",\n                \"created_at\": \"2026-06-11T13:51:05Z\",\n                \"updated_at\": \"2026-06-11T13:51:05Z\",\n                \"allow_participant_account_contracts\": true,\n                \"allow_service_point_contracts\": false,\n                \"allow_device_contracts\": false,\n                \"enrollment_messaging_template_uid\": null,\n                \"eligible_device_models\": [\n                    \n                    \"Trane\"\n                ],\n                \"eligible_account_types\": [],\n                \"programs_compatibilities\": [],\n                \"eligible_rate_classes\": [],\n                \"device_model_filtering_enabled\": true\n            }\n        },\n        {\n            \"id\": \"ev_dlc\",\n            \"type\": \"programs\",\n            \"attributes\": {\n                \"name\": \"EV DLC program\",\n                \"status\": \"enabled\",\n                \"market_product_params\": null,\n                \"description\": \"\",\n                \"program_description\": \"\",\n                \"display_on_dashboard\": false,\n                \"display_on_engage\": null,\n                \"time_zone\": null,\n                \"auto_assign_contacts_at_sp_device\": false,\n                \"program_type\": \"dlc\",\n                \"created_at\": \"2026-01-15T07:21:36Z\",\n                \"updated_at\": \"2026-02-10T04:10:47Z\",\n                \"allow_participant_account_contracts\": true,\n                \"allow_service_point_contracts\": false,\n                \"allow_device_contracts\": false,\n                \"enrollment_messaging_template_uid\": null,\n                \"eligible_device_models\": [\n                    \"Aquanta\"\n                ],\n                \"eligible_account_types\": [],\n                \"programs_compatibilities\": [],\n                \"eligible_rate_classes\": [],\n                \"device_model_filtering_enabled\": true\n            }\n        }\n       \n      \n    ],\n    \"meta\": {\n        \"total_count\": 14\n    },\n    \"links\": {\n        \"self\": \"https://nademo-flex-demo-api.autogridsystems.net/api/configuration/v1/programs?page%5Bnumber%5D=1&page%5Bsize%5D=20&status=enabled\",\n        \"first\": \"https://nademo-flex-demo-api.autogridsystems.net/api/configuration/v1/programs?page%5Bnumber%5D=1&page%5Bsize%5D=20&status=enabled\",\n        \"prev\": null,\n        \"next\": null,\n        \"last\": \"https://nademo-flex-demo-api.autogridsystems.net/api/configuration/v1/programs?page%5Bnumber%5D=1&page%5Bsize%5D=20&status=enabled\"\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
 }

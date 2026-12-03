@@ -1,0 +1,48 @@
+{
+  "source": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
+  "title": "Delete a contract commitment",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contract-commitments-del",
+      "name": "Delete a contract commitment",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace;",
+      "steps": [
+        "DELETE /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 204: Successful (the `No Content` alert doesn't indicate failure)",
+          "evidence": {
+            "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful (the `No Conte"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect header.",
+          "evidence": {
+            "file": "src/api-ref/config/contract_commitments/contract_commitments-del.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v1/contract_commitments/&lbrace;contract_commitment_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}
