@@ -1,0 +1,48 @@
+{
+  "source": "src/api-ref/config/rate-plan/rate-plan-delete.md",
+  "title": "Delete a rate plan",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-plan-delete",
+      "name": "Delete a rate plan",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid}",
+      "steps": [
+        "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid} with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-delete.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-delete.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "DELETE /api/configuration/v2/rate-plans/{rate_plan_uid}"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

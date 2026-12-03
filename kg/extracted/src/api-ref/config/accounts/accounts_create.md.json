@@ -1,41 +1,498 @@
 {
   "source": "src/api-ref/config/accounts/accounts_create.md",
   "title": "Create a new account",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "account", "fields": [
-    { "name": "id", "required": true },
-    { "name": "type", "required": true, "allowed": ["accounts"] },
-    { "name": "account_name", "required": false },
-    { "name": "account_type", "required": false, "allowed": ["Residential", "Industrial", "Commercial"] },
-    { "name": "parent_account_id", "required": false },
-    { "name": "last_move_in_date", "required": false, "rule": "ISO 8601 datetime" },
-    { "name": "street", "required": false },
-    { "name": "zip", "required": false },
-    { "name": "city", "required": false },
-    { "name": "state", "required": false },
-    { "name": "country", "required": false },
-    { "name": "first_name", "required": false },
-    { "name": "last_name", "required": false },
-    { "name": "email", "required": false },
-    { "name": "phone", "required": false },
-    { "name": "rate_class", "required": false },
-    { "name": "custom_attributes", "required": false }
-  ] }],
-  "tasks": [{
-    "id": "api-create-account",
-    "name": "Create account using REST API",
-    "creates": ["account"],
-    "steps": ["POST /api/configuration/v1/accounts with account data"],
-    "preconditions": [],
-    "constraints": [
-      { "text": "A request can create up to 50 accounts; bulk requests are atomic and commit only if every object is valid.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_create.md", "locator": "Request body parameters and About request responses", "quote": "At a time, you can create up to 50 accounts." }] },
-      { "text": "This operation does not create contacts associated with the account.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_create.md", "locator": "Request body parameters", "quote": "This API doesn't create any contacts that are associated with the account." }] }
-    ],
-    "outcomes": [{ "text": "Successful response reports processed, success, failed, message, links, and errors.", "evidence": [{ "file": "src/api-ref/config/accounts/accounts_create.md", "locator": "Response body parameters", "quote": "Indicates whether the API request succeeded or not." }] }],
-    "api_ops": ["POST /api/configuration/v1/accounts"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-accounts-create",
+      "name": "Create a new account",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/accounts",
+      "steps": [
+        "POST /api/configuration/v1/accounts with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the account that you want to create",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "This parameter must always be set to \"`accounts`\".",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_name",
+          "required": false,
+          "type": "string",
+          "description": "Name of the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_account_id",
+          "required": false,
+          "type": "string",
+          "description": "Set this parameter to a valid account ID only if you want to create a child account. Set it to `null` or skip it if you do not want to create a child account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_move_in_date",
+          "required": false,
+          "type": "string",
+          "description": "The last move-in time of the account in the ISO 8601 format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_type",
+          "required": false,
+          "type": "string",
+          "description": "Specify the type of the account with this parameter. Supported values are:`Residential`, `Industrial`, and `Commercial`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "street",
+          "required": false,
+          "type": "string",
+          "description": "The name of the street where the account is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zip",
+          "required": false,
+          "type": "string",
+          "description": "The postal code of the area where the account is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "city",
+          "required": false,
+          "type": "string",
+          "description": "The city where the account is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "state",
+          "required": false,
+          "type": "string",
+          "description": "The state where the account is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "country",
+          "required": false,
+          "type": "string",
+          "description": "The country where the account is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "first_name",
+          "required": false,
+          "type": "string",
+          "description": "The first name of the utility representative.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": false,
+          "type": "string",
+          "description": "The last name of the utility representative.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "The email of the utility representative.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "phone",
+          "required": false,
+          "type": "string",
+          "description": "The phone number of the utility representative.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "rate_class",
+          "required": false,
+          "type": "string",
+          "description": "The rate class of the account. Do not use this parameter if no rate class is configured for your Flex environment.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_move_in_date",
+          "required": false,
+          "type": "string",
+          "description": "The last move in time of the account (in the ISO 8601 format).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "If required, you can specify custom attribute values in key-value pairs in the JSON format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "processed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "success",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "failed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "_links",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "errors",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/accounts/accounts_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/accounts/accounts_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/accounts"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the account that you want to create",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "This parameter must always be set to \"`accounts`\".",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_name",
+      "required": false,
+      "type": "string",
+      "description": "Name of the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_account_id",
+      "required": false,
+      "type": "string",
+      "description": "Set this parameter to a valid account ID only if you want to create a child account. Set it to `null` or skip it if you do not want to create a child account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_move_in_date",
+      "required": false,
+      "type": "string",
+      "description": "The last move-in time of the account in the ISO 8601 format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_type",
+      "required": false,
+      "type": "string",
+      "description": "Specify the type of the account with this parameter. Supported values are:`Residential`, `Industrial`, and `Commercial`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "street",
+      "required": false,
+      "type": "string",
+      "description": "The name of the street where the account is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zip",
+      "required": false,
+      "type": "string",
+      "description": "The postal code of the area where the account is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "city",
+      "required": false,
+      "type": "string",
+      "description": "The city where the account is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "state",
+      "required": false,
+      "type": "string",
+      "description": "The state where the account is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "country",
+      "required": false,
+      "type": "string",
+      "description": "The country where the account is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "first_name",
+      "required": false,
+      "type": "string",
+      "description": "The first name of the utility representative.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": false,
+      "type": "string",
+      "description": "The last name of the utility representative.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "The email of the utility representative.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "phone",
+      "required": false,
+      "type": "string",
+      "description": "The phone number of the utility representative.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "rate_class",
+      "required": false,
+      "type": "string",
+      "description": "The rate class of the account. Do not use this parameter if no rate class is configured for your Flex environment.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_move_in_date",
+      "required": false,
+      "type": "string",
+      "description": "The last move in time of the account (in the ISO 8601 format).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "If required, you can specify custom attribute values in key-value pairs in the JSON format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "processed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "success",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "failed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "message",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "_links",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "errors",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": [\n        {\n        \"id\": string,\n        \"type\": enum,\n        \"attributes\": {\n              \"account_name\": string,\n              \"account_type\": string,\n              \"parent_account_id\": string,\n              \"last_move_in_date\": datetime,\n              \"street\": string,\n              \"zip\": string,\n              \"city\": string,\n              \"state\": string,\n              \"country\": string,\n              \"first_name\": string,\n              \"last_name\": string,\n              \"email\": string,\n              \"phone\": string,\n              \"rate_class\": string,\n              \"custom_attributes\": {\n                    \"attribute1\": string,\n                    \"attribute2\": string\n              }    \n        }\n    }\n  ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "About the request body format",
+      "code": "{\n  \"data\": {\n      \"id\": \"0009A\",\n      \"type\": \"accounts\",\n      \"attributes\": {\n        \"account_name\": \"0009A\",\n        \"last_move_in_date\": \"2019-10-20T12:30:00Z\",\n        \"street\": \"255 Shoreline Drive, Suite 350\",\n        \"zip\": \"94065\",\n        \"city\": \"Redwood Shores\",\n        \"country\": \"USA\",\n        \"state\": \"California\",\n        \"account_type\": \"Commercial\"\n\n      }\n    }\n  \n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"stats\": {\n        \"processed\": number,\n        \"success\": boolean,\n        \"failed\": number,\n        \"message\": string\n    },\n    \"_links\": array of strings,\n    \"errors\": array of objects\n\n  ]\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

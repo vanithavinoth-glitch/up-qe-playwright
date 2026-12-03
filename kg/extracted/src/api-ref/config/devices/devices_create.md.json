@@ -1,36 +1,408 @@
 {
   "source": "src/api-ref/config/devices/devices_create.md",
   "title": "Add a new device",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "device", "fields": [
-    { "name": "id", "required": true },
-    { "name": "type", "required": true, "allowed": ["devices"] },
-    { "name": "device_model_id", "required": true },
-    { "name": "service_point_id", "required": true },
-    { "name": "device_protocol_id", "required": true },
-    { "name": "mac_address", "required": false },
-    { "name": "parent_device_id", "required": false },
-    { "name": "non_export_restriction", "required": false },
-    { "name": "params", "required": false },
-    { "name": "custom_attributes", "required": false },
-    { "name": "heartbeat_params", "required": false }
-  ] }],
-  "tasks": [{
-    "id": "api-create-device",
-    "name": "Add device using REST API",
-    "operates_on": ["service-point"],
-    "creates": ["device"],
-    "steps": ["POST /api/configuration/v1/devices with device data"],
-    "preconditions": [{ "needs": "service-point-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/devices/devices_create.md", "locator": "Request parameters", "quote": "Unique ID of the service point where the device needs to be added." }] }],
-    "constraints": [
-      { "text": "A request can create up to 50 devices; bulk requests are atomic.", "evidence": [{ "file": "src/api-ref/config/devices/devices_create.md", "locator": "Request body", "quote": "At a time, you can create up to 50 devices." }] },
-      { "text": "params and heartbeat_params vary by device type; device-specific documentation defines params.", "evidence": [{ "file": "src/api-ref/config/devices/devices_create.md", "locator": "Request body note", "quote": "The params and heartbeat_params objects vary with the device type." }] }
-    ],
-    "outcomes": [],
-    "api_ops": ["POST /api/configuration/v1/devices"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-devices-create",
+      "name": "Add a new device",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/devices",
+      "steps": [
+        "POST /api/configuration/v1/devices with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the device that you want to add to Flex.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "A specification of the resource type. For devices, set this parameter to `devices`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_model_id",
+          "required": true,
+          "type": "string",
+          "description": "The device model ID. To determine the correct device model ID for the device of your interest, see the device-specific topics under the *Devices* section in the Uplight Flex documentation.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the service point where the device needs to be added.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_protocol_id",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the device's protocol.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mac_address",
+          "required": false,
+          "type": "string",
+          "description": "Unique MAC address of the device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_device_id",
+          "required": false,
+          "type": "string",
+          "description": "The unique identifier of the parent device. When you set this parameter, the new device is added as a child device of the an already existing device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "non_export_restriction",
+          "required": false,
+          "type": "string",
+          "description": "This parameter determines whether batteries or other Distributed Energy Resources (DERs) connected to the meter can export energy to the grid based on the net site load.<br>Flex can accept null, 0, positive, or negative values in this field:<br><br>A null value indicates that no level was set, and there are no restrictions on DERs' ability to export energy to the grid, regardless of the net site load.<br>A 0 value indicates a net site load of zero.<br>A positive value indicates a net site import level.<br>A negative value indicates a net site export level.<br><br>If the net site load falls below the level set in this field:<br>Renewables generation at this site, such as Photovoltaic (PV), still can export to the grid.<br>DERs, such as batteries and Combined Heat and Power units (CHPs), cannot export to the grid.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "params",
+          "required": false,
+          "type": "string",
+          "description": "The content in the `params` section varies with the device type.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "An object of custom attributes assigned to the device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "heartbeat_params",
+          "required": false,
+          "type": "string",
+          "description": "Specify if you want to determine the health of the system. Heartbeat parameters vary based on device model, and may be different for each device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "stream",
+          "required": false,
+          "type": "string",
+          "description": "Specify if determining `heartbeat_params`. The stream to be utilized as device heartbeat, varies based on device model.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "horizon",
+          "required": false,
+          "type": "string",
+          "description": "Specify if determining `heartbeat_params`. Specify the horizon for fault logic activation in seconds.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "processed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "success",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "failed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "_links",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "errors",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/devices"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the device that you want to add to Flex.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "A specification of the resource type. For devices, set this parameter to `devices`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_model_id",
+      "required": true,
+      "type": "string",
+      "description": "The device model ID. To determine the correct device model ID for the device of your interest, see the device-specific topics under the *Devices* section in the Uplight Flex documentation.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the service point where the device needs to be added.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_protocol_id",
+      "required": true,
+      "type": "string",
+      "description": "The identifier of the device's protocol.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mac_address",
+      "required": false,
+      "type": "string",
+      "description": "Unique MAC address of the device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_device_id",
+      "required": false,
+      "type": "string",
+      "description": "The unique identifier of the parent device. When you set this parameter, the new device is added as a child device of the an already existing device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "non_export_restriction",
+      "required": false,
+      "type": "string",
+      "description": "This parameter determines whether batteries or other Distributed Energy Resources (DERs) connected to the meter can export energy to the grid based on the net site load.<br>Flex can accept null, 0, positive, or negative values in this field:<br><br>A null value indicates that no level was set, and there are no restrictions on DERs' ability to export energy to the grid, regardless of the net site load.<br>A 0 value indicates a net site load of zero.<br>A positive value indicates a net site import level.<br>A negative value indicates a net site export level.<br><br>If the net site load falls below the level set in this field:<br>Renewables generation at this site, such as Photovoltaic (PV), still can export to the grid.<br>DERs, such as batteries and Combined Heat and Power units (CHPs), cannot export to the grid.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "params",
+      "required": false,
+      "type": "string",
+      "description": "The content in the `params` section varies with the device type.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "An object of custom attributes assigned to the device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "heartbeat_params",
+      "required": false,
+      "type": "string",
+      "description": "Specify if you want to determine the health of the system. Heartbeat parameters vary based on device model, and may be different for each device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "stream",
+      "required": false,
+      "type": "string",
+      "description": "Specify if determining `heartbeat_params`. The stream to be utilized as device heartbeat, varies based on device model.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "horizon",
+      "required": false,
+      "type": "string",
+      "description": "Specify if determining `heartbeat_params`. Specify the horizon for fault logic activation in seconds.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "processed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "success",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "failed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "message",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "_links",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "errors",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": [\n    {\n    \"id\": string,\n    \"type\": string,\n    \"attributes\": {\n      \"device_model_id\": string,\n      \"service_point_id\": string,\n      \"device_protocol_id\": string,\n      \"mac_address\": string,\n      \"parent_device_id\": string,\n      \"non_export_restriction\": number,\n      \"params\": {},\n      \"custom_attributes\": {},\n      \"heartbeat_params\": {\n        \"stream\": string,\n        \"horizon\": number\n      }\n    }\n  }\n  ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "About the request body format",
+      "code": "{\n \"data\":\n    {\n       \"id\": \"acct_0410_sp_02_D002\",\n       \"type\": \"devices\",\n       \"attributes\":{\n          \"device_model_id\": \"Aquanta\",\n          \"service_point_id\": \"acct_0410_sp_02\",\n          \"device_protocol_id\": \"aquanta\",\n          \"params\":{\n             \"remote_group_id\": \"8KQPWR\"\n          }\n       }\n    }\n \n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"stats\": {\n        \"processed\": number,\n        \"success\": boolean,\n        \"failed\": number,\n        \"message\": string\n    },\n    \"_links\": array of strings,\n    \"errors\": array of objects\n\n  ]\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

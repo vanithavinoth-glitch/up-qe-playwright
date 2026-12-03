@@ -1,0 +1,110 @@
+{
+  "source": "src/api-ref/config/accounts/account_contact_pair.md",
+  "title": "Search account-contact pairs",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-account-contact-pair",
+      "name": "Search account-contact pairs",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/account-contact",
+      "steps": [
+        "POST /api/configuration/v1/account-contact with request body"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "required": false,
+          "type": "string",
+          "description": "The unique account ID.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "contact_id",
+          "required": false,
+          "type": "string",
+          "description": "The unique ID of a contact. This is different from the contacts email address.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_contact",
+          "required": false,
+          "type": "string",
+          "description": "Whether the request should return only the primary contact for the account.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/accounts/account_contact_pair.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/accounts/account_contact_pair.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/account-contact"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "account_id",
+      "required": false,
+      "type": "string",
+      "description": "The unique account ID.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "contact_id",
+      "required": false,
+      "type": "string",
+      "description": "The unique ID of a contact. This is different from the contacts email address.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_contact",
+      "required": false,
+      "type": "string",
+      "description": "Whether the request should return only the primary contact for the account.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"account_id\": string,\n    \"contact_id\": string,\n    \"primary_contact\": boolean\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

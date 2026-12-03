@@ -1,0 +1,54 @@
+{
+  "source": "src/api-ref/config/programs/programs_search.md",
+  "title": "Search programs",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-search",
+      "name": "Search programs",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/programs/search",
+      "steps": [
+        "POST /api/configuration/v1/programs/search with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/programs/search"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"id\": string,\n    \"name\": string,\n    \"type\": string\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

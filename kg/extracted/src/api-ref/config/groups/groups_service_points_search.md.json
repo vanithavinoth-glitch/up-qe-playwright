@@ -1,0 +1,187 @@
+{
+  "source": "src/api-ref/config/groups/groups_service_points_search.md",
+  "title": "Search service points by group",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-groups-service-points-search",
+      "name": "Search service points by group",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/groups/&lbrace;group_id&rbrace;/resource-type/service_points/search",
+      "steps": [
+        "POST /api/configuration/v1/groups/&lbrace;group_id&rbrace;/resource-type/service_points/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "group_id",
+          "required": true,
+          "type": "string",
+          "description": "The unique group identifier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of results displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 results on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the results in the sets of 20 results, and then shows the first page with the first 20 results.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (service point identifier), `account_id` (account identifier), and `account_name` (account name).    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_count",
+          "required": false,
+          "type": "string",
+          "description": "0",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "\"Resi_SP_2\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_id",
+          "required": false,
+          "type": "string",
+          "description": "\"Resi_ACC\"",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_service_points_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_service_points_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/groups/&lbrace;group_id&rbrace;/resource-type/service_points/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "group_id",
+      "required": true,
+      "type": "string",
+      "description": "The unique group identifier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of results displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 results on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the results in the sets of 20 results, and then shows the first page with the first 20 results.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (service point identifier), `account_id` (account identifier), and `account_name` (account name).    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_count",
+      "required": false,
+      "type": "string",
+      "description": "0",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "\"Resi_SP_2\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_id",
+      "required": false,
+      "type": "string",
+      "description": "\"Resi_ACC\"",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body parameters",
+      "code": "{\n  \"search\": {\n    \"id\": string,\n    \"account_id\": string,\n    \"account_name\": string\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n  \"data\": [\n    {\n      \n      \"id\": string,\n      \"account_id\": string,\n      \"account_name\": string,\n      \"device_count\": integer\n    },\n    ...,\n    ...\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

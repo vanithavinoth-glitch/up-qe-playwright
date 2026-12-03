@@ -1,0 +1,44 @@
+{
+  "source": "src/api-ref/overview.md",
+  "title": "Flex REST APIs",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-overview",
+      "name": "Flex REST APIs",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/oauth2/token",
+      "steps": [
+        "POST /api/oauth2/token with request body"
+      ],
+      "parameters": [],
+      "preconditions": [
+        {
+          "needs": "authentication",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            {
+              "file": "src/api-ref/overview.md",
+              "locator": "Prerequisites",
+              "quote": "Requires authentication (basic or OAuth 2.0)"
+            }
+          ]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/oauth2/token"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

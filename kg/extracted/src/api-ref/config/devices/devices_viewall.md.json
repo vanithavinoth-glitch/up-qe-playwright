@@ -1,0 +1,385 @@
+{
+  "source": "src/api-ref/config/devices/devices_viewall.md",
+  "title": "View all devices",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-devices-viewall",
+      "name": "View all devices",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/devices?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;",
+      "steps": [
+        "GET /api/configuration/v1/devices?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of devices displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of devices shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the devices in the sets of 20 devices, and then shows the first page with the first 20 devices. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID) and `device_model_id` (the model of the device).    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_model_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_protocol_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_functions",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mac_address",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_device_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "non_export_restriction",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "heartbeat_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_devices_count",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/devices?page&lbrack;size&rbrack;=&lbrace;page_size&rbrace;&page&lbrack;number&rbrack;=&lbrace;page_number&rbrace;&sort=&lbrace;sorting_parameter&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of devices displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of devices shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the devices in the sets of 20 devices, and then shows the first page with the first 20 devices. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique device ID) and `device_model_id` (the model of the device).    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_model_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_protocol_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_functions",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mac_address",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_device_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "non_export_restriction",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "heartbeat_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_devices_count",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": [\n    {\n      \"id\": string,\n      \"type\": enum,\n      \"attributes\": {\n        \"status\": string,\n        \"device_model_id\": string,\n        \"service_point_id\": string,\n        \"device_protocol_id\": string,\n        \"device_functions\": [\n            string,\n            string,\n            string\n        ],\n        \"mac_address\": string,\n        \"parent_device_id\": string,\n        \"non_export_restriction\": number,\n        \"market_product_params\": {},\n        \"heartbeat_params\": {\n          \"stream\": string,\n          \"horizon\": number\n        },\n        \"params\": {\n          \"device_ids\": string\n        },\n        \"custom_attributes\": {\n            \"attr_1\": string,\n            \"attr_2\": string\n\n        },\n        \"child_devices_count\": number,\n        \"created_at\": string,\n        \"updated_at\": string\n      }\n    },\n    ...,\n    ...\n  ]",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response body",
+      "code": "\"data\": [\n    {\n      \"id\": \"device_uid01\",\n      \"type\": \"devices\",\n      \"attributes\": {\n        \"device_model_id\": \"Smart Meter\",\n        \"service_point_id\": \"sp_uid01\",\n        \"device_protocol_id\": \"SCADA\",\n        \"device_type\": \"METER\",\n        \"device_functions\": [\n          \"Opt Out\",\n          \"Electric Metering\",\n          \"Parenting\",\n          \"Storage\"\n        ],\n        \"mac_address\": \"A0-21-00-A0-00\",\n        \"parent_device_id\": \"parent_device01\",\n        \"market_product_params\": {\n          \"market_product_1\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          },\n          \"market_product_2\": {\n            \"field1\": \"value1\",\n            \"field2\": \"value2\"\n          }\n        },\n        \"heartbeat_params\": {\n          \"stream\": \"device_hearbeat_scada_1\",\n          \"horizon\": 10\n        },\n        \"params\": {\n          \"api_token\": \"MjY10NjV5NzC8OWJjuE9a1\",\n          \"device_ids\": \"ES012209D4\",\n          \"remote_group_id\": \"group-009178\"\n        },\n        \"non_export_restriction\": 10.5,\n        \"custom_attributes\": {\"attr1\":\"2017889\"},\n        \"child_devices_count\": 2,\n        \"created_at\": \"2022-08-25T14:03:39Z\",\n        \"updated_at\": \"2022-09-05T15:00:00Z\"\n      },\n      \"meta\": {\n        \"zoneinfo_name\": \"America/Los_Angeles\"\n      }\n    }\n  ]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

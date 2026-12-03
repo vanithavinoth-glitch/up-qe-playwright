@@ -1,0 +1,141 @@
+{
+  "source": "src/api-ref/config/subscriptions/subscriptions_search.md",
+  "title": "Search subscriptions",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-subscriptions-search",
+      "name": "Search subscriptions",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/subscriptions/search",
+      "steps": [
+        "POST /api/configuration/v1/subscriptions/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of subscriptions displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of subscriptions shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 5000 records on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.    When you do not provide the page size and page number, Flex shows the first page of 20 subscriptions. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (subscription ID), `resource_type`, `start_date`, and `end_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "`page[last_id]`",
+          "required": false,
+          "type": "string",
+          "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid subscription ID, the response shows the list of subscriptions IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because an entry could not be processed.",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because an entry c"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/subscriptions/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of subscriptions displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of subscriptions shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 5000 records on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.    When you do not provide the page size and page number, Flex shows the first page of 20 subscriptions. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (subscription ID), `resource_type`, `start_date`, and `end_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "`page[last_id]`",
+      "required": false,
+      "type": "string",
+      "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid subscription ID, the response shows the list of subscriptions IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"start_date\": datetime,\n    \"end_date\": datetime,\n    \"program_id\": string,\n    \"resource_type\": string,\n    \"resource_id\": string,\n    \"subscription_type\": string,\n    \"subscription_status\": string\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body example",
+      "code": "{\n  \"search\": {\n    \"start_date\": \"2022-01-13\",\n    \"end_date\": \"2999-12-31\",\n    \"program_id\": \"demo_test\",\n    \"resource_type\": \"devices\",\n    \"resource_id\": \"sp-flex20200603\",\n    \"subscription_type\": \"Secondary\",\n    \"subscription_status\": \"all\"\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

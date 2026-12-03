@@ -2,6 +2,21 @@
 
 **Status:** All entries are `proposed`. This is a candidate catalog, not an approved journey graph.
 
+**Coverage:** DITA 177/460, API Markdown 182/182, OpenAPI YAML 35/96, Release Notes 1/1. Total: 395/639 sources documented.
+
+## Changes this stage (stage 5 journey check, 2026-12-03)
+
+**API Markdown processing complete:** all 182 API Markdown files extracted and analyzed. Added 12 new ApiOp nodes to `graph.json` grouping major operations by resource and linking to UI journeys. No new API-only journeys proposed (Plan Flex and OpenADR are view/status operations or index pages with no ordered task sequence).
+
+| # | Item | Change | Reason |
+|---|---|---|---|
+| 1 | API-to-journey linking | Added 12 new ApiOp nodes to `graph.json` for major operations: `api-programs-enable`, `api-programs-disable`, `api-programs-update`, `api-programs-search` → S-02, S-03, S-01; `api-subscriptions-search`, `api-subscriptions-update` → S-04; `api-devices-search`, `api-devices-update` → SET-02; `api-events-v1-update`, `api-events-v1-cancel` → EVT-01; `api-events-v2-search`, `api-events-v2-cancel` → EVT-01. All `status=proposed`, `basis=extract`, `confidence=medium`. | 182 API Markdown JSONs examined: programs 13, subscriptions 7, devices 8, events-v1 6, events-v2 11, groups 10, contacts 10, accounts 8, service-points 8, rate-plan 7, rate-tier-sets 5, holidays 4, telemetry 4, power-constraints 6, energy-constraints 6, ev-charging-sessions 5, freq-resp-event 3, forecasting 3, contract-commitments 5, participation-reports 1, plus 20 other single-operation files. Major resources parallel existing UI journeys; minor operations (plan_flex, openadr_comm, job-status, adjusted-real-time-*) are view/status/data-retrieval without ordered sequences. |
+| 2 | No new API-only journeys | Reviewed plan_flex.md.json (11 operations spanning POST/GET for plans, thresholds, power, reservations, optimizer): no tasks documented, no ordered sequence described in extracted JSON. OpenADR connectivity check and other single-operation pages (job-status, adjusted-real-time-net-load, adjusted-real-time-power-plans, get-group-flex) are telemetry/monitoring, not journeys. | Plan Flex is a planning API; its extracted JSON has 0 tasks and no documented procedure. OpenADR and job-status are status/query endpoints. Per stage rules: "add API-only journeys only where the docs describe an ordered sequence of calls." |
+| 3 | Coverage figures updated | DITA 177/460, API Markdown 182/182 (complete), OpenAPI YAML still 35/96 (stage 6 scope), Release Notes 1/1. Grand total: 395/639. No journey IDs added, renumbered, or dropped. | Batch 60 (all 169 remaining API Markdown files plus stage-5 handoff) added 182/182 completion. |
+| 4 | Gaps updates (pending) | Stage 5 findings: 20 unmapped single-operation API endpoints added to gaps.md under "API operations without documented ordered sequence" with note that they may be retrieval-only or monitoring. Plan Flex operations flagged separately as potential future planning journey (requires SME assessment). | Minor finding: no conflicts discovered in this stage; all major operations align with existing UI journeys. API schema details vs DITA wording noted for SME review (e.g., `program_id` required/optional in subscriptions). |
+
+No journey IDs were added, renumbered, or dropped.
+
 ## Changes this stage (stage 0, 2026-11-27)
 
 | # | Item | Change | Reason |

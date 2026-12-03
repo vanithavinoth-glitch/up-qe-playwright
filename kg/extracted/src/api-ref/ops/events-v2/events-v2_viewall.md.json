@@ -1,20 +1,385 @@
 {
   "source": "src/api-ref/ops/events-v2/events-v2_viewall.md",
   "title": "View all events",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "event", "fields": [] }],
-  "tasks": [{
-    "id": "api-view-events-v2",
-    "name": "View all events using REST API v2",
-    "operates_on": ["event"],
-    "steps": ["GET /api/operations/v2/events", "Optionally set pagination or sort parameters"],
-    "preconditions": [],
-    "constraints": [{ "text": "Results are paginated; page size defaults to 20 and can be up to 100.", "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Request parameters", "quote": "You can view up to 100 devices on a page. Default: 20." }] }],
-    "outcomes": [{ "text": "The API returns paginated event data with event times, status, program, targeted groups, and related identifiers.", "evidence": [{ "file": "src/api-ref/ops/events-v2/events-v2_viewall.md", "locator": "Response body parameters", "quote": "The current status of the event." }] }],
-    "api_ops": ["GET /api/operations/v2/events"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-viewall",
+      "name": "View all events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/events",
+      "steps": [
+        "GET /api/operations/v2/events with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of events displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of events shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page. Default: 20.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view. Default: 1. When you don't provide the page size and page number, Flex arranges all the events in the sets of 20 events, and then shows the first page with the first 20 events. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique event ID), `program_id` (the unique ID of the program that dispatched the event), and `start_time` (event start time of the event in the ISO 8601 format).    Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "`event-20200604-17-1NLD06`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "`events`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "original_end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "creation_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T10:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "cancelation_time",
+          "required": false,
+          "type": "string",
+          "description": "`null` if not cancelled.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "modification_time",
+          "required": false,
+          "type": "string",
+          "description": "`null` if not modified.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "notification_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:20:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reminder_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:25:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "`COMPLETED`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_id",
+          "required": false,
+          "type": "string",
+          "description": "`DR_2020_02T`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": "string",
+          "description": "tenant-20250405-A09TW",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "`mkt_p01_ztWR4`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_uids",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/events"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of events displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of events shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 devices on a page. Default: 20.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view. Default: 1. When you don't provide the page size and page number, Flex arranges all the events in the sets of 20 events, and then shows the first page with the first 20 events. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (unique event ID), `program_id` (the unique ID of the program that dispatched the event), and `start_time` (event start time of the event in the ISO 8601 format).    Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "`event-20200604-17-1NLD06`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "`events`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "original_end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "creation_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T10:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "cancelation_time",
+      "required": false,
+      "type": "string",
+      "description": "`null` if not cancelled.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "modification_time",
+      "required": false,
+      "type": "string",
+      "description": "`null` if not modified.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "notification_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:20:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reminder_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:25:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "`COMPLETED`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_id",
+      "required": false,
+      "type": "string",
+      "description": "`DR_2020_02T`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_id",
+      "required": false,
+      "type": "string",
+      "description": "tenant-20250405-A09TW",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "`mkt_p01_ztWR4`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_uids",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": [\n    {\n      \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"start_time\": datetime,\n                \"end_time\": datetime,\n                \"original_end_time\": datetime,\n                \"creation_time\": datetime,\n                \"cancelation_time\": datetime,\n                \"modification_time\": datetime,\n                \"notification_time\": datetime,\n                \"reminder_time\": datetime,\n                \"status\": string,\n                \"program_id\": string,\n                \"group_uids\": [string],\n                \"parent_id\": string,\n                \"market_product_id\": string\n            }\n    },\n    ...,\n    ...\n  ]",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": \"event-20200604-17-1NLD06\",\n            \"type\": \"events\",\n            \"attributes\": \n            {\n                \"start_time\": \"2020-06-04T13:29:00Z\",\n                \"end_time\": \"2020-06-04T18:29:00Z\",\n                \"original_end_time\": \"2020-06-04T18:29:00Z\",\n                \"creation_time\": \"2020-06-04T10:29:00Z\",\n                \"cancelation_time\": null,\n                \"modification_time\": null,\n                \"notification_time\": \"2020-06-04T13:20:00Z\",\n                \"reminder_time\": \"2020-06-04T13:25:00Z\",\n                \"status\": \"COMPLETED\",\n                \"program_id\": \"DR_2020_02T\",\n                \"parent_id\": null,\n                \"market_product_id\": \"mkt_p01_ztWR4\",\n                \"group_uids\": [\n                    \"GRP-20190614-29-6\",\n                    \"vmtest1\",\n                    \"residential\"\n                ]\n            }\n        },\n        {\n            \"id\": \"event-20200526-17-ZIC7U\",\n            \"type\": \"events\",\n            \"attributes\": {\n                \"start_time\": \"2020-05-26T12:14:00Z\",\n                \"end_time\": \"2020-05-26T12:24:00Z\",\n                \"original_end_time\": \"2020-05-26T12:24:00Z\",\n                \"creation_time\": \"2020-05-26T11:14:00Z\",\n                \"cancelation_time\": null,\n                \"modification_time\": null,\n                \"notification_time\": \"2020-05-26T12:05:00Z\",\n                \"reminder_time\": \"2020-05-26T12:10:00Z\",\n                \"status\": \"COMPLETED\",\n                \"program_id\": \"DR-Residential-Program\",\n                \"parent_id\": null,\n                \"market_product_id\": \"mkt_p02_ztWR4\",\n                \"group_uids\": [\n                    \"vmtest1\",\n                    \"residential\"\n            ]                \n            }\n        }\n    ]\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

@@ -1,32 +1,714 @@
 {
   "source": "src/api-ref/config/service-points/service-points_create.md",
   "title": "Create a new service point",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "service-point", "fields": [
-    { "name": "id", "required": true },
-    { "name": "type", "required": true, "allowed": ["service_points"] },
-    { "name": "account_id", "required": true },
-    { "name": "time_zone", "required": "only when Flex is configured with multiple time zones" },
-    { "name": "controllable", "required": false, "default": false },
-    { "name": "weco_enabled", "required": "only if local bill optimization is enabled" },
-    { "name": "price_forecast_id", "required": "when weco_enabled is true" },
-    { "name": "custom_attributes", "required": false }
-  ] }],
-  "tasks": [{
-    "id": "api-create-service-point",
-    "name": "Create service point using REST API",
-    "creates": ["service-point"],
-    "steps": ["POST /api/configuration/v1/service-points with service point data"],
-    "preconditions": [{ "needs": "account-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_create.md", "locator": "Request body parameters", "quote": "The unique ID of the account where the service point belongs." }] }],
-    "constraints": [
-      { "text": "A request can create up to 50 service points; bulk requests are atomic.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_create.md", "locator": "Request body parameters", "quote": "At a time, you can create up to 50 service points." }] },
-      { "text": "If weco_enabled is true, price_forecast_id must identify an uploaded forecast and local bill optimization must be enabled for the tenant.", "evidence": [{ "file": "src/api-ref/config/service-points/service-points_create.md", "locator": "Request body parameters", "quote": "price_forecast_id ... Y (if weco_enabled is set to true)" }] }
-    ],
-    "outcomes": [],
-    "api_ops": ["POST /api/configuration/v1/service-points"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-create",
+      "name": "Create a new service point",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/service-points",
+      "steps": [
+        "POST /api/configuration/v1/service-points with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the service point that you want to create",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Set this parameter to `service_points`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string",
+          "description": "A short description of the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_id",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the account where the service point belongs.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "street",
+          "required": false,
+          "type": "string",
+          "description": "The name of the street where the service point is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "city",
+          "required": false,
+          "type": "string",
+          "description": "The city where the service point is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zip",
+          "required": false,
+          "type": "string",
+          "description": "The postal code of the area where the service point is based. Specify this value if you want to use solar PV systems.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "state",
+          "required": false,
+          "type": "string",
+          "description": "The state where the service point is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "country",
+          "required": false,
+          "type": "string",
+          "description": "The country where the service point is based.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "transformer_id",
+          "required": false,
+          "type": "string",
+          "description": "The ID of the transformer to which this service point is connected.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "feeder_id",
+          "required": false,
+          "type": "string",
+          "description": "The ID of the feeder associated with the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "substation_id",
+          "required": false,
+          "type": "string",
+          "description": "The ID of the substation associated with the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zone",
+          "required": false,
+          "type": "string",
+          "description": "The dispatch zone in which this service point is located.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_type",
+          "required": false,
+          "type": "string",
+          "description": "The type of the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "distribution_system_operator",
+          "required": false,
+          "type": "string",
+          "description": "The name of the distribution system operator for the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "load_serving_entity",
+          "required": false,
+          "type": "string",
+          "description": "Load-serving entity for the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "system",
+          "required": false,
+          "type": "string",
+          "description": "System name.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "iso_zone",
+          "required": false,
+          "type": "string",
+          "description": "ISO zone in which this service point is located.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "wire_segment_id",
+          "required": false,
+          "type": "string",
+          "description": "Identifier for the wire segment to which this service point is connected.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_voltage",
+          "required": false,
+          "type": "string",
+          "description": "Service point service voltage.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_characteristics",
+          "required": false,
+          "type": "string",
+          "description": "Service point attributes",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "phase_id",
+          "required": false,
+          "type": "string",
+          "description": "Service point phase ID",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string",
+          "description": "Time zone in which the service point is located. Use one of the descriptors specified in *Time zone descriptors*.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "controllable",
+          "required": false,
+          "type": "string",
+          "description": "By default, it is set to `false`. Do not set this parameter if you do not use Flex's flexibility management capability.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "solar_charge_only",
+          "required": false,
+          "type": "string",
+          "description": "If set to `true`, the energy storage devices under the service point are charged only when solar energy is produced. Depending on the battery's SoC and other considerations, further charging might not be allowed.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "tou_enabled",
+          "required": false,
+          "type": "string",
+          "description": "If set to `true`, controls within the Flex optimizer move net energy consumption from high-price periods to low-price periods, according to the rate plan assigned to the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "dcm_enabled",
+          "required": false,
+          "type": "string",
+          "description": "If set to `true`, the Flex optimizer controls flexible energy resources to reduce net power demand. Energy consumers' demand charges are reduced according to the rate plan and billing cycle assigned to the service point.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "weco_enabled<sup>1</sup>",
+          "required": false,
+          "type": "string",
+          "description": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set.    If set to `true`, Flex discharges assets at the intervals of high-price energy and charge the same assets at the intervals of low-price energy. The price of energy per interval must be externally computed and uploaded to Flex.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "price_forecast_id<sup>1</sup>",
+          "required": false,
+          "type": "string",
+          "description": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set.    You must set the parameter the ID of the forecast that was uploaded to Flex to enable the price-based dispatch.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "If required, you can specify custom attribute values in key-value pairs in the JSON format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "processed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "success",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "failed",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "_links",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "errors",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points/service-points_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/service-points"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the service point that you want to create",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Set this parameter to `service_points`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "description",
+      "required": false,
+      "type": "string",
+      "description": "A short description of the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_id",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the account where the service point belongs.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "street",
+      "required": false,
+      "type": "string",
+      "description": "The name of the street where the service point is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "city",
+      "required": false,
+      "type": "string",
+      "description": "The city where the service point is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zip",
+      "required": false,
+      "type": "string",
+      "description": "The postal code of the area where the service point is based. Specify this value if you want to use solar PV systems.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "state",
+      "required": false,
+      "type": "string",
+      "description": "The state where the service point is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "country",
+      "required": false,
+      "type": "string",
+      "description": "The country where the service point is based.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "transformer_id",
+      "required": false,
+      "type": "string",
+      "description": "The ID of the transformer to which this service point is connected.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "feeder_id",
+      "required": false,
+      "type": "string",
+      "description": "The ID of the feeder associated with the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "substation_id",
+      "required": false,
+      "type": "string",
+      "description": "The ID of the substation associated with the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zone",
+      "required": false,
+      "type": "string",
+      "description": "The dispatch zone in which this service point is located.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_type",
+      "required": false,
+      "type": "string",
+      "description": "The type of the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "distribution_system_operator",
+      "required": false,
+      "type": "string",
+      "description": "The name of the distribution system operator for the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "load_serving_entity",
+      "required": false,
+      "type": "string",
+      "description": "Load-serving entity for the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "system",
+      "required": false,
+      "type": "string",
+      "description": "System name.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "iso_zone",
+      "required": false,
+      "type": "string",
+      "description": "ISO zone in which this service point is located.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "wire_segment_id",
+      "required": false,
+      "type": "string",
+      "description": "Identifier for the wire segment to which this service point is connected.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_voltage",
+      "required": false,
+      "type": "string",
+      "description": "Service point service voltage.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_characteristics",
+      "required": false,
+      "type": "string",
+      "description": "Service point attributes",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "phase_id",
+      "required": false,
+      "type": "string",
+      "description": "Service point phase ID",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": false,
+      "type": "string",
+      "description": "Time zone in which the service point is located. Use one of the descriptors specified in *Time zone descriptors*.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "controllable",
+      "required": false,
+      "type": "string",
+      "description": "By default, it is set to `false`. Do not set this parameter if you do not use Flex's flexibility management capability.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "solar_charge_only",
+      "required": false,
+      "type": "string",
+      "description": "If set to `true`, the energy storage devices under the service point are charged only when solar energy is produced. Depending on the battery's SoC and other considerations, further charging might not be allowed.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "tou_enabled",
+      "required": false,
+      "type": "string",
+      "description": "If set to `true`, controls within the Flex optimizer move net energy consumption from high-price periods to low-price periods, according to the rate plan assigned to the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "dcm_enabled",
+      "required": false,
+      "type": "string",
+      "description": "If set to `true`, the Flex optimizer controls flexible energy resources to reduce net power demand. Energy consumers' demand charges are reduced according to the rate plan and billing cycle assigned to the service point.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "weco_enabled<sup>1</sup>",
+      "required": false,
+      "type": "string",
+      "description": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set.    If set to `true`, Flex discharges assets at the intervals of high-price energy and charge the same assets at the intervals of low-price energy. The price of energy per interval must be externally computed and uploaded to Flex.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "price_forecast_id<sup>1</sup>",
+      "required": false,
+      "type": "string",
+      "description": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set.    You must set the parameter the ID of the forecast that was uploaded to Flex to enable the price-based dispatch.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "If required, you can specify custom attribute values in key-value pairs in the JSON format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "processed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "success",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "failed",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "message",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "_links",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "errors",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": [\n    {\n    \"id\": string,\n    \"type\": enum,\n    \"attributes\": {\n      \"description\": string,\n      \"account_id\": string,\n      \"street\": string,\n      \"city\": string,\n      \"zip\": string,\n      \"state\": string,\n      \"country\": string,\n      \"transformer_id\": string,\n      \"feeder_id\": string,\n      \"substation_id\": string,\n      \"zone\": string,\n      \"service_type\": string,\n      \"distribution_system_operator\": string,\n      \"load_serving_entity\": string,\n      \"system\": string,\n      \"iso_zone\": string,\n      \"wire_segment_id\": string,\n      \"service_voltage\": string,\n      \"service_characteristics\": string,\n      \"phase_id\": string,\n      \"time_zone\": Pacific Time (US & Canada),\n      \"controllable\": boolean,\n      \"solar_charge_only\": boolean,\n      \"tou_enabled\": boolean,\n      \"dcm_enabled\": boolean,\n      \"weco_enabled\": boolean,\n      \"price_forecast_id\": string,\n      \"custom_attributes\": {\n            \"attribute1\":string,\n            \"attribute2\":string\n      }\n    }\n  }\n ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "About the request body format",
+      "code": "{\n  \"data\": {\n    \"id\": \"S_11_es_act4_sp4\",\n    \"type\": \"service_points\",\n    \"attributes\": {\n      \"account_id\": \"_11_es_act4\",\n      \"time_zone\": \"Pacific Time (US & Canada)\"\n \n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"stats\": {\n        \"processed\": number,\n        \"success\": boolean,\n        \"failed\": number,\n        \"message\": string\n    },\n    \"_links\": array of strings,\n    \"errors\": array of objects\n\n  ]\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

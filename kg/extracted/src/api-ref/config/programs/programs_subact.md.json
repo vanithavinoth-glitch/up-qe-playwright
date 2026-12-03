@@ -1,0 +1,727 @@
+{
+  "source": "src/api-ref/config/programs/programs_subact.md",
+  "title": "Accounts in a program",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-subact",
+      "name": "Accounts in a program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/accounts",
+      "steps": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/accounts with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of records displayed on a single page. Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter. You can view up to 100 records on a page. Default: 20.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view. When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id`, `account_name`. Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of an account with a subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;account_name&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The name of an account with a subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;parent_account_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The ID of an account with that's associated with child accounts with a subscription to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;street&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The street address of accounts with subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;state&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The state where accounts with subscriptions to the program belong.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;city&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The city where accounts with subscriptions to the program belong.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;country&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The country where accounts with subscriptions to the program belong.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;zip&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The zip code that's associated with the accounts that have subscriptions to the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;start_date&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the accounts that obtained subscriptions to the program during the date range.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;end_date&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the accounts that obtained subscriptions to the program during the date range.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "capacity_commitment",
+          "required": false,
+          "type": "string",
+          "description": "Include capacity commitments information in the response. Possible values: `true`, `false`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "street",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "zip",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "city",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "state",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "country",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "rate_class",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_move_in_date",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "capacity_commitments",
+          "required": false,
+          "type": "string",
+          "description": "See below",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "long",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_name",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_account_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "first_name",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "phone",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_move_in_date",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_accounts_count",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_points_count",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_subact.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_subact.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/accounts"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of records displayed on a single page. Based on the specified page number, Flex prepares to show the results in a series of pages. The number of records shown on each page matches the number specified with the `page[number]` parameter. You can view up to 100 records on a page. Default: 20.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view. When you don't provide the page size and page number, Flex arranges all the records in the sets of 20 records, and then shows the first page with the first 20 programs. The `links` section of the output provides the URI to view the next page. Default: 1.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id`, `account_name`. Use the `-` character with the sorting parameter to sort in the descending order. Default: `id`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of an account with a subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;account_name&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The name of an account with a subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;parent_account_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The ID of an account with that's associated with child accounts with a subscription to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;street&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The street address of accounts with subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;state&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The state where accounts with subscriptions to the program belong.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;city&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The city where accounts with subscriptions to the program belong.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;country&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The country where accounts with subscriptions to the program belong.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;zip&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The zip code that's associated with the accounts that have subscriptions to the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;start_date&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "Indicates the start date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;end_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the accounts that obtained subscriptions to the program during the date range.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;end_date&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "Indicates the end date (in the `YYYY-MM-DD` format) of a subscription date range. The parameter must be used in conjunction with the search&lbrack;start_date&rbrack; parameter. When you specify a date range with the start and end dates, the request retrieves all the accounts that obtained subscriptions to the program during the date range.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "capacity_commitment",
+      "required": false,
+      "type": "string",
+      "description": "Include capacity commitments information in the response. Possible values: `true`, `false`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "street",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "zip",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "city",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "state",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "country",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "rate_class",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_move_in_date",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "capacity_commitments",
+      "required": false,
+      "type": "string",
+      "description": "See below",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "lat",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "long",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_name",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_account_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "first_name",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "phone",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_move_in_date",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_accounts_count",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_points_count",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n   \"data\": [\n           {\n            \"id\": string,\n            \"type\": \"accounts\",\n            \"attributes\": {\n                \"street\": string,\n                \"zip\": int,\n                \"city\": string,\n                \"state\": string,\n                \"country\": string,\n                \"account_type\": string,\n                \"rate_class\": string,\n                \"custom_attributes\": {\n                    \"attribute1\": string,\n                    \"attribute2\": string\n                },\n                \"capacity_commitments\": array,\n                 \"lat\": number,\n                 \"long\": number,\n                 \"account_name\": string,\n                 \"parent_account_id\": null or string,\n                 \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"phone\": string,\n                \"last_move_in_date\": string,\n                \"child_accounts_count\": number,\n                \"service_points_count\": number\n            }\n        },\n        ...,\n        ...,\n        ],\n    \"meta\": {\n    \"total_count\": number\n  },\n\"links\":\n    {\n        \"self\": \"string\",\n        \"first\": \"string\",\n        \"prev\": \"string\",\n        \"next\": \"string\",\n        \"last\": \"string\"\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body parameters",
+      "code": "[ \n  {\n    \"identifier\": \"28aa4\",\n    \"start_date\": \"2026-09-22T00:00:00-07:00\",\n    \"end_date\": \"2027-01-31T23:59:59-08:00\",\n    \"commitment_type\": \"reduce_by\",\n    \"capacity\": \"30.0\",\n    \"incentive\": null,\n    \"expected_load\": null,\n    \"firm_demand\": null\n  }\n]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

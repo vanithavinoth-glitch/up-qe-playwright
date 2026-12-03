@@ -1,34 +1,395 @@
 {
   "source": "src/api-ref/config/contacts/contacts-create.md",
   "title": "Create contacts",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "contact", "fields": [
-    { "name": "first_name", "required": true },
-    { "name": "last_name", "required": true },
-    { "name": "username", "required": false },
-    { "name": "email", "required": false },
-    { "name": "home_phone", "required": false, "rule": "Digits without spaces or special characters" },
-    { "name": "home_phone_country_code", "required": false, "rule": "Prefix with +; defaults to +1" },
-    { "name": "mobile_phone", "required": false },
-    { "name": "notification enabled flags", "required": false },
-    { "name": "primary_contact", "required": false },
-    { "name": "account_identifiers", "required": true }
-  ] }],
-  "tasks": [{
-    "id": "api-create-contact",
-    "name": "Create contact using REST API",
-    "creates": ["contact"],
-    "steps": ["POST /api/configuration/v1/contacts with contact details and account identifiers"],
-    "preconditions": [{ "needs": "account-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-create.md", "locator": "Request body parameters", "quote": "New contacts are mapped to all the accounts specified within the array." }] }],
-    "constraints": [
-      { "text": "SMS notification requires mobile_phone; voice notification requires mobile_phone, home_phone, or home_phone_alt.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-create.md", "locator": "Request body parameters", "quote": "if you set this to true, you must include the mobile_phone parameter." }] },
-      { "text": "The documentation says account_identifiers is an array and required, but also says only one account ID may be specified.", "evidence": [{ "file": "src/api-ref/config/contacts/contacts-create.md", "locator": "account_identifiers", "quote": "You can specify only one account ID." }] }
-    ],
-    "outcomes": [],
-    "api_ops": ["POST /api/configuration/v1/contacts"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
-  "open_questions": ["The request says account_identifiers is an array and says only one account ID may be specified; confirm intended cardinality."]
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contacts-create",
+      "name": "Create contacts",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contacts",
+      "steps": [
+        "POST /api/configuration/v1/contacts with request body"
+      ],
+      "parameters": [
+        {
+          "name": "first_name",
+          "required": true,
+          "type": "string",
+          "description": "First name of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": true,
+          "type": "string",
+          "description": "Last name of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "username",
+          "required": false,
+          "type": "string",
+          "description": "A unique ID of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "Email address of the contact.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "Specifies whether the new contact will receive email notifications from Flex.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone",
+          "required": false,
+          "type": "string",
+          "description": "Home phone of the contact. Specify the phone number without any spaces or special characters.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "The country code of the home phone of the contact. Always prefix the value with `+`. If you omit this parameter, Flex assigns `+1` to this parameter by default.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone_extension",
+          "required": false,
+          "type": "string",
+          "description": "The extension of the home phone of the contact. Specify a number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone_alt",
+          "required": false,
+          "type": "string",
+          "description": "Alternate home phone of the contact. Specify the phone number without any spaces or special characters.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone_alt_country_code",
+          "required": false,
+          "type": "string",
+          "description": "The country code of the alternate home phone of the contact. Always prefix the value with `+`. If you omit this parameter, Flex assigns `+1` to this parameter by default.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone_alt_extension",
+          "required": false,
+          "type": "string",
+          "description": "The extension of the alternate home phone of the contact. Specify a number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mobile_phone",
+          "required": false,
+          "type": "string",
+          "description": "Mobile phone of the contact. Specify the phone number without any spaces or special characters.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mobile_phone_country_code",
+          "required": false,
+          "type": "string",
+          "description": "The country code of the mobile phone of the contact. Always prefix the value with `+`. If you omit this parameter, Flex assigns `+1` to this parameter by default.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "home_phone_extension",
+          "required": false,
+          "type": "string",
+          "description": "The extension of the home phone of the contact. Specify a number.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sms_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "Specifies whether the contact will receive email notifications from Flex. If you set this to `true`, you must include the `mobile_phone` parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "voice_notification_enabled",
+          "required": false,
+          "type": "string",
+          "description": "Specifies whether the contact will receive voice notifications from Flex. If you set this to `true`, you must include `mobile_phone`, `home_phone`, or `home_phone_alt`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the preferred language of the contact. Here's a partial list of languages and their corresponding codes that can be used with this parameter: `en` for English, `fr` for French, `es` for Spanish, `fr-CA` for Canadian French, `ja` for Japanese, `ko` for Korean, `zh-CN` for simplified Chinese. Defaults to `en`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "primary_contact",
+          "required": false,
+          "type": "string",
+          "description": "Specifies whether the contact becomes the primary contact for all the accounts specified with `account_identifiers`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_identifiers",
+          "required": true,
+          "type": "string",
+          "description": "An array of unique account IDs. New contacts are mapped to all the accounts specified within the array. You can specify only one account ID.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contacts"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "first_name",
+      "required": true,
+      "type": "string",
+      "description": "First name of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": true,
+      "type": "string",
+      "description": "Last name of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "username",
+      "required": false,
+      "type": "string",
+      "description": "A unique ID of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "Email address of the contact.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "Specifies whether the new contact will receive email notifications from Flex.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone",
+      "required": false,
+      "type": "string",
+      "description": "Home phone of the contact. Specify the phone number without any spaces or special characters.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "The country code of the home phone of the contact. Always prefix the value with `+`. If you omit this parameter, Flex assigns `+1` to this parameter by default.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone_extension",
+      "required": false,
+      "type": "string",
+      "description": "The extension of the home phone of the contact. Specify a number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone_alt",
+      "required": false,
+      "type": "string",
+      "description": "Alternate home phone of the contact. Specify the phone number without any spaces or special characters.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone_alt_country_code",
+      "required": false,
+      "type": "string",
+      "description": "The country code of the alternate home phone of the contact. Always prefix the value with `+`. If you omit this parameter, Flex assigns `+1` to this parameter by default.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone_alt_extension",
+      "required": false,
+      "type": "string",
+      "description": "The extension of the alternate home phone of the contact. Specify a number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mobile_phone",
+      "required": false,
+      "type": "string",
+      "description": "Mobile phone of the contact. Specify the phone number without any spaces or special characters.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mobile_phone_country_code",
+      "required": false,
+      "type": "string",
+      "description": "The country code of the mobile phone of the contact. Always prefix the value with `+`. If you omit this parameter, Flex assigns `+1` to this parameter by default.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "home_phone_extension",
+      "required": false,
+      "type": "string",
+      "description": "The extension of the home phone of the contact. Specify a number.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sms_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "Specifies whether the contact will receive email notifications from Flex. If you set this to `true`, you must include the `mobile_phone` parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "voice_notification_enabled",
+      "required": false,
+      "type": "string",
+      "description": "Specifies whether the contact will receive voice notifications from Flex. If you set this to `true`, you must include `mobile_phone`, `home_phone`, or `home_phone_alt`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "locale",
+      "required": false,
+      "type": "string",
+      "description": "Specifies the preferred language of the contact. Here's a partial list of languages and their corresponding codes that can be used with this parameter: `en` for English, `fr` for French, `es` for Spanish, `fr-CA` for Canadian French, `ja` for Japanese, `ko` for Korean, `zh-CN` for simplified Chinese. Defaults to `en`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "primary_contact",
+      "required": false,
+      "type": "string",
+      "description": "Specifies whether the contact becomes the primary contact for all the accounts specified with `account_identifiers`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_identifiers",
+      "required": true,
+      "type": "string",
+      "description": "An array of unique account IDs. New contacts are mapped to all the accounts specified within the array. You can specify only one account ID.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"contacts\": {\n    \"first_name\": string,\n    \"last_name\": string,\n    \"username\": string,\n    \"email\": string,\n    \"email_notification_enabled\": boolean,\n    \"home_phone\": string,\n    \"home_phone_country_code\": string,\n    \"home_phone_extension\": string,\n    \"home_phone_alt\": string,\n    \"home_phone_alt_country_code\": string,\n    \"home_phone_alt_extension\": string,\n    \"mobile_phone\": string,\n    \"mobile_phone_country_code\": string,\n    \"sms_notification_enabled\": boolean,\n    \"voice_notification_enabled\": boolean,\n    \"locale\": string\n  },\n   \"primary_contact\": boolean,\n   \"account_identifiers\": array\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n\n  \"contact\": {\n      \"first_name\": \"Alonso\",\n      \"last_name\": \"Quijano\",\n      \"email\": \"alon-q@example.net\",\n      \"email_notification_enabled\": true,\n      \"home_phone\": \"8005550132\",\n      \"home_phone_country_code\": \"+1\",\n      \"home_phone_extension\": \"5\",\n      \"home_phone_alt\": \"8005550134\",\n      \"home_phone_alt_country_code\": \"+1\",\n      \"home_phone_alt_extension\": \"2\",\n      \"engage_access\": true,\n      \"voice_notification_enabled\": true,\n      \"sms_notification_enabled\": true,\n      \"mobile_phone\": \"8005550139\",\n      \"mobile_phone_country_code\": \"+1\",\n      \"locale\": \"fr\"\n    },\n    \"primary_contact\": true,\n    \"account_identifiers\": [\"_00_ev_act2\"]\n  }",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
 }

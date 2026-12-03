@@ -1,0 +1,59 @@
+{
+  "source": "src/api-ref/ops/power-constraints/power-constraints_search.md",
+  "title": "Search power constraints",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-power-constraints-search",
+      "name": "Search power constraints",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/power_constraints/search",
+      "steps": [
+        "POST /api/operations/v1/power_constraints/search with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/power-constraints/power-constraints_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/power-constraints/power-constraints_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/power_constraints/search"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"search\": {\n              \"id\": string,\n              \"resource_id\": string,\n              \"market_product_id\": string,\n              \"recurrence_type\": string\n                \n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body",
+      "code": "{\n    \"search\": {\n        \"recurrence_type\":[\"weekly\",\"monthly\"]\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

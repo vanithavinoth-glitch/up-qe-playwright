@@ -1,0 +1,192 @@
+{
+  "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-create.md",
+  "title": "Post EV charging schedules",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-ev-charging-sessions-create",
+      "name": "Post EV charging schedules",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/ev-charging-sessions",
+      "steps": [
+        "POST /api/operations/v1/ev-charging-sessions with request body"
+      ],
+      "parameters": [
+        {
+          "name": "session_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the charging session. It's recommended that you use the UUID format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "evse_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the EVSE device.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "ev_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the EV that's charged in this session.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": "string",
+          "description": "Status of the session. Possible values: scheduled, started, ended.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "The start time of the charging session, in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "The end time of the charging session, in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_soc",
+          "required": true,
+          "type": "string",
+          "description": "The percentage state of charge (SOC) of the EV before the charging session begins. This value is expressed as a decimal. For example, 0.5 indicates 50%.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_soc",
+          "required": true,
+          "type": "string",
+          "description": "The percentage SOC of the EV when the charging session ends. This value is expressed as a decimal. For example, 0.5 indicates 50%.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/ev-charging-sessions"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "session_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the charging session. It's recommended that you use the UUID format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "evse_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the EVSE device.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "ev_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the EV that's charged in this session.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": true,
+      "type": "string",
+      "description": "Status of the session. Possible values: scheduled, started, ended.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "The start time of the charging session, in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "The end time of the charging session, in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_soc",
+      "required": true,
+      "type": "string",
+      "description": "The percentage state of charge (SOC) of the EV before the charging session begins. This value is expressed as a decimal. For example, 0.5 indicates 50%.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_soc",
+      "required": true,
+      "type": "string",
+      "description": "The percentage SOC of the EV when the charging session ends. This value is expressed as a decimal. For example, 0.5 indicates 50%.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": [\n    {\n        \"session_uid\": string,\n        \"evse_uid\": string,\n        \"ev_uid\": string,\n        \"status\": string,\n        \"start_utc\": string,\n        \"end_utc\": string,\n        \"start_soc\": number,\n        \"end_soc\": number    \n    }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

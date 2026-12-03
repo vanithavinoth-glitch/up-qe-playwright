@@ -1,0 +1,79 @@
+{
+  "source": "src/api-ref/config/programs/programs_listnotif.md",
+  "title": "List notification users",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-listnotif",
+      "name": "List notification users",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_users",
+      "steps": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_users with request body"
+      ],
+      "parameters": [
+        {
+          "name": "program_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_listnotif.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_listnotif.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_users"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "program_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"subscription_status\": {\n                    \"no\": boolean,\n                    \"pre_event_notifications_only\": boolean,\n                    \"all_notifications\": boolean\n                }\n            }\n        }\n\n      ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": \"progadmin\",\n            \"type\": \"program_notification_users\",\n            \"attributes\": {\n                \"first_name\": \"Charles\",\n                \"last_name\": \"Bingley\",\n                \"email\": \"charles@example.net\",\n                \"subscription_status\": {\n                    \"no\": false,\n                    \"pre_event_notifications_only\": true,\n                    \"all_notifications\": false\n                }\n            }\n        }\n\n      ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

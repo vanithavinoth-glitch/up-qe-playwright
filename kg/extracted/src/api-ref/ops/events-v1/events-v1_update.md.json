@@ -1,0 +1,47 @@
+{
+  "source": "src/api-ref/ops/events-v1/events-v1_update.md",
+  "title": "Update events",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v1-update",
+      "name": "Update events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/operations/v1/events/&lbrace;utility_dr_event_ID&rbrace;",
+      "steps": [
+        "PATCH /api/operations/v1/events/&lbrace;utility_dr_event_ID&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/operations/v1/events/&lbrace;utility_dr_event_ID&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"start_time\": datetime,\n    \"end_time\": datetime,\n    \"group_uids\": array,\n  \n  \"flexibility_commitments\": [\n  {\n    \"start_time\": datetime,\n    \"end_time\": datetime,\n    \"target_power\": float\n  },\n  ...\n ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body",
+      "code": "[\n  {\n    \"start_time\": \"2018-11-28T09:35:00-07:00\",\n    \"end_time\": \"2018-11-28T09:40:00-07:00\",\n    \"target_power\": 105.0\n  }\n]",
+      "evidence": {}
+    },
+    {
+      "title": "Request body",
+      "code": "[\n  {\n    \"start_time\": \"2018-11-01T01:00:00Z\",\n    \"end_time\": \"2018-11-01T02:00:00Z\",\n    \"group_uids\": [\"100098-acct_resi_th\",\"10099-acct_resi_wh\"]\n  }\n]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

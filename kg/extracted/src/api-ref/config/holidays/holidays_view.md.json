@@ -1,0 +1,187 @@
+{
+  "source": "src/api-ref/config/holidays/holidays_view.md",
+  "title": "View a specific holiday",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-holidays-view",
+      "name": "View a specific holiday",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v1/holidays/&lbrace;id&rbrace;",
+      "steps": [
+        "GET /api/configuration/v1/holidays/&lbrace;id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the holiday.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "0577c8ca-46c7-11ea-bf41-dfa7a443611e",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "holidays",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "Labor Day",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "date",
+          "required": false,
+          "type": "string",
+          "description": "2022-09-01",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "is_active",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_id",
+          "required": false,
+          "type": "string",
+          "description": "Americas_DR_program",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/holidays/holidays_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/holidays/holidays_view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v1/holidays/&lbrace;id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the holiday.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "0577c8ca-46c7-11ea-bf41-dfa7a443611e",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "holidays",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "Labor Day",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "date",
+      "required": false,
+      "type": "string",
+      "description": "2022-09-01",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "is_active",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_id",
+      "required": false,
+      "type": "string",
+      "description": "Americas_DR_program",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": {\n      \"id\": string,\n      \"type\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"date\": string,\n        \"is_active\": boolean,\n        \"program_id\": string,\n\n        }\n    }",
+      "evidence": {}
+    },
+    {
+      "title": "Response body parameters",
+      "code": "{\n  \"jsonapi\": {\n    \"version\": \"1.0\"\n  },\n  \"data\": {\n      \"id\": \"0577c8ca-46c7-11ea-bf41-dfa7a443611e\",\n      \"type\": \"holidays\",\n      \"attributes\": {\n        \"name\": \"Labor Day\",\n        \"date\": \"2022-09-01\",\n        \"is_active\": true,\n        \"program_id\": \"Americas_DR_program\"\n      }\n    } \n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

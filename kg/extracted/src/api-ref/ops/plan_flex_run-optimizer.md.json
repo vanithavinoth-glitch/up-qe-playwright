@@ -1,0 +1,93 @@
+{
+  "source": "src/api-ref/ops/plan_flex_run-optimizer.md",
+  "title": "Run Planning Optimizer",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-plan-flex-run-optimizer",
+      "name": "Run Planning Optimizer",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/optimize",
+      "steps": [
+        "POST /api/operations/v1/optimize with request body"
+      ],
+      "parameters": [
+        {
+          "name": "pool_uid",
+          "required": false,
+          "type": "string",
+          "description": "program_001",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "2022-03-08T00:00:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "2023-03-07T00:00:00Z",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/optimize"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "pool_uid",
+      "required": false,
+      "type": "string",
+      "description": "program_001",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "2022-03-08T00:00:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "2023-03-07T00:00:00Z",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n\"pool_uid\": string,\n\"start_utc\": dateTime,\n\"end_utc\": dateTime,\n\"job_type\": string\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

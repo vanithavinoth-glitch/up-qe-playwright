@@ -1,0 +1,51 @@
+{
+  "source": "src/api-ref/config/subscriptions/subscriptions_update.md",
+  "title": "Update subscriptions",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-subscriptions-update",
+      "name": "Update subscriptions",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/subscriptions/&lbrace;subscription_id&#124;",
+      "steps": [
+        "PATCH /api/configuration/v1/subscriptions/&lbrace;subscription_id&#124; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/subscriptions/subscriptions_update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/subscriptions/&lbrace;subscription_id&#124;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": string,\n    \"id\": string,\n    \"attributes\": {\n      \"start_date\": date,\n      \"end_date\": date\n    }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "{\n  \"data\": {\n    \"type\": \"subscriptions\",\n    \"id\": \"res_subscription12\",\n    \"attributes\": {\n      \"start_date\": \"2019-10-20\",\n      \"end_date\": \"2020-01-30\"\n    }\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

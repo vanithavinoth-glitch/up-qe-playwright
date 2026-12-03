@@ -1,0 +1,156 @@
+{
+  "source": "src/api-ref/config/rate-plan/rate-plan-update.md",
+  "title": "Update a rate plan",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-plan-update",
+      "name": "Update a rate plan",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v2/rate-plans/{rate_plan_uid}",
+      "steps": [
+        "PATCH /api/configuration/v2/rate-plans/{rate_plan_uid} with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "This parameter must always be set to `rate_plan`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the rate plan.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "Name of the new rate plan.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "plan_currency",
+          "required": false,
+          "type": "string",
+          "description": "Currency of the rate plan.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "utility_name",
+          "required": false,
+          "type": "string",
+          "description": "Name of the utility.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "utility_code",
+          "required": false,
+          "type": "string",
+          "description": "Unique utility code.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v2/rate-plans/{rate_plan_uid}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "This parameter must always be set to `rate_plan`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the rate plan.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "Name of the new rate plan.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "plan_currency",
+      "required": false,
+      "type": "string",
+      "description": "Currency of the rate plan.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "utility_name",
+      "required": false,
+      "type": "string",
+      "description": "Name of the utility.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "utility_code",
+      "required": false,
+      "type": "string",
+      "description": "Unique utility code.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body example",
+      "code": "{\n  \"data\": {\n            \"type\": \"rate_plan\",\n            \"id\": \"56_abc_abcd_dc03\",\n            \"attributes\": {\n                \"name\": \"56 ABC abcd\",\n                \"plan_currency\": \"$\",\n                \"utility_name\": \"acme_utility\",\n                \"utility_code\": \"0001986-200\"\n            }\n         }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,110 @@
+{
+  "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-viewall.md",
+  "title": "View all rate tier sets",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-tier-sets-viewall",
+      "name": "View all rate tier sets",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v2/rate-tier-sets",
+      "steps": [
+        "GET /api/configuration/v2/rate-tier-sets with request body"
+      ],
+      "parameters": [
+        {
+          "name": "`page[size]`",
+          "required": false,
+          "type": "string",
+          "description": "The number of results displayed on a single page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "`page[number]`",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters > `name`, `effective_at`, `charge_type`, `day_type`, `direction`, `rate_plan_uid`.     Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v2/rate-tier-sets"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "`page[size]`",
+      "required": false,
+      "type": "string",
+      "description": "The number of results displayed on a single page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "`page[number]`",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters > `name`, `effective_at`, `charge_type`, `day_type`, `direction`, `rate_plan_uid`.     Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"type\": \"rate_tier_set\",\n            \"id\": \"Energy:Default:Import:default_rate_plan-0600:ee69\",\n            \"attributes\": {\n                \"name\": \"Default rate plan\",\n                \"effective_at\": \"2018-02-01\",\n                \"charge_type\": \"Energy\",\n                \"day_type\": \"Default\",\n                \"direction\": \"Import\",\n                \"rate_plan_uid\": \"default_rate_plan-0600\",\n                \"version\": \"ee69\",\n                \"rate_tier\": [\n                    {\n                        \"name\": \"TestRateTier1\",\n                        \"start_tod\": \"00:00\",\n                        \"end_tod\": \"12:00\",\n                        \"price\": 0.1\n                    },\n                    {\n                        \"name\": \"TestRateTier2\",\n                        \"start_tod\": \"12:00\",\n                        \"end_tod\": \"00:00\",\n                        \"price\": 0.2\n                    }\n                ],\n                \"created_at\": \"2019-06-20T04:18:38Z\",\n                \"deleted_at\": null\n            }\n        },\n        {\n            \"type\": \"rate_tier_set\",\n            \"id\": \"Demand:Default:Import:rate_plan_a-ec0f:c5eb\",\n            \"attributes\": {\n                \"name\": \"Rate plan A\",\n                \"effective_at\": \"2022-04-26\",\n                \"charge_type\": \"Demand\",\n                \"day_type\": \"Default\",\n                \"direction\": \"Import\",\n                \"rate_plan_uid\": \"rate_plan_a-ec0f\",\n                \"version\": \"c5eb\",\n                \"rate_tier\": [],\n                \"created_at\": \"2022-04-28T06:30:26Z\",\n                \"deleted_at\": null\n            }\n        }\n  ],\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

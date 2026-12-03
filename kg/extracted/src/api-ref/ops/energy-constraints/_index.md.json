@@ -1,0 +1,12 @@
+{
+  "source": "src/api-ref/ops/energy-constraints/_index.md",
+  "title": "energy_constraints",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

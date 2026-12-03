@@ -1,0 +1,506 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_viewdev.md",
+  "title": "Devices in an event",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-viewdev",
+      "name": "Devices in an event",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/devices",
+      "steps": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/devices with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of resources shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 service points on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the resources in the sets of 20 results, and then shows the first page with the first 20 resources. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (device ID), `device_model_id` (device model ID), and `service_point_id` (the unique id of the service point where the device belongs).    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific device id to find.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;account_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific account id to find.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;service_point_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The serivce point identifier where the devices belongs to.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;device_model_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The device model identifier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;parent_device_id&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The parent device identifier where the devices belongs to.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "search&lbrack;device_functions&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "All functions this device supports, The value provided must be an exact match.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_model_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_protocol_id",
+          "required": false,
+          "type": "string",
+          "description": "S",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_type",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_functions",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "mac_address",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_device_id",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "non_export_restriction",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "heartbeat_params",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "child_devices_count",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "created_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "updated_at",
+          "required": false,
+          "type": "string",
+          "description": "",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewdev.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_viewdev.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v2/events/&lbrace;event_id&rbrace;/devices"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of resources shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 service points on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the resources in the sets of 20 results, and then shows the first page with the first 20 resources. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (device ID), `device_model_id` (device model ID), and `service_point_id` (the unique id of the service point where the device belongs).    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific device id to find.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;account_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific account id to find.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;service_point_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The serivce point identifier where the devices belongs to.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;device_model_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The device model identifier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;parent_device_id&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The parent device identifier where the devices belongs to.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "search&lbrack;device_functions&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "All functions this device supports, The value provided must be an exact match.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_model_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_protocol_id",
+      "required": false,
+      "type": "string",
+      "description": "S",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_type",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_functions",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "mac_address",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_device_id",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "non_export_restriction",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "heartbeat_params",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "child_devices_count",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "created_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "updated_at",
+      "required": false,
+      "type": "string",
+      "description": "",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "\"data\": [\n    {\n      \"id\": string,\n      \"type\": enum,\n      \"attributes\": {\n        \"device_model_id\": string,\n        \"service_point_id\": string,\n        \"device_protocol_id\": string,\n        \"device_type\": string,\n        \"device_functions\": [\n            string,\n            string,\n            string\n        ],\n        \"mac_address\": string,\n        \"parent_device_id\": string,\n        \"non_export_restriction\": number,\n        \"market_product_params\": {},\n        \"heartbeat_params\": {\n          \"stream\": string,\n          \"horizon\": number\n        },\n        \"params\": {\n          \"device_ids\": string\n        },\n        \"custom_attributes\": {\n            \"attr_1\": string,\n            \"attr_2\": string\n\n        },\n        \"child_devices_count\": number,\n        \"created_at\": string,\n        \"updated_at\": string\n      }\n    }\n  ]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

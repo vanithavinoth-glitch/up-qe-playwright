@@ -1,0 +1,59 @@
+{
+  "source": "src/api-ref/config/devices/devices_search.md",
+  "title": "Search devices",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-devices-search",
+      "name": "Search devices",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/devices/search",
+      "steps": [
+        "POST /api/configuration/v1/devices/search with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/devices/devices_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/devices/search"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"id\": string,\n    \"device_model_id\": string,\n    \"service_point_id\": string,\n    \"account_id\": string,\n    \"parent_device_id\": string\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body",
+      "code": "{\n    \"search\": {\n        \"account_id\":\"C22ACT90020\"\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

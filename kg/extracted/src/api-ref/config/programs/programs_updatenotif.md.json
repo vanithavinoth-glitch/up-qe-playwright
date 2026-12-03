@@ -1,0 +1,128 @@
+{
+  "source": "src/api-ref/config/programs/programs_updatenotif.md",
+  "title": "Update notification users of a program",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-updatenotif",
+      "name": "Update notification users of a program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_user/&lbrace;notification_user_id&rbrace;",
+      "steps": [
+        "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_user/&lbrace;notification_user_id&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "program_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "notification_user_id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of a notification user.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "The type of the data; set this to `program_notification_users`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "subscription_status",
+          "required": true,
+          "type": "string",
+          "description": "Status of the notification type. Supported values: `no` (send no notifications), `all_notifications` (send all notifications), `pre_event_notifications_only` (send only pre-event notifications).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_updatenotif.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_updatenotif.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/notification_user/&lbrace;notification_user_id&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "program_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "notification_user_id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of a notification user.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "The type of the data; set this to `program_notification_users`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "subscription_status",
+      "required": true,
+      "type": "string",
+      "description": "Status of the notification type. Supported values: `no` (send no notifications), `all_notifications` (send all notifications), `pre_event_notifications_only` (send only pre-event notifications).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": string,\n    \"attributes\": {\n        \"subscription_status\": string\n    }\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

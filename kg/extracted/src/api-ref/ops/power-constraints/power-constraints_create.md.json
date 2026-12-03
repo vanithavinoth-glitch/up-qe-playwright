@@ -1,0 +1,428 @@
+{
+  "source": "src/api-ref/ops/power-constraints/power-constraints_create.md",
+  "title": "Create a new power constraint",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [
+    {
+      "id": "new",
+      "fields": [
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "The start time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format."
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "The end time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format."
+        },
+        {
+          "name": "time_zone",
+          "required": true,
+          "type": "string",
+          "description": "The time zone of the periodic constraint in the tz database format."
+        },
+        {
+          "name": "priority",
+          "required": true,
+          "type": "string",
+          "description": "The priority of the constraint. If two constraints have overlapping times, the Constraint with the higher value takes priority."
+        },
+        {
+          "name": "day_of_week",
+          "required": false,
+          "type": "string",
+          "description": "This parameter is required only when the constraint recurrence is `weekly`. The parameter determines on which day of the week the constraint is valid. `0` indicates Sunday, `6` indicates Saturday."
+        },
+        {
+          "name": "day_of_month",
+          "required": false,
+          "type": "string",
+          "description": "This parameter is required only when the constraint recurrence is `monthly` or `yearly`. It determines on which day of the month the constraint is valid. Possible values: 1-31. Months that don't have days 29-31 are ignored for the constraints where `day_of_month` is 29-31."
+        },
+        {
+          "name": "month",
+          "required": false,
+          "type": "string",
+          "description": "This parameter is required only when the constraint recurrence is `yearly`. It determines in which month the constraint is valid. Possible values: 1-11."
+        },
+        {
+          "name": "min_kw",
+          "required": true,
+          "type": "string",
+          "description": "The minimum power value for the constraint in kW."
+        },
+        {
+          "name": "max_kw",
+          "required": true,
+          "type": "string",
+          "description": "The maximum power value for the constraint in kW."
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "api-power-constraints-create",
+      "name": "Create a new power constraint",
+      "operates_on": [
+        "new"
+      ],
+      "creates": [
+        "new"
+      ],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v1/power_constraints",
+      "steps": [
+        "POST /api/operations/v1/power_constraints with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the power constraint.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "The type of the constraint. Always set this parameter to `power_constraints`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_type",
+          "required": true,
+          "type": "string",
+          "description": "The resource type for which you want to create the power constraint. Set this parameter to `devices` or `service_points`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "resource_id",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the device for which you want to create the power constraint.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "The ID of the market product associated with this constraint.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "recurrence_type",
+          "required": true,
+          "type": "string",
+          "description": "The periodicity of the constraint. Possible values: `daily`, `weekly`, `monthly`, `yearly`, `time`. When you choose `time`, the constraint becomes non-periodic in nature and the request requires the `start_utc` and `end_utc` parameters to define the time window of the constraint.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "The start time of the availability period of the constraint in the `hhh:mm:ss` format. The value `00:00:00` indicates the beginning of the day.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "The end time of the availability period of the constraint in the `hhh:mm:ss` format. Its value must be greater than `start_time`, with `24:00:00` indicating the beginning of the next day.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": false,
+          "type": "string",
+          "description": "The start time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": false,
+          "type": "string",
+          "description": "The end time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "time_zone",
+          "required": true,
+          "type": "string",
+          "description": "The time zone of the periodic constraint in the tz database format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "priority",
+          "required": true,
+          "type": "string",
+          "description": "The priority of the constraint. If two constraints have overlapping times, the Constraint with the higher value takes priority.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "day_of_week",
+          "required": false,
+          "type": "string",
+          "description": "This parameter is required only when the constraint recurrence is `weekly`. The parameter determines on which day of the week the constraint is valid. `0` indicates Sunday, `6` indicates Saturday.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "day_of_month",
+          "required": false,
+          "type": "string",
+          "description": "This parameter is required only when the constraint recurrence is `monthly` or `yearly`. It determines on which day of the month the constraint is valid. Possible values: 1-31. Months that don't have days 29-31 are ignored for the constraints where `day_of_month` is 29-31.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "month",
+          "required": false,
+          "type": "string",
+          "description": "This parameter is required only when the constraint recurrence is `yearly`. It determines in which month the constraint is valid. Possible values: 1-11.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "min_kw",
+          "required": true,
+          "type": "string",
+          "description": "The minimum power value for the constraint in kW.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "max_kw",
+          "required": true,
+          "type": "string",
+          "description": "The maximum power value for the constraint in kW.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/power-constraints/power-constraints_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v1/power_constraints"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the power constraint.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "The type of the constraint. Always set this parameter to `power_constraints`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_type",
+      "required": true,
+      "type": "string",
+      "description": "The resource type for which you want to create the power constraint. Set this parameter to `devices` or `service_points`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "resource_id",
+      "required": true,
+      "type": "string",
+      "description": "The unique ID of the device for which you want to create the power constraint.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "The ID of the market product associated with this constraint.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "recurrence_type",
+      "required": true,
+      "type": "string",
+      "description": "The periodicity of the constraint. Possible values: `daily`, `weekly`, `monthly`, `yearly`, `time`. When you choose `time`, the constraint becomes non-periodic in nature and the request requires the `start_utc` and `end_utc` parameters to define the time window of the constraint.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "The start time of the availability period of the constraint in the `hhh:mm:ss` format. The value `00:00:00` indicates the beginning of the day.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "The end time of the availability period of the constraint in the `hhh:mm:ss` format. Its value must be greater than `start_time`, with `24:00:00` indicating the beginning of the next day.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": false,
+      "type": "string",
+      "description": "The start time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": false,
+      "type": "string",
+      "description": "The end time of the constraint when `recurrence_type` is `time`. Specify the value in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "time_zone",
+      "required": true,
+      "type": "string",
+      "description": "The time zone of the periodic constraint in the tz database format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "priority",
+      "required": true,
+      "type": "string",
+      "description": "The priority of the constraint. If two constraints have overlapping times, the Constraint with the higher value takes priority.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "day_of_week",
+      "required": false,
+      "type": "string",
+      "description": "This parameter is required only when the constraint recurrence is `weekly`. The parameter determines on which day of the week the constraint is valid. `0` indicates Sunday, `6` indicates Saturday.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "day_of_month",
+      "required": false,
+      "type": "string",
+      "description": "This parameter is required only when the constraint recurrence is `monthly` or `yearly`. It determines on which day of the month the constraint is valid. Possible values: 1-31. Months that don't have days 29-31 are ignored for the constraints where `day_of_month` is 29-31.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "month",
+      "required": false,
+      "type": "string",
+      "description": "This parameter is required only when the constraint recurrence is `yearly`. It determines in which month the constraint is valid. Possible values: 1-11.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "min_kw",
+      "required": true,
+      "type": "string",
+      "description": "The minimum power value for the constraint in kW.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "max_kw",
+      "required": true,
+      "type": "string",
+      "description": "The maximum power value for the constraint in kW.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"data\": {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n                \"resource_id\": string,\n                \"resource_type\": int,\n                \"market_product_id\": string,\n                \"recurrence_type\": string,\n                \"start_time\": dateTime,\n                \"end_time\": dateTime,\n                \"start_utc\": dateTime,\n                \"end_utc\": dateTime,\n                \"day_of_week\": int,\n                \"day_of_month\": int,\n                \"month\": int,\n                \"time_zone\": string,\n                \"priority\": int,\n                \"min_kw\": number,\n                \"max_kw\": number                 \n        }\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example 1 - Recurrence type: daily",
+      "code": "{\n    \"data\": {\n        \"id\": \"09202023-tst-dd-071933a\",\n        \"type\": \"power_constraints\",\n        \"attributes\": {\n                \"resource_id\": \"00_17_SP_battery\",\n                \"resource_type\": \"devices\",\n                \"recurrence_type\": \"daily\",\n                \"start_time\": \"20:00:00\",\n                \"end_time\": \"23:00:00\",\n                \"time_zone\": \"America/Los_Angeles\",\n                \"priority\": 0,\n                \"min_kw\": -25,\n                \"max_kw\": 25                \n        }\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example 2 - Recurrence type: time",
+      "code": "{\n    \"data\": {\n        \"id\": \"09202023-tst-dd-071933a\",\n        \"type\": \"power_constraints\",\n        \"attributes\": {\n                \"resource_id\": \"00_17_SP\",\n                \"resource_type\": \"service_points\",\n                \"recurrence_type\": \"time\",\n                \"start_utc\": \"2023-09-25T15:00:00Z\",\n                \"end_utc\": \"2023-09-25T23:00:00Z\",\n                \"time_zone\": \"America/Los_Angeles\",\n                \"priority\": 1,\n                \"min_kw\": -45,\n                \"max_kw\": 55                \n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

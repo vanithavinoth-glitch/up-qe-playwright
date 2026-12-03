@@ -1,0 +1,197 @@
+{
+  "source": "src/api-ref/config/contacts/contact-contract-search.md",
+  "title": "Search contacts associated with a contract",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contact-contract-search",
+      "name": "Search contacts associated with a contract",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contract_contacts/search",
+      "steps": [
+        "POST /api/configuration/v1/contract_contacts/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "0001784868",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "contract_contacts",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "username",
+          "required": false,
+          "type": "string",
+          "description": "testtenant_bmp2tcm",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "first_name",
+          "required": false,
+          "type": "string",
+          "description": "George",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "last_name",
+          "required": false,
+          "type": "string",
+          "description": "Wickham",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "email",
+          "required": false,
+          "type": "string",
+          "description": "george.w@example.com",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "assigned",
+          "required": false,
+          "type": "string",
+          "description": "true",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contract_contacts/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "0001784868",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "contract_contacts",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "username",
+      "required": false,
+      "type": "string",
+      "description": "testtenant_bmp2tcm",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "first_name",
+      "required": false,
+      "type": "string",
+      "description": "George",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "last_name",
+      "required": false,
+      "type": "string",
+      "description": "Wickham",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "email",
+      "required": false,
+      "type": "string",
+      "description": "george.w@example.com",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "assigned",
+      "required": false,
+      "type": "string",
+      "description": "true",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"id\": string\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n  \"search\": {\n    \"id\": \"0001784868\"\n\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n        {\n            \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"username\": string,\n                \"first_name\": string,\n                \"last_name\": string,\n                \"email\": string,\n                \"assigned\": boolean\n            }\n        }\n\n      ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": [\n      {\n        \"id\": \"0001784868\",\n        \"type\": \"contract_contacts\",\n        \"attributes\": {\n              \"username\": \"testtenant_bmp2tcm\",\n              \"first_name\": \"George\",\n              \"last_name\": \"Wickham\",\n              \"email\": \"george.w@example.com\",\n              \"assigned\": true\n            }\n        },\n      {\n          \"id\": \"0001784868\",\n          \"type\": \"contract_contacts\",\n          \"attributes\": {\n                \"username\": \"testtenant_cmc8zyq\",\n                \"first_name\": \"Emma\",\n                \"last_name\": \"Woodhouse\",\n                \"email\": \"emma.w@example.com\",\n                \"assigned\": false\n            }\n      }\n  ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

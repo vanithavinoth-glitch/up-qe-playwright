@@ -1,29 +1,539 @@
 {
   "source": "src/api-ref/config/groups/groups_create.md",
   "title": "Create a new group",
-  "variants": { "ui": "api" },
-  "entities": [{ "id": "resource-group", "fields": [
-    { "name": "type", "required": true, "allowed": ["group"] },
-    { "name": "id", "required": false, "rule": "Alphanumeric characters, hyphen, underscore, colon" },
-    { "name": "name", "required": true },
-    { "name": "resource attributes", "required": false },
-    { "name": "custom_attributes", "required": false, "rule": "Keys use resource type and custom attribute key; values are arrays of strings" }
-  ] }],
-  "tasks": [{
-    "id": "api-create-group",
-    "name": "Create resource group using REST API",
-    "creates": ["resource-group"],
-    "steps": ["POST /api/configuration/v1/groups with group data"],
-    "preconditions": [],
-    "constraints": [
-      { "text": "The group name is required; the group ID is optional and has a restricted character set.", "evidence": [{ "file": "src/api-ref/config/groups/groups_create.md", "locator": "Request body parameters", "quote": "This parameter's value can contain only alphanumeric characters and the following special characters" }] },
-      { "text": "Custom attribute grouping keys use the custom attribute key, not the custom attribute name, and values must be arrays of strings.", "evidence": [{ "file": "src/api-ref/config/groups/groups_create.md", "locator": "Specifying custom attributes", "quote": "Always set this parameter in the custom_attributes object to an array of strings" }] }
-    ],
-    "outcomes": [],
-    "api_ops": ["POST /api/configuration/v1/groups"]
-  }],
-  "constraints": [],
-  "outcomes": [],
-  "api_ops": [],
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-groups-create",
+      "name": "Create a new group",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/groups",
+      "steps": [
+        "POST /api/configuration/v1/groups with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "Type of the resource. Always set this value to `group`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "Unique ID of the group. This parameter's value can contain only alphanumeric characters and the following special characters:  `-`, `_`, `:`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "description": "Type the group name.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_cities",
+          "required": false,
+          "type": "string",
+          "description": "Type the city's name for the account that belongs to the new group. You can specify multiple names in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_states",
+          "required": false,
+          "type": "string",
+          "description": "Type the state's name for the account that belongs to the new group. You can specify multiple names in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_type_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the IDs for the accounts that belong to the new group. You can specify multiple IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "account_zips",
+          "required": false,
+          "type": "string",
+          "description": "Type the zip codes for the accounts that belong to the new group. You can specify multiple zip codes in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_models",
+          "required": false,
+          "type": "string",
+          "description": "Type the device model that belongs to the new group. You can specify multiple device models in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "device_type_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the device ID that belongs to the new group. You can specify multiple device IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "hcm_uid",
+          "required": false,
+          "type": "string",
+          "description": "Type the hcm-ID that belongs to the new group.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_cities",
+          "required": false,
+          "type": "string",
+          "description": "Type the city's name for the service point that belongs to the new group. You can specify multiple service point cities in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_distribution_system_operators",
+          "required": false,
+          "type": "string",
+          "description": "Type the distribution system operator name for the service point that belongs to the new group. You can specify multiple operators in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_feeder_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the feeder ID of the service point that belongs to the new group. You can specify multiple feeder IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_iso_zones",
+          "required": false,
+          "type": "string",
+          "description": "Type the ISO zone of the service point that belongs to the new group. You can specify multiple ISO zones in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_load_serving_entities",
+          "required": false,
+          "type": "string",
+          "description": "Type the load serving entity of the service point that belongs to the new group. You can specify multiple entities in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_phase_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the phase ID of the service point that belongs to the new group. You can specify multiple phase IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_service_characteristics",
+          "required": false,
+          "type": "string",
+          "description": "Type the service characteristic of the service point that belongs to the new group. You can specify multiple characteristics in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_service_voltages",
+          "required": false,
+          "type": "string",
+          "description": "Type the predetermined voltage of the service point that belongs to the new group. You can specify multiple voltages in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_substation_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the substation ID of the service point that belongs to the new group. You can specify multiple substation IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_systems",
+          "required": false,
+          "type": "string",
+          "description": "Type the system name of the service point that belongs to the new group. You can specify multiple systems in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_transformer_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the transformer ID of the service point that belongs to the new group. You can specify multiple transformer IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_wire_segment_ids",
+          "required": false,
+          "type": "string",
+          "description": "Type the wire segment ID of the service point that belongs to the new group. You can specify multiple wire segment IDs in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_zips",
+          "required": false,
+          "type": "string",
+          "description": "Type the zip-code of the service point that belongs to the new group. You can specify multiple zip codes in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_zones",
+          "required": false,
+          "type": "string",
+          "description": "Type the distribution zone of the service point that belongs to the new group. You can specify multiple distribution zones in a comma-separated list.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "custom_attributes",
+          "required": false,
+          "type": "string",
+          "description": "If required, you can specify custom attribute values in a separate object. See below for details.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because an entry couldn't be processed.",
+          "evidence": {
+            "file": "src/api-ref/config/groups/groups_create.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because an entry c"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/groups"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "Type of the resource. Always set this value to `group`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "Unique ID of the group. This parameter's value can contain only alphanumeric characters and the following special characters:  `-`, `_`, `:`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": true,
+      "type": "string",
+      "description": "Type the group name.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_cities",
+      "required": false,
+      "type": "string",
+      "description": "Type the city's name for the account that belongs to the new group. You can specify multiple names in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_states",
+      "required": false,
+      "type": "string",
+      "description": "Type the state's name for the account that belongs to the new group. You can specify multiple names in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_type_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the IDs for the accounts that belong to the new group. You can specify multiple IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "account_zips",
+      "required": false,
+      "type": "string",
+      "description": "Type the zip codes for the accounts that belong to the new group. You can specify multiple zip codes in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_models",
+      "required": false,
+      "type": "string",
+      "description": "Type the device model that belongs to the new group. You can specify multiple device models in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "device_type_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the device ID that belongs to the new group. You can specify multiple device IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "hcm_uid",
+      "required": false,
+      "type": "string",
+      "description": "Type the hcm-ID that belongs to the new group.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_cities",
+      "required": false,
+      "type": "string",
+      "description": "Type the city's name for the service point that belongs to the new group. You can specify multiple service point cities in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_distribution_system_operators",
+      "required": false,
+      "type": "string",
+      "description": "Type the distribution system operator name for the service point that belongs to the new group. You can specify multiple operators in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_feeder_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the feeder ID of the service point that belongs to the new group. You can specify multiple feeder IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_iso_zones",
+      "required": false,
+      "type": "string",
+      "description": "Type the ISO zone of the service point that belongs to the new group. You can specify multiple ISO zones in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_load_serving_entities",
+      "required": false,
+      "type": "string",
+      "description": "Type the load serving entity of the service point that belongs to the new group. You can specify multiple entities in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_phase_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the phase ID of the service point that belongs to the new group. You can specify multiple phase IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_service_characteristics",
+      "required": false,
+      "type": "string",
+      "description": "Type the service characteristic of the service point that belongs to the new group. You can specify multiple characteristics in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_service_voltages",
+      "required": false,
+      "type": "string",
+      "description": "Type the predetermined voltage of the service point that belongs to the new group. You can specify multiple voltages in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_substation_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the substation ID of the service point that belongs to the new group. You can specify multiple substation IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_systems",
+      "required": false,
+      "type": "string",
+      "description": "Type the system name of the service point that belongs to the new group. You can specify multiple systems in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_transformer_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the transformer ID of the service point that belongs to the new group. You can specify multiple transformer IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_wire_segment_ids",
+      "required": false,
+      "type": "string",
+      "description": "Type the wire segment ID of the service point that belongs to the new group. You can specify multiple wire segment IDs in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_zips",
+      "required": false,
+      "type": "string",
+      "description": "Type the zip-code of the service point that belongs to the new group. You can specify multiple zip codes in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_zones",
+      "required": false,
+      "type": "string",
+      "description": "Type the distribution zone of the service point that belongs to the new group. You can specify multiple distribution zones in a comma-separated list.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "custom_attributes",
+      "required": false,
+      "type": "string",
+      "description": "If required, you can specify custom attribute values in a separate object. See below for details.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": {\n    \"type\": string,\n    \"id\": string,\n    \"attributes\": {\n      \"name\": string,\n      \"account_cities\": array,\n      \"account_states\": array,\n      \"account_type_ids\": array,\n      \"account_zips\": array,\n      \"device_models\": array,\n      \"device_type_ids\": array,\n      \"hcm_uid\": number,\n      \"service_point_cities\": array,\n      \"service_point_distribution_system_operators\": array,\n      \"service_point_feeder_ids\": array,\n      \"service_point_iso_zones\": array,\n      \"service_point_load_serving_entities\": array,\n      \"service_point_phase_ids\": array,\n      \"service_point_service_characteristics\": array,\n      \"service_point_service_voltages\": array,\n      \"service_point_substation_ids\": array,\n      \"service_point_systems\": array,\n      \"service_point_transformer_ids\": array,\n      \"service_point_wire_segment_ids\": array,\n      \"service_point_zips\": array,\n      \"service_point_zones\": array,\n      \"custom_attributes\": {\n        \"<resource_type> <custom_attribute_key>\": [ \"string\" ]\n      }\n    }    \n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Specifying custom attributes",
+      "code": "\"<resource_type> <custom_attribute_key>\": array of strings",
+      "evidence": {}
+    },
+    {
+      "title": "Specifying custom attributes",
+      "code": "\"custom_attributes\": {\n   {\n     \"ServicePoint county_zone\": [\"10\"]\n\n   }\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Specifying custom attributes",
+      "code": "\"custom_attributes\": {\n   {\n     \"Account custom_targetflag\": [\"2\"]\n\n   }\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Specifying custom attributes",
+      "code": "\"custom_attributes\": {\n   {\n     \"Account custom_targetflag\": [\"4\", \"2\"],\n     \"Device interval_start_prioritization\": [\"3\"]\n\n   }\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"type\": string,\n        \"id\": string,\n        \"attributes\": {\n            \"name\": string,\n            \"hcm_uid\": number,\n            \"account_type_ids\": array,\n            \"account_cities\": array,\n            \"account_states\": array,\n            \"account_zips\": array,\n            \"device_type_ids\": array,\n            \"device_models\": array,\n            \"service_point_zips\": array,\n            \"service_point_zones\": array,\n            \"service_point_feeder_ids\": array,\n            \"service_point_substation_ids\": array,\n            \"service_point_transformer_ids\": array,\n            \"service_point_distribution_system_operators\": array,\n            \"service_point_load_serving_entities\": array,\n            \"service_point_systems\": array,\n            \"service_point_iso_zones\": array,\n            \"service_point_wire_segment_ids\": array,\n            \"service_point_service_voltages\": array,\n            \"service_point_service_characteristics\": array,\n            \"service_point_phase_ids\": array,\n            \"service_point_cities\": array,\n            \"custom_attributes\": object,\n            \"deleted_at\": string,\n            \"created_at\": string,\n            \"updated_at\": string\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
   "open_questions": []
 }

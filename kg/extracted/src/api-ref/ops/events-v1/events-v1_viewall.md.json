@@ -1,0 +1,490 @@
+{
+  "source": "src/api-ref/ops/events-v1/events-v1_viewall.md",
+  "title": "View all events",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v1-viewall",
+      "name": "View all events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/events?program_uid=&lbrace;program_uid&rbrace;&start_time=&lbrace;start_time&rbrace;&end_time=&lbrace;end_time&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/events?program_uid=&lbrace;program_uid&rbrace;&start_time=&lbrace;start_time&rbrace;&end_time=&lbrace;end_time&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "program_uid",
+          "required": false,
+          "type": "string",
+          "description": "A unique identifier of the program for which you want to view the events. When this parameter is not provided, the request returns events for all the existing programs.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": true,
+          "type": "string",
+          "description": "The `start_time` parameter helps you define the lower limit of the window for which you want to view the events. Specify the value of this parameter in the Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": true,
+          "type": "string",
+          "description": "The `end_time` parameter helps you define the upper limit of the window for which you want to view the events. Specify the value of this parameter in the Zulu format. This request shows you all the events that were active during the time window defined by `start_time` and `end_time`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "scheduled_events_only",
+          "required": false,
+          "type": "string",
+          "description": "If you want to view only scheduled events (active and canceled-while-pending events). Do not set the `scheduled_events_only` parameter to `false` when you skip the `program_uid` parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "include_commitments",
+          "required": false,
+          "type": "string",
+          "description": "The `include_commitments` parameter reveals the commitment characteristics of the events with flexibility or absolute power commitments. When you set the parameter to `true`, the response shows the value and duration of each commitment. By default, the parameter is set to `false`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "result",
+          "required": false,
+          "type": "string",
+          "description": "`success`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_uid",
+          "required": false,
+          "type": "string",
+          "description": "`000_New1`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_type",
+          "required": false,
+          "type": "string",
+          "description": "`derms_afc_es`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "event_name",
+          "required": false,
+          "type": "string",
+          "description": "`000_New1`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "`2019-12-12T02:16:27Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2019-12-12T12:16:27Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "notification_time",
+          "required": false,
+          "type": "string",
+          "description": "`2019-12-11T20:41:27Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reminder_time",
+          "required": false,
+          "type": "string",
+          "description": "`2019-01-01T00:10:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "num_opted_out_participants",
+          "required": false,
+          "type": "string",
+          "description": "`0`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "`mkt_p01_ztWR4`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "commitment_type",
+          "required": false,
+          "type": "string",
+          "description": "`ABSOLUTE_POWER_DISPATCH` or `FLEXIBILITY_COMMITMENT`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "absolute_power_commitments",
+          "required": false,
+          "type": "string",
+          "description": "See the parameters detail in *absolute_power_commitments array* section below.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "flexibility_commitments",
+          "required": false,
+          "type": "string",
+          "description": "See the parameters detail in *flexibility_commitments array* section below.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "event_reason",
+          "required": false,
+          "type": "string",
+          "description": "`Simple_dispatch_market_context`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "template_name",
+          "required": false,
+          "type": "string",
+          "description": "`default`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "`PAST`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "target_power",
+          "required": false,
+          "type": "string",
+          "description": "`1.0`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "group_uids",
+          "required": false,
+          "type": "string",
+          "description": "`[\"ID-1\"]`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 201: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v1/events-v1_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v1/events-v1_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/events?program_uid=&lbrace;program_uid&rbrace;&start_time=&lbrace;start_time&rbrace;&end_time=&lbrace;end_time&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "program_uid",
+      "required": false,
+      "type": "string",
+      "description": "A unique identifier of the program for which you want to view the events. When this parameter is not provided, the request returns events for all the existing programs.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": true,
+      "type": "string",
+      "description": "The `start_time` parameter helps you define the lower limit of the window for which you want to view the events. Specify the value of this parameter in the Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": true,
+      "type": "string",
+      "description": "The `end_time` parameter helps you define the upper limit of the window for which you want to view the events. Specify the value of this parameter in the Zulu format. This request shows you all the events that were active during the time window defined by `start_time` and `end_time`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "scheduled_events_only",
+      "required": false,
+      "type": "string",
+      "description": "If you want to view only scheduled events (active and canceled-while-pending events). Do not set the `scheduled_events_only` parameter to `false` when you skip the `program_uid` parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "include_commitments",
+      "required": false,
+      "type": "string",
+      "description": "The `include_commitments` parameter reveals the commitment characteristics of the events with flexibility or absolute power commitments. When you set the parameter to `true`, the response shows the value and duration of each commitment. By default, the parameter is set to `false`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "result",
+      "required": false,
+      "type": "string",
+      "description": "`success`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_uid",
+      "required": false,
+      "type": "string",
+      "description": "`000_New1`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_type",
+      "required": false,
+      "type": "string",
+      "description": "`derms_afc_es`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "event_name",
+      "required": false,
+      "type": "string",
+      "description": "`000_New1`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "`2019-12-12T02:16:27Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2019-12-12T12:16:27Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "notification_time",
+      "required": false,
+      "type": "string",
+      "description": "`2019-12-11T20:41:27Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reminder_time",
+      "required": false,
+      "type": "string",
+      "description": "`2019-01-01T00:10:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "num_opted_out_participants",
+      "required": false,
+      "type": "string",
+      "description": "`0`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "`mkt_p01_ztWR4`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "commitment_type",
+      "required": false,
+      "type": "string",
+      "description": "`ABSOLUTE_POWER_DISPATCH` or `FLEXIBILITY_COMMITMENT`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "absolute_power_commitments",
+      "required": false,
+      "type": "string",
+      "description": "See the parameters detail in *absolute_power_commitments array* section below.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "flexibility_commitments",
+      "required": false,
+      "type": "string",
+      "description": "See the parameters detail in *flexibility_commitments array* section below.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "event_reason",
+      "required": false,
+      "type": "string",
+      "description": "`Simple_dispatch_market_context`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "template_name",
+      "required": false,
+      "type": "string",
+      "description": "`default`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "`PAST`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "target_power",
+      "required": false,
+      "type": "string",
+      "description": "`1.0`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "group_uids",
+      "required": false,
+      "type": "string",
+      "description": "`[\"ID-1\"]`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "{\n    \"result\": \"success\",\n    \"program_uid\": string,\n    \"program_type\": string,\n    \"events\": {\n        event_name: {\n            \"start_time\": datetime,\n            \"end_time\": datetime,\n            \"notification_time\": datetime,\n            \"reminder_time\": datetime,\n            \"restoration_duration\": int,\n            \"num_opted_out_participants\": int,\n            \"market_product_id\": string,\n            \"commitment_type\": string,\n            \"absolute_power_commitments\": [\n                {\n                    \"start_time\": datetime,\n                    \"end_time\": datetime,\n                    \"type\": string,\n                    \"value\": float\n                }\n            ],\n            \"event_reason\": string,\n            \"price_level\": float,\n            \"template_name\": string,\n            \"status\": string,\n            \"target_power\": float,\n            \"group_uids\": [string]\n            }\n            <event_name>: {\n            \"start_time\": datetime,\n            \"end_time\": datetime,\n            \"notification_time\": datetime,\n            \"reminder_time\": datetime,\n            \"restoration_duration\": int,\n            \"num_opted_out_participants\": int,\n            \"market_product_id\": string,\n            \"commitment_type\": string,\n            \"flexibility_commitments\": [\n                {\n                    \"start_time\": datetime,\n                    \"end_time\": datetime,\n                    \"value\": float\n                }\n             ],\n            \"event_reason\": string,\n            \"price_level\": float,\n            \"template_name\": string,\n            \"status\": string,\n            \"target_power\": float,\n            \"group_uids\": [string]\n        }\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "absolute_power_commitments array",
+      "code": "\"absolute_power_commitments\": [\n \n        {\n            \"start_time\": datetime,\n            \"end_time\": datetime,\n            \"type\": string,\n            \"value\": float\n        }\n    ]",
+      "evidence": {}
+    },
+    {
+      "title": "flexibility_commitments array",
+      "code": "\"flexibility_commitments\": [\n \n        {\n            \"start_time\": datetime,\n            \"end_time\": datetime,\n            \"value\": float\n        }\n    ]",
+      "evidence": {}
+    },
+    {
+      "title": "flexibility_commitments array",
+      "code": "{\n    \"result\": \"success\",\n    \"program_uid\": \"ALL_PROGRAMS\",\n    \"program_type\": \"NA\",\n    \"events\": {\n        \"demopreview-20221123-2-23JYRF\": {\n            \"start_time\": \"2022-12-26T01:00:00Z\",\n            \"end_time\": \"2022-12-26T03:00:00Z\",\n            \"notification_time\": null,\n            \"reminder_time\": null,\n            \"restoration_duration\": 0,\n            \"num_opted_out_participants\": 0,\n            \"market_product_id\": \"mkp_4n-wzwhutXM\",\n            \"commitment_type\": \"FLEXIBILITY_COMMITMENT\",\n            \"flexibility_commitments\": [\n                {\n                    \"start_time\": \"2022-12-26T01:00:00Z\",\n                    \"end_time\": \"2022-12-26T02:00:00Z\",\n                    \"value\": 40.0\n                },\n                {\n                    \"start_time\": \"2022-12-26T02:00:00Z\",\n                    \"end_time\": \"2022-12-26T03:00:00Z\",\n                    \"value\": 30.0\n                }\n            ],\n            \"event_reason\": null,\n            \"price_level\": null,\n            \"template_name\": \"Default Event Template for 01_regtest_rateplan_1 1252 1253\",\n            \"status\": \"SCHEDULED\",\n            \"target_power\": 35.0,\n            \"group_uids\": []\n        },\n        \"demopreview-20221123-2-BLV6I\": {\n            \"start_time\": \"2022-12-27T01:00:00Z\",\n            \"end_time\": \"2022-12-27T03:00:00Z\",\n            \"notification_time\": null,\n            \"reminder_time\": null,\n            \"restoration_duration\": 0,\n            \"num_opted_out_participants\": 0,\n            \"market_product_id\": \"mkp_mfVpGCbVBoo\",\n            \"commitment_type\": \"ABSOLUTE_POWER_DISPATCH\",\n            \"absolute_power_commitments\": [\n                {\n                    \"start_time\": \"2022-12-27T01:00:00Z\",\n                    \"end_time\": \"2022-12-27T02:00:00Z\",\n                    \"type\": \"ABSOLUTE_POWER_DISPATCH\",\n                    \"value\": 40.0\n                },\n                {\n                    \"start_time\": \"2022-12-27T02:00:00Z\",\n                    \"end_time\": \"2022-12-27T03:00:00Z\",\n                    \"type\": \"ABSOLUTE_POWER_DISPATCH\",\n                    \"value\": 30.0\n                }\n            ],\n            \"event_reason\": null,\n            \"price_level\": null,\n            \"template_name\": \"Default Event Template for 01_regtest_rateplan_1 1252 1253\",\n            \"status\": \"SCHEDULED\",\n            \"target_power\": 0.0,\n            \"group_uids\": []\n        },\n        \"demopreview-20221123-2-2AC1HC\": {\n            \"start_time\": \"2022-12-27T03:00:00Z\",\n            \"end_time\": \"2022-12-27T04:00:00Z\",\n            \"notification_time\": null,\n            \"reminder_time\": null,\n            \"restoration_duration\": 0,\n            \"num_opted_out_participants\": 0,\n            \"market_product_id\": \"mkp_mfVpGCbVBoo\",\n            \"commitment_type\": \"ABSOLUTE_POWER_DISPATCH\",\n            \"absolute_power_commitments\": [\n                {\n                    \"start_time\": \"2022-12-27T03:00:00Z\",\n                    \"end_time\": \"2022-12-27T04:00:00Z\",\n                    \"type\": \"MAX_POWER_OUTPUT\",\n                    \"value\": null\n                }\n            ],\n            \"event_reason\": null,\n            \"price_level\": null,\n            \"template_name\": \"Default Event Template for 01_regtest_rateplan_1 1252 1253\",\n            \"status\": \"SCHEDULED\",\n            \"target_power\": 0.0,\n            \"group_uids\": []\n        },\n        \"demopreview-20221123-2-2KJA2C\": {\n            \"start_time\": \"2022-12-27T04:00:00Z\",\n            \"end_time\": \"2022-12-27T05:00:00Z\",\n            \"notification_time\": null,\n            \"reminder_time\": null,\n            \"restoration_duration\": 0,\n            \"num_opted_out_participants\": 0,\n            \"market_product_id\": \"mkp_mfVpGCbVBoo\",\n            \"commitment_type\": \"ABSOLUTE_POWER_DISPATCH\",\n            \"absolute_power_commitments\": [\n                {\n                    \"start_time\": \"2022-12-27T04:00:00Z\",\n                    \"end_time\": \"2022-12-27T05:00:00Z\",\n                    \"type\": \"MAX_POWER_CONSUMPTION\",\n                    \"value\": null\n                }\n            ],\n            \"event_reason\": null,\n            \"price_level\": null,\n            \"template_name\": \"Default Event Template for 01_regtest_rateplan_1 1252 1253\",\n            \"status\": \"SCHEDULED\",\n            \"target_power\": 0.0,\n            \"group_uids\": []\n        }\n    }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "flexibility_commitments array",
+      "code": "{\n    \"result\": \"failure\",\n    \"error-code\": \"DROMS-001\",\n    \"error-description\": \"Missing required parameters\",\n    \"details\": [\n        \"start_time\"\n    ]\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

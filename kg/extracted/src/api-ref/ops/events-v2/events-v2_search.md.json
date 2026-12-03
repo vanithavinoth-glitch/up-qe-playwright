@@ -1,0 +1,367 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_search.md",
+  "title": "Search events",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-search",
+      "name": "Search events",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/operations/v2/events/search",
+      "steps": [
+        "POST /api/operations/v2/events/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of results displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 results on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the results in the sets of 20 results, and then shows the first page with the first 20 results. The `links` section of the output provides the URI to view the next page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (event identifier), `start_time` (start time of the time range), and `program_id` (program identifier).    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "`event-20200604-17-1NLD06`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "`events`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "original_end_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T18:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "creation_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T10:29:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "cancelation_time",
+          "required": false,
+          "type": "string",
+          "description": "`null`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "modification_time",
+          "required": false,
+          "type": "string",
+          "description": "`null`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "notification_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:20:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "reminder_time",
+          "required": false,
+          "type": "string",
+          "description": "`2020-06-04T13:25:00Z`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": "string",
+          "description": "`COMPLETED`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "program_id",
+          "required": false,
+          "type": "string",
+          "description": "`DR_2020_02T`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "market_product_id",
+          "required": false,
+          "type": "string",
+          "description": "`mkt_p01_ztWR4`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "parent_id",
+          "required": false,
+          "type": "string",
+          "description": "tenant-20250405-A09TW",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/events-v2/events-v2_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/operations/v2/events/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of results displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 100 results on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The specific page in the series of pages that you want to view.     When you do not provide the page size and page number, Flex arranges all the results in the sets of 20 results, and then shows the first page with the first 20 results. The `links` section of the output provides the URI to view the next page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `id` (event identifier), `start_time` (start time of the time range), and `program_id` (program identifier).    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "`event-20200604-17-1NLD06`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "`events`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "original_end_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T18:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "creation_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T10:29:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "cancelation_time",
+      "required": false,
+      "type": "string",
+      "description": "`null`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "modification_time",
+      "required": false,
+      "type": "string",
+      "description": "`null`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "notification_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:20:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "reminder_time",
+      "required": false,
+      "type": "string",
+      "description": "`2020-06-04T13:25:00Z`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "status",
+      "required": false,
+      "type": "string",
+      "description": "`COMPLETED`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "program_id",
+      "required": false,
+      "type": "string",
+      "description": "`DR_2020_02T`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "market_product_id",
+      "required": false,
+      "type": "string",
+      "description": "`mkt_p01_ztWR4`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "parent_id",
+      "required": false,
+      "type": "string",
+      "description": "tenant-20250405-A09TW",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"start_time\": datetime,\n    \"end_time\": datetime,\n    \"program_id\": string,\n    \"status\": string\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response body",
+      "code": "\"data\": [\n    {\n      \"id\": string,\n            \"type\": string,\n            \"attributes\": {\n                \"start_time\": datetime,\n                \"end_time\": datetime,\n                \"original_end_time\": datetime,\n                \"creation_time\": datetime,\n                \"cancelation_time\": datetime,\n                \"modification_time\": datetime,\n                \"notification_time\": datetime,\n                \"reminder_time\": datetime,\n                \"status\": string,\n                \"program_id\": string,\n                \"group_uids\": [string],\n                \"parent_id\": string,\n                \"market_product_id\": string\n            }\n    },\n    ...,\n    ...\n  ]",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

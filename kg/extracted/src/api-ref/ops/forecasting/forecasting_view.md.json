@@ -1,0 +1,265 @@
+{
+  "source": "src/api-ref/ops/forecasting/forecasting_view.md",
+  "title": "View forecast results",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-forecasting-view",
+      "name": "View forecast results",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/forecast/results?stream_type=&lbrace;stream_type&rbrace;&identifier=&lbrace;identifier&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&issue_time=&lbrace;issue_time&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/forecast/results?stream_type=&lbrace;stream_type&rbrace;&identifier=&lbrace;identifier&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&issue_time=&lbrace;issue_time&rbrace; with request body"
+      ],
+      "parameters": [
+        {
+          "name": "issue_time",
+          "required": false,
+          "type": "string",
+          "description": "The time at which the forecast was generated, in Zulu format. The API will return the latest forecast generated prior to the given issue time.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "stream_type",
+          "required": true,
+          "type": "string",
+          "description": "The measurement type of the forecast. This identifier determines what type of data can be retrieved from Flex's forecasting engine. See the the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of the forecasted resource.<br>`identifier` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While retrieving an already uploaded price forecast dataset, you must use the unique forecast ID (for example, `price_fcst_001`) with this parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "The starting timestamp of the requested forecast interval, in Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "The end timestamp of the requested forecast interval, in Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "issue_time",
+          "required": false,
+          "type": "string",
+          "description": "The time at which the forecast was generated, in Zulu format. The API will return the latest forecast generated prior to the given issue time.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "stream_type",
+          "required": true,
+          "type": "string",
+          "description": "The measurement type of the forecast. This identifier determines what type of data can be retrieved from Flex's forecasting engine. See the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of the forecasted resource.<br>`identifier` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While retrieving an already uploaded price forecast dataset, you must use the unique forecast ID (for example, `price_fcst_001`) with this parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_utc",
+          "required": true,
+          "type": "string",
+          "description": "The starting timestamp of the requested forecast interval, in Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_utc",
+          "required": true,
+          "type": "string",
+          "description": "The end timestamp of the requested forecast interval, in Zulu format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;number&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The requested page number within the time range. Specify an integer value (default: 1).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of hours of timeseries data displayed on each page. Specify an integer value (default: 24).",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/forecast/results?stream_type=&lbrace;stream_type&rbrace;&identifier=&lbrace;identifier&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&issue_time=&lbrace;issue_time&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "issue_time",
+      "required": false,
+      "type": "string",
+      "description": "The time at which the forecast was generated, in Zulu format. The API will return the latest forecast generated prior to the given issue time.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "stream_type",
+      "required": true,
+      "type": "string",
+      "description": "The measurement type of the forecast. This identifier determines what type of data can be retrieved from Flex's forecasting engine. See the the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "identifier",
+      "required": true,
+      "type": "string",
+      "description": "The unique identifier of the forecasted resource.<br>`identifier` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While retrieving an already uploaded price forecast dataset, you must use the unique forecast ID (for example, `price_fcst_001`) with this parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "The starting timestamp of the requested forecast interval, in Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "The end timestamp of the requested forecast interval, in Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "issue_time",
+      "required": false,
+      "type": "string",
+      "description": "The time at which the forecast was generated, in Zulu format. The API will return the latest forecast generated prior to the given issue time.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "stream_type",
+      "required": true,
+      "type": "string",
+      "description": "The measurement type of the forecast. This identifier determines what type of data can be retrieved from Flex's forecasting engine. See the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "identifier",
+      "required": true,
+      "type": "string",
+      "description": "The unique identifier of the forecasted resource.<br>`identifier` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While retrieving an already uploaded price forecast dataset, you must use the unique forecast ID (for example, `price_fcst_001`) with this parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_utc",
+      "required": true,
+      "type": "string",
+      "description": "The starting timestamp of the requested forecast interval, in Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_utc",
+      "required": true,
+      "type": "string",
+      "description": "The end timestamp of the requested forecast interval, in Zulu format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;number&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The requested page number within the time range. Specify an integer value (default: 1).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of hours of timeseries data displayed on each page. Specify an integer value (default: 24).",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "#### Response fields\n\n| Field | Description | Example |\n| :--- | :--- | :--- |\n| interval_end_utc | The end timestamp of the forecasted interval, in Zulu format. | 2018-11-01T01:00:00Z |\n|version|The version of the forecast retrieved by the request.<br>This field doesn't appear when you don't specify `issue_time` in the request.|d20anq11|\n| value | The forecasted value, as a float in terms of kWh. | 2.0 |\n|duration_sec|The duration of the forecasted time interval (in seconds).|3600|\n|issue_time|The time at which the forecast was generated, in Zulu format.<br>This field doesn't appear when you don't specify `issue_time` in the request.|2018-11-01T00:00:00Z|\n\n### Example\n\n> **GET**\nhttps://&lt;flex_gateway_fqdn&gt;/api/operations/v1/forecast/results?stream_type=ld_fcst_xy_usage_kwh&identifier=pv_001&start_utc=2019-04-28T00:00:00Z&end_utc=2019-04-28T02:00:00Z&issue_time=2019-04-28T12:00:00Z\n\n&lt;flex_gateway_fqdn&gt; is the fully qualified domain name of the Flex gateway server, which you can obtain from AUplight Client Support.",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "## v2\n\nThe v2 `results` API shows the forecast results in a paginated format.\n\n### Request\n\n>**GET** https://&lt;flex_gateway_fqdn&gt;/api/operations/v2/forecast/results?stream_type=&lbrace;stream_type&rbrace;&identifier=&lbrace;identifier&rbrace;&start_utc=&lbrace;start_utc&rbrace;&end_utc=&lbrace;end_utc&rbrace;&issue_time=&lbrace;issue_time&rbrace;&page&lbrack;number&rbrack;=&lbrace;number&rbrace;&page&lbrack;size&rbrack;=&lbrace;size&rbrace;\n\n&lt;flex_gateway_fqdn&gt; is the fully qualified domain name of the Flex gateway server, which you can obtain from Uplight Client Support.\n\n#### Header\n\n| Key | Value |\n|:--- |:--- |\n| Accept| application/json|\n\n#### Request parameters\n\n| Parameter | Required?|Description | Example |\n| :--- | :---|:-- | :--- |\n| issue_time | N| The time at which the forecast was generated, in Zulu format. The API will return the latest forecast generated prior to the given issue time. | 2018-11-01T00:00Z |\n| stream_type | Y|The measurement type of the forecast. This identifier determines what type of data can be retrieved from Flex's forecasting engine. See the *Forecast Stream Types* section below for a description of each of the Flex forecast stream types. | LOAD_ENERGY_BASELINE_RT |\n| identifier |Y| The unique identifier of the forecasted resource.<br>`identifier` can be the unique ID of a device, service point, or a program. See the *Forecast Stream Types* section below to determine which stream type is meant of which resource type.<br>While retrieving an already uploaded price forecast dataset, you must use the unique forecast ID (for example, `price_fcst_001`) with this parameter.| meter_001 |\n| start_utc | Y|The starting timestamp of the requested forecast interval, in Zulu format. | 2018-11-01T01:00:00Z |\n| end_utc |Y| The end timestamp of the requested forecast interval, in Zulu format. | 2018-11-01T02:00:00Z |\n|page&lbrack;number&rbrack;|N|The requested page number within the time range. Specify an integer value (default: 1).|5|\n|page&lbrack;size&rbrack;|N|The number of hours of timeseries data displayed on each page. Specify an integer value (default: 24).|48|\n\n\n### Response",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "#### Response fields\n\n| Field | Description | Example |\n| :--- | :--- | :--- |\n| interval_end_utc | The end timestamp of the forecasted interval, in Zulu format. | 2018-11-01T01:00:00Z |\n|version|The version of the forecast retrieved by the request.<br>This field doesn't appear when you don't specify `issue_time` in the request.|d20anq11|\n| value | The forecasted value, as a float in terms of kWh. | 2.0 |\n|duration_sec|The duration of the forecasted time interval (in seconds).|3600|\n|issue_time|The time at which the forecast was generated, in Zulu format.<br>This field doesn't appear when you don't specify `issue_time` in the request.|2018-11-01T00:00:00Z|\n|self|URI to the current page in the paginated response.||\n|first|URI to the first page in the paginated response.||\n|last|URI to the last page in the paginated response.||\n|prev|URI to the previous page in the paginated response.||\n|next|URI to the next page in the paginated response.||\n\n### Example\n\n> **GET**\nhttps://&lt;flex_gateway_fqdn&gt;/api/operations/v2/forecast/results?stream_type=ld_fcst_xy_usage_kwh&identifier=pv_001&start_utc=2019-04-28T00:00:00Z&end_utc=2019-04-28T11:00:00Z&issue_time=2019-04-28T12:00:00Z&page&lbrack;number&rbrack;=1&page&lbrack;size&rbrack;=2\n\n&lt;flex_gateway_fqdn&gt; is the fully qualified domain name of the Flex gateway server, which you can obtain from Uplight Client Support.",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,56 @@
+{
+  "source": "src/api-ref/config/contacts/contact-contract-link.md",
+  "title": "Create a contact-contract link",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contact-contract-link",
+      "name": "Create a contact-contract link",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/link_contract_contact",
+      "steps": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/link_contract_contact with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contact-contract-link.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/link_contract_contact"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"resource_subscription_ids\": array,\n  \"contract_ids\": array\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"resource_subscription_ids\": [\n        \"2fabdc8c-e546-4714-aacd-dee7979bccae\",\n        \"376083ce-ebe6-4637-bee1-69cb6702db9c\"\n    ]\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"contract_ids\": [\"0001521787\",\"0001522787\"]\n\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,31 @@
+{
+  "source": "src/api-ref/ops/events-v2/events-v2_updatebaseline.md",
+  "title": "Update the baseline method",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-events-v2-updatebaseline",
+      "name": "Update the baseline method",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines",
+      "steps": [
+        "PATCH /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/operations/v2/events/&lbrace;event_id&rbrace;/resources/&lbrace;resource_id&rbrace;/baselines"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

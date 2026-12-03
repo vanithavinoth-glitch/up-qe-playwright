@@ -1,0 +1,31 @@
+{
+  "source": "src/api-ref/ops/participation-reports/_index.md",
+  "title": "Event participation report",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api--index",
+      "name": "Event participation report",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "NOTE The `aggregate_participation_report` API isn't available in all Flex tenants. If you need this API, contact your Uplight Client Support representative.",
+      "steps": [
+        "NOTE The `aggregate_participation_report` API isn't available in all Flex tenants. If you need this API, contact your Uplight Client Support representative. with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        "NOTE The `aggregate_participation_report` API isn't available in all Flex tenants. If you need this API, contact your Uplight Client Support representative."
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [],
+  "open_questions": []
+}

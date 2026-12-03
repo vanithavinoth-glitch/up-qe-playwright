@@ -1,0 +1,123 @@
+{
+  "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
+  "title": "Search service point - rate plan relationships",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-rate-plans-search",
+      "name": "Search service point - rate plan relationships",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v2/service-point-rate-plans/search",
+      "steps": [
+        "POST /api/configuration/v2/service-point-rate-plans/search with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages.     You can view up to 1000 results on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "`page[last_id]`",
+          "required": false,
+          "type": "string",
+          "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.          Sort parameter doesn't work when `page[last_id]` is used as a request parameter.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 406: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        },
+        {
+          "limit": "HTTP 422: Failed because an entry could not be processed.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_search.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because an entry c"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v2/service-point-rate-plans/search"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages.     You can view up to 1000 results on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "`page[last_id]`",
+      "required": false,
+      "type": "string",
+      "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.          Sort parameter doesn't work when `page[last_id]` is used as a request parameter.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"search\": {\n    \"service_point_id\": [\n      string,\n      string\n    ],\n    \"rate_plan_id\": string,\n    \"active_at\": datetime\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example",
+      "code": "{\n    \"search\": {\n        \"service_point_id\": [\"ad-sp1\", \"00_11_sp\"],\n        \"rate_plan_id\": \"plan_1-142b\",\n        \"active_at\": \"2018-11-01,2018-11-03\"\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

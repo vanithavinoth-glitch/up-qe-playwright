@@ -1,0 +1,223 @@
+{
+  "source": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
+  "title": "View all service point - rate plan relationships",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-service-points-rate-plans-viewall",
+      "name": "View all service point - rate plan relationships",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v2/service-point-rate-plans",
+      "steps": [
+        "GET /api/configuration/v2/service-point-rate-plans with request body"
+      ],
+      "parameters": [
+        {
+          "name": "page&lbrack;size&rbrack;",
+          "required": false,
+          "type": "string",
+          "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 10 results on a page.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "`page[last_id]`",
+          "required": false,
+          "type": "string",
+          "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "type": "string",
+          "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string",
+          "description": "`c0dfe1c4`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string",
+          "description": "`service_point_rate_plans`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "service_point_id",
+          "required": false,
+          "type": "string",
+          "description": "`ad-sp1`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "rate_plan_id",
+          "required": false,
+          "type": "string",
+          "description": "`plan_1-142b`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_date",
+          "required": false,
+          "type": "string",
+          "description": "`2022-04-01`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "end_date",
+          "required": false,
+          "type": "string",
+          "description": "`9999-12-31`",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/service-points-rate-plans/service-points-rate-plans_viewall.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v2/service-point-rate-plans"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "page&lbrack;size&rbrack;",
+      "required": false,
+      "type": "string",
+      "description": "The number of resources displayed on a single page.    Based on the specified page number, Flex prepares to show the results in a series of pages. The number of results shown on each page matches the number specified with the `page[number]` parameter.    You can view up to 10 results on a page.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "`page[last_id]`",
+      "required": false,
+      "type": "string",
+      "description": "Enables keyset pagination for large datasets.    When you set `page[last_id]` to a valid relationship ID, the response shows the list of IDs that are greater than the specified `page[last_id]`. Flex uses the alphanumeric order for sorting subscription IDs. For example, `0001a0 < 0001b0 < 0001c1`.    To obtain the first page of results, use `page[last_id]` with an empty string.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "sort",
+      "required": false,
+      "type": "string",
+      "description": "The sorting parameter. You can sort the results in the ascending order based on the values of the following parameters: `service_point_id`, `rate_plan_id`, `start_date`.    Use the `-` character with the sorting parameter to sort in the descending order.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": "`c0dfe1c4`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "type",
+      "required": false,
+      "type": "string",
+      "description": "`service_point_rate_plans`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "service_point_id",
+      "required": false,
+      "type": "string",
+      "description": "`ad-sp1`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "rate_plan_id",
+      "required": false,
+      "type": "string",
+      "description": "`plan_1-142b`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_date",
+      "required": false,
+      "type": "string",
+      "description": "`2022-04-01`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "end_date",
+      "required": false,
+      "type": "string",
+      "description": "`9999-12-31`",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n  \"data\": [\n      {\n        \"id\": string,\n        \"type\": string,\n        \"attributes\": {\n            \"service_point_id\": string,\n            \"rate_plan_id\": string,\n            \"start_date\": datetime,\n            \"end_date\": datetime\n            }\n        }\n  ],\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example success response body",
+      "code": "{\n  \"jsonapi\": {\n      \"version\": \"1.0\"\n  },\n  \"data\": [\n      {\n        \"id\": \"c0dfe1c4\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"ad-sp1\",\n            \"rate_plan_id\": \"plan_1-142b\",\n            \"start_date\": \"2022-04-01\",\n            \"end_date\": \"9999-12-31\"\n            }\n        },\n       {\n        \"id\": \"1cef-455b\",\n        \"type\": \"service_point_rate_plans\",\n        \"attributes\": {\n            \"service_point_id\": \"home-sp1\",\n            \"rate_plan_id\": \"home_1-142b\",\n            \"start_date\": \"2022-06-01\",\n            \"end_date\": \"9999-12-31\"\n            }\n        }\n  ],\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

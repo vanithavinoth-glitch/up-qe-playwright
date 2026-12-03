@@ -1,0 +1,151 @@
+{
+  "source": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
+  "title": "Update a rate tier set",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-tier-sets-update",
+      "name": "Update a rate tier set",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /configuration/v2/rate-tier-sets/{rate_tier_uid}",
+      "steps": [
+        "PATCH /configuration/v2/rate-tier-sets/{rate_tier_uid} with request body"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "description": "This parameter must always be set to `rate_tier_set`.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the rate tier set.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string",
+          "description": "Name of the rate tier set.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "start_tod",
+          "required": true,
+          "type": "string",
+          "description": "Start time of the day in HH:MM (hours:minutes) format.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        },
+        {
+          "name": "price",
+          "required": true,
+          "type": "string",
+          "description": "Price of the rate tier.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-tier-sets/rate-tier-sets-update.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /configuration/v2/rate-tier-sets/{rate_tier_uid}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "type",
+      "required": true,
+      "type": "string",
+      "description": "This parameter must always be set to `rate_tier_set`.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "id",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the rate tier set.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": "Name of the rate tier set.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "start_tod",
+      "required": true,
+      "type": "string",
+      "description": "Start time of the day in HH:MM (hours:minutes) format.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    },
+    {
+      "name": "price",
+      "required": true,
+      "type": "string",
+      "description": "Price of the rate tier.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n  \"data\": \n  {\n      \"type\": string,\n      \"id\": string,\n      \"attributes\": {\n        \"name\": string,\n        \"rate_tier\": \n        [\n          {\n            \"name\": string,\n            \"start_tod\": string,\n            \"price\": number\n          }\n        ]\n      }\n  }\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Response",
+      "code": "{\n  \"data\":\n  {\n    \"type\": \"rate_tier_set\",\n    \"id\": \"default_rate_plan-0600:ee69\",\n    \"attributes\": {\n      \"name\": \"default_rate_plan\",\n      \"rate_tier\": [\n        {\n          \"name\": \"TestRateTier2\",\n          \"start_tod\": \"01:05\",\n          \"price\": 0.25\n        }\n      ]\n    }\n  }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

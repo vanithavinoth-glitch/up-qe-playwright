@@ -1,0 +1,54 @@
+{
+  "source": "src/api-ref/config/rate-plan/rate-plan-view.md",
+  "title": "View the details of a rate plan",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-rate-plan-view",
+      "name": "View the details of a rate plan",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/configuration/v2/rate-plans/{rate_plan_uid}",
+      "steps": [
+        "GET /api/configuration/v2/rate-plans/{rate_plan_uid} with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/rate-plan/rate-plan-view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/configuration/v2/rate-plans/{rate_plan_uid}"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response",
+      "code": "{\n    \"jsonapi\": {\n        \"version\": \"1.0\"\n    },\n    \"data\": {\n        \"type\": \"rate_plan\",\n        \"id\": \"56_abc_abcd_dc03\",\n        \"attributes\": {\n            \"name\": \"56 ABC abc\",\n            \"plan_currency\": \"$\",\n            \"utility_name\": \"acme_utility\",\n            \"utility_code\": \"0001986-204\",\n            \"created_at\": \"2022-08-23T08:53:51Z\",\n            \"updated_at\": \"2022-08-23T15:46:22Z\",\n            \"deleted_at\": null\n        }\n    }\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

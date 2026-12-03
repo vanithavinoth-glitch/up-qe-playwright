@@ -1,0 +1,60 @@
+{
+  "source": "src/api-ref/config/programs/programs_disable.md",
+  "title": "Disable a program",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-programs-disable",
+      "name": "Disable a program",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/disable",
+      "steps": [
+        "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/disable with request body"
+      ],
+      "parameters": [
+        {
+          "name": "program_uid",
+          "required": true,
+          "type": "string",
+          "description": "Unique ID of the program.",
+          "in": "body",
+          "schema": {},
+          "evidence": {}
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/programs/programs_disable.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "PATCH /api/configuration/v1/programs/&lbrace;program_uid&rbrace;/disable"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "program_uid",
+      "required": true,
+      "type": "string",
+      "description": "Unique ID of the program.",
+      "in": "body",
+      "schema": {},
+      "evidence": {}
+    }
+  ],
+  "examples": [],
+  "open_questions": []
+}

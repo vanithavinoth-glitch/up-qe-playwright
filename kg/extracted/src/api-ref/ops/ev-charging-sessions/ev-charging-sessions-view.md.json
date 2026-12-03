@@ -1,0 +1,54 @@
+{
+  "source": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
+  "title": "View a specific EV charging schedule",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-ev-charging-sessions-view",
+      "name": "View a specific EV charging schedule",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "GET /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;",
+      "steps": [
+        "GET /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace; with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 400: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/ops/ev-charging-sessions/ev-charging-sessions-view.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "GET /api/operations/v1/ev-charging-sessions/&lbrace;session_uid&rbrace;"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Response body",
+      "code": "{\n    \"tenant_uid\": string,\n    \"session_uid\": string,\n    \"evse_uid\": string,\n    \"ev_uid\": string,\n    \"source_job_id\": string,\n    \"start_utc\": string,\n    \"end_utc\": string,\n    \"version\": string,\n    \"start_soc\": number,\n    \"end_soc\": number,\n    \"status\": string,\n    \"created\": string,\n    \"updated\": string\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}

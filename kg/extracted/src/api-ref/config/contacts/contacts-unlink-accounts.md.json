@@ -1,0 +1,69 @@
+{
+  "source": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
+  "title": "Unlink a contact from accounts",
+  "variants": {
+    "ui": "api"
+  },
+  "entities": [],
+  "tasks": [
+    {
+      "id": "api-contacts-unlink-accounts",
+      "name": "Unlink a contact from accounts",
+      "operates_on": [],
+      "creates": [],
+      "ui_path": null,
+      "api_path": "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink",
+      "steps": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink with request body"
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "limit": "HTTP 200: Successful",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
+            "locator": "HTTP Response Code",
+            "quote": "Successful"
+          }
+        },
+        {
+          "limit": "HTTP 404: Failed because of incorrect input or unsupported format.",
+          "evidence": {
+            "file": "src/api-ref/config/contacts/contacts-unlink-accounts.md",
+            "locator": "HTTP Response Code",
+            "quote": "Failed because of incorre"
+          }
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        "POST /api/configuration/v1/contacts/&lbrace;contact_id&rbrace;/unlink"
+      ]
+    }
+  ],
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Request body",
+      "code": "{\n    \"account_identifiers\": [\n        string\n    ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"account_identifiers\": [\"dr_prog_acct5\",\"dr_prog_acct10\"]\n\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Request body",
+      "code": "{\n    \"account_identifiers\": [\n        string\n    ]\n}",
+      "evidence": {}
+    },
+    {
+      "title": "Example request body",
+      "code": "{\n   \"account_identifiers\": [\"dr_prog_acct5\",\"dr_prog_acct10\"]\n\n}",
+      "evidence": {}
+    }
+  ],
+  "open_questions": []
+}
