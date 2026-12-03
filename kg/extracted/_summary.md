@@ -2,9 +2,11 @@
 
 ## Status
 
-Extraction remains **partial, not complete**. The manifest now records 61 batches (DITA batches 1-59 plus API batches 24-25, 60 and 61). There are 363 DITA topic outputs out of 460 topics (97 remaining; both figures filesystem-verified, 2026-12-03), comprising the 116 previously recorded outputs, 59 completed topics from stage-1 folders, 2 stage-2a device topics from batch 36, 23 stage-2b thermostat topics from batches 37-39 (`googlenest`, `honeywellhome`, `honeywelltherm`, `amazonsmart`), 17 stage-2c thermostat topics from batches 41-42 (`emersonsensi`, `sinope`, `mysa`, `trane`), 33 stage-2d EV-charging topics from batches 43-46 (`jetcharge`, `der-evse`, `wallbox`, `newmotion`, `smartcars`, `optiwatt`), and 20 stage-2e water-heating/home-device topics from batches 47-48 (`aquanta`, `rheem`, `eaton`, `first_alert`), and 41 stage-2f remaining device topics from batches 49-52 (`solaredge_pv`, `solaredge_storage`, `generac`, `pfdrive`, `enphase`, `solarpv`, `chp`, `der_battery`, `derdlc`, `meters`), and stage-4 product-area topics from batches 56- (see the Stage 4 paragraph below; `concepts` 8). Batch 40 was a repair batch: it re-extracted 3 earlier outputs that were malformed JSON (`franklinwh/onboarding`, `sonnenBatterie/update`, `teslapowerwall/update`); these replace broken files and do **not** increase totals. Additional extracted sources include 182 API Markdown topics (batch 60), one release-notes file, and one API YAML specification; two legacy aggregate JSON files are not counted as source-topic outputs. The API YAML output (regenerated in stage 6, batch 61, by deterministic parse) holds 96 path templates and 138 operation-level records. **Quality (batch 60, re-extracted 2026-12-03):** the 182 API Markdown outputs were re-extracted in 15 resource-group batches after the first mechanical pass was rejected. An independent validator confirmed that all 182 pass: 4,041 evidence quotes are verbatim in their declared source files, there are no empty evidence objects, and the outputs hold 160 tasks and 1,187 parameters. One DITA source was empty. No journey files were created.
+Extraction remains **partial, not complete**. The manifest now records 70 batches (DITA batches 1-59 and 62-69, API batches 24-25, 60 and 61, and exclusions record 70). There are 431 DITA topic outputs out of 460 topics (29 not extracted, all deliberate exclusions: see the Grand total row; both figures filesystem-verified, 2026-12-03). Stage 7 (batches 62-69) extracted 68 topics (`uploading` 18, `flex2020` 24, `faq` 3, `help-flex-saver`, `grid-asset-req`, `csr_suite`, 3 root topics and 17 cited `_dita_resources` snippets) and passed an independent evidence check (2,199 quotes verbatim, 0 empty). Note: 32 of those 68 outputs store task steps as objects with evidence rather than plain strings; the shape differs from the reference but the evidence is verified. Composition of the outputs before stage 7: comprising the 116 previously recorded outputs, 59 completed topics from stage-1 folders, 2 stage-2a device topics from batch 36, 23 stage-2b thermostat topics from batches 37-39 (`googlenest`, `honeywellhome`, `honeywelltherm`, `amazonsmart`), 17 stage-2c thermostat topics from batches 41-42 (`emersonsensi`, `sinope`, `mysa`, `trane`), 33 stage-2d EV-charging topics from batches 43-46 (`jetcharge`, `der-evse`, `wallbox`, `newmotion`, `smartcars`, `optiwatt`), and 20 stage-2e water-heating/home-device topics from batches 47-48 (`aquanta`, `rheem`, `eaton`, `first_alert`), and 41 stage-2f remaining device topics from batches 49-52 (`solaredge_pv`, `solaredge_storage`, `generac`, `pfdrive`, `enphase`, `solarpv`, `chp`, `der_battery`, `derdlc`, `meters`), and stage-4 product-area topics from batches 56- (see the Stage 4 paragraph below; `concepts` 8). Batch 40 was a repair batch: it re-extracted 3 earlier outputs that were malformed JSON (`franklinwh/onboarding`, `sonnenBatterie/update`, `teslapowerwall/update`); these replace broken files and do **not** increase totals. Additional extracted sources include 182 API Markdown topics (batch 60), one release-notes file, and one API YAML specification; two legacy aggregate JSON files are not counted as source-topic outputs. The API YAML output (regenerated in stage 6, batch 61, by deterministic parse) holds 96 path templates and 138 operation-level records. **Quality (batch 60, re-extracted 2026-12-03):** the 182 API Markdown outputs were re-extracted in 15 resource-group batches after the first mechanical pass was rejected. An independent validator confirmed that all 182 pass: 4,041 evidence quotes are verbatim in their declared source files, there are no empty evidence objects, and the outputs hold 160 tasks and 1,187 parameters. One DITA source was empty. No journey files were created.
 
 The API reference has 182 Markdown files, of which 182 have outputs (batch 60: all extracted). YAML operation extraction is partial: 35 operation records have been added, but the specification contains more methods and details than those records cover. Content hashes were populated on 2026-11-27 (stage 0): all 191 manifest topic entries carry a `sha256:` hash of the source file bytes (batch 35's five entries were hashed at extraction time), enabling unchanged-topic skipping in later stages. Batches 36-39 were also hashed at extraction time, so every manifest topic entry carries a hash. No topics have yet been skipped by hash.
+
+**Stage 8 consolidation (2026-12-03).** Every extraction output was re-validated by independent scripts, not by agent self-reports: all 431 DITA outputs (4,186 evidence quotes) and all 182 API Markdown outputs (4,041 quotes) pass, with 0 unmatched quotes and 0 empty evidence (see `final_validation` in `_manifest.json`). This validation found and fixed three earlier problems: (1) the first stage-5 API Markdown pass was mechanical and was redone (batch 60); (2) the `amb` and `evse_data_streams` outputs (batch 58) were non-conforming and were re-extracted (batch 71); (3) 52 quotes in 26 older outputs were not verbatim and were corrected (batch 72). Known shape deviation: 32 stage-7 outputs and the re-extracted `amb`/`evse_data_streams` outputs store task steps as objects or add a parallel `steps_evidence` array instead of plain strings; evidence in all of them is verified.
 
 ## Batch Counts
 
@@ -82,37 +84,37 @@ Batch 34 extracted 6 tasks and recorded 8 open questions across its four topics;
 
 | Source area | Extracted / topics (N/M) |
 |---|---:|
-| `xmlsrc/` root | 0/3 |
-| `_dita_resources` | 0/18 |
+| `xmlsrc/` root | 3/3 |
+| `_dita_resources` | 17/18 (`sp_snippets` excluded: 0 citations) |
 | `accounts` | 7/7 |
 | `amb` | 0/5 |
 | `amb-pdf` | 0/0 |
 | `concepts` | 8/8 (complete; filesystem-verified; batch 56) |
-| `csr_suite` | 0/1 |
+| `csr_suite` | 1/1 |
 | `devices` | 201/201 (complete; filesystem-verified) |
 | `dr-mgmt` | 0/3 |
 | `engage` | 0/3 |
 | `events` | 13/13 |
 | `evse_data_streams` | 0/4 |
-| `faq` | 0/3 |
-| `flex2020` | 0/24 |
+| `faq` | 3/3 |
+| `flex2020` | 24/24 |
 | `flexsaver` | 0/7 |
 | `flexuiadmin` | 18/18 (complete; filesystem-verified) |
-| `grid-asset-req` | 0/1 |
-| `help-flex-saver` | 0/1 |
+| `grid-asset-req` | 1/1 |
+| `help-flex-saver` | 1/1 |
 | `measure_analyze` | 23/23 |
 | `mgrres` | 10/10 |
 | `monitor` | 9/9 (complete; filesystem-verified) |
 | `partner_device_extn` | 4/4 |
 | `partner_oadr` | 2/2 |
 | `portals` | 12/12 |
-| `prog` | 15/42 |
+| `prog` | 15/42 (27 classic `droms` topics excluded by plan) |
 | `service_points` | 6/6 |
-| `templates` | 0/1 |
+| `templates` | 0/1 (excluded: authoring template) |
 | `themes` | 0/0 |
-| `uploading` | 0/18 |
+| `uploading` | 18/18 |
 | `upsuite_reports` | 13/13 |
-| **Grand total** | **341/460** (filesystem-verified count of `.dita.json` outputs after batch 56, excluding the legacy `devices/ecobee.json` and `prog/flexplus.json` aggregates; the pre-stage-2d figure 200 was stale — it omitted the 17 stage-2c topics) |
+| **Grand total** | **431/460** (filesystem-verified count of `.dita.json` outputs after batch 69, 2026-12-03; excludes the legacy `devices/ecobee.json` and `prog/flexplus.json` aggregates). The 29 not extracted are: 27 classic `prog/droms` topics (out of scope by plan), `templates/simple-topic.dita` (authoring template) and `_dita_resources/sp_snippets.dita` (0 citations). |
 
 | Additional source | Extracted | Inventory | Remaining |
 |---|---:|---:|---:|

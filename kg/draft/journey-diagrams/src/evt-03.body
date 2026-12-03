@@ -41,3 +41,5 @@ noapi -.- sch
 q1 -.-> prog
 q2 -.-> chk
 q3 -.-> act
+rel["Stage 7b pointer: related but separate journeys<br/>EVT-07 flexibility commitment, EVT-08 absolute power, EVT-09 frequency response, S-09 market product"]:::ref
+rel -.- start

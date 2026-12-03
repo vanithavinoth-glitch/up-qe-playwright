@@ -1,0 +1,242 @@
+{
+  "source": "src/xmlsrc/uploading/ressub_csv.dita",
+  "title": "Resource subscription",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "csv-record-CT-resource-subscription",
+      "fields": [
+        { "name": "type", "required": true, "allowed": ["CT"], "rule": "Indicates that this record is a resource subscription (example CT)",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, type", "quote": "Indicates that this record is a resource subscription." }] },
+        { "name": "action", "required": true, "allowed": ["add", "edit", "del", "add_or_update"], "rule": "Action to perform",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, action", "quote": "Action to perform. Options are: add, edit, del, add_or_update" }] },
+        { "name": "contract_identifier", "required": "conditional", "rule": "Required except for the add action; uniquely identifies a resource subscription within the tenant; subscription must exist for edit or the update part of add_or_update; if not specified, subscription_id must be included; for a primary subscription the value is shown in the Subscriptions section of the program in the FlexPlus UI",
+          "variants": { "ui": "flexplus" },
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_identifier", "quote": "Y except for the" }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_identifier", "quote": "Uniquely identifies a resource subscription within a Flex tenant." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_identifier", "quote": "section of the program in the FlexPlus UI." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_identifier", "quote": "you must include the" }] },
+        { "name": "resource_identifier", "required": "conditional", "rule": "Required for add; also required when the contract_identifier column is not available; identifier of the resource (account, service point or device) being subscribed; unique within the tenant",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, resource_identifier", "quote": "Identifier for this resource. Must be unique within your Flex tenant." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, resource_identifier", "quote": "Also required when the" }] },
+        { "name": "program_identifier", "required": "conditional", "rule": "Required for add and add_or_update; also required when the contract_identifier column is not available; identifier of the program to which the resource is subscribed; unique within the tenant",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, program_identifier", "quote": "Identifier for the program to which this resource is subscribed. Must be unique within your Flex tenant." }] },
+        { "name": "resource_type", "required": "conditional", "allowed": ["A", "S", "D"], "rule": "Required for add; A - Participant Account, S - Service Point, D - Device",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, resource_type", "quote": "Options: A - Participant Account, S - Service Point, D - Device" }] },
+        { "name": "start_date", "required": false, "rule": "Subscription start; format YYYY-MM-DD; default today's date; shown in program time zone if the multi-time-zone flag is set",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, start_date", "quote": "Date on which the subscription commenced for this resource." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, start_date", "quote": "The default is today's date." }] },
+        { "name": "end_date", "required": false, "rule": "Scheduled subscription end; must be later than start_date; format YYYY-MM-DD; default 2099-12-31",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, end_date", "quote": "Date on which the subscription for this resource is scheduled to terminate." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, end_date", "quote": "The default is 2099-12-31." }] },
+        { "name": "contract_params", "required": false, "rule": "Semicolon-separated list of key/value pairs specific to the contract",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_params", "quote": "A semicolon-separated list of key/value pairs specific to the contract." }] },
+        { "name": "contract_constraints", "required": false, "rule": "Constraints of this contract separated by semicolons; the header row must include each applicable constraint",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_constraints", "quote": "Make sure your header row includes each applicable constraint." }] },
+        { "name": "subscription_id", "required": false, "rule": "Unique ID of the subscription; usable for update or delete; findable via the subscriptions API",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, subscription_id", "quote": "Unique ID of the subscription." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, subscription_id", "quote": "You can find this ID with the help of the" }] }
+      ]
+    },
+    {
+      "id": "csv-record-CT_2-alternative-resource-subscription",
+      "fields": [
+        { "name": "type", "required": true, "allowed": ["CT_2"], "rule": "Resource subscription record when contract details are unavailable; supports only edit and del",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Alternative resource subscripiton management", "quote": "This type supports only" }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Alternative resource subscripiton management", "quote": "helps you manage subscriptions when contract details are unavailable." }] },
+        { "name": "action", "required": true, "allowed": ["edit", "del"], "rule": "Options are edit, del",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, action", "quote": "Action to perform. Options are: edit, del" }] },
+        { "name": "resource_type", "required": true, "allowed": ["A", "S", "D"], "rule": "A - Participant Account, S - Service Point, D - Device",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, resource_type", "quote": "Options: A - Participant Account, S - Service Point, D - Device" }] },
+        { "name": "resource_identifier", "required": true, "rule": "Identifier for the resource; unique within the tenant",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, resource_identifier", "quote": "Identifier for this resource. Must be unique within your Flex tenant." }] },
+        { "name": "program_identifier", "required": true, "rule": "Identifier for the program to which the resource is subscribed",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, program_identifier", "quote": "Identifier for the program to which this resource is subscribed. Must be unique within your Flex tenant." }] },
+        { "name": "start_date", "required": false, "rule": "Format YYYY-MM-DD; default today's date",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, start_date", "quote": "Date on which the subscription commenced for this resource." }] },
+        { "name": "end_date", "required": false, "rule": "Must be later than start_date; format YYYY-MM-DD; default 2099-12-31",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, end_date", "quote": "Date on which the subscription for this resource is scheduled to terminate." }] },
+        { "name": "subscription_active_through_date", "required": false, "rule": "Any date on which the subscription is active; format YYYY-MM-DD; can be skipped in favor of start_date or end_date",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, subscription_active_through_date", "quote": "Any date on which the subscription is active." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, subscription_active_through_date", "quote": "You can skip this column and simply include the" }] }
+      ]
+    },
+    {
+      "id": "csv-record-P-legacy-participant-subscription",
+      "fields": [
+        { "name": "type", "required": true, "allowed": ["P"], "rule": "Legacy participant subscription; record type is P, not S (S is Service Points)",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscriptions", "quote": "The record type for a legacy utility program subscription (Participant Subscription) is P, not S." }] },
+        { "name": "action", "required": true, "allowed": ["add", "edit", "del", "add_or_update", "force_del"], "rule": "del vs force_del semantics per conref snippet",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription data rows, action", "quote": "Action to perform. Options are: add, edit, del, add_or_update, force_del." }, { "file": "src/xmlsrc/uploading/devices_csv.dita", "locator": "conref res-force-del (devices_csv.dita#res-force-del)", "quote": "to delete resources that weren't subscribed to any programs and didn't participate in any events." }] },
+        { "name": "account_identifier", "required": true, "rule": "Key participant ID field; unique for the tenant; no spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription data rows, account_identifier", "quote": "This is the key participant ID field. It must be unique for your Flex tenant and must not contain spaces." }] },
+        { "name": "program_identifier", "required": true, "rule": "The utility program in which this resource is enrolled",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription data rows, program_identifier", "quote": "The utility program in which this resource is enrolled." }] },
+        { "name": "start_date", "required": false, "rule": "Format YYYY-MM-DD; defaults to today's date",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription data rows, start_date", "quote": "Date on which the subscription commenced." }] },
+        { "name": "end_date", "required": false, "rule": "Format YYYY-MM-DD; default 2099-12-31",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription data rows, end_date", "quote": "The default is 2099-12-31." }] },
+        { "name": "load_reduction_method", "required": false, "rule": "Short description of the technique used to reduce load",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription data rows, load_reduction_method", "quote": "A short description of the technique used to reduce load." }] }
+      ]
+    },
+    {
+      "id": "contract-constraint",
+      "fields": [
+        { "name": "buy_through_days_enabled", "required": false, "rule": "Only applies to gas contracts; 1 sends notifications every 24 hours until events end; default 0",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, buy_through_days_enabled", "quote": "Only applies to gas contracts for which the participant can buy through during an event." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, buy_through_days_enabled", "quote": "Default is 0." }] },
+        { "name": "daily_event_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, daily_event_limit", "quote": "Numbers only." }] },
+        { "name": "daily_hours_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, daily_hours_limit", "quote": "Numbers only." }] },
+        { "name": "max_buy_through_volume", "required": false, "rule": "Largest quantity a participant can buy through during an event",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_buy_through_volume", "quote": "The largest quantity that a participant can buy through during an event." }] },
+        { "name": "max_consecutive_days", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_consecutive_days", "quote": "Numbers only." }] },
+        { "name": "max_days", "required": false, "rule": "Maximum number of days per year; numbers only; maximum 365",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_days", "quote": "Maximum number of days per year." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_days", "quote": "Maximum number is 365." }] },
+        { "name": "max_days_per_month", "required": false, "rule": "Maximum number of days per month; numbers only; maximum 31",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_days_per_month", "quote": "Maximum number of days per month." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_days_per_month", "quote": "Maximum number is 31." }] },
+        { "name": "max_days_per_week", "required": false, "rule": "Maximum number of days per week; numbers only; minimum 1, maximum 7",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_days_per_week", "quote": "Maximum number of days per week." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_days_per_week", "quote": "Minimum number is 1; maximum number is 7." }] },
+        { "name": "max_event_duration", "required": false, "rule": "Longest time period allowed for an event; numbers only; minimum 60 minutes",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_event_duration", "quote": "The longest time period allowed for an event." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, max_event_duration", "quote": "Minimum value is 60 minutes." }] },
+        { "name": "min_event_duration", "required": false, "rule": "Shortest time period allowed for an event; numbers only; minimum 60 minutes",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, min_event_duration", "quote": "The shortest time period allowed for an event." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, min_event_duration", "quote": "Minimum value is 60 minutes." }] },
+        { "name": "min_event_interval", "required": false, "rule": "Shortest period of time allowed between events; numbers only; minimum 60 seconds",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, min_event_interval", "quote": "The shortest period of time allowed between events." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, min_event_interval", "quote": "Minimum value is 60 seconds." }] },
+        { "name": "monthly_event_limit", "required": false, "rule": "How many events can be called during a month; numbers only",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, monthly_event_limit", "quote": "How many events can be called during a month." }] },
+        { "name": "monthly_hours_limit", "required": false, "rule": "How many hours can be subject to events during a month; numbers only",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, monthly_hours_limit", "quote": "How many hours can be subject to events during a month." }] },
+        { "name": "notification_window_end_time", "required": false, "rule": "In seconds; defines the end of the period within which Flex sends notifications before an event begins",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, notification_window_end_time", "quote": "This field defines the end of the time period within which Flex sends notifications before an event begins." }] },
+        { "name": "notification_window_start_time", "required": false, "rule": "In seconds; defines the start of the period within which Flex sends notifications before an event begins",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, notification_window_start_time", "quote": "This field defines the start of the time period within which Flex sends notifications before an event begins." }] },
+        { "name": "opt_outs_allowed_month", "required": false, "rule": "How many times the participant may opt out of an event during a month",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, opt_outs_allowed_month", "quote": "How many times the participant is allowed to opt out of an event during a given month." }] },
+        { "name": "opt_outs_allowed_week", "required": false, "rule": "How many times the participant may opt out of an event during a week",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, opt_outs_allowed_week", "quote": "How many times the participant is allowed to opt out of an event during a given week." }] },
+        { "name": "opt_outs_allowed_year", "required": false, "rule": "How many times the participant may opt out of an event during a year",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, opt_outs_allowed_year", "quote": "How many times the participant is allowed to opt out of an event during a given year." }] },
+        { "name": "optout_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, optout_limit", "quote": "Numbers only." }] },
+        { "name": "rolling_day_hours_limit", "required": false, "rule": "Maximum hours an event can last within any 24-hour period; applies both to contracts and to programs",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, rolling_day_hours_limit", "quote": "Defines the maximum number of hours that an event can last within any 24-hour period." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, rolling_day_hours_limit", "quote": "This constraint applies both to contracts and to programs." }] },
+        { "name": "weekly_event_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, weekly_event_limit", "quote": "Numbers only." }] },
+        { "name": "weekly_hours_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, weekly_hours_limit", "quote": "Numbers only." }] },
+        { "name": "yearly_event_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, yearly_event_limit", "quote": "Numbers only." }] },
+        { "name": "yearly_hours_limit", "required": false, "rule": "Numbers only; no punctuation or spaces",
+          "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Contract constraint details, yearly_hours_limit", "quote": "Numbers only." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "subscribe-resources-via-csv-with-contract-identifier",
+      "name": "Upload resource subscriptions (way 1): CT records with a contract_identifier column",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program", "participant-account", "service-point", "device"],
+      "creates": ["subscription"],
+      "ui_path": "not documented in this topic (no UI navigation or upload procedure is given)",
+      "steps": [
+        { "text": "Add the header row including contract_identifier: type,action,contract_identifier,resource_type,resource_identifier, program_identifier,start_date,end_date,contract_params,contract_constraints", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription header row including contract_identifier column", "quote": "type,action,contract_identifier,resource_type,resource_identifier," }] },
+        { "text": "Add CT data rows; for add supply resource_type, resource_identifier and program_identifier", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, resource_identifier", "quote": "Required for" }] },
+        { "text": "For edit, del and the update part of add_or_update, supply an existing contract_identifier (or subscription_id)", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_identifier", "quote": "the subscription must exist in your Flex database." }] }
+      ],
+      "preconditions": [
+        { "needs": "flex-instance-includes-contract-identifiers", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body, bullet 1", "quote": "If your Flex instance includes contract (subscription) identifiers, include them in your Flex-standard CSV file" }] },
+        { "needs": "resource-exists-(account-service-point-or-device)", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, resource_identifier", "quote": "Identifier for this resource. Must be unique within your Flex tenant." }] },
+        { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, program_identifier", "quote": "Identifier for the program to which this resource is subscribed." }] },
+        { "needs": "contract-constraints-set-up-by-Flex-Program-Manager (for contract_constraints)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Defined contract constraints", "quote": "Your Flex Program Manager sets up the constraints in Flex." }] }
+      ],
+      "constraints": [
+        { "text": "Uplight recommends including the contract_identifier column, if available; it is the most efficient way to keep contract records unique within the tenant.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body", "quote": "This is the most efficient way to ensure that your contract (subscription) records are unique within your tenant." }] },
+        { "text": "Follow these procedures only for parent resources or resources not linked in a parent/child relationship; child resources get secondary subscriptions automatically when the parent is subscribed.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body", "quote": "Follow the procedures given here only for parent resources or resources that are not linked in a parent/child relationship." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body", "quote": "If a resource’s parent is subscribed to a program, child resources automatically have secondary subscriptions." }] },
+        { "text": "Column headers and data records are case sensitive.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body", "quote": "Note that column headers and data records are case sensitive." }] },
+        { "text": "Contract constraints apply to individual contracts in addition to program constraints; Flex only allows authorized users to schedule events that adhere to program and contract constraints.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Defined contract constraints", "quote": "Contract constraints apply to individual contracts, in addition to any program constraints that apply." }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Defined contract constraints", "quote": "Flex only allows authorized Flex users to schedule events that adhere to the program and contract constraints." }] },
+        { "text": "To update contract constraints, edit the row for the contract with new or replacement values.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Updating or deleting contract constraints", "quote": "To update contract constraints, edit the row for the appropriate contract and specify new, or replacement constraint values." }] },
+        { "text": "To delete contract constraints, set the constraint value to <null>; leaving the contract_constraints column blank skips any value in that column.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Updating or deleting contract constraints", "quote": "To delete contract constraints, set the constraint value to" }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Updating or deleting contract constraints", "quote": "column blank skips over any value found in that column; for example," }] }
+      ],
+      "outcomes": [
+        { "text": "Resource (account, service point or device) is subscribed to the program; contract_identifier of a primary subscription is visible under Subscriptions of the program in the FlexPlus UI", "variants": { "ui": "flexplus" }, "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, contract_identifier", "quote": "section of the program in the FlexPlus UI." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "subscribe-resources-via-csv-without-contract-identifier",
+      "name": "Upload resource subscriptions (way 2): omit the contract_identifier column and identify by resource_identifier + program_identifier",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program", "participant-account", "service-point", "device"],
+      "creates": ["subscription"],
+      "ui_path": "not documented in this topic (no UI navigation or upload procedure is given)",
+      "steps": [
+        { "text": "Add the header row without contract_identifier: type,action,resource_type,resource_identifier,program_identifier, subscription_active_through_date,start_date,end_date,contract_params, contract_constraints", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription header row without contract_identifier column", "quote": "type,action,resource_type,resource_identifier,program_identifier," }] },
+        { "text": "Identify each subscription uniquely by resource_identifier and program_identifier; optionally add subscription_active_through_date to identify contracts further", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body, bullet 2", "quote": "You can also include the optional" }, { "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body, bullet 2", "quote": "columns to identify resource subscriptions uniquely." }] }
+      ],
+      "preconditions": [
+        { "needs": "flex-instance-does-not-include-contract-identifiers", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body, bullet 2", "quote": "If your Flex instance doesn't include contract identifiers, don't include a contract_identifier column in your CSV file." }] },
+        { "needs": "resource-and-program-exist", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, resource_identifier", "quote": "Also required when the" }] }
+      ],
+      "constraints": [
+        { "text": "resource_identifier and program_identifier are required when the contract_identifier column is not available.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Resource subscription data rows, program_identifier", "quote": "Also required when the" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "edit-or-delete-subscriptions-via-CT_2-csv",
+      "name": "Edit or delete subscriptions using alternative CT_2 records when contract details are unavailable",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["subscription"],
+      "creates": [],
+      "ui_path": "not documented in this topic (no UI navigation or upload procedure is given)",
+      "steps": [
+        { "text": "Add the header row: type,action,resource_type,resource_identifier,program_identifier,subscription_active_through_date,start_date,end_date", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Alternative resource subscripiton management, Header rows", "quote": "type,action,resource_type,resource_identifier,program_identifier,subscription_active_through_date,start_date,end_date" }] },
+        { "text": "Add CT_2 data rows with action edit or del", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, action", "quote": "Action to perform. Options are: edit, del" }] }
+      ],
+      "preconditions": [
+        { "needs": "contract-details-unavailable", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Alternative resource subscripiton management", "quote": "helps you manage subscriptions when contract details are unavailable." }] },
+        { "needs": "existing-subscription", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "CT_2 data rows, action", "quote": "Action to perform. Options are: edit, del" }] }
+      ],
+      "constraints": [
+        { "text": "CT_2 supports only edit and del actions.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Alternative resource subscripiton management", "quote": "This type supports only" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "upload-legacy-subscription-via-csv",
+      "name": "Upload legacy participant subscriptions using P records (and the seven-column legacy upload)",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["participant-account", "program"],
+      "creates": ["subscription"],
+      "ui_path": "not documented in this topic (no UI navigation or upload procedure is given)",
+      "steps": [
+        { "text": "Discuss the legacy option with the Uplight Flex Client Success representative first", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscriptions", "quote": "If you feel you need this legacy option, discuss it with your Uplight Flex Client Success representative first." }] },
+        { "text": "Add the header row: type,action,account_identifier,program_identifier, start_date,end_date,load_reduction_method", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscription header data row", "quote": "type,action,account_identifier,program_identifier," }] }
+      ],
+      "preconditions": [
+        { "needs": "legacy-option-agreed-with-Uplight-Flex-Client-Success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscriptions", "quote": "If you feel you need this legacy option, discuss it with your Uplight Flex Client Success representative first." }] },
+        { "needs": "customer-success-contact-before-seven-column-legacy-upload", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body, bullet 3", "quote": "Contact your Uplight Flex Client Success representative before attempting a legacy upload." }] }
+      ],
+      "constraints": [
+        { "text": "Uplight recommends using the CT record type instead of P.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscriptions", "quote": "but Uplight recommends using the CTitem instead." }] },
+        { "text": "If a date field is left blank and has no default, Flex uses today's date.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Legacy participant subscriptions, note", "quote": "If you leave a date field blank, and that field does not contain a default value, Flex uses today's date." }] },
+        { "text": "Without the recent CSV upload enhancements, a legacy file may contain only seven columns.", "evidence": [{ "file": "src/xmlsrc/uploading/ressub_csv.dita", "locator": "Body, bullet 3", "quote": "your Flex-standard CSV file may contain only seven columns" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The shortdesc says 'There are two ways to upload contracts or resource subscriptions' but the intro lists three bullets (with contract identifiers; without contract identifiers; legacy seven-column file). Not resolved.",
+    "Bullet 1 refers to 'row 3 of the Resource subscription data rows section'; the data-rows section is a field table with no numbered rows or example rows. Dangling reference.",
+    "Several sentences end with unresolved links ('Click here for more information.'); targets are not in the text.",
+    "contract_identifier is 'Y except for the add action' but its description says 'If you don't specify this parameter, you must include the subscription_id parameter', and subscription_id is optional. Conflict between the Required? cell and description; not resolved.",
+    "The header row without contract_identifier includes subscription_active_through_date, but the Resource subscription data rows table does not document that field (it is documented only in the CT_2 table); subscription_id is documented in the table but is not in either header row.",
+    "The topic body and CT_2 section refer to action/record type 'CT_2'; recordtype_csv.dita does not list CT_2 and lists Resource Subscriptions as type code C. Not resolved.",
+    "Example for contract_params is 'load_reduction_methodhvac;subscription_notes test string' (no colon between key and value); sample_csv.dita shows 'load_reduction_method:val3;subscription_notes:note3'. Example for contract_constraints here is 'max_days_per_week;max_days_per_year' (no values); sample_csv.dita shows 'max_days_per_week:3;max_days_per_month:10'. Delete example uses 'min_event_duration:null' while the text says set the value to <null>. Not resolved.",
+    "Contract constraints table: min_event_duration row has its description cell and example cell in mis-numbered columns (source markup residue); notification_window_start_time example 3600 and end_time example 7600 are described together as an example in both rows. rolling_day_hours_limit text contains the typo 'cann't'. Header typo 'Alternative resource subscripiton management'.",
+    "Legacy P table lists Example before Description (column order differs from other tables). The P end_date description says 'capacity commitment is scheduled to terminate' (likely copy-paste from the CC topic). The P end_date text says 'Enter \"\" to place the current date in this field', which conflicts with the default 2099-12-31 stated in the same cell. Not resolved.",
+    "Legacy text says 'Uplight recommends using the CTitem instead'; recordtype_csv.dita says to choose CT_CC / CT_CC_2 for Participant Subscription. Not resolved.",
+    "The start_date example 2017-04-05 sits under the Required? column in source markup for the CT and CT_2 tables (residue).",
+    "Which fields subscribe a device, service point or account to a program: resource_type (A/S/D) + resource_identifier + program_identifier (documented). Subscribing parent resources only; child resources get secondary subscriptions automatically. UI path for the upload and who may upload are not documented in this topic.",
+    "Version header (version:v3) is not mentioned in this topic; none of the header rows includes it. Required by std_csvformat.dita.",
+    "variants.ui: the topic is Flex-generic; only the contract_identifier field mentions the FlexPlus UI (Subscriptions section of the program). Classic UI is not mentioned. Task-level ui left unknown."
+  ]
+}

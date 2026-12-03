@@ -1,0 +1,28 @@
+{
+  "source": "src/xmlsrc/_dita_resources/security.dita",
+  "title": "Security notes on roles, authentication, authorization, and privileges",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "user-role",
+      "snippet_ids": ["fp-limitation", "csv-upload-fp-limitation"],
+      "fields": [
+        { "name": "read only (role)", "required": "not documented", "rule": "Excluded from the full-access statement for the FlexPlus UI; the permissions of this role are otherwise not documented", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "div#fp-limitation, para 1", "quote": "All users except those with the read only or resource aggregator roles have full access to all actions in the FlexPlus UI." }] },
+        { "name": "resource aggregator (role)", "required": "not documented", "rule": "Excluded from the full-access statement for the FlexPlus UI; the permissions of this role are otherwise not documented", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "div#fp-limitation, para 1", "quote": "All users except those with the read only or resource aggregator roles have full access to all actions in the FlexPlus UI." }] },
+        { "name": "all other roles", "required": "not documented", "rule": "Full access to all actions in the FlexPlus UI", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "div#fp-limitation, para 1", "quote": "have full access to all actions in the FlexPlus UI" }] }
+      ]
+    },
+    {
+      "id": "upload-csv-page",
+      "fields": [
+        { "name": "role restriction", "required": "not documented", "rule": "Users with any role can add, update and delete (when applicable) Flex resources through the Upload CSV page in the FlexPlus UI", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "div#csv-upload-fp-limitation", "quote": "Users with any role can perform add, update, and delete (when applicable) operations on Flex resources" }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Snippet source: topic id security; conref ids fp-limitation and csv-upload-fp-limitation (the second repeats the second paragraph of the first). The snippet text does not name which topics reuse it (not documented).",
+    "Roles question for admin journeys: the snippet names only the read only and resource aggregator roles. A full list of roles, role creation/assignment, authentication and authorization mechanics and privileges: not documented in this file despite the title.",
+    "Apparent tension, not resolved: read only and resource aggregator are excluded from full UI access, yet users with any role can add, update and delete resources through Upload CSV in the FlexPlus UI."
+  ]
+}

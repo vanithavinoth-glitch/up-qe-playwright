@@ -41,7 +41,7 @@
         { "needs": "trane-vendor-device-id", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Additional Params section", "quote": "In the Vendor Device ID box, type the unique ID of the Trane appliance." }] }
       ],
       "constraints": [
-        { "text": "If the device was enrolled via FlexSaver, Controllable may already be true; don't update it (conref nonsteerable-controllable).", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Additional Params, Controllable (conref)", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device" }] },
+        { "text": "If the device was enrolled via FlexSaver, Controllable may already be true; don't update it (conref nonsteerable-controllable).", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "Additional Params, Controllable (conref)", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device" }] },
         { "text": "Ignore the Mac Address parameter.", "evidence": [{ "file": "src/xmlsrc/devices/trane/onboarding.dita", "locator": "Using the FlexPlus UI, Device Model ID, NOTE", "quote": "Ignore the Mac Address parameter." }] }
       ],
       "outcomes": [],

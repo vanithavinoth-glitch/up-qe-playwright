@@ -1,0 +1,445 @@
+{
+  "source": "src/xmlsrc/flex2020/flex_event/_index.dita",
+  "title": "Schedule flexibility events",
+  "variants": { "ui": "flexplus", "note": "Procedures are labelled FlexPlus UI; classic Flex UI steps are commented out in the source. Classic scheduling is in flex_event_classic.dita." },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"],
+          "rule": "Events deliver up or down flexibility with this program type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "shortdesc", "quote": "With the DERMS - Aggregate Flexible Capacity - Energy Storage programs, you can use events to deliver the up or down flexibility to your assets." }]
+        }
+      ]
+    },
+    {
+      "id": "flexibility-commitment-event",
+      "fields": [
+        {
+          "name": "Flexibility values",
+          "required": true,
+          "rule": "Specified in the Create Flex Commitment window; individual field labels not documented",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, step 'Specify the flexibility values'", "quote": "Specify the flexibility values, and then click Create." }]
+        },
+        {
+          "name": "Value (committed flexibility)",
+          "required": true,
+          "rule": "Updatable for an idle, pending, or active event in the Update Flex Commitment window",
+          "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "event-update-body", "quote": "Update the committed flexibility value in the Value box." }]
+        }
+      ]
+    },
+    {
+      "id": "flexibility-reservation",
+      "fields": [
+        {
+          "name": "Reserved amount",
+          "required": true,
+          "rule": "Amount of flexibility to reserve; values higher than available are allowed with a warning",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Optional: Reserve flexibility, last step", "quote": "You can specify values higher than the available flexibility. A warning message appears if you do so." }]
+        }
+      ]
+    },
+    {
+      "id": "market-product",
+      "fields": [
+        {
+          "name": "Market Product selector",
+          "required": false,
+          "allowed": ["<a market product>", "Unassigned"],
+          "rule": "If a tenant has market products, pick a market product or Unassigned",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 4", "quote": "Otherwise, using the same selector, select Unassigned." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "check-available-flexibility",
+      "name": "Check the available flexibility (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Dashboard > Market VPP > Flexibility",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility, step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "order": 2,
+          "text": "Click Dashboard > Market VPP, and then select Flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility, step 2", "quote": "Click Dashboard > Market VPP, and then select Flexibility." }]
+        },
+        {
+          "order": 3,
+          "text": "Use the day selector to navigate to the day for which to schedule an event; available flexibility has a light blue background",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility, step 3", "quote": "Use the day selector to navigate to the day for which you want to schedule an event." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-derms-aggregate-flexible-capacity-energy-storage",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility", "quote": "This prerequisite is relevant only for the DERMS - Aggregate Flexible Capacity - Energy Storage programs." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Market VPP dashboard is only for VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs; do not use for demand response programs",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/gsflex2020.dita", "locator": "mkt-vpp-disc (conref in _index.dita)", "quote": "Don't use the Market VPP dashboard for demand response programs." }]
+        },
+        {
+          "text": "Scheduling an event for a program with no available flexibility has no effect on assets (source wording: 'with any available flexibility')",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility", "quote": "Scheduling an event for a program with any available flexibility has no effect on the assets." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Available flexibility is shown with a light blue background; positive means assets can add surplus power to the grid; negative means assets can draw surplus grid power",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility, step 3", "quote": "Positive flexibility indicates that the assets under the program can generate surplus power, which can be added to the grid." },
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Check the available flexibility, step 3", "quote": "Negative flexibility capacity indicates that the assets under the program can draw any surplus power offered by the grid." }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "reserve-flexibility-without-market-products",
+      "name": "Reserve flexibility when the tenant has no market products (FlexPlus UI, optional)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["flexibility-reservation"],
+      "ui_path": "Dashboard > Market VPP > Flexibility > View > Show Reservation > cell > Reservation > Create Reservation",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "order": 2,
+          "text": "Click Dashboard > Market VPP, and then select Flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 2", "quote": "Click Dashboard > Market VPP, and then select Flexibility." }]
+        },
+        {
+          "order": 3,
+          "text": "Locate a program in the left pane",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 3", "quote": "The left pane lists all the programs from which you can dispatch flexibility." }]
+        },
+        {
+          "order": 4,
+          "text": "Use the day selector to go to the day of the event",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 4", "quote": "Use the day selector to navigate to the day for which you want to schedule an event." }]
+        },
+        {
+          "order": 5,
+          "text": "Click the View selector (top-right) and make sure Show Reservation is selected",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 5", "quote": "make sure the Show Reservation option is selected." }]
+        },
+        {
+          "order": 6,
+          "text": "On the program row, hover the bottom half of the cell for the event duration until the Reservation pop-up appears, then click; Create Reservation window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 6", "quote": "hover over the bottom half of the space until a pop-up box appears with the label Reservation, and then click." }]
+        },
+        {
+          "order": 7,
+          "text": "Specify the amount of flexibility to reserve and click Create",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 7", "quote": "Specify the amount of flexibility that you want to reserve for your event, and then click Create." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-derms-aggregate-flexible-capacity-energy-storage",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 3", "quote": "Locate a program of your choice here." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Reserving flexibility is optional (recommended); not available in the classic Flex UI",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Optional: Reserve flexibility", "quote": "This is an optional prerequisite." },
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Optional: Reserve flexibility, note", "quote": "The classic Flex UI doesn't provide the ability to reserve flexibility." }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Warning message if reserved amount exceeds available flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, no market products, step 7", "quote": "A warning message appears if you do so." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "reserve-flexibility-with-market-products",
+      "name": "Reserve flexibility when the tenant contains market products (FlexPlus UI, optional)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "market-product"],
+      "creates": ["flexibility-reservation"],
+      "ui_path": "Dashboard > Market VPP > Flexibility > Market Product selector > View > Show Reservation > cell > Reservation > Create Reservation",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "order": 2,
+          "text": "Click Dashboard > Market VPP, and then select Flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 2", "quote": "Click Dashboard > Market VPP, and then select Flexibility." }]
+        },
+        {
+          "order": 3,
+          "text": "Locate a program in the left pane; use the Market Product selector to choose a market product, or select Unassigned",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 3", "quote": "use the Market Product selector at the top of the page to select a market product." },
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 3", "quote": "Otherwise, using the same selector, select Unassigned." }
+          ]
+        },
+        {
+          "order": 4,
+          "text": "Use the day selector to go to the day of the event",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 4", "quote": "Use the day selector to navigate to the day for which you want to schedule an event." }]
+        },
+        {
+          "order": 5,
+          "text": "Click the View selector and make sure Show Reservation is selected",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 5", "quote": "make sure the Show Reservation option is selected." }]
+        },
+        {
+          "order": 6,
+          "text": "Hover the bottom half of the cell until the Reservation pop-up appears, click; Create Reservation window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 6", "quote": "The Create Reservation window opens." }]
+        },
+        {
+          "order": 7,
+          "text": "Specify the amount of flexibility to reserve and click Create",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 7", "quote": "Specify the amount of flexibility that you want to reserve for your event, and then click Create." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "tenant-contains-market-products",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility", "quote": "If your Flex tenant contains market products, follow these steps:" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Reserving flexibility is optional; not available in the classic Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Optional: Reserve flexibility", "quote": "This is an optional prerequisite." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Warning message if reserved amount exceeds available flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Reserve flexibility, with market products, step 7", "quote": "A warning message appears if you do so." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "schedule-flex-event-without-market-products",
+      "name": "Schedule a flexibility commitment event when the tenant has no market products (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["flexibility-commitment-event"],
+      "ui_path": "Dashboard > Market VPP > Flexibility > click top half of a cell > Create Flex Commitment",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "order": 2,
+          "text": "Click Dashboard > Market VPP, and then select Flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 2", "quote": "Click Dashboard > Market VPP, and then select Flexibility." }]
+        },
+        {
+          "order": 3,
+          "text": "Use the day selector to go to the day of the event",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 3", "quote": "Use the day selector to navigate to the day for which you want to schedule an event." }]
+        },
+        {
+          "order": 4,
+          "text": "Locate a program in the left pane",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 4", "quote": "Locate a program of your choice here." }]
+        },
+        {
+          "order": 5,
+          "text": "On the program row, click the top half of the cell for the event duration; Create Flex Commitment window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 5", "quote": "click at the top half of the cell. The Create Flex Commitment window opens." }]
+        },
+        {
+          "order": 6,
+          "text": "Specify the flexibility values and click Create",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 6", "quote": "Specify the flexibility values, and then click Create." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-derms-aggregate-flexible-capacity-energy-storage",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events (FlexPlus UI)", "quote": "The FlexPlus UI enables you to create flexibility commitment events from the DERMS - Aggregate Flexible Capacity - Energy Storage programs." }]
+        },
+        {
+          "needs": "available-flexibility-checked",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Prerequisites", "quote": "Check the available flexibility." }]
+        },
+        {
+          "needs": "flexibility-reserved",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Prerequisites (optional)", "quote": "Optional. Reserve flexibility." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Market VPP dashboard is only for VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/gsflex2020.dita", "locator": "mkt-vpp-disc (conref in _index.dita)", "quote": "Don't use the Market VPP dashboard for demand response programs." }]
+        },
+        {
+          "text": "When one DERMS program is used for flexibility delivery plus TOU and DCM optimization, Flex prioritizes flexibility delivery over all other optimization goals, then TOU/DCM",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/tou_dcm.dita", "locator": "tou_dcm_2a (conref in _index.dita note)", "quote": "Flex prioritizes the delivery of flexibility over all other optimization goals." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "The scheduled event appears on the dashboard; event can be updated or deleted by clicking the highlighted region; all events listed via Events List link",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 6", "quote": "The scheduled event appears on the dashboard." },
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, no market products, step 6", "quote": "You can click the highlighted region on the dashboard to update or delete the event." },
+            { "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, tip", "quote": "To view all the scheduled events, click the Events List link on the dashboard." }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "schedule-flex-event-with-market-products",
+      "name": "Schedule a flexibility commitment event when the tenant contains market products (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "market-product"],
+      "creates": ["flexibility-commitment-event"],
+      "ui_path": "Dashboard > Market VPP > Flexibility > Market Product selector > click top half of a cell > Create Flex Commitment",
+      "steps": [
+        {
+          "order": 1,
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "order": 2,
+          "text": "Click Dashboard > Market VPP, and then select Flexibility",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 2", "quote": "Click Dashboard > Market VPP, and then select Flexibility." }]
+        },
+        {
+          "order": 3,
+          "text": "Use the day selector to go to the day of the event",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 3", "quote": "Use the day selector to navigate to the day for which you want to schedule an event." }]
+        },
+        {
+          "order": 4,
+          "text": "Locate a program in the left pane; use the Market Product selector to choose a market product, or select Unassigned",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 4", "quote": "If you want to use a market product, use the Market Product selector at the top of the page to select a market product." }]
+        },
+        {
+          "order": 5,
+          "text": "Click the top half of the cell for the event duration; Create Flex Commitment window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 5", "quote": "click at the top half of the cell. The Create Flex Commitment window opens." }]
+        },
+        {
+          "order": 6,
+          "text": "Specify the flexibility values and click Create",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 6", "quote": "Specify the flexibility values, and then click Create." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "tenant-contains-market-products",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events", "quote": "If your Flex tenant contains market products, follow these steps:" }]
+        },
+        {
+          "needs": "program-derms-aggregate-flexible-capacity-energy-storage",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events (FlexPlus UI)", "quote": "The FlexPlus UI enables you to create flexibility commitment events from the DERMS - Aggregate Flexible Capacity - Energy Storage programs." }]
+        },
+        {
+          "needs": "available-flexibility-checked",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Prerequisites", "quote": "Check the available flexibility." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Market VPP dashboard is only for VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/gsflex2020.dita", "locator": "mkt-vpp-disc (conref in _index.dita)", "quote": "Don't use the Market VPP dashboard for demand response programs." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "The scheduled event appears on the dashboard",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/flex_event/_index.dita", "locator": "Schedule events, with market products, step 6", "quote": "The scheduled event appears on the dashboard." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "update-flex-commitment",
+      "name": "Update the flexibility commitment value of an event (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["flexibility-commitment-event"],
+      "creates": [],
+      "ui_path": "Flexibility dashboard > scheduled event (blue area) > Update Flex Commitment",
+      "steps": [
+        {
+          "order": 1,
+          "text": "On the Flexibility dashboard, go to the scheduled event and click the area highlighted in blue; Update Flex Commitment window opens",
+          "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "event-update-body (conref in _index.dita)", "quote": "go to the scheduled event, and then click the area highlighted in blue." }]
+        },
+        {
+          "order": 2,
+          "text": "Update the committed flexibility value in the Value box",
+          "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "event-update-body", "quote": "Update the committed flexibility value in the Value box." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "scheduled-flex-event-idle-pending-or-active",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "event-update-body", "quote": "You can update the flexibility commitment value of an idle, pending, or active event in the FlexPlus UI." }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The no-market-products and with-market-products procedures are near-duplicates; the source gives no rule for when a tenant 'contains market products' beyond that sentence.",
+    "The 'Create Flex Commitment' window's individual fields are not documented ('Specify the flexibility values').",
+    "Prerequisites section states 'Check the available flexibility' without qualification, while the sub-section says it is 'relevant only for the DERMS - Aggregate Flexible Capacity - Energy Storage programs'; the Schedule section also lists only that program type, while gsflex2020.dita (mkt-vpp-disc) says the Market VPP dashboard is relevant for 'VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs'. Program-type naming not reconciled.",
+    "Copy-paste residue: duplicated sentence 'The available flexibility is with a light blue background.' in the Check the available flexibility step.",
+    "The classic Flex UI procedure for checking availability is commented out in the source; classic scheduling is in flex_event_classic.dita.",
+    "No event type list, API operation, or notification behavior is documented in this topic (not documented). Conref'd TOU/DCM priority list refers to a 'single DERMS program' used for flexibility delivery and TOU/DCM."
+  ]
+}

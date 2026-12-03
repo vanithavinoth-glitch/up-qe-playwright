@@ -1,0 +1,65 @@
+{
+  "source": "src/xmlsrc/faq/prog_mgmt.dita",
+  "title": "About program management",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "faq-view-operational-programs",
+      "fields": [],
+      "note": "Answer is a conref to prog/flexplus/view_prog.dita#prog-view; content not in this file.",
+      "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "Q: How can I see all the programs that are operational?", "quote": "How can I see all the programs that are operational?" }]
+    },
+    {
+      "id": "faq-view-subscribed-resources",
+      "fields": [],
+      "note": "Answer is a conref to prog/flexplus/prog_sub_res.dita#view-subs; content not in this file.",
+      "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "Q: How can I see the list of subscribed resources within a program?", "quote": "How can I see the list of subscribed resources within a program?" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "view-recent-events-classic",
+      "name": "See most recent events of a program (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Home page > Programs tab > program",
+      "steps": [
+        { "text": "Log on to the classic Flex UI", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "Q: How do I see the most recent events..., classic step 1", "quote": "Log on to the classic Flex UI." }] },
+        { "text": "From the home page go to the Programs tab and open the program of interest", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "Q: How do I see the most recent events..., classic step 2", "quote": "and then open the program of your interest" }] }
+      ],
+      "preconditions": [
+        { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "classic step 2", "quote": "open the program of your interest" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "view-recent-events-flexplus",
+      "name": "See most recent events of a program (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Programs > List > program > Events section",
+      "steps": [
+        { "text": "Log on to the FlexPlus UI and click Programs > List", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "FlexPlus step 1", "quote": "Log on to the FlexPlus UI, and then click Programs > List." }] },
+        { "text": "Click the program of interest", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "FlexPlus step 2", "quote": "Click the program of your interest." }] },
+        { "text": "Go to the Events section", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "FlexPlus step 3", "quote": "Go to the Events section." }] }
+      ],
+      "preconditions": [
+        { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "FlexPlus step 2", "quote": "Click the program of your interest." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "The list of events scheduled from the program appears", "evidence": [{ "file": "src/xmlsrc/faq/prog_mgmt.dita", "locator": "FlexPlus step 3", "quote": "The list of events scheduled from the program appears." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Topic top-level UI is mixed: classic and FlexPlus procedures in the same Q&A; per-task variants recorded, topic-level set to unknown.",
+    "FAQ 'How do I see the most recent events and measure their performance?' has malformed structure: the FlexPlus procedure contains an extra step 'Open the list of recent events.' in a separate list and ends with 'Alternatively, do the following:' with no following content. Measuring performance is not documented in the answer.",
+    "Answers to the first two questions are conrefs to prog/flexplus/view_prog.dita and prog/flexplus/prog_sub_res.dita; not available in this file."
+  ]
+}

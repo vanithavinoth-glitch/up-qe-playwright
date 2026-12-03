@@ -90,7 +90,7 @@
             {
               "file": "src/xmlsrc/engage/sso.dita",
               "locator": "conbody",
-              "quote": "With the help of AutoGrid Customer Success, you can set up an SSO mechanism."
+              "quote": "With the help of AutoGrid Customer Success, you can set up an SSO mechanism"
             }
           ]
         }
@@ -103,7 +103,7 @@
             {
               "file": "src/xmlsrc/engage/sso.dita",
               "locator": "conbody",
-              "quote": "With the SSO implementation, your end users need not separately set up an Engage account."
+              "quote": "With the SSO implementation, your end users (energy consumers) need not separately set up an Engage account."
             }
           ]
         }
@@ -118,7 +118,7 @@
         {
           "file": "src/xmlsrc/engage/sso.dita",
           "locator": "OIDC requirements",
-          "quote": "The authorization endpoint must accept a GET request with the following query parameters: scope, response_type, client_id, redirect_uri, state."
+          "quote": "The authorization endpoint must accept a GET request with the following query parameters:"
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "file": "src/xmlsrc/engage/sso.dita",
           "locator": "OIDC requirements",
-          "quote": "The authorization endpoint must return an HTTP redirect response with the redirect URL containing same state token and authorization code."
+          "quote": "the authorization endpoint must return an HTTP redirect response (status code 302 or 303) with the redirect URL."
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "file": "src/xmlsrc/engage/sso.dita",
           "locator": "OIDC requirements",
-          "quote": "The token endpoint must accept a POST request with code, redirect_uri, grant_type parameters; grant_type is set to authorization_code."
+          "quote": "The token endpoint must accept a POST request with the following parameters in the request body:"
         }
       ]
     },
@@ -148,7 +148,7 @@
         {
           "file": "src/xmlsrc/engage/sso.dita",
           "locator": "OIDC requirements > note",
-          "quote": "AutoGrid uses HTTP basic authentication, so client ID and client secret are included in the request header only."
+          "quote": "As AutoGrid uses HTTP basic authentication, client ID and client secret are included in the request header only"
         }
       ]
     },
@@ -158,7 +158,7 @@
         {
           "file": "src/xmlsrc/engage/sso.dita",
           "locator": "OIDC requirements",
-          "quote": "The token API response must contain access_token, token_type (Bearer), and id_token (JWT)."
+          "quote": "The token API response must contain the following parameters:"
         }
       ]
     },

@@ -1,0 +1,38 @@
+---
+title: "EVT-09 · Schedule a frequency response event (dynamic frequency response, FCAS, stage 7b)"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+s1["1 Create a droop curve<br/>Energy Markets > Droop Curves"]:::ui
+s2["2 Create a DYNAMIC_FREQUENCY_RESPONSE market product<br/>commitment type DROOP_CURVE_COMMITMENT, choose the droop curve<br/>S-09"]:::ref
+s3["3 Add the product to the program<br/>DERMS - Aggregate Flexible Capacity - Energy Storage recommended<br/>review with Uplight Flex Client Success if more parameter sets are needed"]:::ui
+s4["4 Assign the product to each subscribed device<br/>device-level parameter sets are required for FCAS<br/>S-04 for subscription"]:::ui
+s5["5 Contractual droop curves are defined by Uplight<br/>users cannot do this; verification not documented"]:::gap
+s6["6 Wait at least 24 hours for Flex to generate forecasts"]:::step
+s7["7 Dashboard > Flexibility > Market Product selector > click a cell<br/>Create Frequency Response Event"]:::ui
+done1["Flex creates a frequency response event for the selected time and duration"]:::done
+mon["8 Optional: monitor to.TENANT_ID.dispatch and .event with a Kafka client<br/>client setup not documented"]:::api
+calc["Available flexibility per program is the sum of eligible device flexibility<br/>no user steps"]:::note
+noapi["API: none named; a REST create exists in the graph, relation to this path not documented"]:::note
+cf["Conflicts: program type named two ways, Client Success vs Client Service,<br/>assessment_period_sec described as a ramp rate"]:::gap
+q1["SME Q1: How is a device subscribed in this flow? How are contractual curves verified?"]:::q
+q2["SME Q2: Which program type name is correct for FCAS?"]:::q
+start --> s1 --> s2 --> s3 --> s4 --> s5 --> s6 --> s7 --> done1 --> mon
+calc -.- s4
+noapi -.- s7
+cf -.- s3
+q1 -.-> s5
+q2 -.-> s3
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

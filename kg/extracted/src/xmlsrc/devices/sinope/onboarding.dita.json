@@ -42,7 +42,7 @@
         { "needs": "sinope-vendor-identifiers-obtained", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Additional Params section", "quote": "type the unique device identifier obtained from Sinopé" }] }
       ],
       "constraints": [
-        { "text": "If the device was enrolled via FlexSaver, Controllable may already be true; don't update it (conref nonsteerable-controllable).", "evidence": [{ "file": "src/xmlsrc/devices/sinope/onboarding.dita", "locator": "Additional Params, Controllable (conref)", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device" }] }
+        { "text": "If the device was enrolled via FlexSaver, Controllable may already be true; don't update it (conref nonsteerable-controllable).", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "Additional Params, Controllable (conref)", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device" }] }
       ],
       "outcomes": [],
       "api_ops": []

@@ -27,7 +27,7 @@
         {
           "file": "src/xmlsrc/engage/_index.dita",
           "locator": "shortdesc",
-          "quote": "You can choose to design and enable the web-based Engage portal for your residential, commercial, and industrial customers."
+          "quote": "you can choose to design and enable the web-based Engage portal for your residential, commercial, and industrial customers"
         }
       ]
     },
@@ -47,7 +47,7 @@
         {
           "file": "src/xmlsrc/engage/_index.dita",
           "locator": "body",
-          "quote": "Engage can enable the single sign-on (SSO) capability by integrating with a third-party authentication provider compliant with OpenID Connect or SAML standard."
+          "quote": "Engage can enable the single sign-on (SSO) capability by integrating with a third-party authentication provider compliant with the OpenID Connect or SAML standard."
         }
       ]
     },
@@ -57,7 +57,7 @@
         {
           "file": "src/xmlsrc/engage/_index.dita",
           "locator": "body > ul > li 1",
-          "quote": "For residential customers, Engage offers self-enrollment, real-time event alerts, and simple charts on user participation."
+          "quote": "including self-enrollment, real-time event alerts, and simple charts on the user’s participation in the program"
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "file": "src/xmlsrc/engage/_index.dita",
           "locator": "body > ul > li 2",
-          "quote": "For C&I customers, Engage can enable enrollment, manage accounts, and review in-depth reports on program participation."
+          "quote": "to enroll commercial and industrial participants in programs, manage their accounts, and review in-depth reports on program participation"
         }
       ]
     }

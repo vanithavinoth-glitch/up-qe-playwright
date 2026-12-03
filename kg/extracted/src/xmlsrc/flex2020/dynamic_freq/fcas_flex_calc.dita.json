@@ -1,0 +1,52 @@
+{
+  "source": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita",
+  "title": "Calculating available flexibility for FCAS programs",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "fcas-flexibility-calculation",
+      "fields": [
+        { "name": "upper_bound", "required": false, "rule": "upper_bound = min(max_discharge_power, low_max_kw, device_availability_upper_bound); availability bound only if configured", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 1", "quote": "upper_bound = min(max_discharge_power, low_max_kw, device_availability_upper_bound)" }] },
+        { "name": "lower_bound", "required": false, "rule": "lower_bound = max(max_charge_power, high_max_kw, device_availability_lower_bound); availability bound only if configured", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 1", "quote": "lower_bound = max(max_charge_power, high_max_kw, device_availability_lower_bound)" }] },
+        { "name": "T_event_period", "required": false, "rule": "Event duration in seconds, from the FCAS market product parameter sets (event_period_sec)", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 2", "quote": "The duration of an event in seconds, retrieved from the configured device parameter of the FCAS market product parameter sets." }] },
+        { "name": "T_delay", "required": false, "rule": "Response delay in seconds, from the FCAS market product parameter sets", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 2", "quote": "Response delay in seconds, retrieved from the configured device parameter of the FCAS market product parameter sets." }] },
+        { "name": "R (ramp rate)", "required": false, "rule": "Ramp rate in kW/sec of the device, from the FCAS market product parameter sets", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 2", "quote": "Ramp rate (in kW/sec) of the device, retrieved from the configured device parameter of the FCAS market product parameter sets." }] },
+        { "name": "P_time_avg", "required": false, "rule": "Average time to respond to the contingency event, computed from P_reg, P_nameplate, P_max_swing, T_event_period, T_delay, R, T_resp, T_ramp and T_full_power", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 2", "quote": "The average time to respond" }] },
+        { "name": "bound adjustment for energy", "required": false, "rule": "upper_bound = 0 or lower_bound = 0 when remaining SoC headroom is at most P_max_power_direction x T_assessment_period", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 3", "quote": "Flex then adjusts the upper and lower power bounds based on the energy requirement:" }] },
+        { "name": "positive and negative flexibility value", "required": false, "rule": "Positive: Min(2 * time_avg_response, P_reg, P_nameplate, P_max_swing, upper_bound); Negative: Max(2 * time_avg_response, P_reg, P_nameplate, P_max_swing, lower_bound)", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 4", "quote": "Finally, Flex calculates the positive and negative flexibility values with the help of the computation illustrated above:" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "view-fcas-available-flexibility",
+      "name": "View available flexibility for an FCAS program (summed device flexibility)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program", "market-product", "device"],
+      "creates": [],
+      "ui_path": "Flexibility dashboard of the FlexPlus UI (navigation: see manage.dita, Dashboard > Flexibility)",
+      "steps": [],
+      "preconditions": [
+        { "needs": "devices subscribed to the program and eligible for the FCAS market product", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Short description", "quote": "all the devices that have subscribed to the program and are eligible the FCAS market product" }] },
+        { "needs": "contractual_droop_curve parameter set defined per device (low_max_kw, high_max_kw)", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 1", "quote": "specified in the contractual_droop_curve parameter set of the device" }] }
+      ],
+      "constraints": [
+        { "text": "Per device availability bounds are used only if configured", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Per device, step 1", "quote": "Device availability upper bound (if configured)" }] },
+        { "text": "Where a service point has an operating envelope, device flexibility at that service point is capped by site bound minus estimated site net load", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Service point adjustments", "quote": "For each time period when the service point has an operating envelope defined:" }] }
+      ],
+      "outcomes": [
+        { "text": "The summed flexibility value is shown on the Flexibility dashboard of the FlexPlus UI", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Body, first paragraph", "quote": "This summed up value is shown on the Flexibility dashboard of the FlexPlus UI." }] },
+        { "text": "Program flexibility is the sum of eligible device flexibility at each service point after operating-envelope adjustment", "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/fcas_flex_calc.dita", "locator": "Program level", "quote": "For the program, Flex sums up the positive and negative flexibility values from the eligible devices at each service point" }] }
+      ],
+      "api_ops": [],
+      "note": "Concept/calculation topic; no user steps documented"
+    }
+  ],
+  "open_questions": [
+    "Topic is a calculation description; no user procedure, UI path or API operation is documented. Prerequisites on other topics: none stated.",
+    "Subscripted symbols (P_reg, P_nameplate, P_max_swing, T_resp, T_ramp, T_full_power, P_time_avg) are rendered with <tt> markup in the source; formulas were summarised in rule text, quotes limited to plain-text fragments.",
+    "Possible inconsistency: P_nameplate is described as 'The ratio of the maximum discharge power to the maximum charge power of the device', which is a ratio, not a power; the negative flexibility value uses Max(...) while the positive uses Min(...). Not resolved.",
+    "Possible inconsistency: P_time_avg formula multiplies T_delay by the ramp term and divides by T_event_period; not verified against other docs.",
+    "Not documented: units of operating envelope bounds, behaviour when device availability is not configured beyond 'if configured'."
+  ]
+}

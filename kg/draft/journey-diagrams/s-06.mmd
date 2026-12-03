@@ -9,7 +9,7 @@ d1{"Which mechanism?"}:::dec
 mb["Subscribe to the Flex Message Bus topic<br/>to.TENANT_ID.telemetry"]:::api
 rest["Use the telemetry REST API<br/>GET /api/operations/v1/telemetry/{resource_uid}/<br/>mapped by name only, implied, low confidence"]:::api
 chk["Outcome check<br/>Not documented: format, authentication, export"]:::gap
-rel["Same two options repeated in Wallbox and Optiwatt datastreams topics<br/>at least 15 more conref concepts/telemetry.dita (not yet extracted)<br/>RELATED_TO SET-02"]:::ref
+rel["Same two options repeated in Wallbox and Optiwatt datastreams topics<br/>at least 15 more conref concepts/telemetry.dita (concepts now extracted)<br/>RELATED_TO SET-02"]:::ref
 noui["No UI procedure documented"]:::note
 q1["SME Q1: Is the REST path correct and how is it authenticated?"]:::q
 q2["SME Q2: Message Bus message format? Where is export documented?"]:::q
@@ -24,6 +24,8 @@ q2 -.-> mb
 q3 -.-> rel
 tapi["Stage 5 redo telemetry operations (mapped by name, low)<br/>POST /v1/telemetry/, GET /v1/telemetry/{resource_uid}/<br/>GET /v1/stream-types/"]:::api
 rest -.- tapi
+strm["Stage 7c: 19 reserved telemetry stream types are listed<br/>how streams are assigned to models or created is not documented<br/>INTERVAL_ENERGY_ACTUAL unit mismatch; CLEAN_KWH_STREAM and RAW_KWH_STREAM identical"]:::note
+strm -.- pre
 classDef start fill:#1e293b,stroke:#1e293b,color:#fff
 classDef step fill:#fff,stroke:#475569,color:#0f172a
 classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a

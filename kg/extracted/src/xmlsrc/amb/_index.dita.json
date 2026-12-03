@@ -1,33 +1,59 @@
 {
-  "source_file": "_index.dita",
+  "source": "src/xmlsrc/amb/_index.dita",
   "title": "Flex Message Bus",
-  "shortdesc": "The Flex Message Bus allows you to stream messages directly to and from Flex.",
+  "variants": { "ui": "api" },
   "entities": [
-    "telemetry",
-    "device",
-    "Apache Kafka",
-    "Message Bus"
+    {
+      "id": "flex-message-bus",
+      "fields": [],
+      "note": "Kafka-based streaming interface to and from Flex; no user-supplied fields are defined in this topic.",
+      "evidence": [
+        { "file": "src/xmlsrc/amb/_index.dita", "locator": "shortdesc", "quote": "The Flex Message Bus allows you to stream messages directly to and from Flex." },
+        { "file": "src/xmlsrc/amb/_index.dita", "locator": "body, section _index1", "quote": "The Flex Message Bus is built with Apache Kafka, which is an open source event streaming platform." }
+      ]
+    }
   ],
   "tasks": [
-    "Query telemetry data",
-    "Stream data to Flex"
+    {
+      "id": "publish-asset-telemetry-to-flex-message-bus",
+      "name": "Publish telemetry time-series data from assets to Flex (overview)",
+      "variants": { "ui": "api" },
+      "operates_on": ["flex-message-bus"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": ["Use a client to stream data to Flex Message Bus"],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/amb/_index.dita", "locator": "body, paragraph 1", "quote": "You can use a client to stream data to Flex Message Bus" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Uplight recommends familiarity with event streaming and Apache Kafka before using the Flex Message Bus.", "evidence": [{ "file": "src/xmlsrc/amb/_index.dita", "locator": "body, section _index1", "quote": "Uplight recommends that you familiarize yourself with the essential concepts of event streaming and Apache Kafka before using the Flex Message Bus." }] }
+      ],
+      "outcomes": [
+        { "text": "Telemetry from assets reaches Flex's predictive controls platform (publish-style communication).", "evidence": [{ "file": "src/xmlsrc/amb/_index.dita", "locator": "body, paragraph 1", "quote": "which facilitates publish-style communication from your assets to Flex's predictive controls platform" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "consume-outgoing-command-messages-overview",
+      "name": "Consume outgoing command messages that Flex sends to devices (overview)",
+      "variants": { "ui": "api" },
+      "operates_on": ["flex-message-bus"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": ["Consume the outgoing command messages that Flex sends to devices under its control"],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/amb/_index.dita", "locator": "body, paragraph 2", "quote": "You can also consume the outgoing command messages that Flex sends to devices under its control." }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
   ],
-  "preconditions": {
-    "stated": [],
-    "implied": [
-      "EVSE devices onboarded to Flex"
-    ],
-    "inferred": []
-  },
-  "constraints": [
-    "Topic-based message routing"
-  ],
-  "data_formats": [],
-  "api_links": [],
-  "stream_types": [],
-  "variants": {
-    "ui": "api"
-  },
-  "customer_types": [],
-  "raw_content_summary": "932 characters of content extracted. Key topics: telemetry, device, Apache Kafka"
+  "open_questions": [
+    "Overview topic only: it does not list the ordered steps, Kafka topics or message formats. 'To use the Flex Message Bus, follow the topics in this section' (body) refers to the sibling topics amb-prereq, amb-prod-tele, amb-prod-meter and amb-consume.",
+    "variants.ui set to 'api' because the content is a programmatic Kafka interface; it is not REST and the schema has no separate value for the Message Bus.",
+    "No API operation (REST) is named in this topic: not documented."
+  ]
 }

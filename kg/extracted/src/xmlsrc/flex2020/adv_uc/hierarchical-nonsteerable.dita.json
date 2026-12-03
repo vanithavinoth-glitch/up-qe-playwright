@@ -1,0 +1,318 @@
+{
+  "source": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita",
+  "title": "Hierarchically dispatching a mix of steerable and non-steerable assets",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "parent-program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"],
+          "rule": "The parent program must always be of this type",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref)", "quote": "The parent program must always be of the type DERMS - Aggregate Flexible Capacity - Energy Storage." }]
+        },
+        {
+          "name": "Allow Contracts at a Device Level (Subscriptions Rule)",
+          "required": true,
+          "allowed": ["Yes"],
+          "rule": "Parent program must accept primary subscriptions from devices",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref)", "quote": "set the Allow Contracts at a Device Level parameter to Yes." }]
+        },
+        {
+          "name": "Dispatch Optimizer component",
+          "required": true,
+          "allowed": ["disabled"],
+          "rule": "Disabled for this application by AutoGrid Customer Success after the parent program is created",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "disable-do-temp (conref)", "quote": "The Dispatch Optimizer component of the parent program must be disabled for this application." }]
+        },
+        {
+          "name": "Analytics methodologies",
+          "required": true,
+          "rule": "Parent and child DERMS programs use the same set of analytics methodologies",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref) note", "quote": "make sure that the parent and child programs use the same set of analytics methodologies." }]
+        }
+      ]
+    },
+    {
+      "id": "child-program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage", "DR - Behavioral Demand Response", "DR - Direct Load Control"],
+          "rule": "Child programs can be of these types; may be in a different Flex tenant",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs", "quote": "Child programs can be of the following types:" },
+            { "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs", "quote": "Child programs can exist in different Flex tenants." }
+          ]
+        },
+        {
+          "name": "Allow Contracts at an Account Level (DERMS child)",
+          "required": true,
+          "allowed": ["No"],
+          "rule": "Options tab > Subscriptions Rule",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "ensure the Allow Contracts at an Account Level parameter is set to No" }]
+        },
+        {
+          "name": "Allow Contracts at a Service Point Level (DERMS child)",
+          "required": true,
+          "allowed": ["Yes"],
+          "rule": "Options tab > Subscriptions Rule",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "the Allow Contracts at a Service Point Level parameter is set to Yes" }]
+        },
+        {
+          "name": "Allow Contracts at a Device Level (DERMS child)",
+          "required": true,
+          "allowed": ["No"],
+          "rule": "Options tab > Subscriptions Rule",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "the Allow Contracts at a Device Level parameter is set to No" }]
+        },
+        {
+          "name": "Resource Capacity Forecast Method (DERMS child)",
+          "required": true,
+          "allowed": ["Measured Asset Availability"],
+          "rule": "Options tab > Analytics Options sub-tab",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "The Resource Capacity Forecast Method option is set to Measured Asset Availability." }]
+        }
+      ]
+    },
+    {
+      "id": "virtual-device",
+      "fields": [
+        {
+          "name": "one virtual device per child program",
+          "required": true,
+          "rule": "Each child program is represented by a unique virtual device; for cross-tenant, create devices in the parent program's tenant",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Virtual device configuration", "quote": "Make sure each child program is represented by a unique virtual device." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Virtual device configuration", "quote": "make sure to create these devices in the parent program's tenant." }
+          ]
+        },
+        {
+          "name": "Dispatch Control Method (dispatch_control_method) custom attribute",
+          "required": true,
+          "allowed": ["EVENT (device represented by a DR program)", "not set / default (device represented by a DERMS program)"],
+          "rule": "Device-level custom attribute configured for each virtual device",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Custom attribute configuration", "quote": "For a device represented by a DR program, set the custom attribute to EVENT." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Custom attribute configuration", "quote": "make sure the attribute isn't set to any values (default configuration)." }
+          ]
+        },
+        {
+          "name": "Device output bounds (power_constraints)",
+          "required": true,
+          "rule": "For a virtual device that represents a DR program: up and down flexibility capacities for the days of operation",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Configure device output bounds", "quote": "Configure device output bounds for a virtual device that represents a DR program." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "set-up-parent-program",
+      "name": "Set up the parent program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["parent-program"],
+      "ui_path": "not documented in this topic (see Get started with flexibility management)",
+      "steps": [
+        {
+          "text": "Create the parent program per Get started with flexibility management, as type DERMS - Aggregate Flexible Capacity - Energy Storage",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref)", "quote": "Follow the instructions in Get started with flexibility management to create a parent program." }]
+        },
+        {
+          "text": "Set Allow Contracts at a Device Level to Yes in Subscriptions Rule",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref)", "quote": "In the Subscriptions Rule section, set the Allow Contracts at a Device Level parameter to Yes." }]
+        },
+        {
+          "text": "After creating the parent program, contact AutoGrid Customer Success to disable its Dispatch Optimizer",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "disable-do-temp (conref)", "quote": "After creating a parent program, contact AutoGrid Customer Success to disable the Dispatch Optimizer of the program." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Parent and child DERMS programs must use identical analytics methodologies",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref) note", "quote": "make sure that the parent and child programs use the same set of analytics methodologies." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "set-up-child-programs",
+      "name": "Set up child programs (DERMS, DR Behavioral, DR Direct Load Control)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["child-program"],
+      "ui_path": "program > Options tab > Subscriptions Rule; Options > Analytics Options sub-tab (DERMS child)",
+      "steps": [
+        {
+          "text": "Create each DERMS child program by following Get started with flexibility management",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "Follow the instructions in Get started with flexibility management." }]
+        },
+        {
+          "text": "In the Options tab, Subscriptions Rule: Account Level No, Service Point Level Yes, Device Level No",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "configure the following settings in the Options tab of the program:" }]
+        },
+        {
+          "text": "In Analytics Options sub-tab set Resource Capacity Forecast Method to Measured Asset Availability",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs, DERMS guidelines", "quote": "Measured Asset Availability" }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Child programs may be in a different Flex tenant than the parent",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Set up child programs", "quote": "the parent program is in Flex-tenant-1 and child programs are in Flex-tenant-2" }]
+        },
+        {
+          "text": "Do not use market products with this type of dispatch; two-tier hierarchies only",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "intro (conref) note", "quote": "Don't use market products with this type of dispatch. Flex supports two-tier hierarchies only." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-and-configure-virtual-devices",
+      "name": "Create virtual devices (one per child program) with Dispatch Control Method attribute",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["child-program", "parent-program"],
+      "creates": ["virtual-device"],
+      "ui_path": "not documented in this topic (see devices/virtual/_index.dita, Virtual devices)",
+      "steps": [
+        {
+          "text": "Create and configure virtual devices for the child programs per the Virtual devices topic",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Virtual device configuration", "quote": "Create and configure virtual devices for child programs by following the instructions in Virtual devices." }]
+        },
+        {
+          "text": "For cross-tenant, create the devices in the parent program's tenant",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Virtual device configuration", "quote": "For a cross-tenant implementation, make sure to create these devices in the parent program's tenant." }]
+        },
+        {
+          "text": "Set the device-level Dispatch Control Method (dispatch_control_method) custom attribute: EVENT for a DR child; unset for a DERMS child",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Custom attribute configuration", "quote": "You must configure the device-level Dispatch Control Method (dispatch_control_method) custom attribute for each virtual device:" }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "child-programs-exist",
+          "basis": "implied",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Virtual device configuration", "quote": "Make sure each child program is represented by a unique virtual device." }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "subscribe-virtual-devices-to-parent",
+      "name": "Subscribe the virtual devices to the parent program",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["virtual-device", "parent-program"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        {
+          "text": "Subscribe the virtual devices to the parent program",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Program subscription", "quote": "Subscribe the virtual devices to the parent program." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "parent-program-accepts-device-level-subscriptions",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "parent-condition (conref)", "quote": "make sure the program can accept primary subscriptions from devices." }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-virtual-device-output-bounds",
+      "name": "Configure device output bounds for a virtual device representing a DR child program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["virtual-device"],
+      "creates": [],
+      "ui_path": "FlexPlus UI (path not documented)",
+      "steps": [
+        {
+          "text": "Decide the up and down flexibility capacities to deliver for the days of operation",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Configure device output bounds, step 1", "quote": "Decide the up and down flexibility capacities that you want to deliver for the days of operation" }]
+        },
+        {
+          "text": "Use the FlexPlus UI or the power_constraints API to specify those capacities",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Configure device output bounds, step 2", "quote": "Use the FlexPlus UI or the power_constraints API to specify those capacities for the days of operation." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "virtual-device-for-DR-child-program-exists",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Configure device output bounds", "quote": "Configure device output bounds for a virtual device that represents a DR program." }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        {
+          "name": "power_constraints API (path/method not named)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical-nonsteerable.dita", "locator": "Configure device output bounds, step 2", "quote": "the power_constraints API" }]
+        }
+      ]
+    },
+    {
+      "id": "align-constraints-and-event-templates",
+      "name": "Configuration best practice: identical program constraints and event template times (check in FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["parent-program", "child-program"],
+      "creates": [],
+      "ui_path": "Programs > List > <program> > Options > Constraints",
+      "steps": [
+        {
+          "text": "Click Programs > List",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "bp-content (conref), FlexPlus step 1", "quote": "In the FlexPlus UI, click Programs > List." }]
+        },
+        {
+          "text": "Navigate to the program",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "bp-content (conref), FlexPlus step 2", "quote": "Navigate to the program of your choice." }]
+        },
+        {
+          "text": "Go to Options > Constraints",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "bp-content (conref), FlexPlus step 3", "quote": "Go to Options > Constraints." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Program constraint settings including event constraints should be identical across parent and child programs",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "bp-content (conref)", "quote": "make sure that the program constraint settings, including all event constraints, of all parent and child programs are identical." }]
+        },
+        {
+          "text": "Event templates of parent and child programs should have identical time settings (start, end, duration)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/hierarchical.dita", "locator": "bp-content (conref)", "quote": "have identical time settings such as start time, end time, and duration." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Prerequisite on another topic: hierarchical-nonsteerable.dita (child and parent setup): 'Follow the instructions in Get started with flexibility management.' (xref ../gsflex2020.dita); and for virtual devices: 'Create and configure virtual devices for child programs by following the instructions in Virtual devices.' (xref ../../devices/virtual/_index.dita).",
+    "Cross-topic pointer: Related topic section says 'See Dispatching hierarchical programs if you want to hierarchically dispatch only DERMS - Aggregate Flexible Capacity - Energy Storage programs.' (hierarchical.dita). The dispatch (Schedule events) step is documented only in hierarchical.dita ('Log on to the FlexPlus UI. The Flexibility dashboard provides a view of the available capacities...'), not in this topic; dispatching is not documented in this topic.",
+    "Ordering within this topic: section order is parent program, child programs, virtual devices (custom attribute), program subscription, device output bounds; no sentence states the execution order explicitly except that each virtual device represents a child program ('Make sure each child program is represented by a unique virtual device.').",
+    "Conflict (conref text vs. this topic): the conref'd intro says two or more child programs 'each of which is configured with physical assets' and 'Flex supports two-tier hierarchies only.'; this topic says child programs 'can contain steerable or non-steerable assets' and the source hierarchical.dita (outside the conref) says 'You can create multiple levels of hierarchy with two or more levels of parent programs.' Recorded, not resolved.",
+    "Child DR program setup (DR - Behavioral Demand Response, DR - Direct Load Control): only the DERMS child guidelines are given; no program settings for DR child programs are documented in this topic.",
+    "The identifier of a virtual device: hierarchical.dita (not conref'd here) states 'The identifier of a virtual device must match the UID of a child program that it needs to represent.' This topic does not state it; the UI/API path for creating virtual devices is only linked.",
+    "Disabling the Dispatch Optimizer requires contacting AutoGrid Customer Success (other topics in this batch say Uplight Flex Client Success in places); no UI/API for the change is documented.",
+    "'Use the FlexPlus UI or the power_constraints API' does not name the FlexPlus UI path or the API path/method; not verified against flex_apis.yaml in this batch.",
+    "UI variant: this topic and its conref'd text refer to the FlexPlus UI (and classic UI in the best practices snippet, which also contains classic steps not extracted as a separate task); program-creation tasks are linked, not described. Market product constraint: 'Don't use market products with this type of dispatch.'"
+  ]
+}

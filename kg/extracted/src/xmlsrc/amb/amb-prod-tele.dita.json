@@ -1,47 +1,116 @@
 {
-  "source_file": "amb-prod-tele.dita",
+  "source": "src/xmlsrc/amb/amb-prod-tele.dita",
   "title": "Send telemetry data to Flex",
-  "shortdesc": "As a publisher, you can use the Flex Message Bus to stream telemetry time-series data.",
+  "variants": { "ui": "api" },
   "entities": [
-    "meter",
-    "telemetry",
-    "consumption",
-    "production",
-    "device",
-    "Message Bus"
+    {
+      "id": "telemetry-message-publish",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.telemetry",
+      "fields": [
+        { "name": "message_id", "required": true, "type": "string", "rule": "The unique ID of the message. Example: message-meter-10020-10070",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row message_id", "quote": "The unique ID of the message." }] },
+        { "name": "timestamp_utc", "required": true, "type": "datetime", "rule": "Time the telemetry message is created in UTC, ISO 8601 Zulu format, extended format without fractional seconds",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row timestamp_utc", "quote": "The time when the telemetry message is created in UTC (provided in the ISO 8601 Zulu format)." },
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, NOTE", "quote": "This is the only format that is accepted by Flex." }
+          ] },
+        { "name": "tenant_uid", "required": true, "type": "string", "rule": "Unique ID of your Flex deployment; obtain from Uplight Flex Customer Success",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row tenant_uid", "quote": "Unique ID of your Flex deployment. Obtain this ID from Uplight Flex Customer Success." }] },
+        { "name": "source", "required": true, "type": "string", "rule": "Unique ID of the message source, for auditing and traceability; with a partner, affix the partner's name",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row source", "quote": "Unique ID that represents the source of the message. This is useful for auditing and traceability purposes." },
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row source (id src-param)", "quote": "If you collaborate with a partner organization to publish messages, affix the partner's name in the source ID." }
+          ] },
+        { "name": "stream_type", "required": true, "type": "enum", "rule": "The type of measurements provided by this message; see Stream types",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row stream_type", "quote": "The type of measurements provided by this message." }] },
+        { "name": "payload", "required": true, "type": "array", "rule": "Array of objects, each a single timestamped data point",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row payload", "quote": "An array of objects, each representing a single timestamped data point." }] },
+        { "name": "payload[].identifier", "required": true, "type": "string", "rule": "Identifier of the asset; must match the device UID of the asset in the Flex UI. Example: meter.104",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload, table row identifier", "quote": "This identifier must match the device UID of the asset in the Flex UI." }] },
+        { "name": "payload[].value", "required": true, "type": "float", "rule": "The value of the reading. Example: 5.04",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload, table row value", "quote": "The value of the reading." }] },
+        { "name": "payload[].timestamp_utc", "required": true, "type": "datetime", "rule": "Time (UTC) when the measure was read from the asset, ISO 8601",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload, table row timestamp_utc", "quote": "The time (in UTC) when this measure was read from the asset." }] }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "body", "quote": "To publish this data, use the from.<TENANT_ID>.telemetry topic." }
+      ]
+    },
+    {
+      "id": "stream-type",
+      "direction": "Message Bus, used as stream_type on telemetry messages",
+      "fields": [
+        { "name": "GEN_POWER_ACTUAL", "required": null, "meaning": "Instantaneous real power production: the power production measured by a meter or directly by the device", "unit": "kW", "sign_convention": "Positive for production",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Instantaneous real power production", "quote": "The power production measured by a meter or directly by the device." },
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Instantaneous real power production", "quote": "Positive for production" }
+          ] },
+        { "name": "LOAD_POWER_ACTUAL", "required": null, "meaning": "Instantaneous real power consumption: the power consumption measured by a meter or directly by the device", "unit": "kW", "sign_convention": "Positive for consumption",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Instantaneous real power consumption", "quote": "The power consumption measured by a meter or directly by the device." },
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Instantaneous real power consumption", "quote": "Positive for consumption" }
+          ] },
+        { "name": "SOE_ABS_ACTUAL", "required": null, "meaning": "Absolute state of energy: current energy state for any energy-containing device (for example a battery's state-of-charge)", "unit": "kWh", "sign_convention": "Positive",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Absolute state of energy", "quote": "Current energy state, in kWh, for any energy-containing device." },
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Absolute state of energy", "quote": "This could be a battery's state-of-charge, a water heater's energy content, etc" }
+          ] },
+        { "name": "SET_POINT_CONF_ABS", "required": null, "meaning": "Absolute Set Point Confirmation: the absolute target set-point reported by an asset", "unit": "kW", "sign_convention": "Positive for production",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types, row Absolute Set Point Confirmation", "quote": "The absolute target set-point reported by an asset." }
+          ] }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Stream types", "quote": "A stream is a series of timestamped data describing a specific measurement for a specific device." }
+      ]
+    }
   ],
   "tasks": [
-    "Publish/Send telemetry data",
-    "Query telemetry data",
-    "Query meter data"
+    {
+      "id": "publish-telemetry-to-flex",
+      "name": "Publish telemetry time-series data to Flex on the Message Bus",
+      "variants": { "ui": "api" },
+      "operates_on": ["telemetry-message-publish", "stream-type"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        "Publish messages to the from.<TENANT_ID>.telemetry topic, where <TENANT_ID> is the ID of your Flex tenant",
+        "Use the documented message format with a stream_type and a payload array of identifier, value and timestamp_utc objects",
+        "Keep each message payload to between 10 and 25 data points",
+        "Afterwards, access the data with the GET timeseries API endpoint"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "body", "quote": "To publish this data, use the from.<TENANT_ID>.telemetry topic." },
+        { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format", "quote": "To stream time-series telemetry data, use the following message format:" },
+        { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload", "quote": "it's recommended that you publish messages with between 10 and 25 data points in the message payload." },
+        { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "body", "quote": "you can access the data anytime with the GET timeseries API endpoint." }
+      ],
+      "preconditions": [
+        { "needs": "tenant-id-and-tenant_uid-from-uplight-flex-customer-success", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row tenant_uid", "quote": "Obtain this ID from Uplight Flex Customer Success." }] },
+        { "needs": "asset-device-exists-in-flex-with-matching-device-uid", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload, table row identifier", "quote": "This identifier must match the device UID of the asset in the Flex UI." }] },
+        { "needs": "kafka-client-connected-to-flex-message-bus", "basis": "implied", "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "shortdesc", "quote": "As a publisher, you can use the Flex Message Bus to stream telemetry time-series data." }] }
+      ],
+      "constraints": [
+        { "text": "Payloads above 25 data points take longer to process and may be rejected; fewer than 10 work at reduced efficiency.", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload (id payload-limit)", "quote": "Flex takes longer than usual to process the message and might reject the message in some cases." }] },
+        { "text": "datetime values must be ISO 8601 extended format with Z designator and no fractional seconds.", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, NOTE", "quote": "with a UTC Z time zone designator, and without fractional seconds." }] },
+        { "text": "Receiving outgoing telemetry as Message Bus messages requires contacting Uplight Flex Customer Success.", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "body, NOTE", "quote": "To receive outgoing telemetry in the form of messages on the Flex Message Bus, contact Uplight Flex Customer Success." }] }
+      ],
+      "outcomes": [
+        { "text": "Published data can be retrieved with the GET timeseries API endpoint.", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "body", "quote": "After publishing the device data to Flex, you can access the data anytime with the GET timeseries API endpoint." }] }
+      ],
+      "api_ops": [
+        { "name": "GET timeseries", "path": "not documented (METHOD /path not written in this topic)", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "body", "quote": "you can access the data anytime with the GET timeseries API endpoint." }] }
+      ]
+    }
   ],
-  "preconditions": {
-    "stated": [],
-    "implied": [
-      "Flex tenant provisioned",
-      "EVSE devices onboarded to Flex"
-    ],
-    "inferred": []
-  },
-  "constraints": [
-    "API-based access",
-    "Topic-based message routing",
-    "Tenant-scoped access control"
-  ],
-  "data_formats": [],
-  "api_links": [
-    "Topic: from.<TENANT_ID>.telemetry (Producer)",
-    "Flex API Reference: GET timeseries endpoint"
-  ],
-  "stream_types": [
-    "GEN_POWER_ACTUAL",
-    "LOAD_POWER_ACTUAL",
-    "SOE_ABS_ACTUAL",
-    "SET_POINT_CONF_ABS"
-  ],
-  "variants": {
-    "ui": "api"
-  },
-  "customer_types": [],
-  "raw_content_summary": "6010 characters of content extracted. Key topics: meter, telemetry, consumption"
+  "open_questions": [
+    "The GET timeseries endpoint is named only as 'GET timeseries'; its path is not written in this topic.",
+    "Message payload value type is 'float' in the format and unit/meaning of values depends on stream_type; the stream-type table lists only four types, while evse_data_streams topics use additional reserved EVSE stream names.",
+    "The payload timestamp_utc says 'Provide this value in the ISO 8601 format' (no Zulu mention) whereas the message-level field says 'ISO 8601 Zulu format'.",
+    "The example in the table gives source 'B-100125-Americas' whereas the Example section uses 'Site-100125-Americas'; only illustrative.",
+    "variants.ui set to 'api' because this is Kafka Message Bus publishing; the payload identifier text refers to the Flex UI device UID."
+  ]
 }

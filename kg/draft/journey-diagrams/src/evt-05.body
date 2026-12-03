@@ -37,3 +37,5 @@ noapi -.- inv
 q1 -.-> m3
 q2 -.-> m2
 q3 -.-> n2
+rn["Stage 7c pointer: Flex 4.17 release notes<br/>reschedule with the pencil icon under Action on idle or pending events<br/>needs the Allow event rescheduling program constraint; Event Rescheduled notification only if notifications were set<br/>Update Flex Commitment save action not documented (EVT-07)"]:::note
+rn -.- start

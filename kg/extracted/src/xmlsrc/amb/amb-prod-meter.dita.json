@@ -1,43 +1,118 @@
 {
-  "source_file": "amb-prod-meter.dita",
+  "source": "src/xmlsrc/amb/amb-prod-meter.dita",
   "title": "Publish meter data",
-  "shortdesc": "You can send meter readings to Flex by publishing them as messages to the Flex Message Bus.",
+  "variants": { "ui": "api" },
   "entities": [
-    "meter",
-    "telemetry",
-    "device",
-    "Message Bus"
+    {
+      "id": "meter-data-message-publish",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.meterdata",
+      "fields": [
+        { "name": "message_id", "required": true, "type": "string", "rule": "The unique ID of the message. Example: 2df94e6e-ec1a-11ec-8ea0-0212ac120003",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row message_id", "quote": "The unique ID of the message." }] },
+        { "name": "timestamp_utc", "required": true, "type": "string", "rule": "Time the telemetry message is created, UTC ISO 8601 extended format without fractional seconds, Z designator; differs from the payload timestamp_utc",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row timestamp_utc", "quote": "Note that this parameter is different from the other timestamp_utc that appears in the payload array of a stream." }] },
+        { "name": "tenant_uid", "required": true, "type": "string", "rule": "Unique ID of your Flex deployment; obtain from Uplight Flex Customer Success. Example: testtenant",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row tenant_uid", "quote": "Unique ID of your Flex deployment. Obtain this ID from Uplight Flex Customer Success." }] },
+        { "name": "source", "required": true, "type": "string", "rule": "ID of the message source for auditing and traceability; with a partner, affix the partner's name (conref from amb-prod-tele.dita#src-param)",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row source", "quote": "The ID that represents the source of the message. This is useful for auditing and traceability purposes." },
+            { "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message format, table row source (id src-param, conref)", "quote": "Including the partner's name in source later helps you trace all the messages published by the partner." }
+          ] },
+        { "name": "stream_type", "required": true, "type": "string", "allowed": ["CLEAN_KWH_STREAM", "RAW_KWH_STREAM", "TIMESTAMP_STREAM_TYPE", "DURATION_SEC_STREAM_TYPE"], "rule": "The type of measurements provided by this message",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row stream_type", "quote": "The type of measurements provided by this message." },
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body, stream type list", "quote": "you need to publish four different messages, each with one of the following stream types:" }
+          ] },
+        { "name": "payload", "required": true, "type": "array", "rule": "Array of objects, each a single time-stamped data point",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row payload", "quote": "An array of objects, each representing a single time-stamped data point." }] }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body", "quote": "To publish this data, use the from.<TENANT_ID>.meterdata topic." }
+      ]
+    },
+    {
+      "id": "meter-data-payload",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.meterdata",
+      "fields": [
+        { "name": "CLEAN_KWH_STREAM payload.identifier", "required": true, "type": "string", "rule": "Meter identifier; must match the device ID of the meter in the Flex UI. Example: meter_104",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the CLEAN_KWH_STREAM stream type, row identifier", "quote": "This identifier must match the device ID of the meter in the Flex UI." }] },
+        { "name": "CLEAN_KWH_STREAM payload.timestamp_utc", "required": true, "type": "string", "rule": "Timestamp of the end of the interval; must fall on regular timestamps starting on the zeroth minute",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the CLEAN_KWH_STREAM stream type, row timestamp_utc", "quote": "Timestamp of the end of the interval, indicating the time when the meter registered the reading" },
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the CLEAN_KWH_STREAM stream type, row timestamp_utc (id timestamp-exmp)", "quote": "The meter interval data must fall on regular timestamps, starting on the zeroth minute." }
+          ] },
+        { "name": "CLEAN_KWH_STREAM payload.value", "required": true, "type": "number", "unit": "kWh", "rule": "The value of the reading in kWh. Example: 96.5",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the CLEAN_KWH_STREAM stream type, row value", "quote": "The value of the reading in kWh." }] },
+        { "name": "RAW_KWH_STREAM payload.identifier", "required": true, "type": "string", "rule": "Meter identifier; must match the device ID of the meter in the Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the RAW_KWH_STREAM stream type, row identifier", "quote": "This identifier must match the device ID of the meter in the Flex UI." }] },
+        { "name": "RAW_KWH_STREAM payload.timestamp_utc", "required": true, "type": "string", "rule": "Timestamp of the end of the interval; aligned to regular timestamps (conref timestamp-exmp)",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the RAW_KWH_STREAM stream type, row timestamp_utc", "quote": "Timestamp of the end of the interval, indicating the time when the meter registered the reading" }] },
+        { "name": "RAW_KWH_STREAM payload.value", "required": true, "type": "number", "unit": "kWh", "rule": "The value of the reading in kWh. Example: 96.5",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the RAW_KWH_STREAM stream type, row value", "quote": "The value of the reading in kWh." }] },
+        { "name": "TIMESTAMP_STREAM_TYPE payload.identifier", "required": true, "type": "string", "rule": "Meter identifier; must match the device ID of the meter in the Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the TIMESTAMP_STREAM_TYPE stream type, row identifier", "quote": "This identifier must match the device ID of the meter in the Flex UI." }] },
+        { "name": "TIMESTAMP_STREAM_TYPE payload.timestamp_utc", "required": true, "type": "string", "rule": "Timestamp of the end of the interval; aligned to regular timestamps",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the TIMESTAMP_STREAM_TYPE stream type, row timestamp_utc", "quote": "Timestamp of the end of the interval, indicating the time when the meter registered the reading" }] },
+        { "name": "TIMESTAMP_STREAM_TYPE payload.value", "required": true, "type": "string", "rule": "Timestamp of the end of the interval; identical to the payload timestamp_utc of the same data point",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the TIMESTAMP_STREAM_TYPE stream type, row value", "quote": "This value is identical to the value specified above with timestamp_utc." }] },
+        { "name": "DURATION_SEC_STREAM_TYPE payload.identifier", "required": true, "type": "string", "rule": "Meter identifier; must match the device ID of the meter in the Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the DURATION_SEC_STREAM_TYPE stream type, row identifier", "quote": "This identifier must match the device ID of the meter in the Flex UI." }] },
+        { "name": "DURATION_SEC_STREAM_TYPE payload.timestamp_utc", "required": true, "type": "string", "rule": "Timestamp of the end of the interval; aligned to regular timestamps",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the DURATION_SEC_STREAM_TYPE stream type, row timestamp_utc", "quote": "Timestamp of the end of the interval, indicating the time when the meter registered the reading" }] },
+        { "name": "DURATION_SEC_STREAM_TYPE payload.value", "required": true, "type": "number", "unit": "seconds", "allowed": [60, 120, 180, 300, 600, 900, 1200, 1800, 3600], "rule": "Duration in seconds of the meter reading; must remain constant for a particular device. Example: 900",
+          "evidence": [
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the DURATION_SEC_STREAM_TYPE stream type, row value", "quote": "Supported values: 60, 120, 180, 300, 600, 900, 1200, 1800, 3600." },
+            { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the DURATION_SEC_STREAM_TYPE stream type, row value", "quote": "This value must remain constant for a particular device." }
+          ] }
+      ]
+    }
   ],
   "tasks": [
-    "Publish/Send telemetry data",
-    "Query telemetry data",
-    "Query meter data"
+    {
+      "id": "publish-meter-data-to-flex",
+      "name": "Publish interval meter readings to Flex on the Message Bus",
+      "variants": { "ui": "api" },
+      "operates_on": ["meter-data-message-publish", "meter-data-payload"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        "Publish to the from.<TENANT_ID>.meterdata topic, where <TENANT_ID> is the ID of your Flex tenant",
+        "For each meter reading, publish four messages with stream types CLEAN_KWH_STREAM, RAW_KWH_STREAM, TIMESTAMP_STREAM_TYPE and DURATION_SEC_STREAM_TYPE",
+        "Use identical payloads for CLEAN_KWH_STREAM and RAW_KWH_STREAM (the actual meter value in kWh)",
+        "Send the registration time in TIMESTAMP_STREAM_TYPE and the reading duration in seconds in DURATION_SEC_STREAM_TYPE"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body", "quote": "To publish this data, use the from.<TENANT_ID>.meterdata topic." },
+        { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body", "quote": "you need to publish four different messages, each with one of the following stream types:" },
+        { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body", "quote": "The objects with CLEAN_KWH_STREAM and RAW_KWH_STREAM are identical and carry the actual value captured by the meter reading." },
+        { "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body", "quote": "The object with DURATION_SEC_STREAM_TYPE captures the duration of the meter reading." }
+      ],
+      "preconditions": [
+        { "needs": "meter-device-exists-in-flex-with-matching-device-id", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the CLEAN_KWH_STREAM stream type, row identifier", "quote": "This identifier must match the device ID of the meter in the Flex UI." }] },
+        { "needs": "tenant-id-and-tenant_uid-from-uplight-flex-customer-success", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Message format, table row tenant_uid", "quote": "Obtain this ID from Uplight Flex Customer Success." }] },
+        { "needs": "kafka-client-connected-to-flex-message-bus", "basis": "implied", "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "shortdesc", "quote": "You can send meter readings to Flex by publishing them as messages to the Flex Message Bus." }] }
+      ],
+      "constraints": [
+        { "text": "Interval timestamps must align with the hour boundary (regular timestamps starting on the zeroth minute).", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the CLEAN_KWH_STREAM stream type, row timestamp_utc (id timestamp-exmp)", "quote": "the intervals defined by this timestamp_utc parameter must align with the hour boundary." }] },
+        { "text": "Meter data granularity must be constant for each meter throughout a demand response season; contact Uplight Client Support to change it.", "evidence": [{ "file": "src/xmlsrc/mgrres/meter_upload.dita", "locator": "Guideline on granularity (id meter-data-granularity, conref from amb-prod-meter.dita Example)", "quote": "For each meter, ensure the data granularity is constant." }, { "file": "src/xmlsrc/mgrres/meter_upload.dita", "locator": "Guideline on granularity (id meter-data-granularity)", "quote": "If you plan to change the data granularity of an existing meter, contact Uplight Client Support." }] },
+        { "text": "The DURATION_SEC_STREAM_TYPE value must remain constant for a particular device and be one of the supported values.", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "Payload for the DURATION_SEC_STREAM_TYPE stream type, row value", "quote": "Supported values: 60, 120, 180, 300, 600, 900, 1200, 1800, 3600." }] }
+      ],
+      "outcomes": [
+        { "text": "Flex has interval meter data for M&V calculations and forecasts (stated purpose; no observable check is described).", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-meter.dita", "locator": "body (id meter-reading-req)", "quote": "Flex requires meter reading (interval meter data) to perform M&V calculations and generate forecasts" }] }
+      ],
+      "api_ops": []
+    }
   ],
-  "preconditions": {
-    "stated": [],
-    "implied": [
-      "Flex tenant provisioned",
-      "EVSE devices onboarded to Flex"
-    ],
-    "inferred": []
-  },
-  "constraints": [
-    "Topic-based message routing",
-    "Tenant-scoped access control"
-  ],
-  "data_formats": [],
-  "api_links": [
-    "Topic: from.<TENANT_ID>.meterdata (Producer)"
-  ],
-  "stream_types": [
-    "CLEAN_KWH_STREAM",
-    "RAW_KWH_STREAM",
-    "TIMESTAMP_STREAM_TYPE",
-    "DURATION_SEC_STREAM_TYPE"
-  ],
-  "variants": {
-    "ui": "api"
-  },
-  "customer_types": [],
-  "raw_content_summary": "10705 characters of content extracted. Key topics: meter, telemetry, device"
+  "open_questions": [
+    "The timestamp-exmp example text lists '2021-09-16T10:05:00Z' twice as acceptable values and contrasts with 01:00 and 06:00; looks like a typo, recorded as written.",
+    "The message-level format block types timestamp_utc and stream_type as string, whereas amb-prod-tele.dita types them datetime and enum.",
+    "The payload table for TIMESTAMP_STREAM_TYPE describes 'value' with the same text as timestamp_utc; stated to be identical to timestamp_utc.",
+    "Whether CLEAN_KWH_STREAM and RAW_KWH_STREAM may differ in content is not documented (they are described as identical).",
+    "Whether the four messages must be sent in a particular order or within a time window is not documented.",
+    "No REST API operation for meter data is named in this topic: not documented.",
+    "variants.ui set to 'api' because this is Kafka Message Bus publishing; the identifier text refers to the Flex UI device ID."
+  ]
 }

@@ -1,0 +1,166 @@
+{
+  "source": "src/xmlsrc/uploading/sample_csv.dita",
+  "title": "Sample CSV file",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "csv-sample-version-header",
+      "fields": [
+        { "name": "version header", "required": null, "rule": "Sample first row is version:v3,,,",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, line 1", "quote": "version:v3,,," }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-A-participant-account",
+      "fields": [
+        { "name": "A add header (first)", "columns": ["type", "action", "account_identifier", "account_name", "account_type", "rate_class", "city", "state", "zip", "country", "parent_account_identifier", "last_move_date", "address"], "required": null, "rule": "Sample header for A,add; required/optional not documented in this topic",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, A add header", "quote": "type,action,account_identifier,account_name,account_type,rate_class,city,state,zip,country,parent_account_identifier,last_move_date,address" }] },
+        { "name": "A add header (with parent link)", "columns": ["type", "action", "account_identifier", "account_name", "account_type", "rate_class", "city", "state", "zip", "country", "parent_account_identifier", "last_move_date"], "required": null, "rule": "Sample A,add row links account_102 to parent account_101",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, second A add header", "quote": "type,action,account_identifier,account_name,account_type,rate_class,city,state,zip,country,parent_account_identifier,last_move_date" }] },
+        { "name": "A edit header", "columns": ["type", "action", "account_identifier", "account_name"], "required": null, "rule": "Sample header for A,edit",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, A edit", "quote": "type,action,account_identifier,account_name" }] },
+        { "name": "A del header", "columns": ["type", "action", "account_identifier"], "required": null, "rule": "Sample header for A,del",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, A del", "quote": "A,del,account_101" }] },
+        { "name": "A move header", "columns": ["type", "action", "account_identifier", "new_parent_identifier", "move_date"], "required": null, "rule": "Sample header for A,move",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, A move", "quote": "A,move,account_102,account_103,2018-07-15" }] },
+        { "name": "A add_or_update row", "required": null, "rule": "Sample add_or_update row supplies only account_identifier and city values",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, A add_or_update", "quote": "A,add_or_update,account_102,,,,New York,,,,," }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-S-service-point",
+      "fields": [
+        { "name": "S add header", "columns": ["type", "action", "account_identifier", "service_identifier", "service_type", "description", "city", "state", "zip", "country", "transformer_id", "feeder_id", "substation_id", "zone", "status", "time_zone"], "required": null, "rule": "Sample header for S,add includes status and time_zone",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, S add header", "quote": "type,action,account_identifier,service_identifier,service_type,description,city,state,zip,country,transformer_id,feeder_id,substation_id,zone,status,time_zone" }] },
+        { "name": "S edit header", "columns": ["type", "action", "account_identifier", "service_identifier", "service_type", "description"], "required": null, "rule": "Sample header for S,edit",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, S edit", "quote": "S,edit,account_102,sp_102,residential,New Description text" }] },
+        { "name": "S del header", "columns": ["type", "action", "account_identifier", "service_identifier"], "required": null, "rule": "Sample header for S,del",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, S del", "quote": "S,del,account_102,sp_102" }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-D-device",
+      "fields": [
+        { "name": "D_2 add header", "columns": ["type", "action", "account_identifier", "service_identifier", "device_identifier", "model", "protocol", "vendor_identifier", "program_participant_device_id"], "required": null, "rule": "Sample header for D_2,add",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, D_2 add header", "quote": "type,action,account_identifier,service_identifier,device_identifier,model,protocol,vendor_identifier,program_participant_device_id" }] },
+        { "name": "D add_or_update header", "columns": ["type", "action", "account_identifier", "service_identifier", "device_identifier", "model", "protocol", "non_export_restriction"], "required": null, "rule": "Sample header for D,add_or_update",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, D add_or_update header", "quote": "type,action,account_identifier,service_identifier,device_identifier,model,protocol,non_export_restriction" }] },
+        { "name": "D_2 edit header", "columns": ["type", "action", "account_identifier", "service_identifier", "device_identifier", "model", "protocol", "remote_group_id", "thermostat_id"], "required": null, "rule": "Sample header for D_2,edit",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, D_2 edit header", "quote": "type,action,account_identifier,service_identifier,device_identifier,model,protocol,remote_group_id,thermostat_id" }] },
+        { "name": "D_2 del header", "columns": ["type", "action", "account_identifier", "service_identifier", "device_identifier"], "required": null, "rule": "Sample header for D_2,del",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, D_2 del", "quote": "D_2,del,account_102,sp_102,device_104442" }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-C-contact",
+      "fields": [
+        { "name": "C add header", "columns": ["type", "action", "account_identifier", "first_name", "last_name", "email", "email_notification?", "voice_notification?", "sms_notification?", "voice_phone_1", "voice_phone_1_ext", "voice_phone_2", "voice_phone_2_ext", "sms_phone", "primary_contact"], "required": null, "rule": "Sample header for C,add",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, C add header", "quote": "type,action,account_identifier,first_name,last_name,email,email_notification?,voice_notification?,sms_notification?,voice_phone_1,voice_phone_1_ext,voice_phone_2,voice_phone_2_ext,sms_phone,primary_contact" }] },
+        { "name": "C del row", "required": null, "rule": "Sample C,del row includes first_name, last_name, email and email_notification? values",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, C del", "quote": "C,del,account_102,Larry,Page,sample.csv@gmail.com,1" }] },
+        { "name": "C unlink header", "columns": ["type", "action", "account_identifier", "email"], "required": null, "rule": "Sample header for C,unlink",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, C unlink", "quote": "C,unlink,account_102,sample.csv@gmail.com" }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-CT-resource-subscription",
+      "fields": [
+        { "name": "CT add header", "columns": ["type", "action", "contract_identifier", "resource_type", "resource_identifier", "program_identifier", "start_date", "end_date", "contract_params", "contract_constraints"], "required": null, "rule": "Sample header for CT,add; contract_params and contract_constraints use key:value pairs separated by semicolons",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT add header", "quote": "type,action,contract_identifier,resource_type,resource_identifier,program_identifier,start_date,end_date,contract_params,contract_constraints" }, { "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT add row", "quote": "load_reduction_method:val3;subscription_notes:note3" }] },
+        { "name": "CT edit header", "columns": ["type", "action", "contract_identifier", "contract_constraints"], "required": null, "rule": "Sample header for CT,edit",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT edit", "quote": "type,action,contract_identifier,contract_constraints" }] },
+        { "name": "CT del header", "columns": ["type", "action", "contract_identifier"], "required": null, "rule": "Sample header for CT,del",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT del", "quote": "CT,del,0000003777" }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-CT_CO-CT_CO_2-contract-contact",
+      "fields": [
+        { "name": "CT_CO header", "columns": ["type", "action", "contract_identifier", "email"], "required": null, "rule": "Sample header for CT_CO has trailing comma",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT_CO add", "quote": "CT_CO,add,0000003777,sample.csv@gmail.com" }] },
+        { "name": "CT_CO_2 add header", "columns": ["type", "action", "resource_type", "resource_identifier", "program_identifier", "subscription_active_through_date", "email"], "required": null, "rule": "Sample header for CT_CO_2,add",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT_CO_2 add header", "quote": "type,action,resource_type,resource_identifier,program_identifier,subscription_active_through_date,email," }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-P-legacy-participant-subscription",
+      "fields": [
+        { "name": "P add header", "columns": ["type", "action", "account_identifier", "program_identifier", "start_date", "end_date", "load_reduction_method"], "required": null, "rule": "Sample header for P,add",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, P add header", "quote": "type,action,account_identifier,program_identifier,start_date,end_date,load_reduction_method" }] },
+        { "name": "P del row", "required": null, "rule": "Sample P,del row includes start and end dates",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, P del", "quote": "P,del,account_102,program_1,2017-07-03,2017-07-31" }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-CC-legacy-capacity-commitment",
+      "fields": [
+        { "name": "CC add header", "columns": ["type", "action", "account_identifier", "program_identifier", "capacity_commitment", "start_date", "end_date", "incentive"], "required": null, "rule": "Sample header for CC,add",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CC add header", "quote": "type,action,account_identifier,program_identifier,capacity_commitment,start_date,end_date,incentive" }] }
+      ]
+    },
+    {
+      "id": "csv-sample-record-CT_CC-CT_CC_2-contract-commitment",
+      "fields": [
+        { "name": "CT_CC add header (reduce_by)", "columns": ["type", "action", "contract_identifier", "start_date", "end_date", "commitment_type", "commitment_value", "incentive"], "required": null, "rule": "Sample header for CT_CC,add with commitment_type reduce_by",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT_CC add header", "quote": "type,action,contract_identifier,start_date,end_date,commitment_type,commitment_value,incentive" }] },
+        { "name": "CT_CC add header (firm_demand)", "columns": ["type", "action", "contract_identifier", "start_date", "end_date", "commitment_type", "commitment_value", "firm_demand", "expected_load"], "required": null, "rule": "Sample header for CT_CC,add with commitment_type firm_demand",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT_CC add firm_demand header", "quote": "type,action,contract_identifier,start_date,end_date,commitment_type,commitment_value,firm_demand,expected_load" }] },
+        { "name": "CT_CC_2 add header", "columns": ["type", "action", "resource_type", "resource_identifier", "program_identifier", "subscription_active_through_date", "start_date", "end_date", "commitment_type", "commitment_value", "incentive"], "required": null, "rule": "Sample header for CT_CC_2,add",
+          "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, CT_CC_2 add header", "quote": "type,action,resource_type,resource_identifier,program_identifier,subscription_active_through_date,start_date,end_date,commitment_type,commitment_value,incentive" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "download-sample-csv-template",
+      "name": "Download the latest Flex CSV file template",
+      "variants": { "ui": "unknown" },
+      "operates_on": [],
+      "creates": [],
+      "ui_path": "Resources > Accounts > Manage > Download Sample CSV",
+      "steps": [
+        { "text": "Go to Resources > Accounts > Manage > Download Sample CSV", "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Body, TIP", "quote": "Resources > Accounts > Manage > Download Sample CSV" }] }
+      ],
+      "preconditions": [
+        { "needs": "own-configuration-values-such-as-utility-program-and-rate_class", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Body", "quote": "You must include your own configuration information, such as utility program and rate_class, before you can upload" }] }
+      ],
+      "constraints": [
+        { "text": "The sample is for illustration only.", "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "shortdesc", "quote": "This sample is provided for illustration only." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "use-sample-csv-as-format-reference",
+      "name": "Use the sample file as a reference for record-type headers per action",
+      "variants": { "ui": "unknown" },
+      "operates_on": [],
+      "creates": [],
+      "ui_path": "not documented in this topic",
+      "steps": [
+        { "text": "Start the file with the version header version:v3,,,", "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, line 1", "quote": "version:v3,,," }] },
+        { "text": "Follow with a header row and data rows for each record type and action", "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Sample codeblock, A add", "quote": "A,add,account_102,account_102_name,residential,rate_class_1,San Francisco,CA,95111,US" }] }
+      ],
+      "preconditions": [
+        { "needs": "own-configuration-values-such-as-utility-program-and-rate_class", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/sample_csv.dita", "locator": "Body", "quote": "You must include your own configuration information, such as utility program and rate_class, before you can upload" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Version header is 'version:v3,,,' here; std_csvformat.dita General requirements says 'version:v3,,'. Not resolved.",
+    "Sample S header includes a 'status' column and a 'time_zone' column, while sp_csv.dita documents neither a status column nor an ability to change status ('CSV files can't be used to change the status (active or inactive) of a service point').",
+    "Sample CT_CC_2 add_or_update row 'CT_CC_2,A,add_or_update,account_101,...' places A before the action, while its header has action second and resource_type third (swapped values). CT_CC_2 edit and del headers omit resource_type that the add header includes.",
+    "Sample first A,add block reuses account_102 which was already added in the preceding rows (second A,add header row links account_102 to account_101); sample is 'for illustration only'.",
+    "Sample C,del row includes names, email and email_notification? values; Sample P,del row includes dates and the sample P,add has load_reduction_method value 'Account for Pa sub'. Whether such extra values are required for del is not documented here.",
+    "Sample CT_CO and CT_CO_2 headers end with a trailing comma; effect not documented.",
+    "Sample CT contract_params uses key:value pairs (load_reduction_method:val3;subscription_notes:note3); ressub_csv.dita example shows 'load_reduction_methodhvac;subscription_notes test string' and contract_constraints without values. Not resolved.",
+    "Device sample headers use 'model' and 'protocol'; uploadcsv_errormsg.dita refers to 'device_model'. Not resolved.",
+    "Sample has no RT (res_transfer.dita), E (past_event.dita), or CT_2 rows; its A,move row uses header 'type,action,account_identifier,new_parent_identifier,move_date' matching partacctmove_csv.dita.",
+    "Sample includes legacy types P and CC and the D_2 device type; recordtype_csv.dita marks P and CC as valid only for legacy installations.",
+    "Required/optional status of the sample columns is not documented in this topic; see the individual record-type topics.",
+    "Whether the Download Sample CSV path (Resources > Accounts > Manage) is classic or FlexPlus UI is not stated; left unknown. Upload UI path and who may upload are not documented here."
+  ]
+}

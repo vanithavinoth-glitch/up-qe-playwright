@@ -15,7 +15,7 @@
       "operates_on": ["analytics-schedule", "program"], "creates": ["analytics-schedule"],
       "ui_path": "Analytics Profiles > M&V > M&V Schedule > Schedules",
       "steps": ["Add a schedule", "Enable it", "Set look-back window start and trailing end", "Set Job Frequency", "Submit"],
-      "preconditions": [{ "needs": "program-with-recurring-verified-meter-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs", "quote": "useful when verified meter data is sent to Flex on a consistent, recurring basis" }] }],
+      "preconditions": [{ "needs": "program-with-recurring-verified-meter-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs", "quote": "meter data is sent to Flex on a consistent, recurring basis" }] }],
       "constraints": [{ "text": "M&V jobs and data availability calculation for a program must not run concurrently.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs > look-back window", "quote": "Make sure that the M&V jobs and data availability calculation for a program do not run concurrently." }] }],
       "outcomes": [{ "text": "The enabled schedule triggers the daily M&V jobs at the configured frequency for completed events in the look-back window.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule the daily run of the M&V jobs", "quote": "schedule the M&V jobs to run daily for completed events within a configured lookback window" }] }], "api_ops": []
     },
@@ -25,7 +25,7 @@
       "operates_on": ["analytics-schedule", "program"], "creates": ["analytics-schedule"],
       "ui_path": "Analytics Profiles > M&V > Data Availability",
       "steps": ["Add a Data Availability schedule", "Enable it", "Set look-back window start and trailing end", "Set Job Frequency", "Submit"],
-      "preconditions": [{ "needs": "program-with-recurring-verified-meter-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "useful when verified meter data is sent to Flex on a consistent, recurring basis" }] }],
+      "preconditions": [{ "needs": "program-with-recurring-verified-meter-data", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "meter data is sent to Flex on a consistent, recurring basis" }] }],
       "constraints": [
         { "text": "The process computes daily metrics for days in the configured rolling look-back window; it must not run concurrently with M&V jobs for the program.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "do not run concurrently" }] },
         { "text": "Best practice is to avoid scheduling all programs' data availability calculations at the same time.", "evidence": [{ "file": "src/xmlsrc/prog/flexplus/analytics/mnv_data.dita", "locator": "Schedule meter data availability calculation", "quote": "don't schedule the data availability calculation process for all the programs to run at the same time." }] }

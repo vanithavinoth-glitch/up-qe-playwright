@@ -1,0 +1,18 @@
+{
+  "source": "src/xmlsrc/faq/_index.dita",
+  "title": "Frequently asked Questions",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "faq-section",
+      "fields": [],
+      "note": "Container topic only; question/answer pairs are in faq/prod.dita and faq/prog_mgmt.dita.",
+      "evidence": [{ "file": "src/xmlsrc/faq/_index.dita", "locator": "shortdesc", "quote": "This section answers frequently asked questions by topic." }]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Topic body is empty (<p/> only); no FAQ content, entities, tasks or constraints are documented in this file.",
+    "UI variant not applicable / unknown."
+  ]
+}

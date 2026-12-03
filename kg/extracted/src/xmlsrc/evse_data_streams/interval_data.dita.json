@@ -1,38 +1,53 @@
 {
-  "source_file": "interval_data.dita",
+  "source": "src/xmlsrc/evse_data_streams/interval_data.dita",
   "title": "Interval data points",
-  "shortdesc": "This section lists all relevant interval data points and associated telemetry data streams.",
+  "variants": { "ui": "api" },
   "entities": [
-    "telemetry",
-    "EVSE",
-    "charging session"
+    {
+      "id": "evse-interval-data-streams",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.telemetry (topic stated in evse_data_streams/_index.dita; not repeated in this topic)",
+      "fields": [
+        { "name": "EVSE_INTERVAL_START_TIME", "required": null, "type": "dateTime", "unit": "UTC, ISO 8601 Zulu", "meaning": "Start time of a reading interval",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval start time, Description", "quote": "The start time (in UTC) of a reading interval, provided in the ISO 8601 Zulu format." },
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval start time, Stream name", "quote": "EVSE_INTERVAL_START_TIME" }
+          ] },
+        { "name": "EVSE_INTERVAL_END_TIME", "required": null, "type": "dateTime", "unit": "UTC, ISO 8601 Zulu", "meaning": "End time of a reading interval (the Description text in the source says 'start time')",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval end time, Description", "quote": "The start time (in UTC) of a reading interval, provided in the ISO 8601 Zulu format." },
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval end time, Stream name", "quote": "EVSE_INTERVAL_END_TIME" }
+          ] },
+        { "name": "EVSE_INTERVAL_USAGE_KWH", "required": null, "type": "float", "unit": "kWh", "meaning": "Energy usage by an EVSE during the interval; timestamp_utc indicates the end of the interval",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval energy usage, Description", "quote": "Energy usage (in kWh) by an EVSE during the interval." },
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval energy usage, Stream name", "quote": "EVSE_INTERVAL_USAGE_KWH" },
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval energy usage > Sample message, note (id inter-timestamp)", "quote": "timestamp_utc indicates the end of the interval." }
+          ] },
+        { "name": "EVSE_INTERVAL_PEAK_POWER", "required": null, "type": "float", "unit": "kW", "meaning": "Peak power demand by an EVSE during the interval; timestamp_utc indicates the end of the interval",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval peak power demand, Description", "quote": "Peak power demand (in kW) by an EVSE during the interval." },
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval peak power demand, Stream name", "quote": "EVSE_INTERVAL_PEAK_POWER" }
+          ] },
+        { "name": "EVSE_INTERVAL_AVERAGE_POWER", "required": null, "type": "float", "unit": "kW", "meaning": "Average power demand by an EVSE during the interval; timestamp_utc indicates the end of the interval",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval average power demand, Description", "quote": "Average power demand (in kW) by an EVSE during the interval." },
+            { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval average power demand, Stream name", "quote": "EVSE_INTERVAL_AVERAGE_POWER" }
+          ] }
+      ],
+      "timestamp_semantics": "For the start and end time streams, payload timestamp_utc is the time the measure was recorded; for usage and power streams it is the end of the interval.",
+      "evidence": [
+        { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "body", "quote": "These data points are collected at any point within a charging session at a specific interval." },
+        { "file": "src/xmlsrc/evse_data_streams/interval_data.dita", "locator": "Data point: Interval start time > Sample message, note (id measure-timestamp)", "quote": "timestamp_utc indicates the time when the measure was recorded." }
+      ]
+    }
   ],
-  "tasks": [
-    "Query telemetry data"
-  ],
-  "preconditions": {
-    "stated": [],
-    "implied": [
-      "Flex tenant provisioned",
-      "EVSE devices present"
-    ],
-    "inferred": []
-  },
-  "constraints": [],
-  "data_formats": [],
-  "api_links": [],
-  "stream_types": [
-    "EVSE_INTERVAL_START_TIME",
-    "EVSE_INTERVAL_END_TIME",
-    "EVSE_INTERVAL_USAGE_KWH",
-    "EVSE_INTERVAL_PEAK_POWER",
-    "EVSE_INTERVAL_AVERAGE_POWER"
-  ],
-  "variants": {
-    "ui": "api"
-  },
-  "customer_types": [
-    "EVSE Operator"
-  ],
-  "raw_content_summary": "5910 characters of content extracted. Key topics: telemetry, EVSE, charging session"
+  "tasks": [],
+  "open_questions": [
+    "Reference topic only: no procedure, preconditions or outcomes are documented here; the publishing procedure is in evse_data_streams/_index.dita.",
+    "Conflict: the Description for EVSE_INTERVAL_END_TIME reads 'The start time (in UTC) of a reading interval', identical to EVSE_INTERVAL_START_TIME. Recorded as written; the intended meaning is not resolved.",
+    "No REST API operation is named: not documented. Direction (Message Bus publish) is stated only in evse_data_streams/_index.dita.",
+    "Interval length or cadence is not documented; the topic only says 'at a specific interval'.",
+    "Units for the start/end time streams: ISO 8601 Zulu dateTime only; no other unit documented.",
+    "variants.ui set to 'api' because this is Kafka Message Bus telemetry reference content."
+  ]
 }

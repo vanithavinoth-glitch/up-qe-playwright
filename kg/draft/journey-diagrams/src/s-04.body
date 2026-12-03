@@ -11,7 +11,7 @@ subgraph UIP["FlexPlus UI - account-level primary subscription only"]
 end
 subgraph APIP["REST API - resource subscription"]
   pre2["Prerequisite<br/>Selected resource exists"]:::pre
-  a1["Build SubscriptionCreateRequest<br/>Required: start_date, resource_id, resource_type<br/>program_id present but not listed as required"]:::api
+  a1["Build SubscriptionCreateRequest<br/>Required: start_date, resource_id, resource_type,<br/>program_id, subscription_type"]:::api
   a2["POST /api/configuration/v1/subscriptions"]:::api
   pre2 --> a1 --> a2
 end
@@ -19,9 +19,10 @@ sub["Resource subscribed to program"]:::done
 chk["Outcome check<br/>API documents a success response<br/>UI has no explicit success assertion"]:::gap
 nxt["Used by EVT-01 to EVT-04 targeting"]:::ref
 q1["SME Q1: Supported resource types and request fields in this tenant / API version?"]:::q
-q2["SME Q2: Is a subscription valid without program_id? How is the program linked?"]:::q
+q2["SME Q2: Bulk Secondary examples omit parent_subscription_id<br/>but the page marks it required. Which rule applies?"]:::q
 q3["SME Q3: Approved UI procedure for service-point or device subscriptions? Not inferred from account route"]:::q
 q4["SME Q4: Post-subscription verification for operators?"]:::q
+q5["SME Q5: Where does contract acceptance appear in the UI or API flow?<br/>How is the unique-device-set rule for overlapping events enforced?"]:::q
 start --> pre0 --> d1
 d1 -->|UI| pre1
 d1 -->|API| pre2
@@ -32,5 +33,12 @@ q1 -.-> a1
 q2 -.-> a1
 q3 -.-> d1
 q4 -.-> chk
+q5 -.-> sub
 more["Stage 5 redo API operations (mapped by name)<br/>POST /subscriptions/search (medium)<br/>PATCH /subscriptions/{subscription_id} (medium)<br/>contract-commitments (low)"]:::api
 a2 -.- more
+csvv["Stage 7a CSV variant (see S-08)<br/>CT records: resource_type A/S/D + resource_identifier + program_identifier<br/>Way 1 with contract_identifier column; way 2 without<br/>Upload role and UI path not documented"]:::note
+csvq["Conflict: ressub_csv says two ways but lists three;<br/>type code CT vs C in recordtype_csv"]:::gap
+csvq2["SME Q6: Which roles may upload CT records?<br/>Does the FlexPlus Upload CSV page accept CT? CT or C?"]:::q
+csvv -.-> d1
+csvq -.-> csvv
+csvq2 -.-> csvv

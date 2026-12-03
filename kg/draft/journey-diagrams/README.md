@@ -27,6 +27,9 @@ For each diagram: **Approve / Needs changes / Reject**, plus answers to the red 
 | S-05 EVSE + SubMeter subscription | s-05.png |
 | S-06 Read ingested device telemetry (stage 3) | s-06.png |
 | S-07 Enroll a customer in FlexSaver (stage 4) | s-07.png |
+| S-08 Bulk CSV upload (stage 7a) | s-08.png |
+| S-09 Market product (stage 7b) | s-09.png |
+| S-10 Simulated site operation, API-only candidate (stage 7b) | s-10.png |
 | SET-02 Onboard device (overview) | set-02.png |
 | SET-02a Thermostat onboarding | set-02a.png |
 | SET-02b Batteries, water heaters, EV, API-only, enrollment-only | set-02b.png |
@@ -41,6 +44,9 @@ For each diagram: **Approve / Needs changes / Reject**, plus answers to the red 
 | EVT-04 Event portfolio | evt-04.png |
 | EVT-05 Manage events | evt-05.png |
 | EVT-06 Event REST API | evt-06.png |
+| EVT-07 Flexibility commitment event (stage 7b) | evt-07.png |
+| EVT-08 Absolute power commitment event (stage 7b) | evt-08.png |
+| EVT-09 Frequency response (FCAS) event (stage 7b) | evt-09.png |
 | MM-01 Monitor | mm-01.png |
 | MM-02 Baseline and M&V | mm-02.png |
 | MM-03 Event results | mm-03.png |

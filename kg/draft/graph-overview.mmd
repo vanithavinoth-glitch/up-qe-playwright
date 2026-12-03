@@ -10,11 +10,14 @@ flowchart TB
     S03["S-03 · Create program"]
     S04["S-04 · Subscribe resources"]
     S05["S-05 · EVSE + SubMeter subscription"]
+    S09["S-09 · Market product"]
   end
 
   subgraph SHARED[Shared and customer]
     S06["S-06 · Read device telemetry"]
     S07["S-07 · Enroll in FlexSaver"]
+    S08["S-08 · Bulk CSV upload"]
+    S10["S-10 · Simulated site operation API"]
   end
 
   subgraph EVENTS[EVENTS]
@@ -24,6 +27,9 @@ flowchart TB
     EVT04["EVT-04 · Event portfolio"]
     EVT05["EVT-05 · Manage events"]
     EVT06["EVT-06 · Event REST API"]
+    EVT07["EVT-07 · Flexibility commitment"]
+    EVT08["EVT-08 · Absolute power commitment"]
+    EVT09["EVT-09 · Frequency response FCAS"]
   end
 
   subgraph MEASURE[MONITOR & MEASURE]
@@ -39,13 +45,25 @@ flowchart TB
   end
 
   S01 --> SET02
-  S02 -.-> SET02
+  S02 --> SET02
 
   SET02 -.-> S05
   S03 -.-> S05
   S05 -.-> MM02
   S06 -.-> SET02
   S07 -.-> SET02
+
+  S09 --> EVT07
+  S09 --> EVT08
+  S09 --> EVT09
+  S03 -.-> EVT07
+  S04 -.-> EVT07
+  S03 -.-> EVT08
+  S03 -.-> EVT09
+  EVT07 -.-> EVT03
+  S08 -.-> S04
+  S08 -.-> SET02
+  S08 -.-> S01
 
   S01 -.-> EVT01
   SET02 -.-> EVT01
@@ -59,7 +77,8 @@ flowchart TB
   S04 -.-> EVT03
   S03 --> EVT04
   S04 -.-> EVT04
-  S03 -.-> EVT06
+  S03 --> EVT06
+  S03 -.-> EVT05
   S04 -.-> EVT06
 
   EVT01 -.-> EVT05
@@ -71,10 +90,10 @@ flowchart TB
   S04 -.-> MM01
   S03 --> MM02
   EVT01 --> MM03
-  EVT02 -.-> MM03
-  EVT03 -.-> MM03
-  EVT04 -.-> MM03
-  MM02 -.-> MM03
+  EVT02 --> MM03
+  EVT03 --> MM03
+  EVT04 --> MM03
+  MM02 --> MM03
   EVT06 -.-> MM03
 
   S01 -.-> ADM01
@@ -82,8 +101,8 @@ flowchart TB
   ADM01 -.-> ADM02
   S01 -.-> ADM02
   SET02 -.-> ADM02
-  EVT01 -.-> ADM03
-  EVT04 -.-> ADM03
+  ADM03 -.-> EVT01
+  ADM03 -.-> EVT04
 
   classDef setup fill:#eef7ff,stroke:#2563eb,stroke-width:1.5px
   classDef program fill:#ecfdf5,stroke:#059669,stroke-width:1.5px
@@ -93,8 +112,8 @@ flowchart TB
   classDef shared fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px
 
   class S01,S02,SET02 setup
-  class S03,S04,S05 program
-  class EVT01,EVT02,EVT03,EVT04,EVT05,EVT06 events
+  class S03,S04,S05,S09 program
+  class EVT01,EVT02,EVT03,EVT04,EVT05,EVT06,EVT07,EVT08,EVT09 events
   class MM01,MM02,MM03 measure
   class ADM01,ADM02,ADM03 admin
-  class S06,S07 shared
+  class S06,S07,S08,S10 shared

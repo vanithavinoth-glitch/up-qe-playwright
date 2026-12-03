@@ -1,0 +1,124 @@
+{
+  "source": "src/xmlsrc/flex2020/mkt_concept.dita",
+  "title": "Overview of Flex market products",
+  "variants": { "ui": "flexplus", "note": "Concept topic: no procedures; no API operation named." },
+  "entities": [
+    {
+      "id": "market-product",
+      "fields": [
+        {
+          "name": "Definition",
+          "required": false,
+          "rule": "A logical entity that provides specific rules for scheduling and dispatching assets, defined per market regulations and restrictions",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "conbody, first paragraph", "quote": "A market product within Flex is a logical entity that provides specific rules for scheduling and dispatching assets." }]
+        },
+        {
+          "name": "Product type",
+          "required": true,
+          "allowed": ["DYNAMIC_FREQUENCY_RESPONSE", "EVENT_BASED"],
+          "rule": "Flex offers two types of market products",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "Types of market products", "quote": "Flex offers two types of market products:" }]
+        },
+        {
+          "name": "Commitment type (EVENT_BASED)",
+          "required": true,
+          "allowed": ["FLEXIBILITY_BASED", "ABSOLUTE_POWER_DISPATCH"],
+          "rule": "EVENT_BASED products support these commitment types",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "Types of market products", "quote": "The EVENT_BASED products support the following commitment types:" }]
+        },
+        {
+          "name": "Droop curve (DYNAMIC_FREQUENCY_RESPONSE)",
+          "required": true,
+          "rule": "Each DYNAMIC_FREQUENCY_RESPONSE market product is associated with a droop curve",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE", "quote": "Each DYNAMIC_FREQUENCY_RESPONSE market product is associated with a droop curve." }]
+        }
+      ]
+    },
+    {
+      "id": "droop-curve",
+      "fields": [
+        {
+          "name": "low start / low stop / high start / high stop thresholds",
+          "required": false,
+          "rule": "A market product can specify high start-high stop thresholds, low start-low stop thresholds, or both",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE", "quote": "specifies the high start-high stop thresholds, low start-low stop thresholds, or both" }]
+        },
+        {
+          "name": "Nominal frequency (example)",
+          "required": false,
+          "rule": "Example uses 50 Hz nominal, 49.9 Hz low and 50.1 Hz high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "DYNAMIC_FREQUENCY_RESPONSE, example", "quote": "the nominal grid frequency is set at 50 Hz." }]
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Associated market products",
+          "required": false,
+          "rule": "A program can have more than one market product; device eligibility is limited to the program's market products",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "Programs with multiple market products", "quote": "You can configure a program with more than one market product." },
+            { "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "conbody", "quote": "Under a program, devices can only be eligible to the market products that are associated with the program." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "fields": [
+        {
+          "name": "Associated market products",
+          "required": false,
+          "rule": "Each device can be associated with all or a subset of the program's market products",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "conbody", "quote": "Each device can be associated with all or a subset of the market products associated with the program." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "concepts": [
+    {
+      "id": "event-based-market-product-use",
+      "name": "EVENT_BASED market products deliver flexibility or absolute power via scheduled events",
+      "variants": { "ui": "flexplus" },
+      "event_types": [
+        {
+          "name": "FLEXIBILITY_BASED",
+          "behavior": "Flexibility relative to a baseline",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "EVENT_BASED", "quote": "Flexibility relative to a baseline." }]
+        },
+        {
+          "name": "ABSOLUTE_POWER_DISPATCH",
+          "behavior": "Absolute power without any reference baseline",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "EVENT_BASED", "quote": "Absolute power without any reference baseline." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Market product capability is FlexPlus UI only",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "note", "quote": "You can use the market product capability only with the FlexPlus UI." }]
+        },
+        {
+          "text": "Do not use the classic Flex UI for market product operations, such as updating or deleting events that depend on market products",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "mkt-droms-limitation", "quote": "Don't use the classic Flex UI for any market product operations" }]
+        },
+        {
+          "text": "A program can combine DYNAMIC_FREQUENCY_RESPONSE and EVENT_BASED market products; multiple DYNAMIC_FREQUENCY_RESPONSE products each use a unique set of devices and a unique droop curve",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "Programs with multiple market products", "quote": "You can assign a combination of the DYNAMIC_FREQUENCY_RESPONSE and EVENT_BASED market products to a program." },
+            { "file": "src/xmlsrc/flex2020/mkt_concept.dita", "locator": "Programs with multiple market products", "quote": "Each market product, in this case, uses a unique set of devices to respond to a unique droop curve." }
+          ]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Capability note: mkt_concept.dita says market products are 'only with the FlexPlus UI'; abs_power_commit.dita says absolute power dispatch is available 'only with the FlexPlus UI or REST APIs'. No API operation for market products is named here (not documented).",
+    "No program types are named in this topic as supporting market products; abs_power_commit.dita/mkt_prod_create.dita name 'DERMS - Aggregate Flexible Capacity - Energy Storage' (not documented here).",
+    "Example text: 'Test_device_1 and Test_device_2 are each eligible for product_A, product_B, and product_C' while the next bullets give each device a subset association; 'eligible' vs 'associated' wording is used inconsistently (example vs the rule paragraph).",
+    "Droop-curve prose: 'brought down to at least 50.1 Hz' for high frequency and 'back to at least 49.9 Hz' for low frequency - the example wording ('at least') is ambiguous for the high-frequency case; not resolved.",
+    "The topic prolog <category> is empty and the topic defines no procedures (0 tasks)."
+  ]
+}

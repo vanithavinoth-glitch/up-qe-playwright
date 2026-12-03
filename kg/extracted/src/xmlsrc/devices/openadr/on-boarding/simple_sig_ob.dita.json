@@ -90,7 +90,7 @@
     }
   ],
   "constraints": [
-    { "text": "For Mysa, the Flex identifier must match the Mysa device ID, OEM must be Mysa, resource_id must be the Mysa home ID, and vendor_device_identifier is recommended when an account has multiple Mysa devices.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/simple_sig_ob.dita", "locator": "OEM-specific guidelines", "quote": "The unique identifier of the device in Flex ... matches the Mysa device ID." }] },
+    { "text": "For Mysa, the Flex identifier must match the Mysa device ID, OEM must be Mysa, resource_id must be the Mysa home ID, and vendor_device_identifier is recommended when an account has multiple Mysa devices.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/simple_sig_ob.dita", "locator": "OEM-specific guidelines", "quote": "matches the Mysa device ID." }] },
     { "text": "Flex supports these OEM values: Encycle, EnelX, EVGateway, EvoCharge, Mysa, SkyCentrics, SWTCH, and Other.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "openadr-oem-values", "quote": "Encycle" }, { "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "openadr-oem-values", "quote": "SWTCH" }] },
     { "text": "Resource groups based on VEN IDs, VEN group IDs, or resource IDs enable event scheduling for selected target devices.", "evidence": [{ "file": "src/xmlsrc/devices/openadr/on-boarding/simple_sig_ob.dita", "locator": "Optional: Create resource groups", "quote": "schedule events that take effect on only a specific set of target devices" }] }
   ],

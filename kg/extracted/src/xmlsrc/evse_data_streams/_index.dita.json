@@ -1,43 +1,96 @@
 {
-  "source_file": "_index.dita",
+  "source": "src/xmlsrc/evse_data_streams/_index.dita",
   "title": "EVSE data streams",
-  "shortdesc": "Flex offers a range of device models (like ChargePoint, NewMotion, and JET Charge) to enable EVSE owners to participate in DR programs. In addition to program setup and device on-boarding, a DR program for EVSE often depends on a set of telemetry data streams that indicate different characteristics of an EVSE unit. You can use this set of reserved data streams to ingest EVSE-specific telemetry data to Flex.",
+  "variants": { "ui": "api" },
   "entities": [
-    "meter",
-    "telemetry",
-    "device",
-    "EVSE",
-    "charging session",
-    "Message Bus"
+    {
+      "id": "evse-telemetry-message",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.telemetry",
+      "fields": [
+        { "name": "message_id", "required": true, "type": "string", "unit": "not documented", "rule": "The unique ID of the message.",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Standard time series message format > Message parameters, message_id", "quote": "The unique ID of the message." }] },
+        { "name": "timestamp_utc", "required": true, "type": "datetime", "unit": "UTC, ISO 8601 Zulu", "rule": "Time when the message is created",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Message parameters, timestamp_utc", "quote": "The time (in UTC) when the message is created." }] },
+        { "name": "tenant_uid", "required": true, "type": "string", "unit": "not documented", "rule": "Unique ID of your Flex deployment; obtain from AutoGrid Customer Success",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Message parameters, tenant_uid", "quote": "Unique ID of your Flex deployment. Obtain this ID from AutoGrid Customer Success." }] },
+        { "name": "source", "required": true, "type": "string", "unit": "not documented", "rule": "Unique ID of the message source for auditing and traceability",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Message parameters, source", "quote": "Unique ID that represents the source of the message. This is useful for auditing and traceability purposes." }] },
+        { "name": "stream_type", "required": true, "type": "enum", "unit": "not documented", "rule": "One of the reserved EVSE stream names",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Message parameters, stream_type", "quote": "Provide one of the reserved stream names." }] },
+        { "name": "payload", "required": true, "type": "array of objects", "unit": "not documented", "rule": "Each object contains a telemetry data point with other relevant details",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Message parameters, payload", "quote": "An array JSON objects, with each object containing a telemetry data point with other relevant details." }] },
+        { "name": "payload[].identifier", "required": true, "type": "string", "unit": "not documented", "rule": "Identifier of the EVSE device; must match the device UID of the EVSE in Flex",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "payload, identifier", "quote": "This identifier must match the device UID of the EVSE in Flex." }] },
+        { "name": "payload[].value", "required": true, "type": "float (per standard format; typed per stream elsewhere)", "unit": "per stream", "rule": "The telemetry data point or measurement to ingest",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "payload, value", "quote": "The telemetry data point or measurement that you want to ingest to Flex." }] },
+        { "name": "payload[].timestamp_utc", "required": true, "type": "datetime", "unit": "UTC, ISO 8601 Zulu", "rule": "Usually when the measure was read from the EVSE; in exceptional cases the start or end of an interval",
+          "evidence": [
+            { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "payload, timestamp_utc", "quote": "Usually, the parameter indicates time (in UTC) when this measure was read from the EVSE device." },
+            { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "payload, timestamp_utc", "quote": "However, there are exceptional cases where the value indicates the start or end time of an interval." }
+          ] }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "body", "quote": "build a publisher to stream messages to the from.<TENANT_ID>.telemetry topic of the Flex Message Bus." }
+      ]
+    },
+    {
+      "id": "evse-data-categories",
+      "direction": "Message Bus, publish to Flex on from.<TENANT_ID>.telemetry",
+      "fields": [
+        { "name": "Session data points", "required": null, "rule": "Recommended: ingest for every charging session; detailed in session_data.dita",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Guidelines for ingesting EVSE data", "quote": "AutoGrid recommends that you ingest session data points" }] },
+        { "name": "Interval data points", "required": null, "rule": "Recommended: ingest for all intervals within each charging session; detailed in interval_data.dita",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Guidelines for ingesting EVSE data", "quote": "A charging session can include multiple intervals." }] },
+        { "name": "Instantaneous data points", "required": null, "rule": "Recommended: several for each charging session; detailed in inst_data.dita",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Guidelines for ingesting EVSE data", "quote": "Flex groups EVSE data in three key categories:" }] }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Reserved telemetry data streams for EVSE", "quote": "Use one of these reserved stream names for each attribute." }
+      ]
+    }
   ],
   "tasks": [
-    "Query telemetry data",
-    "Query meter data",
-    "Ingest EVSE data"
+    {
+      "id": "ingest-evse-telemetry-to-flex",
+      "name": "Ingest EVSE telemetry data streams to Flex",
+      "variants": { "ui": "api" },
+      "operates_on": ["evse-telemetry-message", "evse-data-categories"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        "Build a publisher to stream messages to the from.<TENANT_ID>.telemetry topic of the Flex Message Bus",
+        "Use the standard time series message format for these messages",
+        "Use one of the reserved stream names for each EVSE attribute",
+        "Ingest session data points for every charging session, interval data points for all intervals within each session, and several instantaneous data points per session (recommended)"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "body", "quote": "build a publisher to stream messages to the from.<TENANT_ID>.telemetry topic of the Flex Message Bus." },
+        { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "body", "quote": "Use the standard time series message format for these messages." },
+        { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Reserved telemetry data streams for EVSE", "quote": "Use one of these reserved stream names for each attribute." },
+        { "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Guidelines for ingesting EVSE data", "quote": "and several instantaneous data points" }
+      ],
+      "preconditions": [
+        { "needs": "evse-device-onboarded-in-flex-with-matching-device-uid", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "payload, identifier", "quote": "This identifier must match the device UID of the EVSE in Flex." }] },
+        { "needs": "tenant_uid-from-autogrid-customer-success", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "Message parameters, tenant_uid", "quote": "Obtain this ID from AutoGrid Customer Success." }] },
+        { "needs": "kafka-client-connected-to-flex-message-bus", "basis": "implied", "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "body", "quote": "For more information about the Flex Message Bus, see" }] }
+      ],
+      "constraints": [
+        { "text": "Recommended 10 to 25 data points per message payload; above 25 Flex may take longer or reject the message (conref from amb-prod-tele.dita#payload-limit).", "evidence": [{ "file": "src/xmlsrc/amb/amb-prod-tele.dita", "locator": "Message payload (id payload-limit)", "quote": "it's recommended that you publish messages with between 10 and 25 data points in the message payload." }] },
+        { "text": "payload timestamp_utc normally means the read time; for some streams it is the start or end of an interval.", "evidence": [{ "file": "src/xmlsrc/evse_data_streams/_index.dita", "locator": "payload, timestamp_utc", "quote": "However, there are exceptional cases where the value indicates the start or end time of an interval." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
   ],
-  "preconditions": {
-    "stated": [],
-    "implied": [
-      "Flex tenant provisioned",
-      "EVSE devices onboarded to Flex",
-      "EVSE devices present"
-    ],
-    "inferred": []
-  },
-  "constraints": [
-    "Topic-based message routing",
-    "Tenant-scoped access control"
-  ],
-  "data_formats": [],
-  "api_links": [
-    "Topic: from.<TENANT_ID>.telemetry (Producer)"
-  ],
-  "stream_types": [],
-  "variants": {
-    "ui": "api"
-  },
-  "customer_types": [
-    "EVSE Operator"
-  ],
-  "raw_content_summary": "3349 characters of content extracted. Key topics: meter, telemetry, device"
+  "open_questions": [
+    "No REST API operation is named in this topic or its data-point topics: not documented. Direction is Message Bus (publish) only.",
+    "The standard message format (conref from amb-prod-tele.dita#ag-standard-ts-msg) types payload value as float, while several EVSE streams are strings, booleans, dateTimes or integers (see inst_data, interval_data, session_data).",
+    "This topic says tenant_uid is obtained from 'AutoGrid Customer Success' while amb topics say 'Uplight Flex Customer Success'.",
+    "The message parameter list marks all fields Required but does not state allowed stream_type values here; they are in the sibling data-point topics.",
+    "variants.ui set to 'api' because this is Kafka Message Bus ingestion; the identifier rule refers to the EVSE device UID in Flex.",
+    "The three guideline statements recommend (not require) ingestion of each data category; no minimum set is stated."
+  ]
 }

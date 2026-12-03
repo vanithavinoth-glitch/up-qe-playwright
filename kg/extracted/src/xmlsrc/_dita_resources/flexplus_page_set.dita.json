@@ -1,0 +1,78 @@
+{
+  "source": "src/xmlsrc/_dita_resources/flexplus_page_set.dita",
+  "title": "Re-usable snippets for FlexPlus pages",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "flexplus-list-page",
+      "snippet_ids": ["progsel", "record-mgmt", "searchexp"],
+      "fields": [
+        { "name": "Per Page selector", "required": "not documented", "rule": "Chooses the maximum number of records on a single page", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 1", "quote": "Use the Per Page selector at the bottom to choose the maximum number of records on a single page." }] },
+        { "name": "date range", "required": "not documented", "rule": "The page shows data only for the selected date range; options include Custom (start and end dates)", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 3", "quote": "The page shows data only for the selected date range." }] },
+        { "name": "search", "required": "not documented", "rule": "Substring search; the resource searched for must start with the keyword", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#searchexp", "quote": "The resource you're searching for must start with the search keyword." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "select-programs-to-display-flexplus",
+      "name": "Select a subset of programs to display on a FlexPlus page",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Page prompt on first visit or new login session > Select Programs",
+      "steps": [
+        "Click Select Programs",
+        "Pick the programs of interest in the Select Program window",
+        "Click Submit",
+        "Alternatively, to load the entire set of existing programs, click Continue"
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#progsel, para 2", "quote": "click Select Programs, pick the programs of your interest in the Select Program window, and then click Submit." },
+        { "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#progsel, para 2", "quote": "to load the entire set of existing programs, click Continue." }
+      ],
+      "preconditions": [
+        { "needs": "many-programs-in-tenant-so-prompt-appears", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#progsel, para 1", "quote": "The prompt appears if you have many programs in your Flex tenant." }] }
+      ],
+      "constraints": [
+        { "text": "The prompt appears only on first visit or in a new login session.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#progsel, para 1", "quote": "When visiting for the first time or browsing with new login session" }] }
+      ],
+      "outcomes": [
+        { "text": "The page stays compact and easily navigable.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#progsel, para 2", "quote": "To keep the page compact and easily navigable" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "set-date-range-flexplus-page",
+      "name": "Set the date range on a FlexPlus page",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": [],
+      "ui_path": "Date or date range displayed at the top of the table",
+      "steps": [
+        "Click the date or date range displayed at the top of the table; the Select Date Range window opens",
+        "Select one of the available options; if Custom, specify start and end dates on the calendar screen",
+        "Click Set Range"
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 3, step 1", "quote": "Click the date or date range displayed at the top of the table. The Select Date Range window opens." },
+        { "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 3, step 2", "quote": "If you select Custom, specify the start and end dates on the calendar screen that appears." },
+        { "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 3, step 3", "quote": "Click Set Range." }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Other record-management controls on the page: page bar for navigation, sort by clicking column headers highlighted in blue, sort by type and status.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullets 2, 4", "quote": "Sort the data in the table by clicking any column header that's highlighted in blue." }, { "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 5", "quote": "Sort records by type and status." }] }
+      ],
+      "outcomes": [
+        { "text": "The page shows data only for the selected date range.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexplus_page_set.dita", "locator": "div#record-mgmt, bullet 3", "quote": "The page shows data only for the selected date range." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Snippet source: topic id flexplus_page_set; conref ids progsel, record-mgmt, searchexp. The snippet text does not name which pages reuse it ('this page' is not identified).",
+    "Which columns can be sorted and what 'type and status' sorting covers is not documented.",
+    "The snippet text contains the typo 'date rage'; no effect on content.",
+    "Search scope (which resources or fields) is not documented."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "src/xmlsrc/_dita_resources/reports_snippets.dita",
+  "title": "Re-usable snippets for the Flex analytics reports topics",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "downloaded-report-data-file",
+      "snippet_ids": ["csv-data-format-1", "csv-data-format-2"],
+      "fields": [
+        { "name": "format (csv-data-format-1)", "required": "not documented", "rule": "Fields and values appear in a tab-separated format", "evidence": [{ "file": "src/xmlsrc/_dita_resources/reports_snippets.dita", "locator": "topic#notes, note#csv-data-format-1", "quote": "In the downloaded data file, fields and values appear in a tab-separated format." }] },
+        { "name": "format (csv-data-format-2)", "required": "not documented", "rule": "Fields and values in a downloaded CSV file appear in a tab-separated format", "evidence": [{ "file": "src/xmlsrc/_dita_resources/reports_snippets.dita", "locator": "topic#notes, note#csv-data-format-2", "quote": "In the downloaded CSV data file, fields and values appear in a tab-separated format." }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Snippet source: topic id reports with nested topic id notes; conref ids csv-data-format-1 and csv-data-format-2. The snippet text does not name which topics reuse it; the body of the parent topic reads only 'Placeholder.' (not documented).",
+    "Wording conflict, not resolved: csv-data-format-2 calls the file a 'CSV data file' but says its values are tab-separated.",
+    "UI variant and which reports produce these downloads are not documented; tagged unknown."
+  ]
+}

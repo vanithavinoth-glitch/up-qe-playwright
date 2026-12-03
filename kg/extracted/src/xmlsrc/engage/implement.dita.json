@@ -97,7 +97,7 @@
             {
               "file": "src/xmlsrc/engage/implement.dita",
               "locator": "Prerequisites > ol > li 2",
-              "quote": "Create necessary accounts and service points in the Flex for customers to participate."
+              "quote": "Create necessary accounts and service points in the Flex for your residential, commercial, and industrial customers to participate."
             }
           ]
         },
@@ -121,7 +121,7 @@
             {
               "file": "src/xmlsrc/engage/implement.dita",
               "locator": "shortdesc",
-              "quote": "AutoGrid's Customer Success team helps you create the Engage portal deployment."
+              "quote": "AutoGrid's Customer Success team helps you create the Engage portal deployment that reflects your company's branding guidelines."
             }
           ]
         },
@@ -241,7 +241,7 @@
             {
               "file": "src/xmlsrc/engage/implement.dita",
               "locator": "Adding contacts by uploading a CSV file > step 1",
-              "quote": "Create a CSV file with an editor, and then add rows of data, one for each contact."
+              "quote": "Create a CSV file with an editor, and then add rows of data, one for each contact, by following the information in the Contact section."
             }
           ]
         }
@@ -296,7 +296,7 @@
             {
               "file": "src/xmlsrc/engage/implement.dita",
               "locator": "User sign-up procedure",
-              "quote": "The required sign-up details depend on your Engage instance configuration."
+              "quote": "The required sign-up details in the Set up screen depend on your Engage instance configuration."
             }
           ]
         },
@@ -306,7 +306,7 @@
             {
               "file": "src/xmlsrc/engage/implement.dita",
               "locator": "User sign-up procedure",
-              "quote": "Sign up with email or phone, Sign up with zip code, Sign up with address, Sign up with zip and address."
+              "quote": "Sign up with email or phone Sign up with zip code Sign up with address Sign up with zip and address"
             }
           ]
         }

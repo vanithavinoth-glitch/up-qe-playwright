@@ -1,0 +1,621 @@
+{
+  "source": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita",
+  "title": "Annual DCM ratchet optimization",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DERMS - Aggregate Flexible Capacity - Energy Storage"],
+          "rule": "Program must be of this type for the annual DCM ratchet use case",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 1", "quote": "Configure a DERMS - Aggregate Flexible Capacity - Energy Storage program." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "service-point",
+      "fields": [
+        {
+          "name": "Annual DCM Ratchet Enabled (with Demand Charge Management Enabled)",
+          "required": true,
+          "rule": "Both options are selected in the Local Bill Optimization section of each service point; only one of annual ratchet or monthly DCM can be active per service point",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Enable the annual DCM ratchet feature, FlexPlus UI step 4", "quote": "Annual DCM Ratchet Enabled" },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Intro note (important)", "quote": "you can only have either the annual DCM ratchet or monthly DCM optimization at a single time" }
+          ]
+        },
+        {
+          "name": "Rate plan association",
+          "required": true,
+          "rule": "Each service point under the program is associated with the rate plan; only one rate plan per service point",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Associate service points with a rate plan", "quote": "Associate each service point under your program with the rate plan created in the section above." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref)", "quote": "You can associate only one rate plan with a service point." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "fields": [
+        {
+          "name": "controllable",
+          "required": true,
+          "allowed": ["true"],
+          "rule": "All DERs subscribed to the program must be remotely controllable; controllable property of each DER set to true",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 3", "quote": "Make sure that the controllable property of each DER is set to true." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "site-load-history",
+      "fields": [
+        {
+          "name": "LOAD_POWER_ACTUAL stream (site meter, device ID in payload)",
+          "required": true,
+          "rule": "At least one year of historical site load data ingested; use the site meter's device ID in the message payload or API request body",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 2", "quote": "While ingesting the data, use the site meter's device ID in the message payload or API request body." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 2", "quote": "Make sure to ingest at least last one year's historical data by using the LOAD_POWER_ACTUAL stream for your site meters" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate-plan",
+      "fields": [
+        {
+          "name": "Name",
+          "required": true,
+          "rule": "Type a name; Flex assigns an auto-generated ID",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a_plan (conref), step 4", "quote": "Type a name, and then click Submit." }
+          ]
+        },
+        {
+          "name": "DCM rate tier (Tier name, Price, start/end time, day type)",
+          "required": true,
+          "rule": "Tiers created under Demand Charge Management; the predefined peak period is represented by one of the rate tiers",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Configure rate plans, step 2.3 tip", "quote": "The predefined peak period is represented by one of the rate tiers within your rate plan." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "dcm-rates (conref), step 4", "quote": "In the default row, type a name under the Tier column and type the price under the Price column." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analytics-profile",
+      "fields": [
+        {
+          "name": "Real time baseline aggregation profile / Load Data Aggregation methodology",
+          "required": true,
+          "rule": "Training schedule: status Enabled, Aggregation Start 1, Aggregation End 365",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger the model-training process, FlexPlus step 7", "quote": "set Aggregation Start to 1, set Aggregation End to 365" }
+          ]
+        },
+        {
+          "name": "Gross load profile / Gross Load Seasonal Persistence Forecast methodology",
+          "required": true,
+          "rule": "Forecasting schedule with status Enabled, other settings default",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger additional forecasting process, FlexPlus step 5", "quote": "Select Gross load as the profile type and Gross Load Seasonal Persistence Forecast as the methodology" }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ingest-historical-site-load-data",
+      "name": "Ingest at least one year of historical site load data (LOAD_POWER_ACTUAL)",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["service-point", "device"],
+      "creates": ["site-load-history"],
+      "ui_path": "not documented",
+      "steps": [
+        {
+          "text": "Ingest at least the last one year of historical data via the LOAD_POWER_ACTUAL stream for the site meters, using the site meter's device ID in the payload or request body",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 2", "quote": "While ingesting the data, use the site meter's device ID in the message payload or API request body." }
+          ]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "service-point-with-site-meter-per-site",
+          "basis": "stated",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 2", "quote": "each site is represented by a service point within the program" }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "For new sites or cases without historical data, contact Uplight Flex Client Success",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 2 tip", "quote": "For new sites or cases where historical data isn't available, contact Uplight Flex Client Success." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        {
+          "name": "ingestion operation for LOAD_POWER_ACTUAL (not named; 'message payload or API request body')",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Prerequisites, bullet 2", "quote": "message payload or API request body" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "create-rate-plan-with-dcm-tiers",
+      "name": "Create a rate plan with DCM rate tiers that define the peak demand interval",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["rate-plan"],
+      "ui_path": "Resources > Rate Plans > + > (open plan) > Manage Tiers > Demand Charge Management",
+      "steps": [
+        {
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a_plan (conref), step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "text": "Click Resources, select Rate Plans",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a_plan (conref), step 2", "quote": "To add a new rate plan, click Resources, and then select Rate Plans." }]
+        },
+        {
+          "text": "Click the plus icon; Add Rate Plan window opens",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a_plan (conref), step 3", "quote": "The Add Rate Plan window opens." }]
+        },
+        {
+          "text": "Type a name and click Submit",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a_plan (conref), step 4", "quote": "Type a name, and then click Submit." }]
+        },
+        {
+          "text": "From the Rate Plans list, open the new plan (Edit Rate Plan window)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Configure rate plans, step 2.1", "quote": "From the Rate Plans list, navigate to the new rate plan, and then click the plan." }]
+        },
+        {
+          "text": "Click Manage Tiers",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Configure rate plans, step 2.2", "quote": "Click Manage Tiers. The Manage Rate Plan Tiers window opens." }]
+        },
+        {
+          "text": "Select Demand Charge Management",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Configure rate plans, step 2.3", "quote": "Select Demand Charge Management." }]
+        },
+        {
+          "text": "Pick a day type, click the plus icon, type Tier name and Price in the default row; optionally Add Tier and adjust start and end times",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "dcm-rates (conref), step 3", "quote": "Against the day type of your choice, click the plus icon." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "dcm-rates (conref), step 5", "quote": "type a name for the new tier under the Tier column and adjust the start and end times." }
+          ]
+        },
+        {
+          "text": "Click Publish",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "dcm-rates (conref), step 6", "quote": "Click Publish." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "peak-demand-interval-known",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Configure rate plans, intro", "quote": "Create and configure rate plans with tiers that define the peak demand interval." }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Day types: Default, Weekday, Weekend, Saturday, Sunday, Holiday; more specific tier wins on overlap",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "dcm-rates (conref), step 2", "quote": "Flex gives preference to the more specific rate tier configuration." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "New rate plan appears in the Rate Plans list with an auto-generated ID",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_1a_plan (conref), step 4", "quote": "Flex assigns an auto-generated ID to the newly created rate plan." }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "associate-service-points-with-rate-plan",
+      "name": "Associate each service point under the program with the rate plan",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point", "rate-plan"],
+      "creates": [],
+      "ui_path": "Resources > Service Points > <service point> > Rate Plans > +",
+      "steps": [
+        {
+          "text": "Log on to the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref), step 1", "quote": "Log on to the FlexPlus UI." }]
+        },
+        {
+          "text": "Click Resources, select Service Points",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref), step 2", "quote": "Click Resources, and then select Service Points." }]
+        },
+        {
+          "text": "Navigate to the service point",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref), step 3", "quote": "Navigate to the service point of your choice." }]
+        },
+        {
+          "text": "Go to the Rate Plans page within the service point",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref), step 4", "quote": "Go to the Rate Plans page within the service point." }]
+        },
+        {
+          "text": "Click the plus icon; Select Rate Plan window opens",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref), step 5", "quote": "The Select Rate Plan window opens." }]
+        },
+        {
+          "text": "Click an available rate plan, then click Select",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref), step 6", "quote": "Click an available rate plan, and then click Select." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "rate-plan-created-in-previous-section",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Associate service points with a rate plan", "quote": "the rate plan created in the section above" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Only one rate plan per service point; Switch Rate Plan changes it",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_2a (conref)", "quote": "Click Switch Rate Plan to choose a different rate plan." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        {
+          "name": "service_point_rate_plans API (path/method not named in the snippet)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "rate_planpage_note2 (conref)", "quote": "to create the rate plans - service point association" }]
+        }
+      ]
+    },
+    {
+      "id": "enable-annual-dcm-ratchet-flexplus",
+      "name": "Enable the annual DCM ratchet on each service point (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point"],
+      "creates": [],
+      "ui_path": "Resources > Service Points > <service point> > Overview > edit (pencil) > Local Bill Optimization",
+      "steps": [
+        {
+          "text": "Navigate to the service point (Resources > Service Points)",
+          "evidence": [
+            { "file": "src/xmlsrc/service_points/view_sps.dita", "locator": "flexplus-view-sp1 (conref), step 1", "quote": "Click Resources." },
+            { "file": "src/xmlsrc/service_points/view_sps.dita", "locator": "flexplus-view-sp1 (conref), step 2", "quote": "Select the Service Points option." }
+          ]
+        },
+        {
+          "text": "On the Overview page click the edit (pencil) icon; Edit Service Point window opens",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Enable the annual DCM ratchet feature, FlexPlus step 2", "quote": "On the Overview page, click the edit (pencil) icon." }]
+        },
+        {
+          "text": "Expand the Local Bill Optimization section",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 3", "quote": "Expand the Local Bill Optimization section." }]
+        },
+        {
+          "text": "Select Demand Charge Management Enabled and Annual DCM Ratchet Enabled",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 4", "quote": "Demand Charge Management Enabled" }]
+        },
+        {
+          "text": "Click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 5", "quote": "Click Submit." }]
+        },
+        {
+          "text": "Repeat for other service points under the program",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 6", "quote": "Repeat the steps for other service points under your program." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "service-point-in-program",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 6", "quote": "other service points under your program" }]
+        },
+        {
+          "needs": "service-point-associated-with-dcm-rate-plan",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Configuration, Associate service points with a rate plan", "quote": "Associate each service point under your program with the rate plan created in the section above." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Selecting both options enables only annual ratchet optimization, not standard monthly demand charge optimization",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 4 note (form-note)", "quote": "selecting these options together doesn't enable the standard monthly demand charge optimization capability." }]
+        },
+        {
+          "text": "Beta feature for Australian energy markets; do not use without guidance from Uplight Flex Client Success",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "conbody, note", "quote": "This is a beta feature developed for the Australian energy markets." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "conbody, note", "quote": "Don't use this feature without additional guidance from Uplight Flex Client Success." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        {
+          "name": "services-points API (path/method not named); CSV alternative: Service points CSV file (uploading/sp_csv.dita)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Enable the annual DCM ratchet feature, tip", "quote": "For information about using the services-points API to complete this task, see the Flex REST API Reference Guide." }]
+        }
+      ]
+    },
+    {
+      "id": "enable-annual-dcm-ratchet-classic",
+      "name": "Enable the annual DCM ratchet on each service point (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["service-point"],
+      "creates": [],
+      "ui_path": "classic Flex UI > service point > Service Point Overview > Edit Service Point > Local Bill Optimization",
+      "steps": [
+        {
+          "text": "In the classic Flex UI navigate to the service point",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 1", "quote": "In the classic Flex UI, navigate to the service point." }]
+        },
+        {
+          "text": "Go to Service Point Overview, click Edit Service Point",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 3", "quote": "Click Edit Service Point." }]
+        },
+        {
+          "text": "Scroll to Local Bill Optimization",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 4", "quote": "Scroll down to the Local Bill Optimization section." }]
+        },
+        {
+          "text": "Select Demand Charge Management Enabled and Annual DCM Ratchet Enabled",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 5", "quote": "Annual DCM Ratchet Enabled" }]
+        },
+        {
+          "text": "Click Save",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 6", "quote": "Click Save." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Same note as the FlexPlus procedure (conref to form-note in this file)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 5 note (conref form-note)", "quote": "Only the annual DCM ratchet optimization feature takes effect when you select these two options" }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "trigger-model-training-flexplus",
+      "name": "Trigger the model-training process: load data aggregation profile (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["analytics-profile"],
+      "ui_path": "Programs > <program> > Program Details > Analytics Section > Forecasting > Real time baseline aggregation",
+      "steps": [
+        {
+          "text": "Navigate to the program in the FlexPlus UI",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger model-training, FlexPlus step 1", "quote": "In the FlexPlus UI, navigate to your program." }]
+        },
+        {
+          "text": "In the Analytics Section of Program Details select Forecasting",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 2", "quote": "In the Analytics Section of the Program Details page, select the Forecasting option." }]
+        },
+        {
+          "text": "In Real time baseline aggregation, ensure the Baseline aggregation profile is active, enabled and primary; ensure no additional profiles exist",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 3", "quote": "ensure the Baseline aggregation profile is active, enabled, and set as the primary profile." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 3", "quote": "check and ensure that no additional profiles currently exist" }
+          ]
+        },
+        {
+          "text": "Click Add Profile",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 4", "quote": "Click Add Profile. The Add Profile window opens." }]
+        },
+        {
+          "text": "Select profile type Real time baseline aggregation and methodology Load Data Aggregation, click Continue; type a name, click Save",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 5", "quote": "Select Real time baseline aggregation as the profile type and Load Data Aggregation as the methodology, and then click Continue." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 5", "quote": "When prompted, type a name for the profile, and then click Save." }
+          ]
+        },
+        {
+          "text": "Under Training column of the new profile click the plus icon (Add Schedule window)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 6", "quote": "Under the Training column of the newly created profile, click the plus (+) icon." }]
+        },
+        {
+          "text": "Set status Enabled, Aggregation Start 1, Aggregation End 365, defaults otherwise, click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 7", "quote": "leave all other settings to their defaults, and then click Submit." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "historical-site-load-data-ingested",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger the model-training process, intro", "quote": "historical site load data, which is ingested into Flex as a prerequisite (see Prerequisites)" }]
+        },
+        {
+          "needs": "program-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 1", "quote": "navigate to your program" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Model training is not triggered by default",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger the model-training process, intro", "quote": "This feature depends on an additional model-training process that isn't triggered by default." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "New profile appears under the Real time baseline aggregation section",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 5", "quote": "The new profile appears under the Real time baseline aggregation section." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "trigger-model-training-classic",
+      "name": "Trigger the model-training process: load data aggregation profile (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["analytics-profile"],
+      "ui_path": "classic Flex UI > program > Options > Analytics Options > Real-Time Baseline Aggregation",
+      "steps": [
+        {
+          "text": "Navigate to the program, go to Options > Analytics Options",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger model-training, classic step 2", "quote": "Within the program, go to Options > Analytics Options." }]
+        },
+        {
+          "text": "In Real-Time Baseline Aggregation ensure Baseline Aggregation profile is active, enabled, primary; no additional profiles",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 3", "quote": "ensure the Baseline Aggregation profile is active, enabled, and set as the primary profile." }]
+        },
+        {
+          "text": "Click Add Analytics Profile > Add Analytics Profile",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 4", "quote": "click Add Analytics Profile > Add Analytics Profile." }]
+        },
+        {
+          "text": "Select Real-Time Baseline Aggregation and Load Data Aggregation, click Save; name the profile and Save",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 5", "quote": "Select Real-Time Baseline Aggregation as the profile type and Load Data Aggregation as the methodology, and then click Save." }]
+        },
+        {
+          "text": "Under Training column click Create (Training Schedule window)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 6", "quote": "Under the Training column of the newly created profile, click Create." }]
+        },
+        {
+          "text": "Status Enabled, Aggregation Start 1, Aggregation End 365, click Create",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 7", "quote": "leave all other settings to their defaults, and then click Create." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "historical-site-load-data-ingested",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger the model-training process, intro", "quote": "historical site load data, which is ingested into Flex as a prerequisite (see Prerequisites)" }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "trigger-gross-load-forecast-flexplus",
+      "name": "Trigger additional forecasting: Gross Load Seasonal Persistence Forecast (FlexPlus UI)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["analytics-profile"],
+      "ui_path": "Programs > <program> > Program Details > Analytics Section > Forecasting > Gross load",
+      "steps": [
+        {
+          "text": "Navigate to the program; in Analytics Section of Program Details select Forecasting",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger additional forecasting, FlexPlus step 2", "quote": "In the Analytics Section of the Program Details page, select the Forecasting option." }]
+        },
+        {
+          "text": "In Gross load ensure the Gross Load X of Y Forecast profile is active, enabled and primary",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 3", "quote": "ensure the Gross Load X of Y Forecast profile is active, enabled, and set as the primary profile." }]
+        },
+        {
+          "text": "Click Add Profile",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 4", "quote": "Click Add Profile. The Add Profile window opens." }]
+        },
+        {
+          "text": "Select Gross load and Gross Load Seasonal Persistence Forecast, click Continue; name the profile, click Submit",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 5", "quote": "Select Gross load as the profile type and Gross Load Seasonal Persistence Forecast as the methodology, and then click Continue." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 5", "quote": "Type a name for the profile, leave all other fields to their defaults, and then click Submit." }
+          ]
+        },
+        {
+          "text": "Under Forecasting column of the new profile click the plus icon (Add Schedule)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 6", "quote": "Under the Forecasting column of the newly created profile, click the plus (+) icon." }]
+        },
+        {
+          "text": "Set status Enabled, defaults otherwise, click Submit",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 7", "quote": "Set the status to Enabled, leave all other settings to their defaults, and then click Submit." }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "FlexPlus step 1", "quote": "In the FlexPlus UI, navigate to your program." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Additional forecast is not triggered by default; generates one year of gross load forecast with seasonality adjustments",
+          "evidence": [
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger additional forecasting, intro", "quote": "This feature requires an additional forecast that isn't triggered by default." },
+            { "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "intro", "quote": "generate one year's gross load forecast with seasonality adjustments" }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "New profile appears under the Gross load section",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "step 5", "quote": "The new profile appears under the Gross load section." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "trigger-gross-load-forecast-classic",
+      "name": "Trigger additional forecasting: Gross Load Seasonal Persistence Forecast (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["analytics-profile"],
+      "ui_path": "classic Flex UI > program > Options > Analytics Options > Gross Load",
+      "steps": [
+        {
+          "text": "Go to Options > Analytics Options; in Gross Load ensure Gross Load X of Y Forecast profile is active, enabled, primary",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "Trigger additional forecasting, classic step 3", "quote": "ensure the Gross Load X of Y Forecast profile is active, enabled, and set as the primary profile." }]
+        },
+        {
+          "text": "Click Add Analytics Profile > Add Analytics Profile",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 4", "quote": "click Add Analytics Profile > Add Analytics Profile." }]
+        },
+        {
+          "text": "Select Gross Load and Gross Load Seasonal Persistence Forecast, click Save; name and Save",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 5", "quote": "Select Gross Load as the profile type and Gross Load Seasonal Persistence Forecast as the methodology, and then click Save." }]
+        },
+        {
+          "text": "Under Forecasting column click Create (Forecast Schedule window)",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 6", "quote": "Under the Forecasting column of the newly created profile, click Create." }]
+        },
+        {
+          "text": "Set status Enabled, defaults otherwise, click Create",
+          "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/annual-dcm.dita", "locator": "classic step 7", "quote": "Set the status to Enabled, leave all other settings to their defaults, and then click Create." }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Prerequisite on another topic: annual-dcm.dita, Prerequisites: 'Configure a DERMS - Aggregate Flexible Capacity - Energy Storage program. Follow the instructions in the Get started with flexibility management topic.' (xref ../gsflex2020.dita).",
+    "Prerequisite on another topic/section: annual-dcm.dita, Prerequisites: 'Make sure to ingest at least last one year's historical data by using the LOAD_POWER_ACTUAL stream for your site meters'. The ingestion procedure/API operation is not documented in this topic.",
+    "Ordering within this topic: Configuration intro says 'Your DERMS - Aggregate Flexible Capacity - Energy Storage program requires additional modifications and configuration changes to enable the optimization for the annual DCM ratchet.' Section order is rate plans, associate service points, enable ratchet, model training, additional forecasting; no sentence explicitly states this must be the execution order except 'the rate plan created in the section above'.",
+    "UI variant of rate-plan steps: the steps are conref'd from src/xmlsrc/prog/droms/options/rate_planpage.dita (a path under droms/classic) but the text says 'Log on to the FlexPlus UI' and uses FlexPlus screenshots; tagged flexplus. Confirm.",
+    "annual-dcm.dita step 1 under Configure rate plans says 'Add a new rate plan.' via the conref, while its own sub-steps 2.1-2.3 duplicate the conref'd rate_planpage_1a navigation (Edit Rate Plan / Manage Tiers). Duplication, not a conflict, but the TOU option is also offered in Manage Tiers: 'Time Of Use (Energy)' is not needed for this use case per text (not documented).",
+    "The beta note names 'Uplight Flex Client Success' while other topics in this batch (contrdisp, energy_cost, hierarchical) say 'AutoGrid Customer Success'; recorded as naming inconsistency, not resolved.",
+    "Annual DCM ratchet versus monthly DCM: 'For a given site (service point), you can only have either the annual DCM ratchet or monthly DCM optimization at a single time.' How to switch from one to the other is not documented.",
+    "The Enable section tip says CSV files or REST APIs can also be used; the CSV field names / API operation for the annual ratchet flag are not documented here (see uploading/sp_csv.dita and the REST API reference).",
+    "Market product / event dispatch behavior of the ratchet optimization is not documented; the Results section only says: 'Flex steers your behind-the-meter DERs to curtail demands on the grid during peak hours, resulting in the optimization of your billable maximum capacity.'"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "source": "src/xmlsrc/flex2020/dynamic_freq/_index.dita",
+  "title": "Dynamic frequency response use cases",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "dynamic-frequency-response",
+      "fields": [],
+      "note": "Concept only; no user-supplied fields documented",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/_index.dita", "locator": "Short description", "quote": "Dynamic frequency response provides a means to contain the grid frequency fluctuations caused by variable power generation." }]
+    },
+    {
+      "id": "market-product",
+      "fields": [],
+      "note": "Dynamic frequency response is managed with market products; fields not documented in this topic",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/dynamic_freq/_index.dita", "locator": "Body", "quote": "This section presents instructions for managing dynamic frequency response with the help of market products." }]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Topic is a section landing page; it contains no tasks, steps, preconditions, UI paths or API operations (not documented).",
+    "Behavior statement: 'eligible assets can increase or decrease their power production to stabilize the grid by returning it to the nominal frequency'; eligibility criteria are not documented here (see manage.dita and fcas_flex_calc.dita).",
+    "UI variant not stated. Tagged unknown.",
+    "Prerequisite on other topics: none stated in this topic."
+  ]
+}

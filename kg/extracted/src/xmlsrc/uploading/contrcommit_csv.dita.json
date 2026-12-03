@@ -1,0 +1,76 @@
+{
+  "source": "src/xmlsrc/uploading/contrcommit_csv.dita",
+  "title": "Contract commitments",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "contract-commitment-csv-record",
+      "record_type": "CT_CC (with contract_identifier column) / CT_CC_2 (without contract_identifier column)",
+      "variants": { "ui": "unknown" },
+      "version_header": "not documented (no version header in this topic)",
+      "fields": [
+        { "name": "type", "required": true, "type": "string", "allowed": ["CT_CC", "CT_CC_2"], "rule": "CT_CC if the file includes the contract_identifier column; CT_CC_2 if it does not", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row type", "quote": "If your CSV file includes the contract_identifier column, assign record type CT_CC." }] },
+        { "name": "action", "required": true, "type": "string", "allowed": ["add", "edit", "del", "add_or_update"], "rule": "Action to perform", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row action", "quote": "Options are:add, edit, del, add_or_update" }] },
+        { "name": "contract_identifier", "required": "conditional", "type": "string", "rule": "Required ('yes if available'); omit the column if the company does not include contract identifiers; unique identifier for the contract", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row contract_identifier", "quote": "Omit this column if your company does not include contract identifiers." }] },
+        { "name": "resource_identifier", "required": "conditional", "type": "string", "rule": "Required if contract_identifier is not available; identifier of the resource; unique within the Flex tenant", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row resource_identifier", "quote": "Identifier for the resource to which this contract applies." }] },
+        { "name": "program_identifier", "required": "conditional", "type": "string", "rule": "Required if contract_identifier is not available; identifier of the program; unique within the Flex tenant", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row program_identifier", "quote": "Identifier for the program to which this contract applies." }] },
+        { "name": "start_date", "required": true, "type": "date YYYY-MM-DD", "default": "today's date", "rule": "Must be later than or the same as the program subscription date", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row start_date", "quote": "Must be later than or the same as the program subscription date." }] },
+        { "name": "end_date", "required": false, "type": "date YYYY-MM-DD", "default": "2099-12-31", "rule": "Date on which the contract is scheduled to terminate", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row end_date", "quote": "The default is 2099-12-31." }] },
+        { "name": "subscription_active_through_date", "required": false, "type": "date YYYY-MM-DD", "rule": "Any date on which the applicable contract is active; only consider adding when the file does not include contract_identifier and contracts must be unique", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row subscription_active_through_date", "quote": "Only consider adding this column when your CSV file does not include the contract_identifier column" }] },
+        { "name": "commitment_value", "required": "conditional", "type": "number, up to 3 decimal places, no commas", "rule": "Required if commitment type is NOT buy_through_days and action is add; blank/<null> on add returns an error (no default); blank/<null> on edit leaves existing value", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row commitment_value", "quote": "Must be a number with up to three decimal places. No commas (,) allowed." }] },
+        { "name": "incentive", "required": false, "type": "number, up to 2 decimal places, no commas", "rule": "Incentive rate in currency per kilowatt; Flex rounds automatically if currency allows more than two decimals; ignored if commitment_type is firm_demand", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row incentive", "quote": "If the commitment_type is firm_demand, Flex ignores any value in this field." }] },
+        { "name": "commitment_type", "required": false, "type": "string", "allowed": ["firm_demand", "reduce_by", "buy_through_days"], "default": "reduce_by", "rule": "Buy-through days valid only for gas programs; otherwise Flex returns an error message; reduce_by adds a contract with a load shed commitment", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row commitment_type", "quote": "Buy-through days are valid only for gas programs." }] },
+        { "name": "expected_load", "required": "conditional", "type": "number, up to 3 decimal places, no commas", "rule": "Required if commitment type is firm_demand and action is add; blank on add returns an error (no default); blank on edit leaves existing value", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row expected_load", "quote": "Required if commitment type is firm_demand and action is add." }] },
+        { "name": "firm_demand", "required": "conditional", "type": "number, up to 3 decimal places, no commas", "rule": "Required if commitment type is firm_demand and action is add; amount of firm demand contracted for", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row firm_demand", "quote": "Amount of firm demand contracted for." }] },
+        { "name": "max_buy_through_volume", "required": "conditional", "type": "positive number, up to 3 decimal places, no commas", "rule": "Required if commitment type is buy_through_days; only valid for gas programs", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row max_buy_through_volume", "quote": "Required if commitment type is buy_through_days." }] }
+      ],
+      "constraints": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "upload-contract-commitments-csv",
+      "name": "Add contract commitments by uploading a CT_CC / CT_CC_2 CSV file",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["contract-commitment-csv-record", "program", "resource"],
+      "creates": ["contract-commitment"],
+      "ui_path": "not documented in this topic; see uploading/_index.dita for upload procedures. Resource Capacity Option is set on the program Options tab",
+      "who_may_upload": "not documented in this topic",
+      "steps": [
+        "If the Flex instance includes contract (subscription) identifiers, include the contract_identifier column and use record type CT_CC",
+        "If it does not, omit the contract_identifier column, use record type CT_CC_2, and identify contracts with resource_identifier and program_identifier (optionally subscription_active_through_date)",
+        "Set program Resource Capacity Option to Commitment-Based Shed so the upload takes effect: open the program's Options tab, scroll to the Resource Capacity Option field and set it to Commitment-Based Shed"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Body, bullet 1", "quote": "If your Flex instance includes contract (subscription) identifiers, include them in your Flex-standard CSV file" },
+        { "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Body, bullet 2", "quote": "use the resource_identifier and program_identifier columns to identify contracts uniquely." },
+        { "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, ordered list after table, steps 1-3", "quote": "Set the field to Commitment-Based Shed." }
+      ],
+      "preconditions": [
+        { "needs": "program-resource-capacity-option-set-to-Commitment-Based-Shed", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, paragraph after table", "quote": "The contract commitments upload takes effect only if the resource capacity option is set to Commitment-Based Shed." }] },
+        { "needs": "resource-subscribed-to-program (start_date must be on/after the program subscription date)", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row start_date", "quote": "Must be later than or the same as the program subscription date." }] },
+        { "needs": "gas-program (only when commitment_type is buy_through_days)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Data rows, row commitment_type", "quote": "If you select buy-through-days for any other program type, Flex returns an error message." }] }
+      ],
+      "constraints": [
+        { "text": "Uplight recommends including contract_identifier column if available", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Body, note", "quote": "Uplight recommends that you include the contract_identifier column, if available." }] },
+        { "text": "Without recent CSV enhancements, a file may contain only eight columns (columns not enumerated in this topic)", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Body, bullet 3", "quote": "your Flex-standard CSV file may contain only eight columns" }] },
+        { "text": "Header sample shows only some of the possible fields: type,action,contract_identifier,start_date,end_date,commitment_value,incentive", "evidence": [{ "file": "src/xmlsrc/uploading/contrcommit_csv.dita", "locator": "Contract commitment header row with contract_identifier column", "quote": "This sample header shows only some of the possible fields that you can include." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Cross-reference residue: the body says 'row 3 of the Contract commitments data rows section' and 'row 12'; the data-rows table has no row numbers; counting table rows, contract_identifier is row 3 but subscription_active_through_date is row 8, not row 12.",
+    "Intro says 'There are two ways to upload contract commitments' but lists three bullets (third bullet is about opting out of recent enhancements / eight columns).",
+    "The 'eight columns' bullet does not say which eight columns.",
+    "The type description references 'the contract_identifier column' for CT_CC / CT_CC_2, but the example column shows only CT_CC; no example for CT_CC_2 is given.",
+    "Table residue: for the action row the example cell carries colname col3 instead of col4; for expected_load, firm_demand and max_buy_through_volume the example values (15, 30, 10.55) are in the col2 (Required?) slot. Example values are still reported as written in the source.",
+    "start_date is marked Y (required) but its description states 'The default is today's date'; the topic does not reconcile required vs default.",
+    "firm_demand description mentions blank as ',' in one place and ',,' in another (typo/inconsistency).",
+    "Required text for contract_identifier says 'yes if available'; whether it is mandatory when available is stated only by the Uplight recommendation note.",
+    "The Resource Capacity Option steps (program Options tab) use a 'droms_commitshed_config.png' image; the text does not state whether this is the classic UI or FlexPlus UI.",
+    "UI variant for upload, who may upload and the version header (version:v3) are not documented in this topic; other uploading topics (contacts_csv, contunlink_csv, devices_csv) show 'version:v3,,,' in examples.",
+    "Incentive description marks '$' as 'for illustration only' with stray asterisks (copy-paste residue of list bullets)."
+  ]
+}

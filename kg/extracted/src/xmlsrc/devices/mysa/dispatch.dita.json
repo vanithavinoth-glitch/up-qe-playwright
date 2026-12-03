@@ -28,7 +28,7 @@
         "Optionally select Enable Preconditioning, then set Precondition Offset (-10 to +10) and Precondition Duration in Minutes (1-180)"
       ],
       "preconditions": [
-        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/mysa/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
         { "needs": "control-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/mysa/dispatch.dita", "locator": "shortdesc", "quote": "configure a control strategy (dispatch strategy) before dispatching Mysa devices with Flex events" }] }
       ],
       "constraints": [
@@ -52,7 +52,7 @@
         "Set the mandatory Peak Period Offset (-10 to +10)"
       ],
       "preconditions": [
-        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/mysa/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
       ],
       "constraints": [
         { "text": "The 30-minute schedule-to-cancel gap applies regardless of UI.", "evidence": [{ "file": "src/xmlsrc/devices/mysa/dispatch.dita", "locator": "body, NOTE", "quote": "the Mysa platform might fail to delete it, which can lead to unintended dispatch of devices" }] }

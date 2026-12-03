@@ -20,7 +20,7 @@
         "Optionally specify the precondition duration"
       ],
       "preconditions": [
-        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/trane/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
         { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/trane/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Trane devices." }] }
       ],
       "constraints": [
@@ -41,7 +41,7 @@
         "Optionally specify the precondition duration"
       ],
       "preconditions": [
-        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/trane/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
       ],
       "constraints": [
         { "text": "Flex doesn't collect any temperature offset inputs for Trane.", "evidence": [{ "file": "src/xmlsrc/devices/trane/dispatch.dita", "locator": "Dispatch Strategy screen in the classic Flex UI", "quote": "Flex doesn't collect any temperature offset inputs for Trane." }] }

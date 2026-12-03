@@ -11,7 +11,7 @@
     "steps": ["Sign in as an application administrator or system administrator", "Open Tools > OEM Cockpit", "Choose Google Nest or ecobee", "Review Customers or Tandem view and filter statuses"],
     "preconditions": [{ "needs": "application-or-system-administrator", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/mgrres/oem_cockpit.dita", "locator": "Accessing OEM Cockpit", "quote": "Log on to the FlexPlus UI as an application administrator or a system administrator." }] }],
     "constraints": [{ "text": "OEM Cockpit currently supports Google Nest and ecobee; data may take up to 24 hours to reflect current state.", "evidence": [{ "file": "src/xmlsrc/mgrres/oem_cockpit.dita", "locator": "Accessing OEM Cockpit", "quote": "OEM cockpit can take up to 24 hours to reflect the correct state of each device." }] }],
-    "outcomes": [{ "text": "The dashboard shows customer/device details and enrollment status; status filters are unavailable for ecobee.", "evidence": [{ "file": "src/xmlsrc/mgrres/oem_cockpit.dita", "locator": "View enrollment status", "quote": "for ecobee devices, the filter tabs are not available" }] }],
+    "outcomes": [{ "text": "The dashboard shows customer/device details and enrollment status; status filters are unavailable for ecobee.", "evidence": [{ "file": "src/xmlsrc/mgrres/oem_cockpit.dita", "locator": "View enrollment status", "quote": "the filter tabs are not available for ecobee devices" }] }],
     "api_ops": []
   }, {
     "id": "update-oem-enrollment-status",

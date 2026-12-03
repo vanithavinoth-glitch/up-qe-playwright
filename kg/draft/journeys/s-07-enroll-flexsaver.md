@@ -52,6 +52,23 @@
    - Redeem credits
    - **Outcome:** Incentive visibility and spending authority
 
+## Stage 7c update (2026-12-03): `help-flex-saver/_index.dita`
+
+Source: [help-flex-saver/_index.dita](../../../documentation/src/xmlsrc/help-flex-saver/_index.dita) (customer help; UI variant `unknown`, it names neither FlexPlus nor classic UI). Extraction: `kg/extracted/src/xmlsrc/help-flex-saver/_index.dita.json` (4 tasks: view My FlexSaver page, enroll a device, buy devices, refer a friend). It documents the customer side only; no step order or API is given. **No step above was changed.** What it adds or does not add:
+
+| Item | What the topic says | Effect on S-07 | Basis / confidence |
+|---|---|---|---|
+| Enroll Device: prerequisite | "Most workflows require you to sign in to the device vendor's platform with valid login credentials." (Enroll) | Adds a vendor-credentials prerequisite to step 3 | stated; medium |
+| Enroll Device: which tiles appear | "you may see options to onboard thermostats, EVs, or EV chargers" (Enroll); options depend on how the utility designed the DR program | Supported devices are **categories only**; models and vendors are not documented here. It neither confirms nor contradicts the model counts above (those come from `fsdevices.dita`, not re-read this stage) | stated; medium |
+| Enroll Device: utility approval | "If an enrolled device isn't approved by your utility, the device is automatically removed and you're sent an email notification." (My FlexSaver > Enrolled Devices) | New constraint on step 3; how and when the utility approves is not documented | stated; medium |
+| Enroll Device: outcome | The only documented result is the Enrolled Devices inventory: "see the inventory of devices that you have already enrolled" | Supports the step 3 outcome, but only as the purpose of that section | stated; low |
+| Purchase Device (step 5) | Buy Devices opens the FlexSaver Marketplace; the section "may not appear in some environments" | Step 5 becomes environment-dependent. The topic does **not** say a purchased device is enrolled automatically, so the "automatically enrolled" claim and SME question 4 gain no support here; not a conflict, not resolved | stated; medium |
+| Sign Up, Link Utility Account, Enroll BDR Program (steps 1, 2, 4) | Not documented in this topic | No new evidence; SME question 3 (BDR steps) still open | not documented |
+| View Wallet (step 6) | My Wallet lists incentive types (sign-up incentive, referral bonus, event/monthly/period participation bonus) and "Not all incentives apply to all utilities." | Adds the list of incentive types and the utility-dependence; no redeem procedure is documented here | stated; medium |
+| My FlexSaver page, Refer a Friend | Separate customer pages (earnings, savings, referral link) | Not added as steps: no order relative to enrollment is documented | not documented |
+
+Conflicts: none new. Diagram (`s-07`) not regenerated (`mmdc` not installed): Pending.
+
 ## Prerequisites and evidence
 
 | Step | Prerequisite | Evidence; basis; confidence |

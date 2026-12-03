@@ -1,0 +1,201 @@
+{
+  "source": "src/xmlsrc/_dita_resources/device_snippets.dita",
+  "title": "Re-usable snippets for device topics",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "snippet-dr-device-mkt-prod",
+      "fields": [
+        { "name": "Market Product (snippet id dr-device-mkt-prod)", "required": false, "rule": "Don't select anything if the device won't be used for a Flex market product.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "p#dr-device-mkt-prod", "quote": "Don't select anything in the Market Product field if you don't plan to use the device for a Flex market product." }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "p#dr-device-mkt-prod", "quote": "see Overview of Flex market products" }]
+    },
+    {
+      "id": "snippet-der-device-mkt-prod",
+      "fields": [
+        { "name": "Market Product (snippet id der-device-mkt-prod)", "required": false, "rule": "To use the device with a Flex market product, select an existing market product; otherwise select nothing.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "p#der-device-mkt-prod", "quote": "select an existing market product in the Market Product field" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "p#der-device-mkt-prod", "quote": "If you want to use this device with a Flex market product" }]
+    },
+    {
+      "id": "snippet-fp-cust-attr",
+      "fields": [
+        { "name": "Custom Attributes (snippet id fp-cust-attr)", "required": false, "rule": "Optional. Section appears only if device-level custom attributes are present in the tenant; click it to expand and configure.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "p#fp-cust-attr", "quote": "appears if device-level custom attributes are present in your Flex tenant" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "p#fp-cust-attr", "quote": "click Custom Attributes to expand the list of device-level custom attributes and configure them" }]
+    },
+    {
+      "id": "snippet-fp-addl-params",
+      "fields": [
+        { "name": "Additional Params (snippet id fp-addl-params)", "required": false, "rule": "Section appears only after the device model is selected in Device Model ID.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "note#fp-addl-params", "quote": "section appears only when you select the device model in the Device Model ID field" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "note#fp-addl-params", "quote": "The Additional Params section appears only" }]
+    },
+    {
+      "id": "snippet-huawei-discl",
+      "fields": [
+        { "name": "Huawei device model support (snippet id huawei-discl)", "required": false, "rule": "Not supported in the US; supported by Uplight only for clients outside the US where Huawei BESS can be sold. By default Flex isn't interfaced with any Huawei devices; tenants can be interfaced only in geographies where supported.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "note#huawei-discl", "quote": "The Huawei device model isn’t supported in the US." }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "note#huawei-discl", "quote": "Huawei is only supported by Uplight for clients outside the US where Huawei BESS can be sold." }]
+    },
+    {
+      "id": "snippet-dr-dispatch-intro",
+      "fields": [
+        { "name": "Load-reduction inputs (snippet id dr-dispatch-intro)", "required": true, "rule": "When scheduling an event with the device from a DR program, Flex requires inputs for load reduction, provided on the Control Strategy screen (Dispatch Strategy in classic) of an event template, or in the scheduling workflow when no template is used.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#dr-dispatch-intro", "quote": "Flex requires you to specify inputs for load reduction during the event." }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#dr-dispatch-intro", "quote": "in the event scheduling workflow when you don't use an event template" }]
+    },
+    {
+      "id": "snippet-plannable-controllable-nonsteerable",
+      "fields": [
+        { "name": "Plannable (snippet id param_plannable_nonsteerable)", "required": false, "rule": "Not used by this device model; by default not selected.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "ph#param_plannable_nonsteerable", "quote": "Not used by this device model. By default, the parameter isn't selected." }] },
+        { "name": "Controllable (snippet id param_controllable_nonsteerable)", "required": false, "rule": "Not used by this device model; by default not selected; sometimes the default is changed by FlexSaver.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "ph#param_controllable_nonsteerable", "quote": "Sometimes the default value is changed by FlexSaver." }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "ph#param_controllable_nonsteerable", "quote": "Not used by this device model." }]
+    },
+    {
+      "id": "snippet-openadr-oem-values",
+      "fields": [
+        { "name": "OEM allowed values (snippet id openadr-oem-values)", "required": false, "rule": "Encycle, EnelX, EVGateway, EvoCharge, Mysa, SkyCentrics, SWTCH, Other. Use Other when the manufacturer or solution provider isn't in the list.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#openadr-oem-values", "quote": "Use Other when the manufacturer or solution provider doesn't belong to the list above." }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#openadr-oem-values", "quote": "SkyCentrics" }]
+    },
+    {
+      "id": "snippet-resource-id-immutability",
+      "fields": [
+        { "name": "Resource ID (snippet id res-id-edit / res-id-edit-ph)", "required": false, "rule": "The ID of a Flex resource (account, service point, device, group, or program), once created, can't be modified.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#res-id-edit", "quote": "once created, can't be modified" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#res-id-edit", "quote": "The ID of a Flex resource (account, service point, device, group, or program)" }]
+    },
+    {
+      "id": "snippet-residio-cons-event-gap",
+      "fields": [
+        { "name": "Preconditioning interval", "required": false, "rule": "Flex offers up to three hours of preconditioning interval for events with this device model.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "Flex offers up to three hours of preconditioning interval for events with this device model." }] },
+        { "name": "Recommended minimum event gap, PCD events enabled", "required": false, "rule": "Six hours (the required lead time for every PCD event).", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "Environments where the PCD events are enabled: six hours" }] },
+        { "name": "Recommended minimum event gap, PCD events disabled", "required": false, "rule": "Four hours.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "Environments where the PCD events are disabled: four hours" }] },
+        { "name": "Changing the gap", "required": false, "rule": "Contact Uplight Client Support to change the minimum event gap; Uplight preconfigures the environment to prevent scheduling consecutive events violating the gap.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "You can contact Uplight Client Support to change this minimum event gap." }] },
+        { "name": "Error message", "required": false, "rule": "Event too close; shown if consecutive events for the device model are scheduled before the minimum gap elapses. Applies to Amazon Smart Thermostat, Honeywell thermostat, Honeywell Home, First Alert.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "Event too close;" }] }
+      ],
+      "constraints": [
+        { "rule": "Consecutive events on the same devices without sufficient time can collide with the next event's preconditioning interval, leading to unintended outcomes.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "leading to unintended event outcomes" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#residio-cons-event-gap", "quote": "it's recommended that you maintain a minimum gap (interval) between two consecutive events aiming to dispatch the same device" }]
+    },
+    {
+      "id": "snippet-nonsteerable-controllable",
+      "fields": [
+        { "name": "controllable (FlexPlus UI; snippet id nonsteerable-controllable)", "required": false, "rule": "If enrolled by FlexSaver, may be automatically set to true and appears as a selected checkbox; don't update it if FlexSaver was used to enroll the device.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#nonsteerable-controllable", "quote": "the parameter appears with a selected checkbox in the FlexPlus UI" }] },
+        { "name": "controllable (classic UI; snippet id nonsteerable-controllable-droms)", "required": false, "rule": "If enrolled by FlexSaver, may be set to true and shown with the true selection in the classic Flex UI; don't update it.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#nonsteerable-controllable-droms", "quote": "the parameter appears with the true selection in the classic Flex UI" }] },
+        { "name": "controllable (CSV; snippet id nonsteerable-controllable-csv)", "required": false, "rule": "If enrolled by FlexSaver, the controllable parameter could be automatically set to true; don't update it.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#nonsteerable-controllable-csv", "quote": "the controllable parameter could be automatically set to true" }] }
+      ],
+      "constraints": [
+        { "rule": "Don't update the value if FlexSaver was used to enroll the device to the program. Applies to nonsteerable devices like thermostats, EVSE, EV and water heaters.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#nonsteerable-controllable", "quote": "Don't update the value of this parameter if FlexSaver was used to enroll the device to your program." }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "topic#nonsteerable-controllable", "quote": "If the device is enrolled by using FlexSaver, this parameter could be automatically set to true." }]
+    },
+    {
+      "id": "snippet-duplicate-resource-ids",
+      "fields": [
+        { "name": "Duplicate IDs across resource types (snippet id dupl-res-id-discl)", "required": false, "rule": "Flex doesn't stop the same ID for resources of different types (e.g. account, service point, device) but best practice is a unique ID for every resource of any type.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#dupl-res-id-discl", "quote": "Flex doesn't stop you from using the same resource ID for more than one resource, as long as the resources are of different types." }] },
+        { "name": "DERMS - Aggregate Flexible Capacity - Energy Storage programs (snippet id dupl-res-id-discl-note)", "required": false, "rule": "Don't use a common ID between a service point and a device; this might lead to dispatch or optimization failure.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "note#dupl-res-id-discl-note", "quote": "don't use a common ID between a service point and a device" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "note#dupl-res-id-discl-note", "quote": "this configuration might lead to dispatch or optimization failure" }]
+    },
+    {
+      "id": "snippet-ctrl-strat-tog",
+      "fields": [],
+      "note": "div#ctrl-strat-tog is empty (<p/> only); no content or rules.",
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#ctrl-strat-tog", "quote": "Notes and other paragraphs" }]
+    },
+    {
+      "id": "device-api-add-request",
+      "fields": [
+        { "name": "Method and URL", "required": true, "rule": "POST https://<flex_gateway_fqdn>/api/configuration/v1/devices, where <flex_gateway_fqdn> is the fully qualified domain name of the Flex gateway server.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#device-add-api", "quote": "is the fully qualified domain name of the Flex gateway server." }] },
+        { "name": "Header: Accept", "required": true, "rule": "application/json", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#device-add-api, Header table", "quote": "Accept" }] },
+        { "name": "Header: Content-Type", "required": true, "rule": "application/json", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#device-add-api, Header table", "quote": "Content-Type" }] }
+      ],
+      "variants": { "ui": "api" },
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#device-add-api", "quote": "You can use the POST method of the devices API to add devices in Flex." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "upload-device-csv-flexplus",
+      "name": "Upload a device CSV file in the FlexPlus UI (snippet upload-device-csv)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["device"],
+      "creates": ["device"],
+      "ui_path": "Reports > CSV > Upload CSV",
+      "steps": [
+        { "text": "In the FlexPlus UI, go to Reports > CSV", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, FlexPlus step 1", "quote": "In the FlexPlus UI, go to Reports > CSV." }] },
+        { "text": "Under the Upload CSV section, drag and drop the CSV file", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, FlexPlus step 2", "quote": "drag and drop the CSV file" }] }
+      ],
+      "preconditions": [
+        { "needs": "prepared-device-csv-file", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv", "quote": "drag and drop the CSV file" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "upload-device-csv-classic",
+      "name": "Upload a device CSV file in the classic Flex UI (snippet upload-device-csv)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["device"],
+      "creates": ["device"],
+      "ui_path": "Resources > Accounts > Manage > Import from CSV",
+      "steps": [
+        { "text": "Log on to the classic Flex UI", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, classic step 1", "quote": "Log on to the classic Flex UI." }] },
+        { "text": "Go to the Resources tab", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, classic step 2", "quote": "Go to the Resources tab." }] },
+        { "text": "Under the Accounts tab click Manage > Import from CSV; the Upload File window opens", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, classic step 3", "quote": "The Upload File window opens." }] },
+        { "text": "Click Choose File to select the prepared file, then click Upload", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, classic step 4", "quote": "to select the file that you have prepared" }] }
+      ],
+      "preconditions": [
+        { "needs": "prepared-device-csv-file", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#upload-device-csv, classic step 4", "quote": "the file that you have prepared" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "add-device-via-api-snippet",
+      "name": "Onboard devices with the devices API (snippet device-add-api)",
+      "variants": { "ui": "api" },
+      "operates_on": ["device"],
+      "creates": ["device"],
+      "ui_path": "not applicable (API)",
+      "steps": [
+        { "text": "Send POST to https://<flex_gateway_fqdn>/api/configuration/v1/devices with Accept and Content-Type headers set to application/json; request body is not included in the snippet", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#device-add-api", "quote": "You can use the POST method of the devices API to add devices in Flex." }] }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": [
+        { "name": "POST /api/configuration/v1/devices", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "div#device-add-api", "quote": "https://<flex_gateway_fqdn>/api/configuration/v1/devices" }] }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Snippet source: this file is a conref source (ids: dr-device-mkt-prod, der-device-mkt-prod, fp-cust-attr, fp-addl-params, huawei-discl, dr-dispatch-intro, param_plannable_nonsteerable, param_controllable_nonsteerable, openadr-oem-values, ctrl-strat-tog, res-id-edit, residio-cons-event-gap, nonsteerable-controllable, nonsteerable-controllable-droms, nonsteerable-controllable-csv, dupl-res-id-discl, dupl-res-id-discl-note, upload-device-csv, device-add-api).",
+    "UI variant per snippet: nonsteerable-controllable = FlexPlus, nonsteerable-controllable-droms = classic, nonsteerable-controllable-csv = CSV; upload-device-csv contains both; device-add-api = API; the remaining snippets do not state a UI (unknown).",
+    "Root topic id is 'marginal_cost' although the title is 'Re-usable snippets for device topics' (same id as _dita_resources/marginal_cost.dita); possible id collision.",
+    "The device-add-api snippet ends with 'Request body' heading and no body content; request fields are not documented here.",
+    "The upload-device-csv snippet does not say which CSV format/template or which device columns are required.",
+    "The residio-cons-event-gap snippet's device-model scope: heading text says 'this device model' but the error-handling list names Amazon Smart Thermostat, Honeywell thermostat, Honeywell Home and First Alert; which models actually carry it is not documented here.",
+    "The control strategy toggle snippet (ctrl-strat-tog) is empty.",
+    "The root of the 'Controllable' snippet title contains the typo 'lke'; the snippet states controllable 'could be' set automatically by FlexSaver, so the condition is not deterministic."
+  ]
+}

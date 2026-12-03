@@ -1,0 +1,58 @@
+{
+  "source": "src/xmlsrc/_dita_resources/flexibility_event_update.dita",
+  "title": "Updating an event",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "flex-commitment",
+      "fields": [
+        { "name": "Value", "required": true, "rule": "Committed flexibility value, updated in the Value box of the Update Flex Commitment window.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "Update the committed flexibility value in the Value box." }] }
+      ],
+      "constraints": [
+        { "rule": "Can be updated for an idle, pending or active event.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "update the flexibility commitment value of an idle, pending, or active event in the FlexPlus UI" }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "The Update Flex Commitment window opens." }]
+    },
+    {
+      "id": "fp-time-zone-snippet",
+      "fields": [
+        { "name": "time zone", "required": false, "rule": "All times shown in this section of the FlexPlus UI are in the Flex tenant's time zone.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#fp-time-zone", "quote": "All times shown in this section of the FlexPlus UI are in the Flex tenant's time zone." }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#fp-time-zone", "quote": "Flex tenant's time zone" }]
+    },
+    {
+      "id": "program-compatibility-snippet",
+      "fields": [
+        { "name": "compatibility", "required": false, "rule": "When one program is made compatible with another, they become mutually compatible.", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#compat-prog", "quote": "When one program is made compatible with another program, they become mutually compatible." }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#compat-prog", "quote": "they become mutually compatible" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "update-flex-commitment-flexplus",
+      "name": "Update the flexibility commitment value of a scheduled event",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Flexibility dashboard > scheduled event > blue highlighted area",
+      "steps": [
+        { "text": "On the Flexibility dashboard go to the scheduled event and click the area highlighted in blue", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "go to the scheduled event, and then click the area highlighted in blue" }] },
+        { "text": "In the Update Flex Commitment window, update the value in the Value box", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "Update the committed flexibility value in the Value box." }] }
+      ],
+      "preconditions": [
+        { "needs": "event-in-idle-pending-or-active-stage", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "of an idle, pending, or active event" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Update Flex Commitment window opens (save/confirmation outcome not documented)", "evidence": [{ "file": "src/xmlsrc/_dita_resources/flexibility_event_update.dita", "locator": "div#event-update-body", "quote": "The Update Flex Commitment window opens." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Snippet source: conref source file with ids event-update-body, fp-time-zone, compat-prog; UI variant stated as FlexPlus for event-update-body and fp-time-zone; compat-prog does not state a UI (unknown).",
+    "Save/submit action for the Update Flex Commitment window is not documented.",
+    "Which feature 'compatible programs' belongs to is not documented in this snippet."
+  ]
+}

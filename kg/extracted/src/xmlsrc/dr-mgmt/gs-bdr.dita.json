@@ -129,7 +129,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
               "locator": "Check privileges",
-              "quote": "To create and configure programs in Flex, you need program manager or application administrator permission."
+              "quote": "To create and configure programs in Flex, you need the Program Manager or Application Administrator permission."
             }
           ]
         }
@@ -141,7 +141,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
               "locator": "Configure program parameters > note",
-              "quote": "Some program parameters such as dispatch granularity and event templates can't be configured under Program Details in FlexPlus."
+              "quote": "some program parameters such as dispatch granularity and event templates can't be configured under the Program details section in the FlexPlus UI"
             }
           ]
         },
@@ -151,7 +151,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
               "locator": "body > note",
-              "quote": "While some tasks can be performed by using the FlexPlus UI, it's recommended that the classic Flex UI be used for DR management."
+              "quote": "it's recommended that the classic Flex UI be used for DR management."
             }
           ]
         }
@@ -206,7 +206,7 @@
             {
               "file": "src/xmlsrc/dr-mgmt/gs-bdr.dita",
               "locator": "Configure holidays",
-              "quote": "The default holiday configuration for programs depend on configuration under Holidays and Country settings in Flex administration panel."
+              "quote": "The default holiday configuration for programs depend on the configuration under the Holidays and Country settings in the Flex administration panel"
             }
           ]
         }

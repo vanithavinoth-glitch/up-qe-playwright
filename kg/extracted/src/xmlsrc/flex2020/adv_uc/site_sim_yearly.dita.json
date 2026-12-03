@@ -1,0 +1,336 @@
+{
+  "source": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita",
+  "title": "Simulated site operation",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "service-point-site",
+      "fields": [
+        { "name": "child devices", "required": true, "rule": "All storage, PV and power-generating devices must be added as child devices under the main meter device of the service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 1", "quote": "Make sure to add all storage, PV, and power-generating devices as child devices under the main meter device of the service point." }] },
+        { "name": "Demand Charge Management Enabled", "required": true, "allowed": ["Yes"], "rule": "Set in the Local Bill Optimization section of each service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 6", "quote": "set Demand Charge Management Enabled and Time-of-Use Energy Shifting Enabled to Yes" }] },
+        { "name": "Time-of-Use Energy Shifting Enabled", "required": true, "allowed": ["Yes"], "rule": "Set in the Local Bill Optimization section of each service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 6", "quote": "In the Local Bill Optimization section of each service point" }] }
+      ]
+    },
+    {
+      "id": "battery-device",
+      "fields": [
+        { "name": "Default SoC Percentage for Flexibility (custom attribute)", "required": true, "allowed": ["100"], "rule": "Set for each battery", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 2", "quote": "set the Default SoC Percentage for Flexibility custom attribute to 100" }] }
+      ]
+    },
+    {
+      "id": "pv-array-device",
+      "fields": [
+        { "name": "rated power (kW)", "required": true, "rule": "Must be accurate; power generated under standard test condition (irradiance 1000 W/m^2, cell temperature 25 C)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 3", "quote": "set the rated power value accurately" }] }
+      ]
+    },
+    {
+      "id": "program",
+      "fields": [
+        { "name": "program type", "required": true, "allowed": ["DER program"], "rule": "Program must be a DER program subscribed by the site service points; rate plan details for DCM charge and TOU cost added to the program", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, items 4 and 7", "quote": "Create a DER program in Flex." }, { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 7", "quote": "Add rate plan details to the program for DCM charge and TOU cost." }] }
+      ]
+    },
+    {
+      "id": "simulation-period",
+      "fields": [
+        { "name": "start and end time", "required": true, "rule": "Example: start 00:00 March 07, 2022 and end 00:00 March 07, 2023 simulates one year", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 8", "quote": "Determine the time period of operation that you want to simulate with start and end times." }] }
+      ]
+    },
+    {
+      "id": "forecast-post-request",
+      "fields": [
+        { "name": "issue_time", "required": true, "rule": "Time forecast was generated, Zulu format; example 2021-03-01T00:00Z", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, request body parameters table", "quote": "The time at which the forecast was generated, in Zulu format" }] },
+        { "name": "stream_type", "required": true, "allowed": ["gross_load (Post site load)", "real_time_baseline (Post real-time baseline)"], "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, stream_type row", "quote": "For this task, use gross_load." }, { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline, stream_type row", "quote": "For this task, use real_time_baseline." }] },
+        { "name": "source", "required": true, "rule": "Source of forecast; for auditing; example EXTERNAL", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, source row", "quote": "The source of the forecast; can be used for auditing purposes." }] },
+        { "name": "version", "required": false, "rule": "Recommended; auto-generated if not specified", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, version row", "quote": "Flex assigns an automatically generated version ID to the forecast." }] },
+        { "name": "resource_id", "required": true, "rule": "Device, service point or program ID; in this procedure the service point ID of the site", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, resource_id row", "quote": "In this procedure, specify the ID of the service point that represents the site." }] },
+        { "name": "interval_end_utc", "required": true, "rule": "End timestamp of forecasted interval, Zulu format", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, interval_end_utc row", "quote": "The end timestamp of the forecasted interval, in Zulu format." }] },
+        { "name": "value", "required": true, "rule": "Float in kWh", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, value row", "quote": "The forecasted value, as a float in terms of kWh." }] },
+        { "name": "duration_sec", "required": false, "rule": "Length of forecast interval in seconds (example 900; 1800 in baseline table)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, duration_sec row", "quote": "The length of the forecast interval, in seconds." }] }
+      ],
+      "note": "Same body is used for both POST /api/operations/v1/forecast/results tasks."
+    },
+    {
+      "id": "pv-forecast-trigger-request",
+      "fields": [
+        { "name": "start", "required": true, "rule": "Start of simulation period, Zulu", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting, start row", "quote": "The start time of the simulation time period in Zulu format." }] },
+        { "name": "end", "required": true, "rule": "End of simulation period, Zulu", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting, end row", "quote": "The end time of the simulation time period in Zulu format." }] },
+        { "name": "program_uid", "required": true, "rule": "Program configured to subscribe to the site service point", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting, program_uid row", "quote": "The unique ID of the Flex program that is configured to subscribe to the service point that represents the site." }] },
+        { "name": "profile", "required": true, "allowed": ["pv_generation_fcst"], "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting, profile row", "quote": "The ID of the PV forecasting profile in Flex." }] }
+      ]
+    },
+    {
+      "id": "pv-forecast-retrieve-request",
+      "fields": [
+        { "name": "stream_type", "required": true, "allowed": ["pv"], "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, stream_type row", "quote": "The measurement type of the forecast." }] },
+        { "name": "identifier", "required": true, "rule": "Service point ID in this procedure", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, identifier row", "quote": "which is the service point ID in this procedure" }] },
+        { "name": "start_utc", "required": true, "rule": "Zulu format", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, start_utc row", "quote": "The starting timestamp of the requested forecast interval, in Zulu format." }] },
+        { "name": "end_utc", "required": true, "rule": "Zulu format", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, end_utc row", "quote": "The end timestamp of the requested forecast interval, in Zulu format." }] },
+        { "name": "page[number]", "required": false, "rule": "Integer, default 1", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, page[number] row", "quote": "Specify an integer value (default: 1)." }] },
+        { "name": "page[size]", "required": false, "rule": "Number of hours of timeseries data per page; integer, default 24", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, page[size] row", "quote": "Specify an integer value (default: 24)." }] }
+      ]
+    },
+    {
+      "id": "optimize-request",
+      "fields": [
+        { "name": "pool_uid", "required": false, "rule": "Unique identifier of the program (no Required? column in this table)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer, request body parameters", "quote": "A unique identifier of the program." }] },
+        { "name": "start_utc", "required": false, "rule": "Start of simulation period, Zulu", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer, request body parameters", "quote": "The timestamp of the start of the simulation period, in Zulu format." }] },
+        { "name": "end_utc", "required": false, "rule": "End of simulation period, Zulu", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer, request body parameters", "quote": "The timestamp of the end of the simulation period, in Zulu format" }] },
+        { "name": "Content-Type header", "required": false, "allowed": ["application/json"], "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer, Header table", "quote": "application/json" }] }
+      ]
+    },
+    {
+      "id": "planned-net-load-timeseries",
+      "fields": [
+        { "name": "value", "required": false, "rule": "Float, 5 decimal places precision, units per 'unit' field", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load, Response fields", "quote": "Float precision is 5 decimal places" }] },
+        { "name": "unit", "required": false, "rule": "String; example kwh", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load, Response fields", "quote": "The unit of the optimization timeseries, as a string." }] },
+        { "name": "start_utc / end_utc", "required": false, "rule": "Plan interval timestamps, Zulu", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load, Response fields", "quote": "The starting timestamp of the plan interval, in Zulu format." }] }
+      ]
+    },
+    {
+      "id": "threshold",
+      "fields": [
+        { "name": "bound_direction", "required": false, "allowed": ["UPPER", "LOWER"], "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Response fields", "quote": "Must be one of the following values: \"UPPER\", \"LOWER\"." }] },
+        { "name": "price_per_kwh", "required": false, "rule": "Price offered for the flexibility, dollars per kwh", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Response fields", "quote": "The price offered for the flexibility, in dollars per kwh." }] },
+        { "name": "load_kw", "required": false, "rule": "Power value of the threshold, kW", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Response fields", "quote": "The power value of the threshold, in kW." }] },
+        { "name": "resource_uid", "required": false, "rule": "Unique identifier of the planned resource (e.g. battery_001)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Request parameters", "quote": "A unique identifier for the planned resource" }] }
+      ]
+    },
+    {
+      "id": "real-time-baseline",
+      "fields": [],
+      "note": "Defined as [gross site load forecasts - PV forecasts]; calculated outside Flex.",
+      "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Calculate real-time baseline", "quote": "The real-time baseline of a site is [gross site load forecasts - PV forecasts]." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "simulate-prerequisite-setup",
+      "name": "Prepare site, devices, program and simulation period (prerequisites)",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["service-point-site", "battery-device", "pv-array-device", "program", "simulation-period"],
+      "creates": ["program"],
+      "ui_path": "not documented in this topic (prerequisites list only)",
+      "steps": [
+        "Set up accounts, service points and devices; add storage, PV and generating devices as child devices of the main meter device",
+        "For each battery set Default SoC Percentage for Flexibility custom attribute to 100",
+        "For each PV array set rated power accurately",
+        "Create a DER program",
+        "Configure the service points to subscribe to the program",
+        "In Local Bill Optimization of each service point set Demand Charge Management Enabled and Time-of-Use Energy Shifting Enabled to Yes",
+        "Add rate plan details to the program for DCM charge and TOU cost",
+        "Determine start and end time of the simulation",
+        "If using CHP units, contact Uplight Flex Client Success to upload contrived power values for each CHP unit",
+        "Obtain authentication details of the APIs from Uplight Flex Client Success"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 1", "quote": "Set up accounts, service points, and devices in Flex." },
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 5", "quote": "Configure the service points to subscribe to the program." },
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 9", "quote": "contact Uplight Flex Client Success to upload contrived power values for each CHP unit" },
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 10", "quote": "Obtain the authentication details of the APIs used in this topic from Uplight Flex Client Success." }
+      ],
+      "preconditions": [
+        { "needs": "accounts-service-points-devices-set-up", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 1", "quote": "Set up accounts, service points, and devices in Flex." }] },
+        { "needs": "API authentication details from Uplight Flex Client Success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 10", "quote": "Obtain the authentication details of the APIs used in this topic from Uplight Flex Client Success." }] },
+        { "needs": "CHP contrived power values uploaded by Uplight Flex Client Success (only if CHP units used)", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Prerequisites, item 9", "quote": "If you want to use CHP units in this exercise" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "post-gross-site-load-forecast",
+      "name": "Post gross site load forecast",
+      "variants": { "ui": "api" },
+      "operates_on": ["service-point-site", "forecast-post-request"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": [
+        "POST gross site load forecasts for the simulation period with stream_type gross_load and resource_id = site service point ID",
+        "Source may be an external forecasting engine, or historical site load used as the gross load forecast",
+        "For 15-minute data for a year, split into two requests"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load", "quote": "Post gross site load forecasts for the future time period by using the results API." },
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load", "quote": "post the historical site load as the gross site load forecast" }
+      ],
+      "preconditions": [
+        { "needs": "prerequisites-complete (site service point exists with ID)", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, resource_id row", "quote": "In this procedure, specify the ID of the service point that represents the site." }] }
+      ],
+      "constraints": [
+        { "text": "Each request supports about 20,000 intervals.", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load, tip", "quote": "Each request can support up to about 20,000 intervals." }] }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        { "op": "POST /api/operations/v1/forecast/results", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post site load", "quote": "/api/operations/v1/forecast/results" }] }
+      ]
+    },
+    {
+      "id": "trigger-pv-forecast",
+      "name": "Trigger PV forecasting",
+      "variants": { "ui": "api" },
+      "operates_on": ["program", "pv-forecast-trigger-request"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": ["POST with start, end, program_uid and profile pv_generation_fcst"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting", "quote": "Trigger the PV forecast job in Flex by using the forecast API" }
+      ],
+      "preconditions": [
+        { "needs": "program subscribed by the site service point; PV array rated power set", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting, program_uid row", "quote": "configured to subscribe to the service point that represents the site" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Success response code 201", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "After the previous request shows a success message (response code 201), wait for half an hour" }] }
+      ],
+      "api_ops": [
+        { "op": "POST /api/operations/v1/forecast", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Trigger PV forecasting", "quote": "/api/operations/v1/forecast" }] }
+      ]
+    },
+    {
+      "id": "retrieve-pv-forecast",
+      "name": "Retrieve PV forecast from Flex",
+      "variants": { "ui": "api" },
+      "operates_on": ["pv-forecast-retrieve-request"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": ["After 201 response from trigger, wait half an hour", "GET forecast results with stream_type=pv, identifier=service point ID, start_utc, end_utc, optional paging"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "wait for half an hour, and then run the following request" }
+      ],
+      "preconditions": [
+        { "needs": "trigger-pv-forecast completed with 201", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "The previous task triggers PV forecast calculation in Flex." }] }
+      ],
+      "constraints": [
+        { "text": "Returns 30-minute granularity (default PV forecasting granularity).", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "Flex's default PV forecasting granularity is set to 30 minutes." }] },
+        { "text": "Up to about 20,000 intervals per request; paginate for year-long forecasts.", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, TIP", "quote": "retrieve the data points in a paginated format" }] }
+      ],
+      "outcomes": [
+        { "text": "Response data array of interval_end_utc/value pairs plus links", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast, Example response", "quote": "\"interval_end_utc\": \"2021-11-05T07:30:00Z\"" }] }
+      ],
+      "api_ops": [
+        { "op": "GET /api/operations/v2/forecast/results", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve PV forecast", "quote": "/api/operations/v2/forecast/results?" }] }
+      ]
+    },
+    {
+      "id": "calculate-real-time-baseline",
+      "name": "Calculate real-time baseline (outside Flex)",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["real-time-baseline"],
+      "creates": ["real-time-baseline"],
+      "ui_path": "not applicable (offline calculation with third-party tools; sample Python 3.x script provided)",
+      "steps": ["Take gross site load and PV forecasts", "Compute gross site load - PV forecasts and write a JSON file (tip: convert to CSV, compute, convert back to JSON)"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Calculate real-time baseline", "quote": "You can use any secure, third-party tools to generate a JSON file for the real-time baseline forecast" }
+      ],
+      "preconditions": [
+        { "needs": "gross site load forecast posted and PV forecast retrieved", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Calculate real-time baseline", "quote": "Determine the real-time baseline of the site for the simulation time period with the help of the following data sets" }] }
+      ],
+      "constraints": [
+        { "text": "Sample script is provided as is, for demonstration only; follow secure coding practices.", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Sample calculation script in Python 3.x", "quote": "This code sample is provided \"as is,\" solely for demonstrative purposes." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "post-real-time-baseline",
+      "name": "Post real-time baseline",
+      "variants": { "ui": "api" },
+      "operates_on": ["real-time-baseline", "forecast-post-request"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": ["POST the baseline with stream_type real_time_baseline and resource_id = site service point ID; split into two requests for a year at 15-minute granularity"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline", "quote": "Post real-time baseline forecasts, obtained in the previous task, by using the results API." }
+      ],
+      "preconditions": [
+        { "needs": "calculate-real-time-baseline completed", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline", "quote": "obtained in the previous task" }] }
+      ],
+      "constraints": [
+        { "text": "Each request supports about 20,000 intervals.", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline, TIP", "quote": "Each request can support up to about 20,000 intervals." }] }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        { "op": "POST /api/operations/v1/forecast/results", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Post real-time baseline", "quote": "/api/operations/v1/forecast/results" }] }
+      ]
+    },
+    {
+      "id": "run-planning-optimizer",
+      "name": "Run Planning Optimizer",
+      "variants": { "ui": "api" },
+      "operates_on": ["program", "optimize-request"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": ["POST with Content-Type application/json and body pool_uid, start_utc, end_utc"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer", "quote": "Run the following request to run Flex's Planning Optimizer component to calculate power plans" }
+      ],
+      "preconditions": [
+        { "needs": "gross load and real-time baseline posted; PV forecast available", "basis": "implied", "confidence": "low", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer", "quote": "calculate power plans" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Success response code 201; Flex prepares power plans for all controllable devices (CHP units, batteries) for the simulation period", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load", "quote": "prepare power plans for all controllable devices like CHP units and batteries for the simulation time period" }] }
+      ],
+      "api_ops": [
+        { "op": "POST /api/operations/v1/optimize", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Run Planning Optimizer, Request", "quote": "/api/operations/v1/optimize" }] }
+      ]
+    },
+    {
+      "id": "retrieve-planned-net-load",
+      "name": "Retrieve planned net load for the site",
+      "variants": { "ui": "api" },
+      "operates_on": ["planned-net-load-timeseries"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": ["After 201 from optimizer, GET timeseries with start_utc, end_utc and stream_type=PLANNED_NET_LOAD"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load", "quote": "run the following request to retrieve the planned net load for the site" }
+      ],
+      "preconditions": [
+        { "needs": "run-planning-optimizer completed with 201", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load", "quote": "After the previous request shows a success message (response code 201)" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Response data array of resource_uid with timeseries (start_utc, end_utc, value, unit)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load, Response", "quote": "\"resource_uid\":" }] },
+        { "text": "Next step: calculate savings by comparing planned net load to site load", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Next steps", "quote": "calculate the savings by comparing the planned net load to the site load" }] }
+      ],
+      "api_ops": [
+        { "op": "GET /api/operations/v1/timeseries/", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve planned net load", "quote": "/api/operations/v1/timeseries/?start_utc=&end_utc=&stream_type=PLANNED_NET_LOAD" }] }
+      ]
+    },
+    {
+      "id": "retrieve-thresholds",
+      "name": "Retrieve thresholds for each controllable device",
+      "variants": { "ui": "api" },
+      "operates_on": ["threshold"],
+      "creates": [],
+      "ui_path": "not applicable (API)",
+      "steps": ["Run GET thresholds request for each controllable device under the site with start_utc and end_utc"],
+      "step_evidence": [
+        { "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds", "quote": "run the following request for each controllable device under the site" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "<flex_gateway_fqdn> is obtained from Uplight Flex Client Success.", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Request parameters", "quote": "which you can obtain from Uplight Flex Client Success" }] }
+      ],
+      "outcomes": [
+        { "text": "HTTP 200 with data[].thresholds[] (bound_direction, start_utc, end_utc, price_per_kwh, load_kw)", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Response", "quote": "HTTP Success code: 200" }] }
+      ],
+      "api_ops": [
+        { "op": "GET /api/operations/v1/thresholds/{resource_uid}", "evidence": [{ "file": "src/xmlsrc/flex2020/adv_uc/site_sim_yearly.dita", "locator": "Retrieve thresholds, Request", "quote": "/api/operations/v1/thresholds/resource_uid" }] }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Prerequisite topics: this topic has a Prerequisites section but names no other topic. Prerequisite 1 says: \"Set up accounts, service points, and devices in Flex.\" Prerequisite 4: \"Create a DER program in Flex.\" Prerequisite 7: \"Add rate plan details to the program for DCM charge and TOU cost.\" How to do these (and the UI path) is not documented here.",
+    "Actor/role: not documented (API user with credentials obtained from Uplight Flex Client Success).",
+    "Conflict/inconsistency: the Retrieve PV forecast table lists start_utc and end_utc as required, but the written URL shows only end_utc (not start_utc) and the path uses v2 whereas POST forecast calls use v1. Not resolved.",
+    "Inconsistency: the PV retrieve URL is partially garbled by xref placeholders (page number/size); the Optimizer body uses pool_uid while the PV trigger uses program_uid for the program ID.",
+    "Inconsistency: the planned net load GET text says '{site_uid} is the unique ID of the site (service point ID)' but the URL as written contains no {site_uid} placeholder, so the exact path including the site ID is not documented.",
+    "Inconsistency: the thresholds GET URL is written with a double-escaped '&amp;lt;flex_gateway_fqdn' and a literal 'resource_uid' path segment; the example uses <resource_uid>.",
+    "The Calculate real-time baseline bullets use cross-reference keys (keyref 1 and 2) whose display text was not resolved; text refers to the 'Post gross load' section but the heading is 'Post site load'.",
+    "No response code is documented for the Post site load, Post real-time baseline requests, or the optimizer beyond 201 mentioned for the retrieve steps. Program types, DCM/TOU rate plan fields and parameter ranges (beyond those extracted) are not documented.",
+    "Sections not extracted: the sample Python script body, example JSON request bodies, and the full example responses (summarised only). Wait time after Planning Optimizer is not documented.",
+    "Image/UI steps: none; the topic is entirely API-based apart from prerequisites."
+  ]
+}

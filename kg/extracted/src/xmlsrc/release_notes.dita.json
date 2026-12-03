@@ -1,0 +1,134 @@
+{
+  "source": "src/xmlsrc/release_notes.dita",
+  "title": "Flex release notes 4.17",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "release-4-17",
+      "fields": [
+        { "name": "Scope", "required": false, "rule": "Lists the changes introduced by Flex 4.17.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "shortdesc", "quote": "This topic lists the changes introduced by Flex 4.17." }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "title", "quote": "Flex release notes 4.17" }]
+    },
+    {
+      "id": "release-change-historical-events",
+      "fields": [
+        { "name": "change", "required": false, "rule": "NEW (FlexPlus UI): historical DR events that weren't originally scheduled from Flex can be created in the DR Management dashboard; they appear as regular past events.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Historical demand response events in the FlexPlus UI", "quote": "create historical demand response (DR) events that weren't originally scheduled from Flex" }] },
+        { "name": "Event Type screen", "required": false, "rule": "Event-scheduling wizard presents the Event Type screen at the beginning; choose regular or historical event.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Historical demand response events", "quote": "now presents the Event Type screen at the beginning of the workflow" }] }
+      ],
+      "variants": { "ui": "flexplus" },
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Historical demand response events", "quote": "appear as regular past events and provide for a complete record" }]
+    },
+    {
+      "id": "release-change-reschedule-events",
+      "fields": [
+        { "name": "change", "required": false, "rule": "NEW (FlexPlus UI): idle or pending events can be rescheduled from the DR Management dashboard using the pencil icon under Action to change start, end and notification times.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Rescheduling DR events in the FlexPlus UI", "quote": "to reschedule an idle or pending event" }] },
+        { "name": "Allow event rescheduling", "required": true, "rule": "Program setting constraint that must be enabled.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Rescheduling DR events", "quote": "enable the Allow event rescheduling constraint under the program settings" }] },
+        { "name": "Event Rescheduled notification", "required": false, "rule": "Not sent if no event notifications were sent before rescheduling; if one or more were sent, sent provided the event was configured to send it.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Rescheduling DR events", "quote": "Flex doesn't send the Event Rescheduled notification to event participants" }] }
+      ],
+      "variants": { "ui": "flexplus" },
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > Rescheduling DR events", "quote": "Use the pencil icon under Action to change start, end, and notification times of the event." }]
+    },
+    {
+      "id": "release-change-openadr-reporting",
+      "fields": [
+        { "name": "change", "required": false, "rule": "Topic titled 'OpenADR reporting enhancement' but its body is incomplete: 'This release' with no further text.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > OpenADR reporting enhancement", "quote": "This release" }] }
+      ],
+      "variants": { "ui": "unknown" },
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "New features > OpenADR reporting enhancement", "quote": "OpenADR reporting enhancement" }]
+    },
+    {
+      "id": "release-change-api-adjusted-real-time-power-plans",
+      "fields": [
+        { "name": "change", "required": false, "rule": "NEW API adjusted-real-time-power-plans: retrieves device-level power plans consistent with control signals sent to the downstream device, reflecting last-minute adjustments from real-time telemetry such as battery state of charge.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > adjusted-real-time-power-plans", "quote": "The adjusted real-time power plans reflect any last minute adjustments made to the plan" }] },
+        { "name": "horizon", "required": false, "rule": "Plans don't extend far into the future (typically within 15 minutes of control signals); for intervals beyond 15 minutes use the power-plans API.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > adjusted-real-time-power-plans", "quote": "use the power-plans API" }] }
+      ],
+      "variants": { "ui": "api" },
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates", "quote": "helps you retrieve the device-level power plan" }]
+    },
+    {
+      "id": "release-change-api-adjusted-real-time-net-load",
+      "fields": [
+        { "name": "change", "required": false, "rule": "NEW API adjusted-real-time-net-load: retrieves the planned net load for a service point consistent with the latest adjusted real-time power plans of devices at that service point.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > adjusted-real-time-net-load", "quote": "retrieve the planned net load for a service point" }] },
+        { "name": "horizon", "required": false, "rule": "For intervals beyond the next 15 minutes use the timeseries API with the PLANNED_NET_LOAD stream type.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > adjusted-real-time-net-load", "quote": "use the timeseries API with the PLANNED_NET_LOAD stream type" }] }
+      ],
+      "variants": { "ui": "api" },
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > adjusted-real-time-net-load", "quote": "that's consistent with the latest adjusted real-time power plans for devices at that service point" }]
+    },
+    {
+      "id": "release-change-api-aggregated-flexibilities-v2",
+      "fields": [
+        { "name": "change", "required": false, "rule": "UPDATED API aggregated_flexibilities v2: retrieves available flexibility for one or more service point groups for the next 24 hours; start and end time not required.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > aggregated_flexibilities", "quote": "this version of the API doesn't require you to specify the start time and end time" }] },
+        { "name": "granularity and duration", "required": false, "rule": "Pre-defined per program.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > aggregated_flexibilities", "quote": "Granularity and duration for the calculated available flexibility are pre-defined per program." }] },
+        { "name": "tenant enablement", "required": true, "rule": "v2/aggregated_flexibilities isn't enabled on all Flex tenants by default; contact Uplight Flex Client Success because configuration is required.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > aggregated_flexibilities (note)", "quote": "isn't enabled on all Flex tenants by default" }] }
+      ],
+      "variants": { "ui": "api" },
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "REST API updates > aggregated_flexibilities", "quote": "Flex now offers a new version (v2) of the aggregated_flexibilities API." }]
+    },
+    {
+      "id": "release-upgrade-notes",
+      "fields": [
+        { "name": "Upgrading from 4.16", "required": false, "rule": "No breaking changes.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Upgrade notes > Upgrading from 4.16", "quote": "Upgrade doesn't introduce any breaking changes." }] },
+        { "name": "Upgrading from 4.15", "required": false, "rule": "No breaking changes.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Upgrade notes > Upgrading from 4.15", "quote": "Upgrade doesn't introduce any breaking changes." }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Upgrade notes", "quote": "This section presents the list of breaking changes that you must note before upgrading to 4.17." }]
+    },
+    {
+      "id": "release-known-issues",
+      "fields": [
+        { "name": "PD-40131", "required": false, "rule": "DR Management dashboard (beta feature) of the FlexPlus UI doesn't correctly show names of event templates created in the classic Flex UI; template descriptions appear as template names.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Known issues > PD-40131", "quote": "template descriptions of event templates that were created in the classic Flex UI appear as template names" }] },
+        { "name": "PD-20790", "required": false, "rule": "Planning Optimizer fails when a storage device is added with max_capacity_mwh set to 0.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Known issues > PD-20790", "quote": "Planning Optimizer component fails when you add a storage device" }] },
+        { "name": "PD-11409", "required": false, "rule": "FlexPlus UI dashboard computes available flexibility using the maximum event duration event constraint, so available flexibility doesn't change on the fly when the event duration is changed.", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Known issues > PD-11409", "quote": "the available flexibility doesn't change on the fly when you change the event duration" }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Known issues", "quote": "Known issues" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "create-historical-event-flexplus",
+      "name": "Create a historical DR event in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["event"],
+      "ui_path": "DR Management dashboard > event-scheduling wizard > Event Type screen",
+      "steps": [
+        { "text": "Open the event-scheduling wizard of the DR Management dashboard", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Historical demand response events", "quote": "The event-scheduling wizard of the DR Management dashboard" }] },
+        { "text": "On the Event Type screen specify the event type (regular or historical)", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Historical demand response events", "quote": "You can specify the type of event (regular event or historical event) on this screen." }] }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Historical event appears as a regular past event", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Historical demand response events", "quote": "appear as regular past events" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "reschedule-event-flexplus",
+      "name": "Reschedule an idle or pending DR event in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event", "program"],
+      "creates": [],
+      "ui_path": "DR Management dashboard > event > Action > pencil icon",
+      "steps": [
+        { "text": "Use the pencil icon under Action to change start, end and notification times of the event", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Rescheduling DR events in the FlexPlus UI", "quote": "Use the pencil icon under Action to change start, end, and notification times of the event." }] }
+      ],
+      "preconditions": [
+        { "needs": "program-setting-allow-event-rescheduling-enabled", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Rescheduling DR events in the FlexPlus UI", "quote": "Make sure to enable the Allow event rescheduling constraint under the program settings." }] },
+        { "needs": "event-in-idle-or-pending-stage", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Rescheduling DR events in the FlexPlus UI", "quote": "to reschedule an idle or pending event" }] }
+      ],
+      "constraints": [
+        { "text": "Event Rescheduled notification is sent only if event notifications were already sent and the event was configured to send it", "evidence": [{ "file": "src/xmlsrc/release_notes.dita", "locator": "Rescheduling DR events in the FlexPlus UI", "quote": "provided the event was configured to send the Event Rescheduled notification" }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Topic-level UI set to flexplus because UI features dominate; REST API changes are tagged api per entity.",
+    "OpenADR reporting enhancement section is incomplete in source ('This release' only); the change is not documented.",
+    "A commented-out section in the source (removal of support for the DER: Electric Vehicle Supply Equipment device model) is not published; not extracted as a change.",
+    "Upgrade notes for 4.15 and 4.16 both say no breaking changes; the 4.15 text is wrapped in a ph id 'disp-strat' (conref snippet), possibly a copy of 4.16.",
+    "Release notes state 4.17 only; whether 4.17 introduced the 'Allow event rescheduling' constraint or it pre-existed is not documented.",
+    "DR Management dashboard is described as a beta feature in known issue PD-40131 but not in the feature descriptions."
+  ]
+}

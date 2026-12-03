@@ -1,0 +1,26 @@
+{
+  "source": "src/xmlsrc/flex2020/adv_uc/_index.dita",
+  "title": "Advanced use cases",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "der-program",
+      "fields": [],
+      "note": "Only mentioned as a setup that precedes the advanced use cases; no fields documented in this topic.",
+      "evidence": [
+        {
+          "file": "src/xmlsrc/flex2020/adv_uc/_index.dita",
+          "locator": "body, p",
+          "quote": "in addition to setting up a DER program"
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Section landing page only; no tasks, steps, UI paths or API operations are documented here. UI variant not documented (set to unknown).",
+    "Prerequisite sentence (applies to every topic in this section, not to a specific topic): _index.dita, body: 'These use cases require you to perform additional tasks, in addition to setting up a DER program.' The topic does not name which topic documents 'setting up a DER program' (annual-dcm.dita and contrdisp.dita point to gsflex2020.dita 'Get started with flexibility management').",
+    "The index does not list its child topics or their order; which advanced use cases exist is not documented here. The adv_uc folder also holds precharge_battery.dita, site_sim_yearly.dita, tou_dcm.dita and hierarchical.dita, which are outside this extraction batch.",
+    "shortdesc says: 'Advanced use cases of flexibility management help you unlock the full potential of energy storage assets to complement your renewables generation with monetization of storage flexibility.' (marketing-style; no user-visible behavior captured)."
+  ]
+}

@@ -25,7 +25,7 @@
         "Optionally set Precondition Offset (1-9) and Precondition Duration in Minutes (1-240)"
       ],
       "preconditions": [
-        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] },
         { "needs": "dispatch-strategy-configured-before-dispatch", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "shortdesc", "quote": "Configure a dispatch strategy before dispatching Emerson Sensi devices." }] }
       ],
       "constraints": [
@@ -49,7 +49,7 @@
         "Set the mandatory Peak Period Offset (1-9)"
       ],
       "preconditions": [
-        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
+        { "needs": "device-subscribed-to-dr-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/_dita_resources/device_snippets.dita", "locator": "body (conref dr-dispatch-intro)", "quote": "When you schedule a Flex event with this device from a DR program" }] }
       ],
       "constraints": [
         { "text": "Same parameter rules as the FlexPlus Control Strategy screen (Peak Period Offset mandatory 1-9; preconditioning parameters paired).", "evidence": [{ "file": "src/xmlsrc/devices/emersonsensi/dispatch.dita", "locator": "Dispatch Strategy screen in the classic Flex UI, NOTE", "quote": "If either parameter is missing, no preconditioning action is done by Flex." }] }

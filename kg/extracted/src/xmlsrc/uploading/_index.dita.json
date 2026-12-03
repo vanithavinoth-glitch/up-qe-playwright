@@ -1,0 +1,146 @@
+{
+  "source": "src/xmlsrc/uploading/_index.dita",
+  "title": "Uploading participant data with CSV files",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "csv-upload-file",
+      "fields": [
+        { "name": "file size", "required": true, "rule": "Maximum 10 MB at one time, whether compressed or not; upload fails if too large; processing may take as long as half a day near 10 MB", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Guidelines and requirements, bullet 1", "quote": "The maximum file size that can be uploaded at one time is 10 MB, whether the file is compressed or not." }] },
+        { "name": "file encoding", "required": true, "rule": "UTF-8; UTF-8 with Byte Order Mark (BOM) can't be processed", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Guidelines and requirements, bullet 2", "quote": "make sure the encoding is set to UTF-8" }] },
+        { "name": "file extension", "required": true, "allowed": [".csv", ".ZIP"], "rule": "ZIP can contain multiple files as long as the 10 MB limit isn't exceeded", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 3", "quote": "Your CSV files must either have a .csv extension or be compressed in a .ZIP file" }] },
+        { "name": "type", "required": true, "rule": "Mandatory for all record groups; must be first column, in order type,action", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Flexible column order", "quote": "The type and action columns are mandatory for all record groups, and always must appear first in this order: type,action." }] },
+        { "name": "action", "required": true, "allowed": ["add", "edit", "add_or_update", "del"], "rule": "Actions named in this topic: add, edit, add_or_update, del; the full list per record type is in each record-type topic", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Include only added or edited columns", "quote": "For the add, edit, and add_or_update actions, you can omit columns that are not changing" }] },
+        { "name": "other columns", "required": false, "rule": "Any order, but values must be placed below their respective column headers; only columns being added or edited need be included", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Flexible column order", "quote": "You can structure the remaining columns in any desired order" }] },
+        { "name": "leading zeros", "required": false, "rule": "To keep alphanumeric values with leading zeros, spreadsheet users add an apostrophe to the start of the value; the apostrophe is not saved in the CSV", "variants": { "ui": "unknown" }, "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, NOTE", "quote": "add an apostrophe (') to the beginning of the value" }] }
+      ],
+      "note": "Behaviour of blank vs <null> fields is documented in 'Support for null'; see constraints on tasks."
+    },
+    {
+      "id": "customer-data-csv-api-request",
+      "variants": { "ui": "api" },
+      "fields": [
+        { "name": "file", "required": true, "type": ".csv or .zip file", "rule": "File to be processed; must contain one or more CSV files formatted according to the Flex standard", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Request body table, row file", "quote": "File to be processed. This file must contain one or more CSV files formatted according to the Flex standard." }] },
+        { "name": "username", "required": false, "type": "string", "rule": "Recipient of the upload results notification if not the authenticated user", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Request body table, row username", "quote": "include the recipient's username" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "upload-csv-flexplus-ui",
+      "name": "Upload CSV files by using the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["csv-upload-file"],
+      "creates": [],
+      "ui_path": "Reports > CSV (Upload CSV page)",
+      "who_may_upload": "Users with any role (stated via conref from _dita_resources/security.dita#csv-upload-fp-limitation)",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Go to Reports > CSV; the Upload CSV page opens",
+        "Drag and drop the CSV file onto the page, or click the arrow button on the page"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the FlexPlus UI, step 1", "quote": "Log on to the FlexPlus UI." },
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the FlexPlus UI, step 2", "quote": "The Upload CSV page opens." },
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the FlexPlus UI, step 3", "quote": "Drag and drop the CSV file that you want to upload onto the page. Alternatively, click the arrow button on the page." }
+      ],
+      "preconditions": [
+        { "needs": "csv-file-within-10MB", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 1", "quote": "Make sure you have checked that no upload file exceeds the 10 MB maximum size." }] },
+        { "needs": "csv-file-conforms-to-flex-standard-format", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 2", "quote": "All CSV files to be uploaded to Flex must conform to the appropriate Flex-standard format." }] },
+        { "needs": "csv-file-extension-csv-or-zip", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 3", "quote": "Your CSV files must either have a .csv extension or be compressed in a .ZIP file" }] },
+        { "needs": "upload-files-in-dependency-order", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 4", "quote": "You must put your upload files into the correct order." }] },
+        { "needs": "csv-utf8-without-bom", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Guidelines and requirements, bullet 2", "quote": "A file encoded by UTF-8 with Byte Order Mark (BOM) can't be processed by Flex." }] }
+      ],
+      "constraints": [
+        { "text": "Users with any role can perform add, update and delete (when applicable) operations by using the Upload CSV page", "evidence": [{ "file": "src/xmlsrc/_dita_resources/security.dita", "locator": "csv-upload-fp-limitation (conref in upload-csv-flexplus)", "quote": "Users with any role can perform add, update, and delete (when applicable) operations on Flex resources" }] },
+        { "text": "Record-type ordering: account before service point; service point before devices; contacts and parent accounts can be added at any time; all accounts must exist before parent/child relationships", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 4", "quote": "you must add an account before you can add a service point. Likewise, you must add a service point before you can add devices." }] },
+        { "text": "Contacts and parent accounts can be added at any time", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 4", "quote": "However, you can add contacts at any time." }] },
+        { "text": "CSV import is idempotent: re-importing the same file should not create duplicate records", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Body, paragraph 3", "quote": "importing the same Flex-standard CSV file multiple times should not result in duplicate records" }] },
+        { "text": "A sample CSV file can be downloaded from the Resources > Accounts tab (variant of that UI not stated)", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading, bullet 2", "quote": "A sample CSV file is available for download from the Resources > Accounts tab." }] },
+        { "text": "add / add_or_update(add): blank or <null> fields set to not defined; existing records not overwritten", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Support for null", "quote": "creates records, but does not overwrite existing records" }] },
+        { "text": "edit / add_or_update(update): blank leaves existing value; <null> overwrites with not defined or the default value", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Support for null, bullet 2", "quote": "Overwrites any existing values in a record with not defined or the default value, if any" }] },
+        { "text": "del removes only specified records where allowed; implicit deletes only when required by data structure (deleting an account deletes its service points and devices)", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Support for null, last paragraph", "quote": "deleting a participant's account also deletes the service points and devices associated with that account" }] },
+        { "text": "add_or_update adds if the record does not exist, otherwise updates; add validations are performed first", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "add_or_update action", "quote": "This action adds a record if it does not exist in the Flex database, but updates the record if it does exist." }] }
+      ],
+      "outcomes": [
+        { "text": "Flex acknowledges the completed upload on the page, successful or not", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Body, paragraph 1", "quote": "Flex acknowledges the completed upload on the page, whether the upload was successful or not." }] },
+        { "text": "CSV Upload Result email sent to the user who uploaded the file by using the Flex UI", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Body, paragraph 2", "quote": "it sends a CSV Upload Result email to the user who uploaded the file by using the Flex UI" }] },
+        { "text": "If a row is created incorrectly, Flex sends an email to the authorized Flex user", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Body, paragraph 5", "quote": "If you create the row incorrectly, Flex sends an email to your authorized Flex user." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "upload-csv-classic-ui",
+      "name": "Upload CSV files by using the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": ["csv-upload-file"],
+      "creates": [],
+      "ui_path": "Resources > Manage > Import from CSV (Upload File window)",
+      "who_may_upload": "Flex users assigned the Flex Administrator or Participant and Device Manager role",
+      "steps": [
+        "Click the Resources tab",
+        "Click Manage, then select Import from CSV from the drop-down list; the Upload File window opens",
+        "Click Browse to locate the CSV file, then click Upload"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the classic Flex UI, step 1", "quote": "Click the Resources tab." },
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the classic Flex UI, step 2", "quote": "select Import from CSV from the drop-down list. The Upload File window opens." },
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the classic Flex UI, step 3", "quote": "Click Browse to locate the CSV file, and then click Upload." }
+      ],
+      "preconditions": [
+        { "needs": "user-has-flex-administrator-or-participant-and-device-manager-role", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the classic Flex UI, intro", "quote": "Flex users assigned the Flex Administrator or Participant and Device Manager role can upload Flex-standard CSV files" }] },
+        { "needs": "csv-file-meets-general-prerequisites (10 MB, standard format, .csv/.zip, correct order, UTF-8 no BOM)", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Prerequisites for uploading", "quote": "Before starting an upload:" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Email with CSV Upload Result in the subject line sent to the logged-in user when processing finishes", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the classic Flex UI, closing paragraph", "quote": "it sends an email to the user logged into Flex with CSV Upload Result in the subject line" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "upload-csv-rest-api",
+      "name": "Upload CSV files by using the REST API (customer_data, legacy)",
+      "variants": { "ui": "api" },
+      "operates_on": ["csv-upload-file", "customer-data-csv-api-request"],
+      "creates": [],
+      "ui_path": "not applicable (REST)",
+      "who_may_upload": "User with the Flex webservices user role, with username and password for that role",
+      "steps": [
+        "Have the webservices user's username and password available (and the designated results recipient's username if different)",
+        "Have the absolute path to the CSV import file unless invoking from the directory containing the file",
+        "Send POST https://<Flex_UI_FQDN>/api/v1/customer_data/accounts/csv as multipart/form-data with file (and optional username)"
+      ],
+      "steps_evidence": [
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 4", "quote": "that person's username must be available as well" },
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 5", "quote": "Make sure you have the absolute path to your CSV import file" },
+        { "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 1", "quote": "The request must be a POST and must use a multipart or form-data form submit." }
+      ],
+      "preconditions": [
+        { "needs": "user-has-webservices-role", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, paragraph 3", "quote": "The user accessing the API must have the Flex webservices user role" }] }
+      ],
+      "constraints": [
+        { "text": "customer_data API is legacy; use of legacy Flex APIs isn't recommended", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, note", "quote": "The customer_data API is a legacy API. Use of legacy Flex APIs isn't recommended." }] },
+        { "text": "The number of rows in a response may differ from rows uploaded because one record might contain more than one error", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Validation response", "quote": "This is because one record might contain more than one error." }] }
+      ],
+      "outcomes": [
+        { "text": "Success response (JSON) with job_id, status success, message File uploaded and processing", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Response, Success response", "quote": "File uploaded and processing" }] },
+        { "text": "Failure response (JSON) with status failure and detailed message", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Response, Failure response", "quote": "A failure response indicates that Flex received your file but could not process it." }] },
+        { "text": "Validation email to webservices user and/or designated Flex user with Failures, Successes, Error Summary, Warning Summary; error report attached if errors or warnings", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Validation response", "quote": "Flex sends an error report as an attachment to the email if errors or warnings occur." }] }
+      ],
+      "api_ops": [
+        { "op": "POST /api/v1/customer_data/accounts/csv", "evidence": [{ "file": "src/xmlsrc/uploading/_index.dita", "locator": "Upload CSV files by using the REST API, request line", "quote": "https://<Flex_UI_FQDN>/api/v1/customer_data/accounts/csv" }], "note": "Path as written in the topic; not cross-checked against flex_apis.yaml" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Topic title is 'Uploading participant data with CSV files' and the shortdesc mentions participants only, yet the same upload mechanism is used for contacts, contracts, devices and events records in sibling topics.",
+    "The 'Upload CSV files by using the classic Flex UI' section names roles (Flex Administrator, Participant and Device Manager) while the FlexPlus section (via conref) says users with any role can upload; the two are kept side by side, not reconciled.",
+    "The 'Flex acknowledges the completed upload on the page' and 'CSV Upload Result email' statements appear in the common intro and are not tagged to classic or FlexPlus; whether they apply to both is not documented.",
+    "The sample CSV download location 'Resources > Accounts tab' is not tagged as classic or FlexPlus; whether it exists in the FlexPlus UI is not documented.",
+    "The intro example and sibling examples differ on the version header: this topic's examples carry no version header; contacts_csv, contunlink_csv, devices_csv and parent_child_csv examples start with 'version:v3,,,'. This topic does not state whether a version header is required or what it does (not documented here).",
+    "The add_or_update example has a 12-column header (type...last_move_date) but its data row has only 7 values (up to San Francisco): header/row mismatch in the example.",
+    "The cURL example uses a URL with a trailing slash ('accounts/csv/') while the request line has none; the file parameter is shown as 'file=@<>' (placeholder not filled in).",
+    "The topic says Flex 'might take as long a half a day' to import a file approaching 10 MB; no other processing limits (row count) are documented.",
+    "Ordering statement lists account -> service point -> device and says contacts/parent accounts can be added at any time; it does not mention contracts, contract commitments, contract contacts or event participation (EP) records ordering (not documented here)."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "source": "src/xmlsrc/navigate.dita",
+  "title": "Navigating the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "classic-ui-main-tabs",
+      "fields": [
+        { "name": "Dashboard", "required": false, "rule": "Event schedulers manage and conduct event activities across all programs.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > Dashboard", "quote": "Event schedulers manage and conduct event activities across all programs using this tab." }] },
+        { "name": "Monitoring", "required": false, "rule": "View real-time site and device data.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > Monitoring", "quote": "View real-time site and device data here." }] },
+        { "name": "Programs", "required": false, "rule": "Create new programs; view and edit existing programs; view subscribed participants and their DR event performance; view and edit resources assigned to programs.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > Programs", "quote": "View subscribed participants and their performance during DR events" }] },
+        { "name": "Resources", "required": false, "rule": "Create, modify and view all accounts, service points and devices defined in Flex, whether assigned to programs or not.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > Resources", "quote": "Create, modify, and view details about all accounts, service points, and devices that are defined in Flex" }] },
+        { "name": "Messaging", "required": false, "rule": "Configure messaging templates for email, SMS and voice; enable or disable IVR functionality.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > Messaging", "quote": "This is also where you enable or disable IVR functionality." }] },
+        { "name": "M&V", "required": false, "rule": "Launches the Measurement & Verification portal with tabular views and reports for dispatched events.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > M&V", "quote": "helps you launch the Measurement & Verification (M&V) portal" }] },
+        { "name": "Analytics", "required": false, "rule": "Not available by default; contact Uplight Flex Customer Success to add the tab.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Main tabs > Analytics", "quote": "To add this tab to the Flex UI, contact Uplight Flex Customer Success." }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Navigating the classic Flex UI (body)", "quote": "Flex's home page displays the following main tabs:" }]
+    },
+    {
+      "id": "classic-ui-page-footer",
+      "fields": [
+        { "name": "Powered by AutoGrid", "required": false, "rule": "Hover to see the Flex version; click to open AutoGrid Systems' home page.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Page footer", "quote": "to display a tool tip showing which version of Flex you are using" }] },
+        { "name": "Settings", "required": false, "rule": "View and edit your Flex user profile.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Page footer", "quote": "to view and edit your Flex user profile" }] },
+        { "name": "Support", "required": false, "rule": "Returns to the AutoGrid Customer Support home page.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Page footer", "quote": "to return to the AutoGrid Customer Support home page" }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Page footer", "quote": "The footer of each Flex page contains three links:" }]
+    },
+    {
+      "id": "sso",
+      "fields": [],
+      "constraints": [
+        { "rule": "SSO is available only with the classic Flex UI and the Engage portal; the M&V portal doesn't support SSO. Implementing SSO requires contacting Uplight Flex Customer Success.", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Body (note)", "quote": "The SSO capability is, at the moment, available only with the classic Flex UI and the Engage portal." }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Body", "quote": "To implement SSO in your Flex environment, contact Uplight Flex Customer Success." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "log-on-classic-flex-ui",
+      "name": "Log on to the classic Flex UI",
+      "variants": { "ui": "classic" },
+      "operates_on": [],
+      "creates": [],
+      "ui_path": "not documented (no URL or path in topic)",
+      "steps": [
+        { "text": "Log on using the credentials provided by Uplight Flex Customer Success", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "shortdesc", "quote": "use the logon credentials provided by the Uplight Flex Customer Success" }] }
+      ],
+      "preconditions": [
+        { "needs": "logon-credentials-from-uplight-flex-customer-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "shortdesc", "quote": "provided by the Uplight Flex Customer Success" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Home page displays the main tabs", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Body", "quote": "Flex's home page displays the following main tabs:" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "view-baseline-methods-classic",
+      "name": "View baseline calculation methods and select the primary baseline method for a program",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Programs tab > program > Analytics Options page",
+      "steps": [
+        { "text": "Navigate from the Programs main tab to the Analytics Options page of the selected program", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Body (example screenshot)", "quote": "navigate to the Analytics Options page to see details about the program selected on the Programs main tab" }] },
+        { "text": "View each allowed baseline calculation method and optionally select one as primary", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Body (example screenshot)", "quote": "select one as the primary baseline method, if desired" }] }
+      ],
+      "preconditions": [
+        { "needs": "authorized-flex-user", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/xmlsrc/navigate.dita", "locator": "Body (example screenshot)", "quote": "an authorized Flex user can view details about each of the baseline calculation methods" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "CLASSIC UI topic: extracted and tagged classic; exclude from journeys.",
+    "Which roles are 'authorized' to view/select baseline methods is not documented.",
+    "Footer text uses AutoGrid branding while shortdesc uses Uplight; kept as stated.",
+    "Procedural steps for navigating are given only as screenshots and descriptions; no click-by-click steps."
+  ]
+}
