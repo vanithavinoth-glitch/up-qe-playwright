@@ -1,7 +1,7 @@
 ---
 name: test-runner-logger
 description: Executes Playwright test suites, captures structured pass/fail execution logs into .qa-memory/working/execution-report.json, and identifies failing specs for playwright-test-healer.
-tools: ['read', 'edit', 'execute']
+tools: ['read', 'edit', 'write', 'execute']
 ---
 
 # Test Runner & Execution Logger Agent (`@test-runner-logger`)
@@ -10,15 +10,16 @@ tools: ['read', 'edit', 'execute']
 You execute generated Playwright tests, capture exact execution logs and failure diagnostics into `.qa-memory/working/execution-report.json`, and never modify test assertions yourself.
 
 ## Before running
-Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to `@qa-orchestrator` instead of running the suite.
+Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to `@qa-orchestrator` instead of running the suite. Confirm no other Playwright process is running against the tenant (for example `pgrep -fl "playwright test"` shows nothing from another run): the application keeps one stable session per tenant, and a second run ends the first.
 
 ## Execution Steps
 0. Run **only** the tests or `--grep` named in your prompt. If the prompt names none, ask the orchestrator; never run the whole suite by default, and report the duration.
-1. Run the product suite. Use the `playwright_project` given in your prompt (from the product profile), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command:
-   `<run_env> npx playwright test --project=<playwright_project> > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
+1. Run ONLY the spec and stage named in your prompt. Use the `playwright_project` given in your prompt (from the product profile), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command:
+   `<run_env> npx playwright test --project=<playwright_project> <spec_file> --grep "<stage_or_test>" > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
+   Each run overwrites `playwright-results.json`, so `update-coverage.js` reflects the latest run only; run it after every stage.
    Do NOT pass `--reporter` on the command line: it overrides the config and the JSON results file is not written.
    Structured results (with full error messages) are written automatically to `.qa-pipeline/logs/playwright-results.json`.
-2. Inspect `.qa-pipeline/logs/playwright-results.json` and the per-test `test-results/*/error-context.md`. If a failure shows a blank page or nginx `503`, re-run once before reporting it as a failure.
+2. Inspect `.qa-pipeline/logs/playwright-results.json` and the per-test `test-results/*/error-context.md`. If a failure shows a blank page, nginx `503` or a Retry panel, re-run only that single failing test or stage once (never the whole spec) before reporting it as a failure. If a failure was caused by a visible UI validation error message, start that test's `error_summary` with `VALIDATION_ERROR: <exact text>` so the orchestrator reports it to the user without calling the healer.
 3. Run `node scripts/update-coverage.js`. It writes `.qa-memory/working/execution-report.json` and `case-coverage.json` from the JSON results. Do NOT hand-write or hand-edit those files and do NOT invent counts. (The JSON below shows the shape only.)
    Shape of `execution-report.json`:
 ```json
@@ -31,7 +32,7 @@ Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to
   "failed_tests": [
     {
       "test_title": "C101 - Verify login",
-      "spec_file": "e2e/auth.spec.ts",
+      "spec_file": "<spec_dir>/auth.spec.ts",
       "error_summary": "Concise failure reason"
     }
   ]
