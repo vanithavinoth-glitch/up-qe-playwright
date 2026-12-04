@@ -631,7 +631,7 @@ export async function publishEvent(page: Page): Promise<void> {
 }
 
 export { addProgramToViewFilter, widenEventsDateRange, findEventRow, openDrEventsRow, readWizardEventId } from './events-view';
-export { readEventDetail, waitForEventDetail, closeEventDetail, type EventDetail } from './events-view';
+export { readEventDetail, readEventTableCount, waitForEventDetail, closeEventDetail, type EventDetail } from './events-view';
 
 /**
  * C1 on a saved Draft: the wizard is on the Resources step (`scheduleEventWithNotification` with `stopAt: 'resources'`).
