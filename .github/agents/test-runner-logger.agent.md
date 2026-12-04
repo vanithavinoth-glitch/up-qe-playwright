@@ -10,12 +10,12 @@ tools: ['read', 'edit', 'write', 'execute']
 You execute generated Playwright tests, capture exact execution logs and failure diagnostics into `.qa-memory/working/execution-report.json`, and never modify test assertions yourself.
 
 ## Before running
-Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to `@qa-orchestrator` instead of running the suite. Confirm no other Playwright process is running against the tenant (for example `pgrep -fl "playwright test"` shows nothing from another run): the application keeps one stable session per tenant, and a second run ends the first.
+Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to `@qa-orchestrator` instead of running the suite. Confirm no other Playwright process is running against the tenant (for example `pgrep -fl "playwright test"` or `pgrep -fl pytest` shows nothing from another run): the application keeps one stable session per tenant, and a second run ends the first.
 
 ## Execution Steps
-0. Run **only** the tests or `--grep` named in your prompt. If the prompt names none, ask the orchestrator; never run the whole suite by default, and report the duration.
-1. Run ONLY the spec and stage named in your prompt. Use the `playwright_project` given in your prompt (from the product profile), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command:
-   `<run_env> npx playwright test --project=<playwright_project> <spec_file> --grep "<stage_or_test>" > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
+0. Run **only** the tests or stage named in your prompt. If the prompt names none, ask the orchestrator; never run the whole suite by default, and report the duration.
+1. Run ONLY the spec and stage named in your prompt. Use the command template for the profile's `language` (`commands.run_stage` or `commands.run_one`; for TypeScript `npx playwright test --project=<playwright_project> <spec_file> --grep "<stage_or_test>"`, for Python `.venv/bin/pytest <spec_file> -m "<stage>" -k "<test_name>"`), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command and redirect output:
+   `<run_env> <command> > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
    Each run overwrites `playwright-results.json`, so `update-coverage.js` reflects the latest run only; run it after every stage.
    Do NOT pass `--reporter` on the command line: it overrides the config and the JSON results file is not written.
    Structured results (with full error messages) are written automatically to `.qa-pipeline/logs/playwright-results.json`.

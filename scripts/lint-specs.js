@@ -20,39 +20,81 @@ const RULES = [
   [/APP_PASSWORD\s*[:=]\s*['"][^'"]+['"]/, 'hardcoded password'],
   [/process\.env\.APP_(USER|USERNAME|PASSWORD)/, 'do not read login credentials in a spec: the fixtures login signs in (login/authentication specs excepted)', (f) => !/(login|authentication)\.spec\.ts$/.test(f)],
 ];
+const PY = P.language === 'python';
+const PY_RULES = [
+  [/\btime\.sleep\s*\(/, 'no fixed sleeps: use web-first assertions (expect(locator)...)'],
+  [/wait_for_timeout\s*\(/, 'no fixed sleeps: use web-first assertions'],
+  [/networkidle/, 'networkidle is banned: wait for a landmark with expect(...)'],
+  [/pytest\.mark\.(skip|skipif|xfail)\b/, 'skip/xfail are banned: implement the case or mark it blocked with a reason in the case brief'],
+  [/pytest\.skip\s*\(/, 'pytest.skip() is banned in a spec'],
+  [/expect\(.*\.count\(\)/, 'count() inside expect does not auto-wait: use to_be_visible/to_have_count/expect_any_visible'],
+  [/storage_state\s*=/, 'storage_state does not work on this tenant: conftest.py keeps one anchor tab open (an unauthenticated context is the fresh_page fixture)'],
+  [/\.goto\(\s*(app_url\(\)|os\.environ)/, 'do not navigate to APP_URL directly in tests: use open_route (login-page tests use the fresh_page fixture)', (f, src) => !/fresh_page/.test(src)],
+  [/open_route\(\s*page\s*,\s*['"]\/?#/, "hand-built hash routes are banned: open_route(page, '/pages/...')"],
+  [/APP_PASSWORD\s*[:=]\s*['"][^'"]+['"]/, 'hardcoded password'],
+  [/os\.environ(\.get\(|\[)\s*['"]APP_(USER|USERNAME|PASSWORD)/, 'do not read login credentials in a spec: conftest.py signs in (login/authentication specs excepted)', (f) => !/(login|authentication)/.test(f)],
+  [/from\s+playwright\.async_api|async\s+def\s+test_|await\s+page\./, 'use the synchronous API (playwright.sync_api); async tests are not supported by this suite'],
+];
 const files = [];
 (function walk(d) {
   if (!fs.existsSync(d)) return;
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
-    e.isDirectory() ? walk(p) : /\.spec\.ts$/.test(e.name) && files.push(p);
+    e.isDirectory() ? (e.name !== '__pycache__' && walk(p)) : (PY ? /^test_.*\.py$/ : /\.spec\.ts$/).test(e.name) && files.push(p);
   }
 })(dir);
 let bad = 0;
+const catalogPath = P.helper_catalog;
+const catalog = fs.existsSync(catalogPath) ? fs.readFileSync(catalogPath, 'utf8') : '';
+if (!catalog) { bad++; console.error(`${catalogPath} is missing: create it (reuse-first rule)`); }
 for (const f of files) {
   const src = fs.readFileSync(f, 'utf8');
+  const rules = PY ? PY_RULES : RULES;
   src.split('\n').forEach((line, i) => {
-    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // ignore comments
-    for (const [re, msg, applies] of RULES) {
+    if (/^\s*(\/\/|\*|\/\*|#)/.test(line)) return; // ignore comments
+    for (const [re, msg, applies] of rules) {
       if (re.test(line) && (!applies || applies(f, src))) { bad++; console.error(`${f}:${i + 1}: ${msg}`); }
     }
   });
+  if (PY) {
+    // Test names carry the TestRail id; every imported helper must be in the helper catalog (reuse-first).
+    for (const m of src.matchAll(/^def\s+(test_\w+)/gm)) {
+      if (!/^test_c\d+_/.test(m[1])) { bad++; console.error(`${f}: test name must match test_c<TestRail id>_<slug>: "${m[1]}"`); }
+    }
+    for (const m of src.matchAll(/^from\s+helpers[\w.]*\s+import\s+(\([^)]*\)|[^\n]+)/gm)) {
+      for (const n of m[1].replace(/[()]/g, '').split(',').map((x) => x.trim().split(/\s+as\s+/)[0]).filter(Boolean)) {
+        if (catalog && !catalog.includes(n)) { bad++; console.error(`${f}: imported helper "${n}" is not in ${catalogPath}`); }
+      }
+    }
+    continue;
+  }
   if (!/from\s+['"]\.\.\/helpers\/fixtures['"]/.test(src)) { bad++; console.error(`${f}:1: must import { test, expect } from '../helpers/fixtures'`); }
   const titles = [...src.matchAll(/\btest(?:\.fixme)?\(\s*[`'"](.+?)[`'"]/g)].map((m) => m[1]);
   titles.filter((t) => !new RegExp(P.testrail_title_pattern).test(t)).forEach((t) => { bad++; console.error(`${f}: test title must match the TestRail pattern ${P.testrail_title_pattern} (e.g. \"C123 - ...\"): "${t}"`); });
 }
-// Reuse-first: every exported helper function must be listed in the helper catalog.
-const catalogPath = P.helper_catalog;
-const catalog = fs.existsSync(catalogPath) ? fs.readFileSync(catalogPath, 'utf8') : '';
-if (!catalog) { bad++; console.error(`${catalogPath} is missing: create it (reuse-first rule)`); }
+// Reuse-first: every public helper function must be listed in the helper catalog.
 const helperDir = P.helpers_dir;
 if (catalog && fs.existsSync(helperDir)) {
-  for (const hf of fs.readdirSync(helperDir).filter((n) => /\.ts$/.test(n))) {
+  for (const hf of fs.readdirSync(helperDir).filter((n) => (PY ? /\.py$/ : /\.ts$/).test(n) && n !== '__init__.py')) {
     const hsrc = fs.readFileSync(path.join(helperDir, hf), 'utf8');
-    for (const m of hsrc.matchAll(/^export\s+(?:async\s+)?function\s+(\w+)/gm)) {
+    const re = PY ? /^def\s+([a-z]\w*)/gm : /^export\s+(?:async\s+)?function\s+(\w+)/gm;
+    for (const m of hsrc.matchAll(re)) {
       if (!catalog.includes(m[1])) { bad++; console.error(`${helperDir}/${hf}: helper "${m[1]}" is not in ${catalogPath}: add a row in the same change`); }
     }
+    if (PY) for (const m of hsrc.matchAll(/^    def\s+([a-z]\w*)/gm)) {
+      if (!catalog.includes(m[1])) { bad++; console.error(`${helperDir}/${hf}: method "${m[1]}" is not in ${catalogPath}: add a row in the same change`); }
+    }
   }
+}
+// A Python suite must not grow TypeScript or JavaScript specs or helpers.
+if (PY) for (const d of [P.spec_dir, P.helpers_dir]) {
+  (function walk(x) {
+    if (!fs.existsSync(x)) return;
+    for (const e of fs.readdirSync(x, { withFileTypes: true })) {
+      const q = path.join(x, e.name);
+      e.isDirectory() ? (e.name !== '__pycache__' && walk(q)) : /\.(ts|js)$/.test(e.name) && (bad++, console.error(`${q}: language is python; no .ts/.js files in ${d}`));
+    }
+  })(d);
 }
 if (!files.length) { console.error(`no specs found in ${dir}`); process.exit(1); }
 if (bad) { console.error(`lint FAILED: ${bad} violation(s) in ${files.length} file(s)`); process.exit(1); }

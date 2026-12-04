@@ -21,14 +21,12 @@
     "derms-prod01"
   ],
   "playwright_project": "flexplus",
-  "spec_dir": "e2e/flexplus",
-  "helpers_dir": "e2e/helpers",
-  "seed_spec": "e2e/seed.spec.ts",
+  "spec_dir": "py/tests",
+  "helpers_dir": "py/helpers",
+  "seed_spec": "py/conftest.py",
   "data_prefix": "QA_AUTO_",
   "testrail_title_pattern": "^C\\d+ - ",
-  "retired_specs": [
-    "e2e/flexplus-workflows.spec.ts"
-  ],
+  "retired_specs": [],
   "standards": "products/flexplus/standards.md",
   "helper_catalog": "products/flexplus/helper-catalog.md",
   "case_needs": "products/flexplus/case-needs.json",
@@ -47,11 +45,13 @@
     "Out"
   ],
   "run_env": {
-    "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem"
+    "REQUESTS_CA_BUNDLE": ".qa-pipeline/corp-ca-bundle.pem",
+    "SSL_CERT_FILE": ".qa-pipeline/corp-ca-bundle.pem"
   },
   "pr_stage_paths": [
-    "e2e/",
+    "py/",
     "products/",
+    "pyproject.toml",
     ".qa-memory/episodic/",
     ".qa-memory/semantic/"
   ],
@@ -112,5 +112,30 @@
       "route": "/pages/reports/events",
       "ready": "Event ID filter box"
     }
-  ]
+  ],
+  "typescript_legacy": {
+    "playwright_project": "flexplus",
+    "spec_dir": "e2e/flexplus",
+    "helpers_dir": "e2e/helpers",
+    "seed_spec": "e2e/seed.spec.ts",
+    "run_env": {
+      "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem"
+    },
+    "pr_stage_paths": [
+      "e2e/",
+      "products/",
+      ".qa-memory/episodic/",
+      ".qa-memory/semantic/"
+    ]
+  },
+  "language": "python",
+  "test_framework": "pytest-playwright (synchronous API)",
+  "pr_spec_root": "py/",
+  "results_file": ".qa-pipeline/logs/pytest-results.json",
+  "commands": {
+    "collect": ".venv/bin/pytest py --collect-only -q",
+    "run": ".venv/bin/pytest py",
+    "run_stage": ".venv/bin/pytest py -m \"<stage>\"",
+    "run_one": ".venv/bin/pytest py/tests/<file>.py -k \"<test_name>\""
+  }
 }

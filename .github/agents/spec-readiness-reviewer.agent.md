@@ -11,7 +11,7 @@ You prevent test failures caused by missing information or missing data. You run
 
 ## Steps
 1. Run `node scripts/preflight.js`. If it fails, STOP and report the failures (a QA host timeout or connection reset is an environment issue: say so and ask for a re-run).
-2. Read `.qa-memory/working/approved-testrail-cases.json`, `.qa-memory/working/case-coverage.json`, `user_journeys.json`, `<helpers_dir>/*.ts`, `<seed_spec>`, `.qa-memory/procedural/qa-standards.md`, the product's `helper_catalog` and `standards`, and the case brief `.qa-memory/working/case-brief-<TC-id>.json`.
+2. Read `.qa-memory/working/approved-testrail-cases.json`, `.qa-memory/working/case-coverage.json`, `user_journeys.json`, `<helpers_dir>/*` (`.ts` or `.py` per the profile `language`), `<seed_spec>`, `.qa-memory/procedural/qa-standards.md`, the product's `helper_catalog` and `standards`, and the case brief `.qa-memory/working/case-brief-<TC-id>.json`.
 3. For every case whose status is `NOT_IMPLEMENTED` or `FAILED`, decide and write one entry to `.qa-memory/working/case-readiness.json`:
 ```json
 {
@@ -20,7 +20,7 @@ You prevent test failures caused by missing information or missing data. You run
     {
       "testrail_id": "C123",
       "temp_id": "TC-018",
-      "target_spec": "<spec_dir>/programs.spec.ts",
+      "target_spec": "<spec_dir>/<module spec file>",
       "verdict": "READY | NEEDS_EXPLORATION | NEEDS_HELPER | BLOCKED_SCOPE",
       "ui_facts": [{"needed": "Add Program form controls", "source": "user_journeys.json > Programs > forms[0]", "found": true}],
       "data": [{"needed": "a program to search for", "strategy": "create_in_test | pick_from_dropdown | fixed_fixture", "helper": "createProgram", "found": true}],

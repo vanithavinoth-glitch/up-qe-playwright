@@ -5,11 +5,30 @@
  * Usage: node scripts/update-coverage.js
  */
 const fs = require('fs');
+const P = require('./lib/product').load();
+const PY = P.language === 'python';
 const W = '.qa-memory/working/';
 const cases = JSON.parse(fs.readFileSync(W + 'approved-testrail-cases.json', 'utf8')).uploaded_cases;
-const res = JSON.parse(fs.readFileSync('.qa-pipeline/logs/playwright-results.json', 'utf8'));
+const RESULTS = P.results_file || '.qa-pipeline/logs/playwright-results.json';
+if (!fs.existsSync(RESULTS)) { console.error(`${RESULTS} is missing: run the suite first (the runner writes it)`); process.exit(1); }
+const res = JSON.parse(fs.readFileSync(RESULTS, 'utf8'));
 const status = {};
 const projectNames = new Set();
+if (PY) {
+  // pytest-json-report: tests[] with nodeid (path::test_c<id>_<slug>[browser]) and outcome passed/failed/skipped/error.
+  // A TestRail id can appear on several tests (stages); a case is PASSED only if all its tests passed.
+  const rank = { FAILED: 3, SKIPPED: 2, PASSED: 1 };
+  for (const t of res.tests || []) {
+    const m = /::test_c(\d+)_/i.exec(t.nodeid);
+    if (!m) continue;
+    const id = 'C' + m[1];
+    const st = t.outcome === 'passed' ? 'PASSED' : t.outcome === 'skipped' ? 'SKIPPED' : 'FAILED';
+    const phase = ['setup', 'call', 'teardown'].map((k) => t[k]).find((x) => x && x.outcome === 'failed') || {};
+    const msg = ((phase.crash && phase.crash.message) || phase.longrepr || '').split('\n')[0].slice(0, 300);
+    if (!status[id] || rank[st] > rank[status[id].status]) status[id] = { status: st, spec_file: (P.pr_spec_root || 'py/') + t.nodeid.split('::')[0], error: st === 'FAILED' ? msg : null };
+  }
+  projectNames.add('flexplus-py');
+}
 (function walk(suites) {
   for (const s of suites || []) {
     for (const sp of s.specs || []) {
@@ -22,7 +41,7 @@ const projectNames = new Set();
     }
     walk(s.suites);
   }
-})(res.suites);
+})(PY ? [] : res.suites);
 const cov = cases.map((c) => {
   const s = status[c.testrail_id];
   return { testrail_id: c.testrail_id, temp_id: c.temp_id, module: c.module, title: c.title, status: s ? s.status : 'NOT_IMPLEMENTED', spec_file: s ? s.spec_file : null, error: s ? s.error : null };
