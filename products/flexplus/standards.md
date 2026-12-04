@@ -1,5 +1,16 @@
 # FlexPlus standards (product-specific; extends .qa-memory/procedural/qa-standards.md)
 
+## Python suite rules (ACTIVE: `language` is `python` in product.json)
+The suite lives in `py/` (own `pytest.ini`; the older demo framework at the repo root is untouched). Run it from the repo root with the commands in `product.json` > `commands` (`.venv/bin/pytest py ...`).
+- Specs: `py/tests/test_<module>.py`, one file per module. Use the synchronous API: `from playwright.sync_api import Page, expect`. No async tests.
+- Test names: `def test_c<TestRail id>_<slug>(page: Page):` so coverage maps deterministically. A case with several stages keeps the same id in every stage test and marks each with `@pytest.mark.<stage>` (`fixture`, `preflight`, `schedule`, `realtime`, `postcheck`, or the case's own stage markers declared in `py/pytest.ini`).
+- Every case gets one read-only `@pytest.mark.preflight` test (see the preflight rule below in the TypeScript section: it applies unchanged).
+- Import helpers only from `helpers.*`; every imported helper must be a row in `helper-catalog.md`. Login, URL building and navigation live in helpers/conftest only.
+- Banned: `time.sleep`, `page.wait_for_timeout`, `wait_for_load_state("networkidle")`, `pytest.mark.skip/skipif/xfail`, `pytest.skip()`, `storage_state`, reading login credentials in a spec, hand-built hash routes, `count()` inside `expect`, new `.ts`/`.js` files under `py/`.
+- Waits are bounded (`conftest.py`: 60 s actions, 90 s navigation). Never raise them to hide a missing fact.
+- Keep one logged-in session (the anchor tab); run with a single worker. Never use a saved storage state on this tenant.
+- The sections below were written for the TypeScript suite; the FlexPlus facts, selectors, timing and scheduling rules apply to both languages. Translate names as `openRoute` -> `open_route`, `expectAnyVisible` -> `expect_any_visible`, and so on.
+
 ## FlexPlus Spec Generation Rules (MANDATORY for generator and healer)
 Reference implementation: `e2e/helpers/flexplus.ts`, `e2e/helpers/fixtures.ts`, `e2e/flexplus/navigation-dashboard.spec.ts`. Copy that pattern.
 
