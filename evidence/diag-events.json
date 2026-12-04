@@ -1,0 +1,28 @@
+{
+  "programId": "QA_AUTO_1796107828898_TC03_BDR",
+  "hdr0": "Showing programs from 10 selected programs Nov 30, 2026 ",
+  "hdr1": "Showing programs from 11 selected programs Nov 30, 2026 ",
+  "rowAfterFilter": 0,
+  "tries": {
+    "This Week": {
+      "hdr": "Showing programs from 11 selected programs Nov 29, 2026 - Dec 5, 2026 ",
+      "rows": [
+        "265SF6\nQA_AUTO_1796107828898_TC03_BDR\tNov 30, 2026\tDec 1, 2026\t01:02 AM - 02:02 AM\t Idle\tStandard\t3\t\t"
+      ]
+    },
+    "Next 3 Days": {
+      "hdr": "Showing programs from 11 selected programs Nov 30, 2026 - Dec 3, 2026 ",
+      "rows": [
+        "265SF6\nQA_AUTO_1796107828898_TC03_BDR\tNov 30, 2026\tDec 1, 2026\t01:02 AM - 02:02 AM\t Idle\tStandard\t3\t\t"
+      ]
+    },
+    "Today": {
+      "hdr": "Showing programs from 11 selected programs Nov 30, 2026 ",
+      "rows": []
+    },
+    "One Month": {
+      "hdr": "Showing programs from 11 selected programs Oct 30, 2026 - Nov 30, 2026 ",
+      "rows": []
+    }
+  }
+}
