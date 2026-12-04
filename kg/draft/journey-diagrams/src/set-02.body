@@ -40,3 +40,5 @@ csvn["Stage 7a: general devices CSV topic<br/>record type D or D_2 depending on 
 grid["Stage 7c: grid-asset requirements are a prerequisite checklist, not a variant<br/>15-minute meter data, communication scheme (Message Bus, SCADA, REST API)<br/>SCADA: supported protocol and edge internet gateway; telemetry streams such as GEN_POWER_ACTUAL<br/>no onboarding task or success check documented"]:::pre
 csvn -.- start
 grid -.- start
+leg["Post-stage-8 (Dec 4): legacy POST /api/v3/devices and pointers<br/>required id, type, device_model_id, service_point_id, device_protocol_id; 200/406/422<br/>grid asset matrix compares SCADA, Message Bus, REST API; DER DLC and ecobee Grid Resiliency<br/>document neither onboarding nor dispatch steps"]:::note
+leg -.- start

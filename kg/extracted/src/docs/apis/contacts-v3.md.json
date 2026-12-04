@@ -1,0 +1,90 @@
+{
+  "source": "src/docs/apis/contacts-v3.md",
+  "title": "contacts",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "contact",
+      "fields": [
+        { "name": "id", "required": "not documented", "type": "string", "rule": "The identifier of the Contact.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row id", "quote": "The identifier of the Contact" }] },
+        { "name": "type", "required": "not documented", "type": "string", "rule": "The type of the resource; example contacts.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row type", "quote": "The type of the resource." }] },
+        { "name": "first_name", "required": "not documented", "type": "string", "rule": "The contact's first name.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row first_name", "quote": "The contact's first name." }] },
+        { "name": "last_name", "required": "not documented", "type": "string", "rule": "The contact's last name.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row last_name", "quote": "The contact's last name." }] },
+        { "name": "email", "required": "not documented", "type": "string", "rule": "The contact's email ID.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row email", "quote": "The contact's email ID." }] },
+        { "name": "mobile_phone", "required": "not documented", "type": "string", "rule": "The contact's mobile phone number.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row mobile_phone", "quote": "The contact's mobile phone number." }] },
+        { "name": "primary_phone", "required": "not documented", "type": "string", "rule": "The contact's primary phone number.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row primary_phone", "quote": "The contact's primary phone number." }] },
+        { "name": "secondary_phone", "required": "not documented", "type": "string", "rule": "The contact's secondary phone number.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row secondary_phone", "quote": "The contact's secondary phone number." }] },
+        { "name": "voice_notification_enabled", "required": "not documented", "type": "boolean", "rule": "Indicates whether the contact can receive voice notifications.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row voice_notification_enabled", "quote": "Indicates whether the contact can receive voice notifications." }] },
+        { "name": "sms_notification_enabled", "required": "not documented", "type": "boolean", "rule": "Indicates whether the contact can receive SMS notifications.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row sms_notification_enabled", "quote": "Indicates whether the contact can receive SMS notifications." }] },
+        { "name": "email_notification_enabled", "required": "not documented", "type": "boolean", "rule": "Indicates whether the contact can receive email notifications.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row email_notification_enabled", "quote": "Indicates whether the contact can receive email notifications." }] },
+        { "name": "participant_account_id", "required": "not documented", "type": "string", "rule": "Participant account identifier associated with the contact.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row participant_account_id", "quote": "Participant account identifier associated with the contact." }] },
+        { "name": "primary_contact", "required": "not documented", "type": "boolean", "rule": "Indicates whether the contact is a primary contact or not.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response body parameters, row primary_contact", "quote": "Indicates whether the contact is a primary contact or not." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-search-contacts",
+      "name": "Search contacts by account IDs (legacy v3)",
+      "api_path": "POST /api/v3/contacts/search",
+      "operates_on": ["contact", "account"],
+      "creates": [],
+      "steps": [
+        "Send POST to https://<fqdn>/api/v3/contacts/search with Accept and Content-Type set to application/vnd.api+json.",
+        "Provide a search object containing account_ids.",
+        "Follow the links section to page through results."
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/vnd.api+json.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Header table, row Accept", "quote": "application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/vnd.api+json.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Header table, row Content-Type", "quote": "application/vnd.api+json" }] },
+        { "name": "search.account_ids", "in": "body", "required": "not documented", "type": "array of string", "description": "Account IDs to search contacts for.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Request body", "quote": "In the request body, you can specify account IDs." },
+                       { "file": "src/docs/apis/contacts-v3.md", "locator": "Request body JSON", "quote": "\"account_ids\": [" }] }
+      ],
+      "preconditions": [
+        { "needs": "Basic Authentication with a user holding the Webservices user role", "basis": "stated",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Authentication, second bullet", "quote": "The user accessing the APIs must have the Webservices user role." }] },
+        { "needs": "Existing accounts whose IDs are listed in account_ids", "basis": "implied",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Search contacts", "quote": "by specifying account IDs in the request body." }] }
+      ],
+      "constraints": [
+        { "text": "The response is paginated; links self, first, prev, next, last are shown at the end of each page.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response", "quote": "As the response of this request is paginated" }] },
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": "200", "meaning": "Successful; body has data array of contacts.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response table, row 200", "quote": "Successful" }] },
+        { "code": "406", "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Response table, row 406", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/contacts-v3.md", "locator": "Search contacts", "quote": "The search POST request helps you search and retrieve contacts" }]
+    }
+  ],
+  "open_questions": [
+    "Title-level: LEGACY v3 page. Current page kg/extracted/src/api-ref/config/contacts/contacts-search.md.json documents POST /api/configuration/v1/contacts/search with search.account_ids and search.email, codes 200/406; this legacy page documents only search.account_ids.",
+    "The Authentication section of this contacts page says 'Basic Authentication is required to use the accounts APIs.' (names accounts, not contacts); likely copy-paste, not resolved.",
+    "Response body JSON template and table list participant_account_id and primary_contact fields; the current contacts pages document further fields (e.g. country codes, extensions) not present here (not compared field by field).",
+    "The page documents search only; the intro says the API helps 'search and retrieve contacts' and no create/update/link operations exist on this legacy page (current pages document them).",
+    "Whether an empty or unknown account_ids list is rejected is not documented; 406 is described as incorrect input or unsupported format (accounts v3 pages use 400 for the same text).",
+    "Response body example has email 'luis.garcia@example.com' while the parameter table example is 'Luis.Garcia@example.com' (case difference).",
+    "The Response table is placed before the Response body, and the 200 body is paginated, but pagination request parameters are not documented.",
+    "Required/optional is not documented for header keys."
+  ]
+}

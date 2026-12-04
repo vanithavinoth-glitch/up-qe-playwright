@@ -1,0 +1,100 @@
+{
+  "source": "src/docs/apis/service_points-v3-create.md",
+  "title": "Create a new service point",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "service_point",
+      "fields": [
+        { "name": "id", "required": true, "type": "string", "rule": "Unique ID of the service point that you want to create", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row id", "quote": "Unique ID of the service point that you want to create" }] },
+        { "name": "type", "required": true, "type": "enum", "rule": "Set to service_points.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row type", "quote": "Set this parameter to service_points." }] },
+        { "name": "description", "required": false, "type": "string", "rule": "A short description of the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row description", "quote": "A short description of the service point." }] },
+        { "name": "account_id", "required": true, "type": "string", "rule": "Unique ID of the account where the service point belongs.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row account_id", "quote": "The unique ID of the account where the service point belongs." }] },
+        { "name": "street", "required": false, "type": "string", "rule": "Street where the service point is based.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row street", "quote": "The name of the street where the service point is based." }] },
+        { "name": "city", "required": false, "type": "string", "rule": "City where the service point is based.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row city", "quote": "The city where the service point is based." }] },
+        { "name": "zip", "required": false, "type": "string", "rule": "Postal code; specify if you want to use solar PV systems.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row zip", "quote": "Specify this value if you want to use solar PV systems." }] },
+        { "name": "state", "required": false, "type": "string", "rule": "State where the service point is based.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row state", "quote": "The state where the service point is based." }] },
+        { "name": "country", "required": false, "type": "string", "rule": "Country where the service point is based.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row country", "quote": "The country where the service point is based." }] },
+        { "name": "transformer_id", "required": false, "type": "string", "rule": "ID of the connected transformer.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row transformer_id", "quote": "The ID of the transformer to which this service point is connected." }] },
+        { "name": "feeder_id", "required": false, "type": "string", "rule": "ID of the associated feeder.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row feeder_id", "quote": "The ID of the feeder associated with the service point." }] },
+        { "name": "substation_id", "required": false, "type": "string", "rule": "ID of the associated substation.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row substation_id", "quote": "The ID of the substation associated with the service point." }] },
+        { "name": "zone", "required": false, "type": "string", "rule": "Dispatch zone in which the service point is located.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row zone", "quote": "The dispatch zone in which this service point is located." }] },
+        { "name": "service_type", "required": false, "type": "string", "rule": "Type of the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row service_type", "quote": "The type of the service point." }] },
+        { "name": "distribution_system_operator", "required": false, "type": "string", "rule": "Name of the distribution system operator.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row distribution_system_operator", "quote": "The name of the distribution system operator for the service point." }] },
+        { "name": "load_serving_entity", "required": false, "type": "string", "rule": "Load-serving entity for the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row load_serving_entity", "quote": "Load-serving entity for the service point." }] },
+        { "name": "system", "required": false, "type": "string", "rule": "not documented (description and example empty).", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body skeleton", "quote": "\"system\": string" }] },
+        { "name": "iso_zone", "required": false, "type": "string", "rule": "ISO zone in which the service point is located.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row iso_zone", "quote": "ISO zone in which this service point is located." }] },
+        { "name": "wire_segment_id", "required": false, "type": "string", "rule": "Identifier for the connected wire segment.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row wire_segment_id", "quote": "Identifier for the wire segment to which this service point is connected." }] },
+        { "name": "service_voltage", "required": false, "type": "string", "rule": "Service point service voltage.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row service_voltage", "quote": "Service point service voltage." }] },
+        { "name": "service_characteristics", "required": false, "type": "string", "rule": "Service point attributes.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row service_characteristics", "quote": "Service point attributes" }] },
+        { "name": "phase_id", "required": false, "type": "string", "rule": "Service point phase ID.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row phase_id", "quote": "Service point phase ID" }] },
+        { "name": "time_zone", "required": null, "type": "string", "rule": "Required if Flex is configured with multiple time zones, optional with a single time zone; use a descriptor from the Time zone descriptors list.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row time_zone", "quote": "Y if Flex is configured with multiple time zones." }] },
+        { "name": "controllable", "required": false, "type": "boolean", "rule": "Defaults to false.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row controllable", "quote": "By default, it is set to false." }] },
+        { "name": "solar_charge_only", "required": false, "type": "boolean", "rule": "If true, storage devices charge only when solar energy is produced.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row solar_charge_only", "quote": "the energy storage devices under the service point are charged only when solar energy is produced" }] },
+        { "name": "tou_enabled", "required": false, "type": "boolean", "rule": "If true, optimizer moves net consumption from high-price to low-price periods per the rate plan.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row tou_enabled", "quote": "controls within the Flex optimizer move net energy consumption from high-price periods to low-price periods" }] },
+        { "name": "dcm_enabled", "required": false, "type": "boolean", "rule": "If true, optimizer controls flexible energy resources to reduce net power demand.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row dcm_enabled", "quote": "the Flex optimizer controls flexible energy resources to reduce net power demand" }] },
+        { "name": "weco_enabled", "required": false, "type": "boolean", "rule": "Settable only if the local bill optimization feature is enabled for the Flex tenant.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row weco_enabled", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set." }] },
+        { "name": "price_forecast_id", "required": null, "type": "string", "rule": "Required if weco_enabled is true; ID of an uploaded forecast.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row price_forecast_id", "quote": "Y (if weco_enabled is set to true)" }] },
+        { "name": "custom_attributes", "required": false, "type": "object", "rule": "Optional custom attribute key-value pairs in JSON.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row custom_attributes", "quote": "you can specify custom attribute values in key-value pairs in the JSON format." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-create-service-point",
+      "name": "Create a new service point (legacy v3)",
+      "api_path": "POST https://<fqdn>/api/v3/service_points",
+      "operates_on": ["account"],
+      "creates": ["service_point"],
+      "steps": [
+        "Send a POST request to /api/v3/service_points with Accept and Content-Type set to application/vnd.api+json",
+        "Set data.id, data.type (service_points) and data.attributes.account_id",
+        "Optionally set the other attributes; set time_zone using a documented time zone descriptor"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Header table", "quote": "Accept| application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Header table", "quote": "Content-Type| application/vnd.api+json" }] },
+        { "name": "data.id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the service point that you want to create. Example SP01202020T.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row id", "quote": "Unique ID of the service point that you want to create" }] },
+        { "name": "data.type", "in": "body", "required": true, "type": "enum", "description": "Set to service_points.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row type", "quote": "Set this parameter to service_points." }] },
+        { "name": "data.attributes.account_id", "in": "body", "required": true, "type": "string", "description": "Unique ID of the account where the service point belongs. Example acct_2021.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row account_id", "quote": "The unique ID of the account where the service point belongs." }] },
+        { "name": "data.attributes.time_zone", "in": "body", "required": null, "type": "string", "description": "Y if Flex is configured with multiple time zones; N if single time zone. Use a descriptor from the Time zone descriptors list.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row time_zone", "quote": "Use one of the descriptors specified in" }] },
+        { "name": "data.attributes.price_forecast_id", "in": "body", "required": null, "type": "string", "description": "Required if weco_enabled is true; ID of the forecast uploaded to Flex.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row price_forecast_id", "quote": "You must set the parameter the ID of the forecast that was uploaded to Flex to enable the price-based dispatch." }] },
+        { "name": "data.attributes.weco_enabled", "in": "body", "required": false, "type": "boolean", "description": "Only settable if local bill optimization is enabled for the tenant.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row weco_enabled", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set." }] },
+        { "name": "data.attributes.zip", "in": "body", "required": false, "type": "string", "description": "Postal code; specify if you want to use solar PV systems.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row zip", "quote": "Specify this value if you want to use solar PV systems." }] },
+        { "name": "data.attributes.controllable", "in": "body", "required": false, "type": "boolean", "description": "Defaults to false; do not set if you do not use Flex's flexibility management capability.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row controllable", "quote": "Do not set this parameter if you do not use Flex's flexibility management capability." }] },
+        { "name": "data.attributes.custom_attributes", "in": "body", "required": false, "type": "object", "description": "Optional custom attribute key-value pairs in JSON.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row custom_attributes", "quote": "you can specify custom attribute values in key-value pairs in the JSON format." }] },
+        { "name": "data.attributes (other optional fields)", "in": "body", "required": false, "type": "string", "description": "description, street, city, state, country, transformer_id, feeder_id, substation_id, zone, service_type, distribution_system_operator, load_serving_entity, system, iso_zone, wire_segment_id, service_voltage, service_characteristics, phase_id, solar_charge_only, tou_enabled, dcm_enabled are optional (N); see entity service_point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row dcm_enabled", "quote": "Energy consumers' demand charges are reduced according to the rate plan and billing cycle assigned to the service point." }] }
+      ],
+      "preconditions": [
+        { "needs": "account-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row account_id", "quote": "The unique ID of the account where the service point belongs." }] },
+        { "needs": "local-bill-optimization-feature-enabled-for-tenant-when-using-weco_enabled", "basis": "stated", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row weco_enabled", "quote": "If the local bill optimization feature is enabled for your Flex tenant, this parameter can be set." }] },
+        { "needs": "price-forecast-uploaded-when-weco_enabled-true", "basis": "stated", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request body parameters, row price_forecast_id", "quote": "the ID of the forecast that was uploaded to Flex" }] }
+      ],
+      "constraints": [
+        { "text": "Multiple service points can be created in one request by putting multiple JSON snippets in an array; latitude, longitude and airport_code are then not set.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "TIP below request body", "quote": "the latitude, longitude, and airport_code attributes are not set." }] },
+        { "text": "API clients must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "NOTE under Header", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] },
+        { "text": "price_forecast_id is required when weco_enabled is true.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Footnote 1", "quote": "This parameter is required when you configure price forecast-based dispatch." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Response table, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Response table, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": 422, "meaning": "Failed because an entity could not be processed.", "evidence": [{ "file": "src/docs/apis/service_points-v3-create.md", "locator": "Response table, 422 row", "quote": "Failed because an entity could not be processed." }] }
+      ],
+      "evidence": [
+        { "file": "src/docs/apis/service_points-v3-create.md", "locator": "Intro", "quote": "You can create new service point with POST requests." },
+        { "file": "src/docs/apis/service_points-v3-create.md", "locator": "Request", "quote": "POST https://<fqdn>/api/v3/service_points" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 create path is POST /api/v3/service_points; the current page (api-ref/config/service-points/service-points_create) documents POST /api/configuration/v1/service-points with outcomes 200 and 400, whereas this legacy page documents 200, 406 and 422. Not resolved.",
+    "The request skeleton shows \"time_zone\": Pacific Time (US & Canada) unquoted and \"type\": enum, which are not valid JSON as written.",
+    "The system attribute has an empty description and example; its meaning is not documented.",
+    "time_zone is required only if Flex is configured with multiple time zones; how a user determines that is not documented.",
+    "Page does not state the response body returned on 200 (no response body documented); whether 201 is expected is not documented.",
+    "Authentication requirements are not stated on this page (they are on the parent page service_points-v3.md).",
+    "The service_points skeleton lists weco_enabled and price_forecast_id with footnote markers; the footnote says the parameter is required for price forecast-based dispatch while the table marks weco_enabled as N; not resolved.",
+    "The Time zone descriptors list has 36 descriptors; the page does not say whether the list is exhaustive or how it maps to zoneinfo_name returned by view.",
+    "Whether account_id may reference an account that does not exist yet is not documented; the account precondition is implied only."
+  ]
+}

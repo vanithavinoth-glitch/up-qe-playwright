@@ -53,3 +53,5 @@ c3 -.-> d1
 q1 -.-> u1
 q2 -.-> rx
 q3 -.-> a1
+leg["Post-stage-8 (Dec 4): legacy customer_data page<br/>only record types A and D documented; no HTTP status codes<br/>version header and username differ from the DITA topic; legacy, use not recommended"]:::note
+leg -.- start

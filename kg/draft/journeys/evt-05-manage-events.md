@@ -44,6 +44,12 @@ flowchart TD
 - The same notes add historical events (created from the Event Type screen of the DR Management dashboard wizard; they "appear as regular past events and provide for a complete record"). This bears on EVT-01 scheduling (not edited this stage). The OpenADR reporting enhancement entry is incomplete in the source: nothing documented.
 - [flexibility_event_update.dita](../../../documentation/src/xmlsrc/_dita_resources/flexibility_event_update.dita) documents an Update Flex Commitment window (flexibility commitment events, EVT-07); its save action is not documented. [event_snippets.dita](../../../documentation/src/xmlsrc/_dita_resources/event_snippets.dita) lists event stages including Deleted and Canceled; the relationship of Idle cancellation to Deleted is not explicit. No step above changed.
 
+## Post-stage-8 step 1 (2026-12-04): Markdown inventory and Events dashboard pages (conflicts, not resolutions)
+
+- [events_inv.md](../../../documentation/src/docs/prog/dr_event_flexplus/events_inv.md) (`Dashboard > DR Management > Events`) documents viewing the table only: no edit, targeted resources, notification, clone or columns. Status list on that page: completed, canceled, deleted, idle, pending, active. Node `fp-events-inventory-md`.
+- [event_dashboard_newui.md](../../../documentation/src/docs/prog/flexplus/event_dashboard_newui.md) documents an **Events dashboard** at `Reports > Events` with a table, date range, Programs filter, per-event **Download CSV** and **Dispatch Feedback**. Status list on that page: past, canceled, pending, idle, active (no "deleted"). The Aggregated Device Participation report is available only on request ("contact your Uplight Flex Client Success representative"). Node `fp-events-dashboard-md` (RELATED_TO EVT-05 and MM-03, implied, low).
+- **Conflicts (not resolved):** (a) path `Reports > Events` vs `Dashboard > DR Management > Events`: whether they are the same view is not documented; (b) status lists differ (completed/deleted vs past); whether "past" equals "completed" is not documented; (c) the page says the dashboard "presents the following two options" but describes only Events. No step above changed. See [gaps.md](../gaps.md), SME-109.
+
 ## Open questions
 
 - What is the supported clone procedure? The source lists Clone without procedural content.

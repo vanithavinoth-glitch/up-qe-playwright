@@ -1,0 +1,78 @@
+{
+  "source": "src/docs/apis/devices-v3-search.md",
+  "title": "Search devices",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "device",
+      "fields": [
+        { "name": "id", "required": false, "type": "string", "rule": "The unique ID of a device (search criterion).",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet id", "quote": "The unique ID of a device" }] },
+        { "name": "device_model_id", "required": false, "type": "string", "rule": "The short name for the device model (search criterion).",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet device_model_id", "quote": "The short name for the device model." }] },
+        { "name": "service_point_id", "required": false, "type": "string", "rule": "Unique ID of the service point where the device belongs.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet service_point_id", "quote": "The unique ID of the service point where the device belongs" }] },
+        { "name": "account_id", "required": false, "type": "string", "rule": "Unique ID of the account where the device belongs.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet account_id", "quote": "The unique ID of the account where the device belongs" }] },
+        { "name": "parent_device_id", "required": false, "type": "string", "rule": "The unique identifier of the parent device.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet parent_device_id", "quote": "The unique identifier of the parent device." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-search-devices",
+      "name": "Search devices (legacy v3 REST API)",
+      "api_path": "POST /api/v3/devices/search",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a POST request to the devices search endpoint with Accept and Content-Type set to application/vnd.api+json",
+        "In the request body provide a search object with any of id, device_model_id, service_point_id, account_id, parent_device_id or custom attributes",
+        "Use the links section of the paginated response to move between pages"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Header table, Accept row", "quote": "application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Header table, Content-Type row", "quote": "Content-Type" }] },
+        { "name": "search", "in": "body", "required": null, "type": "object", "description": "Container for search criteria; any of the listed parameters may be specified.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body", "quote": "you can specify values for any of the following parameters:" }] },
+        { "name": "search.id", "in": "body", "required": false, "type": "string", "description": "The unique ID of a device.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet id", "quote": "The unique ID of a device" }] },
+        { "name": "search.device_model_id", "in": "body", "required": false, "type": "string", "description": "The short name for the device model.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet device_model_id", "quote": "The short name for the device model." }] },
+        { "name": "search.service_point_id", "in": "body", "required": false, "type": "string", "description": "Unique ID of the service point where the device belongs.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet service_point_id", "quote": "The unique ID of the service point where the device belongs" }] },
+        { "name": "search.account_id", "in": "body", "required": false, "type": "string", "description": "Unique ID of the account where the device belongs. Example C22ACT90020.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet account_id", "quote": "The unique ID of the account where the device belongs" }] },
+        { "name": "search.parent_device_id", "in": "body", "required": false, "type": "string", "description": "The unique identifier of the parent device.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body, bullet parent_device_id", "quote": "The unique identifier of the parent device." }] },
+        { "name": "custom attributes (names not specified)", "in": "body", "required": false, "type": "string", "description": "Any custom attribute can be used as a search criterion.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Request body", "quote": "Additionally, you can search with any custom attributes." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "The response is paginated; links self, first, prev, next and last are shown at the end of each page under the links section.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Response", "quote": "As the response of this request is paginated" }] },
+        { "text": "API client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Header note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/devices-v3-search.md", "locator": "Intro", "quote": "search and retrieve devices by specifying values for select device parameters in the request body." }]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 page. Current page kg/extracted/src/api-ref/config/devices/devices_search.md.json documents POST /api/configuration/v1/devices/search; this page documents POST /api/v3/devices/search.",
+    "The device_model_id bullet refers to a table of device model short names via anchor #device_name, but no such table exists on this page.",
+    "The response body (device attributes returned) is not documented, and the 422 code is not listed (devices create/update list it).",
+    "Page size and page number request parameters are not documented, although the response is paginated.",
+    "Whether multiple search criteria combine with AND or OR, and whether matching is exact or partial, is not documented.",
+    "Custom attribute search syntax (key names, placement in the search object) is not documented."
+  ]
+}

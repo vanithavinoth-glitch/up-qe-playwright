@@ -86,6 +86,16 @@ The classic upload (Resources > Manage > Import from CSV; roles Flex Administrat
 
 The remaining nodes (record-type tasks, `csv-prepare-standard-file`, `csv-choose-record-type`, `csv-download-sample`, `csv-resolve-upload-errors`) and their `PART_OF` edges are in [graph.json](../graph.json) with evidence; `PART_OF` here is this catalog's grouping (basis implied, medium).
 
+## Post-stage-8 step 1 (2026-12-04): legacy customer_data REST page (REST path only; steps above unchanged)
+
+Source: [customer_data.md](../../../documentation/src/docs/apis/customer_data.md); node `api-customer-data-accounts-csv` (evidence added); tasks in the extraction: register accounts, register devices, update assets, all `POST https://<fqdn>/api/v1/customer_data/accounts/csv`.
+
+- **Record types documented:** only `A` (accounts) and `D` (devices). The intro says the API adds, deletes or updates accounts, service points and devices, but no service point record type or column table is documented; contacts, subscriptions and the other types in the table above are not documented on this page.
+- **One path for both:** devices are sent to the `.../accounts/csv` path; the `type` column is the only indicator given.
+- **Status codes:** HTTP success and failure codes are not documented (only JSON bodies: `job_id`/`status` on success; `status`/`message` on failure). Whether `job_id` can be used to check progress is not documented. The failure text mentions an "error" key that the example does not show.
+- **Differences vs the DITA topic ([_index.dita](../../../documentation/src/xmlsrc/uploading/_index.dita)):** the DITA curl example adds `--form username=aggregator-user`; this page's accounts sample uses only `-F 'file=@<path/to/file>'`, names the parameter `file` (accounts) and `@file` (devices), and shows `[username:password]` in the devices sample. The Markdown page says to begin the file with `version:v3,,,` for accounts, but its device sample omits that line (required for device files: not documented), adding to the version-header variants above. The device table lists `nic_mac_address` while an unlabelled sample uses `serial_id` (same pattern as the Enphase question under SET-02). Not resolved.
+- Legacy status: DITA marks the API as legacy, "use not recommended"; the page points to the v3 accounts, service points and devices APIs as alternatives. Those legacy APIs are separate graph nodes (`api-legacy-v3-accounts`, `api-legacy-v3-service-points`, `api-legacy-v3-devices`) and are not linked as replacements. See SME-110.
+
 ## Conflicts and open questions
 
 Conflicts are kept, not resolved; full list in [gaps.md](../gaps.md) (stage 7a rows).

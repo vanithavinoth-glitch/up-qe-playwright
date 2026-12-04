@@ -1,0 +1,236 @@
+{
+  "source": "src/docs/dashboard.md",
+  "title": "Dashboard in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [
+        { "name": "Display on dashboard", "required": "not documented", "rule": "Setting in the program's Options > Generic Options tab that determines whether the program appears on the dashboard.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Intro", "quote": "The Display on dashboard setting in the Options > Generic Options tab of a program determines if the program will appear on the dashboard." }] },
+        { "name": "Dispatch Granularity", "required": "not documented", "allowed": ["Entire Program"], "rule": "Options > Constraints tab setting; when set to Entire Program the Resources link on the scheduling page is disabled. Other values not documented.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 8", "quote": "Dispatch Granularity setting in the Options > Constraints tab of the program is set to Entire Program" }] },
+        { "name": "Resource Capacity Forecast Method", "required": "not documented", "rule": "Selected in the program's Analytics Options to choose the forecast method shown on the dashboard.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Forecasting", "quote": "Select a Resource Capacity Forecast Method from a program's Analytics Options to choose the forecast method." }] }
+      ]
+    },
+    {
+      "id": "event",
+      "fields": [
+        { "name": "state", "required": "not documented", "allowed": ["Active", "Idle", "Pending"], "rule": "A scheduled event is in one of three states; past events appear as gray bars and available events show next possible slot.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Events chart", "quote": "A scheduled event can be in one of three states:" }] },
+        { "name": "Start date / Start time", "required": "not documented", "rule": "Calendar and time drop-down; changing the start time updates notification time and event end time automatically.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 3", "quote": "If you change the event start time at any point during the event scheduling process, Flex updates the notification time and event end time automatically." }] },
+        { "name": "End date / End time", "required": "not documented", "rule": "Calendar and time drop-down for when the event should finish.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 4", "quote": "Click in the End date field to display a calendar from which to select the date on which your event should finish." }] },
+        { "name": "Duration", "required": "not documented", "rule": "Minutes can be changed within the contracted minimum and maximum; the designator (minutes) cannot be changed.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 5", "quote": "You can change the number of minutes, but cannot go below the contracted minimum duration or above the contracted maximum." }] },
+        { "name": "Notification date / Notification time", "required": "not documented", "rule": "When Flex should begin sending notifications.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 6", "quote": "the date on which Flex should begin sending notifications." }] },
+        { "name": "Reminder date / Reminder time", "required": "not documented", "rule": "When Flex should begin sending the event reminder.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 7", "quote": "the time at which Flex should start sending the event reminder." }] },
+        { "name": "Resources", "required": "not documented", "rule": "Link lists the resources the event affects; list can be tailored to a subset.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 8", "quote": "Click this link to list the resources that your event will affect." }] },
+        { "name": "Notification types", "required": "not documented", "rule": "Link lists the available notification types for the event; the user selects those to send.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 9", "quote": "Click this link to list the available notification types for your event and select those you want Flex to send." }] },
+        { "name": "Event Reason", "required": "not documented", "rule": "Set via Event Reason; reasons are configured in administrator settings.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 10", "quote": "Event reasons can be configured in the administrator settings." }] },
+        { "name": "Dispatch Reason", "required": "not documented", "rule": "Drop-down used when dispatching from the Capacity chart.",
+          "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart, step 2", "quote": "Select the reason for the dispatch from the Dispatch Reason drop-down list" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "view-classic-dashboard",
+      "name": "Monitor programs and events on the classic Dashboard",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program", "event"],
+      "creates": [],
+      "ui_path": "Dashboard tab",
+      "steps": [
+        "Open the Dashboard tab; Flex refreshes the display every minute",
+        "Read the Events chart (active, scheduled, past and available events per program) and the Capacity chart (aggregated load shed capacity)",
+        "Hover over a listed program to see current constraint information",
+        "Use the scroll arrows to move through the time range"
+      ],
+      "evidence": [
+        { "file": "src/docs/dashboard.md", "locator": "Intro", "quote": "Flex refreshes the Dashboard display every minute" },
+        { "file": "src/docs/dashboard.md", "locator": "Dashboard functions, C", "quote": "Events Chart: A timeline that lists available, scheduled, and past events for any given program" },
+        { "file": "src/docs/dashboard.md", "locator": "Dashboard functions, F", "quote": "Capacity Chart: A graph of the total load shed capacity over time" },
+        { "file": "src/docs/dashboard.md", "locator": "Dashboard functions, D", "quote": "Hover over a listed program to display current constraint information." },
+        { "file": "src/docs/dashboard.md", "locator": "Dashboard functions, E", "quote": "Click the scroll arrows to move forward and backward through the time range." }
+      ],
+      "preconditions": [
+        { "needs": "dashboard-feature-enabled-by-customer-success", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Intro", "quote": "Uplight Flex Customer Success team can enable or disable this feature." }] },
+        { "needs": "program-display-on-dashboard-setting", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Intro", "quote": "determines if the program will appear on the dashboard" }] }
+      ],
+      "constraints": [
+        { "text": "If several events from one program run for the same duration, only the event created last is shown.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Intro, Note", "quote": "the dashboard shows only the event that was created last." }] },
+        { "text": "Flex displays consecutive events but not overlapping events.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Events chart", "quote": "Flex displays consecutive events on the dashboard, but not overlapping events." }] },
+        { "text": "If a program cannot be called for an entire program, it shows without a bar during the ineligibility period.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "How constraints affect the dashboard's behavior", "quote": "Flex displays the program name on the dashboard without a bar during the period of ineligibility." }] },
+        { "text": "Capacity chart shows committed capacity, not real-time data.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Capacity chart", "quote": "This chart displays committed capacity, not real-time data." }] },
+        { "text": "Forecast calculations can take up to five minutes depending on the forecast method.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Capacity chart", "quote": "forecast calculations can take up to five minutes." }] }
+      ],
+      "outcomes": [
+        { "check": "Dashboard shows program constraints, load shed capacity, next available time slot and actual performance for dispatched events", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Intro", "quote": "The next available time slot that can be scheduled for an event in each program" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "view-classic-event-details",
+      "name": "See event details from the Events chart",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Dashboard > Events chart > click a bar",
+      "steps": [
+        "Click any bar in the Events chart; the event details appear",
+        "Review Start Time and End Time",
+        "Click Close to return to the Dashboard, or click Schedule to open the Confirmation page",
+        "For a past (gray) event, the synopsis and dispatch status of affected resources are shown"
+      ],
+      "evidence": [
+        { "file": "src/docs/dashboard.md", "locator": "See more event details", "quote": "Click any bar in the Events chart to see details about that event:" },
+        { "file": "src/docs/dashboard.md", "locator": "See more event details", "quote": "Click the Close button to close the display and return to the Dashboard." },
+        { "file": "src/docs/dashboard.md", "locator": "See more event details", "quote": "Click any past event (gray bars) to see a synopsis of the event and the dispatch status of resources affected by the event" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Start Time is based on the lead time in the Event Templates page and program constraints; End Time reflects the maximum event duration in the applicable event template and constraints.", "evidence": [
+          { "file": "src/docs/dashboard.md", "locator": "See more event details, Start Time", "quote": "Based on the lead time specified on the Event Templates page" },
+          { "file": "src/docs/dashboard.md", "locator": "See more event details, End Time", "quote": "Reflects the maximum event duration defined in the applicable event template and program constraints." } ] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "schedule-classic-event-from-events-chart",
+      "name": "Schedule an event from the Events chart",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event"],
+      "ui_path": "Dashboard > Events chart > available event bar > Schedule > scheduling page > Continue > Confirmation > Confirm",
+      "steps": [
+        "Click the bar representing the next event available for the desired program",
+        "Click the Schedule button on the Program dialog box; the scheduling page for the selected program opens",
+        "Set start date/time, end date/time, duration, notification date/time and reminder date/time as needed",
+        "Optionally open the Resources link to tailor resources and the notification types link to select notifications; optionally set Event Reason",
+        "Click Continue; the confirmation page opens",
+        "Review the settings and click Confirm to schedule the event (Back steps back through the process)"
+      ],
+      "evidence": [
+        { "file": "src/docs/dashboard.md", "locator": "Schedule events from the Events chart, step 1", "quote": "Click the bar representing the next event available for the desired program" },
+        { "file": "src/docs/dashboard.md", "locator": "Schedule events from the Events chart, step 2", "quote": "Click the Schedule button on the Program dialog box" },
+        { "file": "src/docs/dashboard.md", "locator": "Schedule events from the Events chart, step 2", "quote": "Flex displays the scheduling page for your selected program" },
+        { "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 13", "quote": "Click Continue to progress to the next step in the scheduling process." },
+        { "file": "src/docs/dashboard.md", "locator": "Confirming an event", "quote": "Click the Confirm button to schedule the event." },
+        { "file": "src/docs/dashboard.md", "locator": "Confirming an event", "quote": "Click the Back button to step back through the event creation process" },
+        { "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 12", "quote": "Click Reset to return the scheduling page to its original settings." }
+      ],
+      "preconditions": [
+        { "needs": "program-with-available-event-slot-on-dashboard", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Schedule events from the Events chart", "quote": "Click an available event in the Events section of the Dashboard and follow these steps to schedule it:" }] },
+        { "needs": "user-is-event-scheduler", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Schedule events from the Events chart", "quote": "Event schedulers can schedule available events and reschedule or cancel scheduled events" }] }
+      ],
+      "constraints": [
+        { "text": "Available events are based only on program constraints and the program's default event template.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Events chart", "quote": "based only on program constraints and the default event template for that program." }] },
+        { "text": "Confirmation page fields are read-only.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Confirming an event", "quote": "All of the fields on the confirmation page are grayed out and unavailable for editing." }] },
+        { "text": "Duration cannot go below the contracted minimum or above the contracted maximum.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 5", "quote": "cannot go below the contracted minimum duration or above the contracted maximum." }] },
+        { "text": "Resources link is disabled when Dispatch Granularity is Entire Program.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Parts of the scheduling page, row 8", "quote": "Dispatch Granularity setting in the Options > Constraints tab of the program is set to Entire Program" }] },
+        { "text": "Buy-through Prices link appears only for users who use Flex to manage buy-throughs or economic opt-outs; contact Customer Success.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Set buy-through prices", "quote": "Flex adds the Buy-through Prices link to the dashboard event scheduling page" }] }
+      ],
+      "outcomes": [
+        { "check": "Event is scheduled after Confirm (resulting state not documented)", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Confirming an event", "quote": "Click the Confirm button to schedule the event." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "select-resources-on-classic-scheduling-page",
+      "name": "Choose resources for an event on the scheduling page",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Dashboard > scheduling page > Resources link",
+      "steps": [
+        "Click the Resources link; Flex first displays the program for which the event is prepared",
+        "Use the Search Resource field to look for a specific resource",
+        "Click the twist down arrow to list the resources subscribed to the program",
+        "Click Confirm to schedule the event for all subscribed resources with normal notification settings"
+      ],
+      "evidence": [
+        { "file": "src/docs/dashboard.md", "locator": "Confirming an event, Resources", "quote": "Flex first displays the program for which you are preparing to call the event" },
+        { "file": "src/docs/dashboard.md", "locator": "Confirming an event, step 1", "quote": "Use the Search Resource field to look for a specific resource." },
+        { "file": "src/docs/dashboard.md", "locator": "Confirming an event, step 2", "quote": "Click the twist down arrow to list the resources that are subscribed to the program." },
+        { "file": "src/docs/dashboard.md", "locator": "Confirming an event, step 3", "quote": "Click the Confirm button to schedule the event for all subscribed resources and the normal notifications settings for such events." }
+      ],
+      "preconditions": [
+        { "needs": "program-allows-events-on-subset-of-resources", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Confirming an event, step 2", "quote": "The resources link is not available when a program does not allow events to be called on a subset of its resources." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "schedule-classic-event-from-capacity-chart",
+      "name": "Schedule an event from the Capacity chart",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event"],
+      "ui_path": "Dashboard > Capacity chart > point on chart > Dispatch Reason > Confirm",
+      "steps": [
+        "Click a point on the Capacity chart to see a detailed snapshot and to dispatch the next available event",
+        "Select the reason for the dispatch from the Dispatch Reason drop-down list",
+        "Set up the event with the controls in the top row; tick or untick the checkbox next to a program to remove or re-add it",
+        "Click Reset to revert changes if needed",
+        "Click Confirm to schedule the event"
+      ],
+      "evidence": [
+        { "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart, step 1", "quote": "Click a point on the Capacity chart to see a detailed snapshot for that time, and to dispatch the next available event." },
+        { "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart, step 2", "quote": "Select the reason for the dispatch from the Dispatch Reason drop-down list" },
+        { "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart, step 3", "quote": "Click the checkbox next to any listed program to remove it from the event." },
+        { "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart, step 3", "quote": "Click the Reset button to revert any settings you have changed to their former values." },
+        { "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart, step 3", "quote": "Click the Confirm button to schedule the event." }
+      ],
+      "preconditions": [
+        { "needs": "user-is-event-scheduler", "basis": "stated", "confidence": "medium", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Scheduling events from the Capacity chart", "quote": "Event schedulers can schedule available events and reschedule or cancel scheduled events" }] }
+      ],
+      "constraints": [
+        { "text": "Each bar shows total capacity available, not the capacity the selected event templates will schedule.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Events chart, NOTE", "quote": "Each bar shows the total capacity available, not that capacity that the event templates you select will schedule for a given event." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "zoom-classic-capacity-chart",
+      "name": "Zoom in on a time period on the Capacity chart",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Dashboard > Capacity chart",
+      "steps": [
+        "Click and drag the mouse left or right on the Capacity chart to zoom both charts to the chosen period",
+        "Click the red Reset Zoom button to return to the original focus"
+      ],
+      "evidence": [
+        { "file": "src/docs/dashboard.md", "locator": "Zooming in on a time period", "quote": "click and drag your mouse to the left or to the right to zoom in both the Event and Capacity charts" },
+        { "file": "src/docs/dashboard.md", "locator": "Zooming in on a time period", "quote": "the red Reset Zoom button returns the Dashboard to its original focus." }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "While zoomed in, scrolling is disabled and the chart does not update automatically.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Zooming in on a time period", "quote": "The chart does not update automatically" }] },
+        { "text": "Clicking and dragging in the Events section does not affect the display.", "evidence": [{ "file": "src/docs/dashboard.md", "locator": "Zooming in on a time period, NOTE", "quote": "Clicking and dragging in the Events section of the Dashboard does not affect the display." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "This is the classic (droms) Flex UI dashboard; it is extracted as variants.ui = classic and is not to be used in FlexPlus journeys.",
+    "The page title says 'Dashboard in the classic Flex UI' while the dashboard dispatch flow (Schedule > Confirm) differs from the FlexPlus DR Management flow in prog/dr_event_flexplus/schedule_fp.md (Create draft event? > Publish); no conflict is asserted, only the difference is recorded.",
+    "Event states here are Active, Idle, Pending (plus past/available); the FlexPlus pages list different status sets (completed, canceled, deleted, idle, pending, active; or past, canceled, pending, idle, active). Not resolved.",
+    "The scheduling-page table refers to the Resources link as 'item 7 in the screen shot' in the confirming section while the table lists Resources as row 8; numbering mismatch in the source.",
+    "The page says 'Click the Continue button until you arrive back at the confirmation page' without describing what the intermediate pages contain.",
+    "'Dispatch Granularity' allowed values other than 'Entire Program' are not documented; role names for 'Event schedulers' and 'Program Managers' permissions are not defined here.",
+    "No API operation is named on this page."
+  ]
+}

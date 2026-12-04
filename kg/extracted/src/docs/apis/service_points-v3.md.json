@@ -1,0 +1,63 @@
+{
+  "source": "src/docs/apis/service_points-v3.md",
+  "title": "service_points",
+  "variants": { "ui": "api" },
+  "entities": [
+    { "id": "service_point", "fields": [] }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-service-points-view-overview",
+      "name": "View the details of existing service points (legacy v3 overview)",
+      "api_path": null,
+      "operates_on": ["service_point"],
+      "creates": [],
+      "steps": ["See the child pages for the documented operations; this overview page documents no paths"],
+      "parameters": [],
+      "preconditions": [
+        { "needs": "basic-authentication", "basis": "stated", "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Authentication bullets", "quote": "Basic Authentication is required to use the service_points APIs." }] },
+        { "needs": "user-with-webservices-role", "basis": "stated", "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Authentication bullets", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ],
+      "constraints": [
+        { "text": "Page is tagged Legacy REST API in its front matter.", "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Front matter tags", "quote": "Legacy REST API" }] }
+      ],
+      "outcomes": [],
+      "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Intro bullet 1", "quote": "View the details of the existing service points" }]
+    },
+    {
+      "id": "legacy-v3-service-points-create-overview",
+      "name": "Create new service points (legacy v3 overview)",
+      "api_path": null,
+      "operates_on": ["service_point"],
+      "creates": ["service_point"],
+      "steps": ["See the child page for the documented operation; this overview page documents no paths"],
+      "parameters": [],
+      "preconditions": [
+        { "needs": "user-with-webservices-role", "basis": "stated", "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Authentication bullets", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Intro bullet 2", "quote": "Create new service points" }]
+    },
+    {
+      "id": "legacy-v3-service-points-update-remove-overview",
+      "name": "Update or remove existing service points (legacy v3 overview)",
+      "api_path": null,
+      "operates_on": ["service_point"],
+      "creates": [],
+      "steps": ["See the child pages for the documented operations; this overview page documents no paths"],
+      "parameters": [],
+      "preconditions": [
+        { "needs": "user-with-webservices-role", "basis": "stated", "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Authentication bullets", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "evidence": [{ "file": "src/docs/apis/service_points-v3.md", "locator": "Intro bullet 3", "quote": "Update or remove the existing service points" }]
+    }
+  ],
+  "open_questions": [
+    "Overview page only: it lists tasks and authentication requirements but names no HTTP methods or paths; operations are documented on the child pages (not resolved here).",
+    "The page is a legacy v3 (Legacy REST API) page; the current API pages for the same resource (api-ref/config/service-points) are not compared on this overview page.",
+    "Page does not say whether the Basic Authentication and Webservices role requirements apply to the legacy page set only or also to current APIs; not documented."
+  ]
+}

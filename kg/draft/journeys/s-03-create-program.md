@@ -44,6 +44,10 @@ flowchart TD
 | create-program-api | Program creation route is documented. | “Create a new program”; flex_apis.yaml | stated | high | [ ] approve [ ] reject [ ] needs-info | |
 | USES_API create-program-api -> api-programs-create | API path maps to the programs create operation. | `POST /api/configuration/v1/programs`; flex_apis.yaml | stated | high | [ ] approve [ ] reject [ ] needs-info | |
 
+## Post-stage-8 step 1 (2026-12-04): legacy v3 programs API (pointer; steps unchanged)
+
+[programs-v3.md](../../../documentation/src/docs/apis/programs-v3.md) documents `POST /api/v3/programs` (required: `id`, `type`, `name`, `program_type`; success 201) plus view, search and per-program accounts/service points/devices. Node `api-legacy-v3-programs` (RELATED_TO S-03, implied, low). It is kept separate from `POST /api/configuration/v1/programs`, which also has `time_zone` and marks Accept/Content-Type required; the relationship and sunset status of v3 are not documented. See [gaps.md](../gaps.md) (legacy v3 row).
+
 ## Open questions
 
 - Does the 12-type list in `avail_prog.dita` apply to the FlexPlus UI's Program Type selector as-is (the topic says "in the Flex UI" generically; `ui = unknown`)? Is the list current, given one type is commented out in the source?

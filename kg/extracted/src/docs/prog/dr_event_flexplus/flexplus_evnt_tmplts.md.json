@@ -1,0 +1,101 @@
+{
+  "source": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md",
+  "title": "Manage event templates in the FlexPlus UI",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "event-template",
+      "fields": [],
+      "note": "Template fields are not documented on this page.",
+      "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Intro", "quote": "You can use the DR Management dashboard to create and update event templates." }]
+    },
+    {
+      "id": "program",
+      "fields": [],
+      "note": "A program is selected first when creating a template (Select Program screen).",
+      "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 4", "quote": "The Select Program screen appears." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "view-event-templates",
+      "name": "View existing event templates",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event-template"],
+      "creates": [],
+      "ui_path": "Dashboard > DR Management > Event Templates",
+      "steps": [
+        "Go to Dashboard > DR Management",
+        "Select Event Templates",
+        "Viewing details: the page ends at 'To view details, click' with no further text (not documented)"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Templates in the Event Templates section", "quote": "go to Dashboard > DR Management, and then select Event Templates." },
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Templates in the Event Templates section", "quote": "To view details, click" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "DR Management dashboard is a beta feature.", "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Note", "quote": "The DR Management dashboard is a beta feature." }] }
+      ],
+      "outcomes": [
+        { "check": "All existing event templates appear on the page", "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Templates in the Event Templates section", "quote": "All the existing event templates appear on the page." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "create-event-template",
+      "name": "Create a new event template in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["program"],
+      "creates": ["event-template"],
+      "ui_path": "Dashboard > DR Management > Event Templates > + (plus icon) > Select Program",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Dashboard > DR Management",
+        "Select Event Templates",
+        "Click the plus (+) icon; the Select Program screen appears",
+        "Not documented: the page ends after the Select Program screen (no template fields, save or confirmation steps)"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 1", "quote": "Log on to the FlexPlus UI." },
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 2", "quote": "Click Dashboard > DR Management." },
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 3", "quote": "Select Event Templates." },
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 4", "quote": "Click the plus (+) icon." }
+      ],
+      "preconditions": [
+        { "needs": "program-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 4", "quote": "The Select Program screen appears." }] }
+      ],
+      "constraints": [
+        { "text": "DR Management dashboard is a beta feature.", "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Note", "quote": "The DR Management dashboard is a beta feature." }] }
+      ],
+      "outcomes": [
+        { "check": "Select Program screen appears", "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Create event templates, step 4", "quote": "The Select Program screen appears." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "update-event-template",
+      "name": "Update an event template",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event-template"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        "Not documented: the page states templates can be updated but gives no procedure"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md", "locator": "Intro", "quote": "create and update event templates" }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The page is truncated: 'To view details, click' has no continuation, and the create procedure stops at the Select Program screen. Template fields, program-type limits for templates, Save/confirm steps and outcomes are not documented.",
+    "The 'Select program screen' image reused in the create section is the same file as the Event Templates page image (flexplus_drmgmt_evnttmplt.png); screenshot content is not extracted.",
+    "The DITA-derived events/standard_events/flexplus_evnt_tmplts.dita (title also 'Manage event templates in the FlexPlus UI') records ui_path 'Dashboard > DR Management > Event Templates > Add template'; this page says 'Click the plus (+) icon' then a Select Program screen. Not resolved.",
+    "Updating templates is claimed in the title/intro but no update procedure is documented."
+  ]
+}

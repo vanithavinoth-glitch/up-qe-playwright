@@ -1,0 +1,21 @@
+{
+  "source": "src/docs/apis/accounts-v3.md",
+  "title": "accounts",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "webservices-user-role",
+      "fields": [
+        { "name": "Webservices role", "required": true, "type": "not documented", "rule": "The user accessing the accounts APIs must have the Webservices user role.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3.md", "locator": "Authentication, second bullet", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Title-level: LEGACY accounts v3 group page (tag Legacy REST API); purpose: introduces the accounts API and its authentication requirements (Basic Authentication; Webservices user role: 'Basic Authentication is required to use the accounts APIs.'). No operations or paths are listed here; see the per-operation legacy pages. Compare to current group page kg/extracted/src/api-ref/config/accounts/_index.md.json (relationship not documented).",
+    "The task list names only view, create and update, while the legacy TOC and sibling pages also document search, view events and delete; the list is incomplete or the omission is intentional (not documented).",
+    "The page does not state the base path /api/v3/accounts; paths appear only in per-operation pages.",
+    "Authentication requirement evidence: 'Basic Authentication is required to use the accounts APIs.' (Authentication, first bullet); whether this extends to the Flex API user alternative in _index.md is not documented."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "source": "src/docs/apis/devices-v3-viewall.md",
+  "title": "View all devices",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "device",
+      "fields": [
+        { "name": "device_functions: Asset", "required": null, "type": "string", "rule": "Device can accept custom parameters with the params JSON while adding or modifying the device; example Solar PV.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "List of device functions, row Asset", "quote": "Indicates the device can accept custom parameters with the params JSON while adding or modifying the device in Flex by using the devices API." }] },
+        { "name": "device_functions: Electric Metering", "required": null, "type": "string", "rule": "Device provides the metering functionality.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "List of device functions, row Electric Metering", "quote": "Indicates that the device provides the metering functionality." }] },
+        { "name": "device_functions: Opt Out", "required": null, "type": "string", "rule": "Device can opt out of an event.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "List of device functions, row Opt Out", "quote": "Indicates that the device can opt out of an event." }] },
+        { "name": "device_functions: Parenting", "required": null, "type": "string", "rule": "Device can be used as a parent device to another device.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "List of device functions, row Parenting", "quote": "Indicates the device can be used as a parent device to another device." }] },
+        { "name": "device_functions: Storage", "required": null, "type": "string", "rule": "Device provides the energy storage functionality.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "List of device functions, row Storage", "quote": "Indicates that the device provides the energy storage functionality." }] },
+        { "name": "device_functions: Flex Resource", "required": null, "type": "string", "rule": "Device can generate flexibility.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "List of device functions, row Flex Resource", "quote": "Indicates that the device can generate flexibility." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-view-all-devices",
+      "name": "View all devices (legacy v3 REST API)",
+      "api_path": "GET /api/v3/devices?page[size]={page_size}&page[number]={page_number}&sort={sorting_parameter}",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to the devices endpoint with Accept set to application/vnd.api+json",
+        "Optionally set page[size], page[number] and sort query parameters",
+        "Follow the links section of the output to view the next page"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Header table, Accept row", "quote": "application/vnd.api+json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of devices displayed on a single page; default 20; example 10.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 devices on a page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "Specific page to view; default 1; example 15.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Request parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Ascending sort by id or device_model_id; prefix with - for descending; default id; examples id, -device_model_id.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Request parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Output is paginated; up to 100 devices per page; default is sets of 20 with the first page shown.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Request parameters, row page[number], Default cell", "quote": "When you do not provide the page size and page number, Flex arranges all the devices in the sets of 20 devices" }] },
+        { "text": "Removed devices are not shown.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Intro", "quote": "The request does not show removed devices." }] },
+        { "text": "device_functions values in the response are read-only and cannot be changed with POST requests.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Note after Response body", "quote": "cannot be changed with any POST requests." }] },
+        { "text": "API client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Header note", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body is a data array of devices with id, type and attributes.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Response, 200 row", "quote": "Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/devices-v3-viewall.md", "locator": "Intro", "quote": "You can view all the existing devices with the help of the GET request." }]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 page. Current page kg/extracted/src/api-ref/config/devices/devices_viewall.md.json documents the current configuration API for the same resource; this page documents GET /api/v3/devices.",
+    "The page[size] description says the number of devices per page 'matches the number specified with the page[number] parameter', which contradicts page[number] being the page index; the intro says page[size] 'specifies the number service points displayed on each page' (wording copied from a service points page).",
+    "The Example uses sort=account_name, but only id and device_model_id are documented as sort parameters.",
+    "In the page[number] row the Default cell contains both the default (1) and explanatory text, and the Example cell shows 15.",
+    "The Response body JSON shows params with a device_ids string; its meaning is not documented. The body JSON has no enclosing braces.",
+    "The note contains a typo ('These d=values') and says values cannot be changed with 'POST requests', although the page for changes is PATCH (devices-v3-update.md)."
+  ]
+}

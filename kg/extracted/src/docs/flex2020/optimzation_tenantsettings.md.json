@@ -1,0 +1,108 @@
+{
+  "source": "src/docs/flex2020/optimzation_tenantsettings.md",
+  "title": "Configure Planning Optimizer operation",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "planning-optimizer-config",
+      "fields": [
+        {
+          "name": "Exact Delivery",
+          "required": false,
+          "allowed": ["True", "False"],
+          "default": "True",
+          "rule": "Determines whether flexibility commitments can be outdelivered without a penalty imposed by Planning Optimizer. If True, delivery of excess flexibility is penalized; under-delivery is penalized regardless of this value. Allowed values other than True are not documented (False is implied).",
+          "evidence": [
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Exact Delivery", "quote": "whether flexibility commitments can be outdelivered" },
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Exact Delivery", "quote": "If set to True, delivery of excess flexibility will be penalized by Planning Optimizer." },
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Exact Delivery", "quote": "Under-delivery of a flexibility commitment will be penalized regardless of the value of this configuration." }
+          ]
+        },
+        {
+          "name": "Flex Forecast Horizon",
+          "required": false,
+          "default": "4 days",
+          "rule": "Future time range for which Planning Optimizer calculates available flexibilities for a pool of resources; range not documented",
+          "evidence": [
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Flex Forecast Horizon", "quote": "sets the future time range for which Planning Optimizer should calculate available flexibilities for a pool of resources" },
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Flex Forecast Horizon, Default", "quote": "4 days" }
+          ]
+        },
+        {
+          "name": "Planning Horizon",
+          "required": false,
+          "default": "96 hours",
+          "rule": "Future time range for which Planning Optimizer calculates asset-level operational plans for a pool of resources; range not documented",
+          "evidence": [
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Planning Horizon", "quote": "sets the future time range for which Planning Optimizer should calculate asset-level operational plans for a pool of resources" },
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Planning Horizon, Default", "quote": "96 hours" }
+          ]
+        },
+        {
+          "name": "Planning Interval",
+          "required": false,
+          "default": "5 minutes",
+          "rule": "Granularity of optimization outputs, including asset-level operational plans and pool-level available flexibility; range not documented",
+          "evidence": [
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Planning Interval", "quote": "sets the granularity of optimization outputs, including asset-level operational plans and pool-level available flexibility" },
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Planning Interval, Default", "quote": "5 minutes" }
+          ]
+        },
+        {
+          "name": "Optimization Frequency",
+          "required": false,
+          "default": "null",
+          "rule": "Frequency of running the Planning Optimizer jobs (processes); range not documented",
+          "evidence": [
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Optimization Frequency", "quote": "sets the frequency of running the Planning Optimizer jobs (processes)" },
+            { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "table, row Optimization Frequency, Default", "quote": "null" }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "to": "tenant",
+          "relation": "parameters are configured per Flex tenant by AutoGrid Customer Success",
+          "evidence": [{ "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "intro", "quote": "AutoGrid Customer Success can set these parameters for your Flex tenant." }]
+        }
+      ],
+      "evidence": [
+        { "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "intro", "quote": "You can modify a collection of configuration parameters to modify the operation of the Planning Optimizer component of Flex." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "configure-planning-optimizer-parameters",
+      "name": "Configure Planning Optimizer parameters for a tenant",
+      "operates_on": ["planning-optimizer-config"],
+      "creates": [],
+      "ui_path": "not documented; cannot be set in the Flex UI",
+      "steps": [
+        "Ask AutoGrid Customer Success to set the Planning Optimizer parameters (Exact Delivery, Flex Forecast Horizon, Planning Horizon, Planning Interval, Optimization Frequency) for your Flex tenant"
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Parameters cannot be set in the Flex UI or by using the Flex REST APIs",
+          "evidence": [{ "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "intro", "quote": "These parameters cannot be set in the Flex UI or by using the Flex REST APIs." }]
+        },
+        {
+          "text": "Only AutoGrid Customer Success can set them for the tenant",
+          "evidence": [{ "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "intro", "quote": "AutoGrid Customer Success can set these parameters for your Flex tenant." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/flex2020/optimzation_tenantsettings.md", "locator": "intro", "quote": "AutoGrid Customer Success can set these parameters for your Flex tenant." }]
+    }
+  ],
+  "open_questions": [
+    "Allowed values and ranges for every parameter are not documented; only descriptions and defaults are given.",
+    "Optimization Frequency default is null and its unit or format is not documented.",
+    "Exact Delivery description uses True; the False value is not stated.",
+    "Page sits under flex2020 and no UI is involved; UI variant unknown (the parameters are not exposed in any UI).",
+    "Page says AutoGrid Customer Success; other pages say Uplight Flex Client Success. Not resolved.",
+    "File name is optimzation_tenantsettings.md (spelling) while the title says Configure Planning Optimizer operation."
+  ]
+}

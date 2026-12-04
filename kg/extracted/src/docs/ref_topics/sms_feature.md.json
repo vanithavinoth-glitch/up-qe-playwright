@@ -1,0 +1,327 @@
+{
+  "source": "src/docs/ref_topics/sms_feature.md",
+  "title": "SMS functionality",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "sms-notification",
+      "fields": [
+        {
+          "name": "Code type",
+          "required": false,
+          "allowed": ["long code", "short code"],
+          "rule": "Capabilities are available for both long and short codes; Flex complies with industry regulations for SMS short code usage",
+          "evidence": [
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "SMS functionality, intro", "quote": "Flex complies with industry regulations for SMS short code usage." },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "SMS functionality, intro", "quote": "The following capabilities are available for both long and short codes." }
+          ]
+        },
+        {
+          "name": "SMS notification setting (per energy consumer)",
+          "required": false,
+          "allowed": ["Yes", "No"],
+          "rule": "Set to Yes when the consumer opts in (no automatic instructional message sent); set to No in the Programs tab when the consumer unsubscribes by text",
+          "evidence": [
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Customer care message at SMS notification opt-in", "quote": "but does update their SMS notification setting to Yes" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Unsubscribing from SMS notifications", "quote": "Flex updates their SMS notification setting to No in the Programs tab" }
+          ]
+        },
+        {
+          "name": "Event code",
+          "required": true,
+          "rule": "Flex sends an event code with the event notification; the consumer must include it so Flex can opt them out of the correct event",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Random or malformed keywords, note", "quote": "The energy consumer must include the event code so Flex can opt the energy consumer out of the correct event." }]
+        }
+      ],
+      "relationships": [
+        {
+          "to": "sms-customer-care-template",
+          "relation": "Help and Unsubscribe customer care templates govern replies",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Editing SMS customer care messaging templates", "quote": "Two templates are available for customer care" }]
+        },
+        {
+          "to": "energy-consumer",
+          "relation": "participants can receive info and disable notifications by SMS keywords",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "intro", "quote": "Participants can:" }]
+        }
+      ],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "SMS functionality, intro", "quote": "All of the information that Flex sends or receives via SMS is logged in AutoGrid's database for auditing purposes." }]
+    },
+    {
+      "id": "sms-keyword",
+      "fields": [
+        {
+          "name": "Info keywords",
+          "required": false,
+          "allowed": ["help", "info"],
+          "rule": "Texted to the notifications dispatch number to receive information about the enrolled program",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "intro, bullet 1", "quote": "Receive information about the program in which they are enrolled by texting help or info to the notifications dispatch number." }]
+        },
+        {
+          "name": "Opt-out keywords",
+          "required": false,
+          "allowed": ["stop", "end", "cancel", "unsubscribe", "quit"],
+          "rule": "Texted to the SMS notifications dispatch number to disable SMS notifications",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "intro, bullet 2", "quote": "Disable SMS notifications by texting stop, end, cancel, unsubscribe, or quit to the SMS notifications dispatch number." }]
+        },
+        {
+          "name": "Keyword matching",
+          "required": false,
+          "rule": "Text, punctuation and capitalization do not interfere with customer care keyword functionality",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Dispatching templates to energy consumers", "quote": "Text, punctuation, and capitalization do not interfere with customer care keyword functionality." }]
+        },
+        {
+          "name": "Customizable keywords",
+          "required": false,
+          "rule": "Accepted keywords cannot be customized because that would violate industry regulations",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "intro, note", "quote": "You cannot customize Flex" }, { "file": "src/docs/ref_topics/sms_feature.md", "locator": "intro, note", "quote": "because doing so would violate industry regulations" }]
+        }
+      ],
+      "relationships": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "intro", "quote": "Participants can:" }]
+    },
+    {
+      "id": "sms-customer-care-template",
+      "fields": [
+        {
+          "name": "Template kinds",
+          "required": true,
+          "allowed": ["Help", "Unsubscribe"],
+          "rule": "Two templates available for customer care; both listed on the Message Templates page",
+          "evidence": [
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Editing SMS customer care messaging templates", "quote": "Both are listed on the Message Templates page." }
+          ]
+        },
+        {
+          "name": "Reason type",
+          "required": true,
+          "allowed": ["Help Menu", "Disable notification channel"],
+          "rule": "Default templates have these reason types; each reason code is grayed out so no one can change it",
+          "evidence": [
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "one default template with reason type Help Menu and one with reason type Disable notification channel" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Each reason code is grayed out so that no one can change it." }
+          ]
+        }
+      ],
+      "relationships": [],
+      "evidence": [
+        { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Industry-standard regulations require that energy consumers have both a help menu and a way to opt out of SMS notifications available." }
+      ]
+    },
+    {
+      "id": "sms-unknown-caller-template",
+      "fields": [
+        {
+          "name": "Editable",
+          "required": false,
+          "rule": "Not tenant-specific, not editable and cannot be disabled; required for using short codes",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users, bullet 4", "quote": "Template messages for unknown callers are not tenant-specific." }, { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users, bullet 4", "quote": "they are not editable and cannot be disabled" }]
+        }
+      ],
+      "relationships": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users", "quote": "Response to unknown users" }]
+    },
+    {
+      "id": "sms-audit-trail",
+      "fields": [
+        {
+          "name": "Recorded information",
+          "required": false,
+          "rule": "Template creation and updates; dispatch to contacts; phone numbers messages are sent to; where messages come from; when a contact receives a message; the contact who responded with HELP, INFO or any other variable",
+          "evidence": [
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "When templates are created" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "When templates are updated" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "When messages are dispatched to contacts" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "The phone numbers to which messages are sent" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "Where messages come from" },
+            { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "The contact who responded to an SMS message with" }
+          ]
+        }
+      ],
+      "relationships": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Audit trail", "quote": "Flex records all of the SMS information it sends and receives in its database for auditing purposes" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "edit-sms-customer-care-templates",
+      "name": "Edit SMS customer care messaging templates (Help, Unsubscribe)",
+      "operates_on": ["sms-customer-care-template"],
+      "creates": [],
+      "ui_path": "Message Templates page (SMS section); full navigation path not documented",
+      "steps": [
+        "Open the Message Templates page",
+        "Edit the Help or Unsubscribe template with program- and utility-specific information",
+        "Keep the template non-blank, enabled and not deleted (edit only the existing templates)"
+      ],
+      "preconditions": [
+        {
+          "needs": "authorized-flex-user-or-autogrid-customer-success",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Editing SMS customer care messaging templates", "quote": "Either an authorized Flex user or AutoGrid Customer Success can edit these templates" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Cannot save the template as blank",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Save the template as blank" }]
+        },
+        {
+          "text": "Cannot disable or delete the template",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Disable the template" }, { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Delete the template" }]
+        },
+        {
+          "text": "Cannot add a different help template or disable-notifications template; only the existing ones can be edited",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Add a different help template or" }, { "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "you can edit only the existing ones" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Error when saving a blank Help Menu template",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "SMS cannot be blank for Help Menu template" }]
+        },
+        {
+          "text": "Error when deleting the last Help Menu template",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Template requirements", "quote": "Could not delete last messaging template with" }]
+        }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Editing SMS customer care messaging templates", "quote": "edit these templates according to program- and utility-specific information" }]
+    },
+    {
+      "id": "sms-opt-in",
+      "name": "Energy consumer opts in to SMS notifications in Flex or Engage",
+      "operates_on": ["sms-notification"],
+      "creates": [],
+      "ui_path": "not documented",
+      "steps": [
+        "Energy consumer opts in for SMS notifications in Flex or Engage",
+        "Flex updates the SMS notification setting to Yes; no automatic instructional message is sent"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "SMS notification setting becomes Yes; no instructional message sent",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Customer care message at SMS notification opt-in", "quote": "Flex does not send an automatic instructional message to the energy consumer" }]
+        }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Customer care message at SMS notification opt-in", "quote": "When an energy consumer opts in for SMS notifications in Flex or Engage" }]
+    },
+    {
+      "id": "sms-help-request",
+      "name": "Energy consumer requests program information by SMS",
+      "operates_on": ["sms-keyword"],
+      "creates": [],
+      "ui_path": "not applicable (consumer text message)",
+      "steps": [
+        "Energy consumer texts help or info to the notifications dispatch number",
+        "Flex sends a message based on the opt in template"
+      ],
+      "preconditions": [{ "needs": "energy-consumer-enrolled-in-program", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Dispatching templates to energy consumers", "quote": "the program in which they are enrolled" }] }],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "Flex replies with a message based on the opt in template",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Dispatching templates to energy consumers", "quote": "Flex sends them a message based on the opt in template" }]
+        }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Dispatching templates to energy consumers", "quote": "they can text help or info to the notifications dispatch number" }]
+    },
+    {
+      "id": "sms-unsubscribe",
+      "name": "Energy consumer unsubscribes from SMS notifications",
+      "operates_on": ["sms-keyword", "sms-notification"],
+      "creates": [],
+      "ui_path": "not applicable (consumer text message); result shown in Programs tab",
+      "steps": [
+        "Energy consumer texts stop, end, cancel, unsubscribe, or quit to the SMS notifications dispatch number",
+        "Flex updates the SMS notification setting to No in the Programs tab"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "SMS notification setting becomes No in the Programs tab",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Unsubscribing from SMS notifications", "quote": "Flex updates their SMS notification setting to No in the Programs tab" }]
+        }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Unsubscribing from SMS notifications", "quote": "When an energy consumer wants to disable SMS notifications" }]
+    },
+    {
+      "id": "sms-malformed-keyword-response",
+      "name": "Energy consumer sends a mistyped or malformed keyword",
+      "operates_on": ["sms-keyword"],
+      "creates": [],
+      "ui_path": "not applicable (consumer text message)",
+      "steps": [
+        "Energy consumer sends a keyword containing a typo or other error",
+        "Flex sends a generic help template"
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "To opt out of the correct event the consumer must include the event code sent with the event notification",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Random or malformed keywords, note", "quote": "The energy consumer must include the event code so Flex can opt the energy consumer out of the correct event." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Flex sends a generic help template",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Random or malformed keywords", "quote": "Flex sends a generic help template" }]
+        }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Random or malformed keywords", "quote": "If an energy consumer sends a keyword that contains a typo, or that contains some other error" }]
+    },
+    {
+      "id": "sms-unknown-user-responses",
+      "name": "Response to unknown users texting Flex",
+      "operates_on": ["sms-unknown-caller-template"],
+      "creates": [],
+      "ui_path": "not applicable",
+      "steps": [
+        "Random caller texts help or info: Flex sends the generic message Demand Response notification: Reply STOP to cancel. Msg & data rates may apply",
+        "Random caller texts stop, end, cancel, unsubscribe, or quit: Flex sends You are unsubscribed from Demand Response Notification. No more messages will be sent",
+        "Random caller texts random or malformed keywords: Flex does not answer"
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Unknown-caller template messages are not tenant-specific, not editable and cannot be disabled",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users, bullet 4", "quote": "they are not editable and cannot be disabled" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Generic reply to help or info",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users, bullet 1", "quote": "Demand Response notification: Reply STOP to cancel. Msg & data rates may apply" }]
+        },
+        {
+          "text": "Generic reply to unsubscribe keywords",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users, bullet 2", "quote": "You are unsubscribed from Demand Response Notification. No more messages will be sent" }]
+        },
+        {
+          "text": "No answer to random or malformed keywords",
+          "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users, bullet 3", "quote": "Flex does not answer" }]
+        }
+      ],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/ref_topics/sms_feature.md", "locator": "Response to unknown users", "quote": "If random callers text help or info to Flex" }]
+    }
+  ],
+  "open_questions": [
+    "Template naming conflict: the page lists templates Help and Unsubscribe on the Message Templates page, later refers to the Messaging Templates page, and names reason types Help Menu and Disable notification channel. Not resolved.",
+    "Conflict: help/info replies are said to be based on the opt in template, but the customer care templates are Help and Unsubscribe; relation between the opt in template and the Help template is not documented.",
+    "Keyword list conflict: SMS keywords are help/info/stop/end/cancel/unsubscribe/quit; the audit trail mentions HELP, INFO, or any other variable. Not resolved.",
+    "Malformed keyword note: the event code is required to opt out of the correct event; how a consumer with several events should reply is not documented.",
+    "UI variant not stated. Screenshots are named droms_* (classic UI naming) and sms_*; not guessed, so file-level ui is unknown.",
+    "Navigation path to the Message Templates page is not documented.",
+    "The page says Flex does not send an instructional message on opt-in; which setting/screen shows the SMS opt-in (Flex or Engage) is not documented beyond a screenshot.",
+    "Branding: AutoGrid Customer Success and AutoGrid's database; other pages use Uplight."
+  ]
+}

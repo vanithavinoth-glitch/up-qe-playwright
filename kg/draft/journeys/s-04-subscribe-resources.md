@@ -62,6 +62,10 @@ flowchart TD
 | REQUIRES subscribe-account-ui -> create-program-ui | Program must accept account-level subscriptions. | “configured to accept subscriptions at an account level”; create_accounts.dita | stated | high | [ ] approve [ ] reject [ ] needs-info | |
 | REQUIRES subscribe-resource-api -> create-program-api | The create request schema requires `program_id`, so a program must exist before the API subscription; the dependency is stated by the schema, not just inferred from the journey goal. | SubscriptionCreateRequest (`required` list on `data.attributes`); flex_apis.yaml; `subscriptions_create.md` marks `program_id` as required (Y) | stated | high | [ ] approve [ ] reject [ ] needs-info | Corrected 2026-12-03 (earlier text said `program_id` was not schema-required; verified in the spec). |
 
+## Post-stage-8 step 1 (2026-12-04): legacy v3 subscriptions API (pointer; steps unchanged)
+
+[subscriptions-v3.md](../../../documentation/src/docs/apis/subscriptions-v3.md) documents `POST /api/v3/subscriptions` (required: `type`, `start_date`, `resource_id`, `resource_type`, `program_id`, `subscription_type`; success documented as 200), view, update, search and delete. Node `api-legacy-v3-subscriptions` (RELATED_TO S-04, implied, low; REQUIRES `api-legacy-v3-programs`, stated by the `program_id` row). Differences kept as conflicts: `start_date` required here, not required in the current extraction; view and update request lines end `{subscription_id|` (source typo); the Search example already uses the current `/api/configuration/v1/subscriptions/search` path; programs-v3 create documents 201 while this page documents 200. See [gaps.md](../gaps.md).
+
 ## Open questions
 
 - Which resource types and request fields are supported by the current tenant/API version?

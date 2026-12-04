@@ -1,0 +1,74 @@
+{
+  "source": "src/docs/apis/devices-v3-del.md",
+  "title": "Delete devices",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "device",
+      "fields": [
+        { "name": "device_id", "required": true, "type": "string", "rule": "Path identifier of the device to delete; required status not stated explicitly.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Request line", "quote": "/api/v3/devices/{device_id}" }] },
+        { "name": "delete_all", "required": null, "type": "boolean", "rule": "Query parameter; N if no dependent data, Y if device has child devices or subscriptions; false equals omitted.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Query parameters, row delete_all", "quote": "Setting the parameter to false is equivalent to omitting the parameter altogether." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-delete-device",
+      "name": "Delete a device permanently (legacy v3 REST API)",
+      "api_path": "DELETE /api/v3/devices/{device_id}",
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "Send a DELETE request to the devices endpoint with the device ID in the path",
+        "Set the delete_all query parameter to true if the device has child devices or subscriptions",
+        "Omit delete_all if the device has no dependent resources"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Header table, Accept row", "quote": "application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Header table, Content-Type row", "quote": "Content-Type" }] },
+        { "name": "device_id", "in": "path", "required": null, "type": "string", "description": "ID of the device to delete; description not documented.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Request line", "quote": "/api/v3/devices/{device_id}" }] },
+        { "name": "delete_all", "in": "query", "required": "conditional: N if the service point doesn't have any dependent data; Y if the device has dependent data", "type": "boolean", "description": "Set to true to permanently delete the device with all dependent data such as child devices and program subscriptions.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Query parameters, row delete_all", "quote": "set the delete_all parameter to true, which permanently deletes the device with all the dependent data." }] }
+      ],
+      "preconditions": [
+        { "needs": "device-exists", "basis": "implied",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Response, 422 row", "quote": "the device ID that does not exist in Flex" }] },
+        { "needs": "no-scheduled-event-in-progress-with-the-service-point", "basis": "stated",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Intro paragraphs", "quote": "You cannot delete a device if a scheduled event with the service point is already in progress." }] }
+      ],
+      "constraints": [
+        { "text": "Deletion is permanent and includes dependent data: child devices, subscriptions (including secondary subscriptions) and event participation details.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Intro", "quote": "The dependent data of a device includes child devices, subscriptions (including all secondary subscriptions), and event participation details." }] },
+        { "text": "Deleting a parent device deletes all its child devices.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Intro paragraphs", "quote": "Deleting a parent device results in deletion of all its child devices too." }] },
+        { "text": "Account and service point associations with the device are removed.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Intro paragraphs", "quote": "All the accounts' and service points' associations with the device are removed by this operation." }] },
+        { "text": "Historical records of the deleted device are not retained and are not visible on event reports.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Intro paragraphs", "quote": "All historical records of the deleted device are not retained and cannot be viewed on event reports." }] }
+      ],
+      "outcomes": [
+        { "code": 204, "meaning": "Successful; the No Content alert does not indicate failure.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Response, 204 row", "quote": "Successful (the No Content alert doesn't indicate failure)" }] },
+        { "code": 406, "meaning": "Failed because of incorrect header.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Response, 406 row", "quote": "Failed because of incorrect header." }] },
+        { "code": 422, "meaning": "Failed because an entry could not be processed, for example a device ID that does not exist.",
+          "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Response, 422 row", "quote": "Failed because of an entry could not be processed (for example, the device ID that does not exist in Flex)." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/devices-v3-del.md", "locator": "Intro", "quote": "The DELETE request helps you delete a device permanently, along with all of its dependent data." }]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 page (tag Legacy REST API). Current page kg/extracted/src/api-ref/config/devices/devices_delete.md.json documents DELETE /api/configuration/v1/devices/{device_id}; this page documents /api/v3/devices/{device_id}.",
+    "The Example shows DELETE /api/v3/device/20200421?delete_all=true (singular 'device'), while the request line uses 'devices'.",
+    "The delete_all Required cell says 'N if the service point doesn't have any dependent data' while the page is about devices (wording copied from a service point page).",
+    "Behavior and HTTP code when the device has dependent data and delete_all is omitted or false are not documented.",
+    "How the 'scheduled event in progress' failure is reported (which HTTP code) is not documented.",
+    "A Content-Type header is listed for a DELETE with no body; whether it is required is not documented. The 406 meaning here is 'incorrect header' while other pages say 'incorrect input or unsupported format'.",
+    "The Webservices role and Basic Authentication requirement are stated only on devices-v3.md."
+  ]
+}
