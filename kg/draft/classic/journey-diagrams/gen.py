@@ -132,7 +132,8 @@ def build(path):
     return cid.lower(), '\n'.join(L) + '\n'
 
 
-for p in sorted(glob.glob(os.path.join(J, 'cl-*.md'))):
-    name, body = build(p)
-    open(os.path.join(HERE, 'src', name + '.body'), 'w', encoding='utf8').write(body)
-    print(name, body.count('\n'))
+if __name__ == '__main__':
+    for p in sorted(glob.glob(os.path.join(J, 'cl-*.md'))):
+        name, body = build(p)
+        open(os.path.join(HERE, 'src', name + '.body'), 'w', encoding='utf8').write(body)
+        print(name, body.count('\n'))
