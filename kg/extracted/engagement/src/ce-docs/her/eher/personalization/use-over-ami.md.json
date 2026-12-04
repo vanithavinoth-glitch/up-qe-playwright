@@ -1,0 +1,169 @@
+{
+  "source": "src/ce-docs/her/eher/personalization/use-over-ami.md",
+  "title": "Use Over Time and AMI",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "module-use-over-time-ami",
+      "description": "Dynamic text under the side-by-side 'Use Over Time' and 'AMI' charts on the back of the Home Energy Report (single fuel only)",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time and AMI", "quote": "These side-by-side charts show the user’s energy use over the past year" }
+      ],
+      "fields": [
+        {
+          "name": "supported fuel",
+          "required": "not documented",
+          "allowed": ["electric-only", "gas-only"],
+          "rule": "Only single fuel versions supported; dual fuel Use Over Time + AMI is in development",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time and AMI (Note)", "quote": "Uplight can only support single fuel versions Use Over Time + AMI." },
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time and AMI (Note)", "quote": "Dual fuel Use Over Time + AMI is currently being developed." }
+          ]
+        },
+        {
+          "name": "Use Over Time text selection",
+          "required": "not documented",
+          "rule": "Selected by whether usage increased over previous year plus whether usage is more or less than average and efficient homes",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time and AMI", "quote": "whether the user’s electric/gas usage has increased over the previous year" }
+          ]
+        },
+        {
+          "name": "AMI text selection",
+          "required": "not documented",
+          "rule": "Selected based on usage from the given time period",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time and AMI", "quote": "The AMI text will be selected based on usage from the given time period." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-over-time-ami-use-over-time-selection",
+      "description": "Use Over Time (electric-only or gas-only): Me vs me (3 values) x Me vs others (5 values) = 15 text variants with Headline, Bullet 1, Bullet 2",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time (electric-only or gas-only)", "quote": "Review the “Headline”, “Bullet 1” and “Bullet 2” columns" }
+      ],
+      "fields": [
+        {
+          "name": "Me vs me: Increased",
+          "required": "not documented",
+          "rule": "Most recent month consumption greater than same month of previous year",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs me", "quote": "consumption for the most recent month is greater than their consumption for the same month of the previous year." }
+          ]
+        },
+        {
+          "name": "Me vs me: Decreased",
+          "required": "not documented",
+          "rule": "Most recent month consumption less than same month of previous year",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs me", "quote": "consumption for the most recent month is less than their consumption for the same month of the previous year." }
+          ]
+        },
+        {
+          "name": "Me vs me: Same",
+          "required": "not documented",
+          "rule": "Most recent month consumption same as same month of previous year",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs me", "quote": "consumption for the most recent month is the same as their consumption for the same month of the previous year." }
+          ]
+        },
+        {
+          "name": "Me vs others: More Than Average",
+          "required": "not documented",
+          "rule": "13-month total greater than average homes over same period",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs others (last year)", "quote": "consumption over the past 13 months is greater than average homes over the same period." }
+          ]
+        },
+        {
+          "name": "Me vs others: Comparable to Average",
+          "required": "not documented",
+          "rule": "13-month total greater than average homes but less than average homes + average home consumption buffer",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs others (last year)", "quote": "consumption over the past 13 months is greater than average homes, but less than average homes + average home consumption buffer." }
+          ]
+        },
+        {
+          "name": "Me vs others: More Than Efficient (but Less Than Average)",
+          "required": "not documented",
+          "rule": "13-month total less than average homes and more than efficient homes",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs others (last year)", "quote": "consumption over the past 13 months is less than average homes and more than efficient homes over the same period." }
+          ]
+        },
+        {
+          "name": "Me vs others: Comparable to Efficient",
+          "required": "not documented",
+          "rule": "13-month total less than efficient homes + efficient home consumption buffer, but more than efficient",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs others (last year)", "quote": "is less than efficient homes + efficient home consumption buffer, but more than efficient over the same period." }
+          ]
+        },
+        {
+          "name": "Me vs others: Less Than Efficient",
+          "required": "not documented",
+          "rule": "13-month total less than average and less than efficient homes",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Appendix, Me vs others (last year)", "quote": "consumption over the past 13 months is less than average and less than efficient homes over the same period." }
+          ]
+        },
+        {
+          "name": "character limit",
+          "required": false,
+          "rule": "Max recommended 45-50 characters per line, 3 bulleted lines (Mark OT font)",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "Use Over Time (electric-only or gas-only)", "quote": "Max recommended character count per graph: 45-50 characters per line, for 3 bulleted lines." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-over-time-ami-ami-selection",
+      "description": "AMI chart text (electric/gas-only): Usage (Higher/Lower vs previous interval) x Weather and/or Behavior = 6 text variants",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "AMI", "quote": "Review the “Usage”, “Weather and/or Behavior” and “Text to display” columns" }
+      ],
+      "fields": [
+        {
+          "name": "Usage",
+          "required": "not documented",
+          "allowed": ["Higher", "Lower"],
+          "rule": "Compared to previous time interval; when usage is the same, no text is present",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "AMI (Note)", "quote": "When usage is the same, no text is present." }
+          ]
+        },
+        {
+          "name": "Weather and/or Behavior",
+          "required": "not documented",
+          "allowed": ["Weather", "Behavior", "Weather + Behavior"],
+          "rule": "Cause attributed to the usage change; text includes XX°F warmer/cooler placeholder",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "AMI table, Higher / Weather", "quote": "Outside temperatures are XX°F [warmer/cooler] than last month." }
+          ]
+        },
+        {
+          "name": "editable text and limits",
+          "required": false,
+          "rule": "Only text in square brackets should be changed; max recommended ~160 characters in 3 lines (Mark OT font); [Green] represents the bar color",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "AMI", "quote": "only change the text in square brackets" },
+            { "file": "src/ce-docs/her/eher/personalization/use-over-ami.md", "locator": "AMI", "quote": "Max recommended character count: ~160, in 3 lines." }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "eher/_index.md says only electric-only meter (AMI) data is supported on eHERs, but this page describes the AMI text for 'electric/gas-only' (single fuel); inconsistency not resolved in source.",
+    "Me vs others definitions are inconsistent in form: 'More Than Average' is 'greater than average homes' without a buffer, so it overlaps 'Comparable to Average' ('greater than average homes, but less than average homes + buffer'); similar-home-comparison.md defines More Than Average with a buffer.",
+    "Definitions use the past 13 months and the Use Over Time text says 'this year'/'last year'; the exact period and 'Me vs others (last year)' heading are not reconciled.",
+    "The Use Over Time table is stated to depend on leftmost columns 'in gray' and the appendix; the 'Me vs others' Less Than Efficient definition has no buffer while Comparable to Efficient does.",
+    "How Weather vs Behavior vs Weather + Behavior is determined (data sources, thresholds) and the 'given time interval' for AMI are not documented.",
+    "Values for the average-home and efficient-home consumption buffers are not documented.",
+    "The page title says 'Use Over Time and AMI'; no procedure, prerequisites or AMI data requirements (interval, meter data feed) are documented; tasks left empty."
+  ]
+}

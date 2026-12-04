@@ -1,0 +1,48 @@
+{
+  "source": "src/ce-docs/portals/widget_library/bill_compare.md",
+  "title": "Bill Compare widget",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "bill-compare-widget",
+      "purpose": "Helps users understand why their energy bill changed between two billing periods by highlighting primary cost drivers.",
+      "where_it_appears": "Hosted portal experience or embedded widget.",
+      "evidence": [
+        { "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Intro", "quote": "helps users understand why their energy bill has changed between two billing periods" },
+        { "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Intro", "quote": "offered either within a hosted portal experience or can be used as an embedded widget" }
+      ],
+      "fields": [
+        { "name": "Account file", "required": true, "rule": "Required for the widget to display correctly.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly." }] },
+        { "name": "Service Location file", "required": true, "rule": "Required for the widget to display correctly.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly." }] },
+        { "name": "Billing Data", "required": true, "rule": "Minimum of one historical bill for month-over-month comparison; thirteen months for full year-over-year comparison.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Data requirements", "quote": "Minimum of one historical bill required for month-over-month comparison; thirteen months required for full year-over-year comparison." }] },
+        { "name": "Bill selection dropdown", "required": "not documented", "rule": "Selects the bill to compare; configuration options not documented.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "What it looks like", "quote": "A widget with a bill selection dropdown" }] },
+        { "name": "Commodity toggle", "required": "not documented", "rule": "Toggle between electric and gas for dual-fuel users.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Key functionality", "quote": "Supports both electric and gas commodities with a toggle for dual-fuel users." }] }
+      ],
+      "behaviours": [
+        { "text": "Compares up to three recent bills against the previous bill or the same period last year.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Key functionality", "quote": "comparison of up to three recent bills against the previous bill or the same period last year" }] },
+        { "text": "Highlights major cost drivers across usage, weather, and billing period length.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Key functionality", "quote": "Highlights major cost drivers across usage, weather, and billing period length." }] },
+        { "text": "Groups smaller contributing factors into an Other category.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Key functionality", "quote": "Groups smaller contributing factors into an Other category." }] },
+        { "text": "Generates simplified insights from bill-level data.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Key functionality", "quote": "Generates simplified insights based on bill-level data." }] }
+      ],
+      "constraints": [
+        { "text": "Requires bill-level usage and billing data.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Basic considerations and limitations", "quote": "Requires bill-level usage and billing data." }] },
+        { "text": "Taxes, fees and account-level credits are excluded from calculations.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Basic considerations and limitations", "quote": "Excludes taxes, fees, and account-level credits from calculations." }] },
+        { "text": "Insight accuracy depends on availability and completeness of historical billing data.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Basic considerations and limitations", "quote": "Insight accuracy depends on the availability and completeness of historical billing data." }] },
+        { "text": "Limited to comparisons across recent bills and equivalent prior periods.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/bill_compare.md", "locator": "Basic considerations and limitations", "quote": "Limited to comparisons across recent bills and equivalent prior periods." }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Key functionality says up to three recent bills can be compared, but the page does not say how the bill selection dropdown is populated or how many bills are listed; not documented.",
+    "Constraint 'Requires bill-level usage and billing data' vs. data requirements listing only Account, Service Location and Billing Data files: whether usage data is a separate requirement is not documented.",
+    "Behaviour when fewer than thirteen months of billing data exist (e.g. whether year-over-year option is hidden) is not documented.",
+    "Configuration options/parameters for the widget are not documented.",
+    "Business Portal usage is indicated in the library index matrix but not on this page."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+ "source": "src/xmlsrc/help.ditamap",
+ "title": "help.ditamap",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 12,
+ "href_count": 6,
+ "broken_refs": [
+  {
+   "index": 3,
+   "href": "intro/_index.dita",
+   "line": 28
+  },
+  {
+   "index": 5,
+   "href": "intro/data_model.dita",
+   "line": 40
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topichead",
+   "parent": null,
+   "depth": 0,
+   "navtitle": "Release notes",
+   "shortdesc": "New features and enhancements",
+   "sort_data": "10",
+   "keywords": [
+    "Release notes"
+   ],
+   "line": 4
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "release_notes.dita",
+   "line": 15,
+   "target": "src/xmlsrc/release_notes.dita",
+   "target_exists": true
+  },
+  {
+   "index": 2,
+   "tag": "topichead",
+   "parent": null,
+   "depth": 0,
+   "navtitle": "Introduction",
+   "shortdesc": "Introduction to Flex",
+   "sort_data": "15",
+   "keywords": [
+    "Introduction"
+   ],
+   "line": 17
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 2,
+   "depth": 1,
+   "href": "intro/_index.dita",
+   "line": 28,
+   "target": "src/xmlsrc/intro/_index.dita",
+   "target_exists": false
+  },
+  {
+   "index": 4,
+   "tag": "topichead",
+   "parent": 2,
+   "depth": 1,
+   "navtitle": "Flex's data model and program architecture",
+   "shortdesc": "Overview of Flex's architecture",
+   "sort_data": "20",
+   "keywords": [
+    "Introduction"
+   ],
+   "line": 29
+  },
+  {
+   "index": 5,
+   "tag": "topicref",
+   "parent": 4,
+   "depth": 2,
+   "href": "intro/data_model.dita",
+   "line": 40,
+   "target": "src/xmlsrc/intro/data_model.dita",
+   "target_exists": false
+  },
+  {
+   "index": 6,
+   "tag": "topichead",
+   "parent": null,
+   "depth": 0,
+   "navtitle": "Accounts",
+   "shortdesc": "Overview of Flex accounts",
+   "line": 43
+  },
+  {
+   "index": 7,
+   "tag": "topicref",
+   "parent": 6,
+   "depth": 1,
+   "href": "accounts/_index.dita",
+   "line": 54,
+   "target": "src/xmlsrc/accounts/_index.dita",
+   "target_exists": true
+  },
+  {
+   "index": 8,
+   "tag": "topichead",
+   "parent": null,
+   "depth": 0,
+   "navtitle": "Engage",
+   "shortdesc": "How to use the Engage portal",
+   "sort_data": "30000",
+   "keywords": [
+    "Engage"
+   ],
+   "line": 56
+  },
+  {
+   "index": 9,
+   "tag": "topicref",
+   "parent": 8,
+   "depth": 1,
+   "href": "engage/_index.dita",
+   "line": 67,
+   "target": "src/xmlsrc/engage/_index.dita",
+   "target_exists": true
+  },
+  {
+   "index": 10,
+   "tag": "topichead",
+   "parent": 8,
+   "depth": 1,
+   "navtitle": "SSO for Engage",
+   "shortdesc": "Requirements for configuring Engage SSO",
+   "sort_data": "30001",
+   "keywords": [
+    "Engage",
+    "Single sign-on"
+   ],
+   "line": 68
+  },
+  {
+   "index": 11,
+   "tag": "topicref",
+   "parent": 10,
+   "depth": 2,
+   "href": "engage/sso.dita",
+   "line": 80,
+   "target": "src/xmlsrc/engage/sso.dita",
+   "target_exists": true
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): intro/_index.dita (line 28)",
+  "broken reference (target not found in documentation/): intro/data_model.dita (line 40)"
+ ],
+ "href_attr_regex_count": 6
+}

@@ -1,0 +1,11 @@
+{
+  "source": "src/ce-docs/her/paper-her/_index.md",
+  "title": "not documented (source file is empty)",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [],
+  "tasks": [],
+  "open_questions": [
+    "The source file is empty (0 bytes): no title, front matter, purpose, report description or procedures are documented for paper HER.",
+    "The parent page src/ce-docs/her/_index.md does not mention paper HER, so what a paper HER is, its data requirements and its personalization are not documented."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "source": "src/ul-api-ref/authentication.md",
+  "title": "Authentication",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "uplight-api-credentials",
+      "fields": [
+        {
+          "name": "client_id",
+          "required": true,
+          "type": "string",
+          "rule": "Obtained from your Uplight Account Manager.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "You will need a client_id and client_secret." }]
+        },
+        {
+          "name": "client_secret",
+          "required": true,
+          "type": "string",
+          "rule": "Obtained from your Uplight Account Manager; shared securely.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "Credentials will be shared securely." }]
+        }
+      ]
+    },
+    {
+      "id": "access-token",
+      "fields": [
+        {
+          "name": "Access Token (Auth0)",
+          "required": null,
+          "type": "string",
+          "rule": "Used to access authorized Uplight endpoints. Response field names and lifespan are not documented.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Client Credentials Flow", "quote": "Access Tokens can then be used to access your authorized Uplight endpoints." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "obtain-uplight-access-token",
+      "name": "Obtain an Auth0 access token via Client Credentials Flow",
+      "api_path": "POST https://uplight-platform-api.us.auth0.com/oauth/token",
+      "operates_on": ["uplight-api-credentials"],
+      "creates": ["access-token"],
+      "steps": [
+        "Contact your Uplight Account Manager to obtain client_id and client_secret",
+        "POST the credentials to the Auth0 token endpoint to generate an Access Token",
+        "Use the returned Access Token to call authorized Uplight endpoints"
+      ],
+      "steps_evidence": [
+        { "file": "src/ul-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "Contact your Uplight Account Manager to obtain your Uplight API Credentials." },
+        { "file": "src/ul-api-ref/authentication.md", "locator": "Step 1 - Authenticate with Credentials", "quote": "you can generate an Access Token using an Auth0 authentication API endpoint" },
+        { "file": "src/ul-api-ref/authentication.md", "locator": "Step 2 - Authorized Access with Access Token", "quote": "Use the returned Access Token to access your authorized Uplight endpoints." }
+      ],
+      "parameters": [
+        {
+          "name": "content-type",
+          "in": "header",
+          "required": null,
+          "type": "string",
+          "description": "Value application/json in the code sample; required status not documented.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "--header 'content-type: application/json'" }]
+        },
+        {
+          "name": "audience",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Placeholder <AUDIENCE> in the sample; Step 0 does not list audience among needed credentials.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"audience\": \"<AUDIENCE>\"," }]
+        },
+        {
+          "name": "client_id",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Placeholder <YOUR_CLIENT_ID>.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"client_id\":\"<YOUR_CLIENT_ID>\"," }]
+        },
+        {
+          "name": "client_secret",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Placeholder <YOUR_CLIENT_SECRET>.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"client_secret\":\"<YOUR_CLIENT_SECRET>\"," }]
+        },
+        {
+          "name": "grant_type",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Value client_credentials.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"grant_type\":\"client_credentials\"" }]
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": null,
+          "type": "string",
+          "description": "Header sent with the Access Token when calling https://beta-api.uplight.com/<UPLIGHT_ENDPOINT>; value format masked in the source and not documented.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Step 2, curl sample", "quote": "curl https://beta-api.uplight.com/<UPLIGHT_ENDPOINT>" }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "Uplight API credentials from the Uplight Account Manager",
+          "basis": "stated",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Takeaways", "quote": "You need API Credentials from Uplight. Contact your Uplight Account Manager for details." }]
+        },
+        {
+          "needs": "application set up to follow a Client Credentials Flow with Auth0",
+          "basis": "stated",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Takeaways", "quote": "You will need to setup your application to follow a Client Credentials Flow with Auth0" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Uplight uses the Client Credentials Flow with Auth0; Uplight API credentials are exchanged for an Auth0 token.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Client Credentials Flow", "quote": "This requires you to exchange your Uplight API credentials for Auth0 Token" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "code": null,
+          "meaning": "An Access Token is returned that can be used to access authorized Uplight endpoints; response body not shown.",
+          "evidence": [{ "file": "src/ul-api-ref/authentication.md", "locator": "Client Credentials Flow", "quote": "Access Tokens can then be used to access your authorized Uplight endpoints." }]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Difference vs api-spec-intro/ce-api-ref/authentication.md: Step 0 here says you need a client_id and client_secret only, while the Engagement page says client_id, client_secret, and audience; the Step 1 sample here still sends audience. Not resolved.",
+    "Wording differs ('Uplight API credentials' / 'Uplight endpoints' here vs 'Customer Engagement API credentials' / 'Uplight Customer Engagement endpoints'); token URL and base host beta-api.uplight.com are the same.",
+    "Token response format, lifespan, scopes and the authorization header value format (masked) are not documented."
+  ]
+}

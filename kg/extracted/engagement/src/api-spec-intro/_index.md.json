@@ -1,0 +1,49 @@
+{
+  "source": "src/api-spec-intro/_index.md",
+  "title": "Introduction to Uplight APIs",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "uplight-api-group",
+      "fields": [
+        {
+          "name": "Engagement and Enrollment",
+          "required": null,
+          "type": "api-group",
+          "rule": "Engagement and Enrollment APIs help you reach, motivate, and activate customers in the energy ecosystem.",
+          "evidence": [{ "file": "src/api-spec-intro/_index.md", "locator": "Introduction to Uplight APIs, first bullet", "quote": "Enrollment APIs help you reach, motivate, and activate customers in the energy ecosystem." }]
+        },
+        {
+          "name": "Flex",
+          "required": null,
+          "type": "api-group",
+          "rule": "Flex APIs help you manage your programs, events, and program participants on the Flex platform.",
+          "evidence": [{ "file": "src/api-spec-intro/_index.md", "locator": "Introduction to Uplight APIs, second bullet", "quote": "Flex APIs help you manage your programs, events, and program participants on the Flex platform." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "choose-uplight-api-group",
+      "name": "Identify which Uplight REST API group applies (Engagement and Enrollment vs Flex)",
+      "api_path": null,
+      "operates_on": ["uplight-api-group"],
+      "creates": [],
+      "steps": [
+        "Decide between the Engagement and Enrollment API group and the Flex API group"
+      ],
+      "steps_evidence": [
+        { "file": "src/api-spec-intro/_index.md", "locator": "Introduction to Uplight APIs", "quote": "Uplight offers the following groups of REST APIs" }
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": []
+    }
+  ],
+  "open_questions": [
+    "Source text reads 'ngagement and Enrollment APIs' (leading 'E' missing) in the first bullet; typo left unresolved.",
+    "Page contains no links, endpoints, authentication or prerequisite details: not documented."
+  ]
+}

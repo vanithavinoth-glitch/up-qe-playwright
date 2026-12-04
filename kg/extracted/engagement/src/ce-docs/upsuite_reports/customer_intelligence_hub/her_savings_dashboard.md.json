@@ -1,0 +1,104 @@
+{
+  "source": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md",
+  "title": "HERs Savings Dashboard",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "dashboard-hers-savings",
+      "fields": [
+        { "name": "purpose", "kind": "definition", "rule": "Self-service reporting tool in UpSuite providing energy savings data for Home Energy Reports (HER) programs",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro", "quote": "is a self-service reporting tool in UpSuite." }] },
+        { "name": "refresh behaviour", "kind": "refresh", "rule": "Updates automatically each month to show year-to-date savings; Uplight re-measures YTD savings every month and provides no monthly savings estimates",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro", "quote": "The data updates automatically each month to show year-to-date (YTD) energy savings" }] },
+        { "name": "replaces", "kind": "definition", "rule": "Automated process replacing manual Excel reporting",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro", "quote": "This automated process replaces manual Excel reporting" }] }
+      ]
+    },
+    {
+      "id": "her-program-concepts",
+      "fields": [
+        { "name": "HER Program", "kind": "definition", "rule": "Utility-led initiative to help customers reduce energy consumption with personalized home energy reports by paper mail and email (eHER)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro, HER Program", "quote": "delivered via both paper mail and email (eHER)." }] },
+        { "name": "Wave", "kind": "definition", "rule": "Group of utility customers randomly split into treatment and control groups; participants can't be added once created",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro, Wave", "quote": "You can't add participants to an existing wave once it's created." }] },
+        { "name": "Treatment Group (TG)", "kind": "definition", "rule": "Randomly selected customers eligible to receive HER reports; delivery can fail on missing or changed email address or when a report is filtered out",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro, Treatment Group", "quote": "The treatment group comprises randomly selected customers who are eligible to receive HER reports." }] },
+        { "name": "Control Group", "kind": "definition", "rule": "Customers in the same wave who do not receive reports; baseline for measuring savings",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro, Control Group", "quote": "The control group includes customers in the same wave who do not receive reports." }] },
+        { "name": "Mature Wave", "kind": "definition", "rule": "18 months or older for electric, or two years or older for gas",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro, Mature Wave", "quote": "18 months or older for electric, or two years or older for gas." }] },
+        { "name": "Ramping Wave", "kind": "definition", "rule": "Less than 18 months old for electric, or less than two years old for gas",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Intro, Ramping Wave", "quote": "less than 18 months old for electric, or less than two years old for gas." }] }
+      ]
+    },
+    {
+      "id": "her-savings-metrics",
+      "fields": [
+        { "name": "Total Savings (YTD)", "kind": "kpi", "rule": "Cumulative energy savings across all HER programs from the start of the current program year to the most recent reporting date",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "View report widgets", "quote": "The cumulative energy savings achieved across all HER programs from the start of the current program year to the most recent reporting date." }] },
+        { "name": "Total % Savings (YTD)", "kind": "kpi", "rule": "YTD energy savings as a percentage of total energy consumption for the same period",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "View report widgets", "quote": "expressed as a percentage of the total energy consumption for the same period" }] },
+        { "name": "Midpoint to Forecast", "kind": "kpi", "rule": "Median value between the upper and lower projected savings estimates for the current program year",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "View report widgets", "quote": "The median value between the upper and lower projected savings estimates for the current program year." }] },
+        { "name": "Year-to-Date Savings By Month", "kind": "chart", "rule": "Compares actual program performance against projected forecast ranges",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "View report widgets", "quote": "This chart compares actual program performance against projected forecast ranges." }] },
+        { "name": "Ramping Savings (green bars)", "kind": "chart-series", "rule": "Savings from Ramping waves",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Year-to-Date Savings By Month", "quote": "The green bars represent savings from Ramping waves." }] },
+        { "name": "Mature Savings (blue bars)", "kind": "chart-series", "rule": "Savings from mature waves",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Year-to-Date Savings By Month", "quote": "The blue bars show savings from mature waves." }] },
+        { "name": "Upper Forecast Cumulative (dark green line)", "kind": "chart-series", "rule": "Upper forecast cumulative target; bars reaching it mean the program performs at the top of its expected range",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Year-to-Date Savings By Month", "quote": "the program is performing at the top of its expected range." }] },
+        { "name": "Lower Forecast Cumulative (dark blue line)", "kind": "chart-series", "rule": "Lower forecast cumulative target; bars below it mean underperformance against the statistical model",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Year-to-Date Savings By Month", "quote": "the program is underperforming against its statistical model." }] },
+        { "name": "Upper Bound / Lower Bound (black dots)", "kind": "chart-series", "rule": "Top and bottom of the 90% confidence interval",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Year-to-Date Savings By Month", "quote": "A black dot marks the top of the 90% confidence interval." }] },
+        { "name": "Savings by Month (YTD) table", "kind": "table", "rule": "Tracks how savings accumulate; each row is the cumulative total from the start of the program year through that month",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Month (YTD)", "quote": "Each row in the YTD table shows the cumulative total from the start of the program year through that month." }] },
+        { "name": "Year Month Evaluated", "kind": "column", "rule": "Billing month used to calculate savings and include billing data",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Month (YTD)", "quote": "The specific billing month used to calculate savings and include billing data." }] },
+        { "name": "TG Customers (monthly table)", "kind": "column", "rule": "Total treatment group customers who received a bill in the current month",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Month (YTD)", "quote": "Total customers in the treatment group who received a bill in the current month." }] },
+        { "name": "Savings (monthly table)", "kind": "column", "rule": "Cumulative energy units saved in the program year to date for that bill period",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Month (YTD)", "quote": "The cumulative energy units saved in the program year to date for that bill period." }] },
+        { "name": "% Savings (monthly table)", "kind": "column", "rule": "Percentage of total energy saved",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Month (YTD)", "quote": "The percentage of total energy saved." }] },
+        { "name": "Savings by Wave (YTD) table", "kind": "table", "rule": "Savings by specific wave and its HER program classification",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Wave (YTD)", "quote": "granular view of savings categorized by specific waves (customer groups) and their HER program classification." }] },
+        { "name": "Wave (column)", "kind": "column", "rule": "Customer group associated with the savings data",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Wave (YTD)", "quote": "Identifies the specific customer group associated with the savings data." }] },
+        { "name": "Class", "kind": "column", "allowed": ["Mature", "Ramping"], "rule": "Whether a wave is Mature or Ramping",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Wave (YTD)", "quote": "Specifies whether a wave is Mature or Ramping." }] },
+        { "name": "TG Customers (wave table)", "kind": "column", "rule": "Number of active treatment group participants in the wave",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Wave (YTD)", "quote": "The number of active treatment group participants in the wave." }] },
+        { "name": "Savings (YTD) (wave table)", "kind": "column", "rule": "Total cumulative units saved by the wave since the beginning of the program year",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Wave (YTD)", "quote": "The total cumulative units saved by that wave since the beginning of the program year." }] },
+        { "name": "% Savings (YTD) (wave table)", "kind": "column", "rule": "Percentage of energy saved by the treatment group in a wave relative to the control group",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Savings by Wave (YTD)", "quote": "relative to the control group." }] }
+      ]
+    },
+    {
+      "id": "her-savings-filters",
+      "fields": [
+        { "name": "Commodity Type", "kind": "filter", "allowed": ["Electric", "Gas"], "rule": "Toggles fuel type; updates all KPI cards, charts and tables; Electric shows kWh, Gas shows therms",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Using filters", "quote": "Gas: Shows energy savings in therms." }] },
+        { "name": "Program Year Range (YYYYMM-YYYYMM)", "kind": "filter", "rule": "Select a specific 12-month cycle",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Using filters", "quote": "select a specific 12-month cycle to view energy savings data." }] },
+        { "name": "Month Evaluated (YYYYMM)", "kind": "filter", "rule": "Select a billing month to view a snapshot of program performance",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Using filters", "quote": "select a specific billing month to view a snapshot of program performance." }] },
+        { "name": "Clear All Filters", "kind": "button", "rule": "Resets all selections to default values",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/her_savings_dashboard.md", "locator": "Using filters", "quote": "Select this button to reset all selections to their default values." }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "No ordered procedure is documented.",
+    "Chart text says 'Upper Bound: A black dot marks the top of the 90% confidence interval' while the Lower Bound bullet says 'The lower bound appears as a black dot'; both use black dots, how to tell them apart is not stated.",
+    "Midpoint to Forecast is named in the KPI list; the image alt text names it 'Midpoint of Forecast'.",
+    "Intro says savings energy units are 'cumulative energy units saved' without naming units except via Commodity Type filter (kWh for Electric, therms for Gas).",
+    "Whether the dashboard is limited to HER customers who have purchased HER, and data sources feeding the dashboard, are not documented.",
+    "Program year start month, and how Uplight provides the forecast, are not documented.",
+    "'Wave' definition: 'You can't add participants to an existing wave once it's created'; how new participants are handled is not documented.",
+    "Compared with earlier DITA-twin extraction (her_savings_dashboard.dita.json): it has only 4 quotes, all found in this Markdown; no contradiction found; full field-level comparison not done."
+  ]
+}

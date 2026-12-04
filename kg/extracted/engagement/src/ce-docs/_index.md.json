@@ -1,0 +1,60 @@
+{
+  "source": "src/ce-docs/_index.md",
+  "title": "Uplight Engagement and Enrollment Documentation",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "engagement-and-enrollment-products",
+      "fields": [],
+      "note": "Landing page for the Engagement and Enrollment product area. No individual products, portals or applications are named on this page.",
+      "evidence": [
+        { "file": "src/ce-docs/_index.md", "locator": "Uplight Engagement and Enrollment Documentation (intro)", "quote": "The topics in this section provide guidance on how to use the Engagement and Enrollment products" }
+      ]
+    },
+    {
+      "id": "engagement-and-enrollment-apis",
+      "fields": [],
+      "note": "APIs described as enabling personalized user experiences; individual API names are not documented on this page.",
+      "evidence": [
+        { "file": "src/ce-docs/_index.md", "locator": "Uplight Engagement and Enrollment Documentation (intro)", "quote": "Engagement and Enrollment APIs enable you to create personalized user experiences by:" }
+      ]
+    },
+    {
+      "id": "capability-meet-customers-where-they-engage",
+      "fields": [],
+      "evidence": [
+        { "file": "src/ce-docs/_index.md", "locator": "Uplight Engagement and Enrollment Documentation, bullet 1", "quote": "Meeting customers where they already engage" }
+      ]
+    },
+    {
+      "id": "capability-consolidate-steps-to-action",
+      "fields": [],
+      "evidence": [
+        { "file": "src/ce-docs/_index.md", "locator": "Uplight Engagement and Enrollment Documentation, bullet 2", "quote": "Consolidating steps to take action" }
+      ]
+    },
+    {
+      "id": "capability-maximize-personalization",
+      "fields": [],
+      "evidence": [
+        { "file": "src/ce-docs/_index.md", "locator": "Uplight Engagement and Enrollment Documentation, bullet 3", "quote": "Maximizing personalization through interaction gathering and data sharing" }
+      ]
+    },
+    {
+      "id": "customer-reach-motivate-activate",
+      "fields": [],
+      "note": "Stated purpose of the section: reach, motivate and activate customers in the energy ecosystem.",
+      "evidence": [
+        { "file": "src/ce-docs/_index.md", "locator": "Uplight Engagement and Enrollment Documentation (intro)", "quote": "to reach, motivate, and activate customers in the energy ecosystem." }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "No procedures are documented on this landing page; tasks is empty.",
+    "The page does not list any specific products (for example CSR Suite or Marketplace) by name; the product list is not documented here.",
+    "The page does not name FlexPlus, Flex or FlexSaver; its relationship to the Flex/FlexPlus product area is not documented.",
+    "UI variant not stated; set to unknown.",
+    "The front matter description reads 'Using Uplight Engagement and Enrollment products' while the title says 'Documentation'; no substantive conflict, noted only."
+  ]
+}

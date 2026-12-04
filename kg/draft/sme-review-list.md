@@ -7,7 +7,7 @@
 2. Per question: answer by number (for example "SME-014: ..."). One answer may close several journeys.
 3. Priority is carried unchanged from gaps.md. Where rows were merged, the highest priority of the merged rows is used.
 
-**Counts** (119 questions: 105 from stage 8 plus 14 added in post-stage-8 step 1, 2026-12-04; see the end of this file for the verification note).
+**Counts** (123 questions: 105 from stage 8, 14 added in post-stage-8 step 1 and 4 in step 2, 2026-12-04; see the end of this file for the verification note).
 
 | Group | High | Medium | Low | Total |
 |---|---:|---:|---:|---:|
@@ -19,7 +19,8 @@
 | 6. API / OpenAPI cross-check | 0 | 5 | 0 | 5 |
 | 7. Extraction and source documentation errors | 2 | 10 | 5 | 17 |
 | 8. Post-stage-8 step 1 additions (docs Markdown, SME-106 to SME-119) | 0 | 12 | 2 | 14 |
-| **Total** | **19** | **80** | **20** | **119** |
+| 9. Post-stage-8 step 2 additions (DITA maps, SME-120 to SME-123) | 0 | 3 | 1 | 4 |
+| **Total** | **19** | **83** | **21** | **123** |
 
 Two gap rows have no question: "Classic-only upload content excluded (stage 7a)" and "Classic-only flex2020 content excluded (stage 7b)". They record exclusions (see the catalog) and are not listed here.
 
@@ -183,6 +184,17 @@ Numbering continues from SME-105; nothing renumbered. Sources are the gaps.md ro
 | SME-117 | Alerts dashboard and FlexPlus Messaging: does "new Flex UI" mean FlexPlus, how is an alert status changed, and what are the remaining steps and template types for Add Message Template? | Medium | ADM-03, MM-01 (not named on the pages) | Alerts dashboard and Messaging pages (post-stage-8 step 1) |
 | SME-118 | Grid asset, DER DLC and ecobee Grid Resiliency: where are onboarding and dispatch documented, where does exactly 1 MW fall between SCADA and the other schemes, and where is the DER DLC message delivered? | Medium | SET-02, EVT-01 | Device pages that promise more than they document (post-stage-8 step 1) |
 | SME-119 | Is the zero-byte `docs/data_model.md` a placeholder for `docs/intro/data_model.md`, and which product brand (AutoGrid or Uplight) is current across the docs Markdown pages? | Low | All journeys | Zero-byte data_model.md and branding (post-stage-8 step 1) |
+
+## 9. Post-stage-8 step 2 additions (DITA maps, 2026-12-04)
+
+Numbering continues from SME-119; nothing renumbered. Sources are the gaps.md rows of the same date and [ditamap-crosscheck.md](ditamap-crosscheck.md).
+
+| No. | Question | Priority | Journeys | Source (gaps.md row) |
+|---|---|---|---|---|
+| SME-120 | Where are the maps for the Flex and Engage User Guide chapters (administration, programs, manage resources, reference topics), and which `xmlsrc` DITA topics are published in each guide and in what order? Only 14 of 460 topics are referenced by the maps in the tree. | Medium | All UI journeys | DITA maps cannot show which topics are published (post-stage-8 step 2) |
+| SME-121 | Is the `ev-charging-sessions` API published, preview or internal? It is documented in Markdown but is in neither the API book map nor `flex_apis.yaml`. | Medium | SET-02, EVT-06, S-05 | `ev-charging-sessions` API absent from both the API book map and `flex_apis.yaml` (post-stage-8 step 2) |
+| SME-122 | Are the resource transfer and relationships operations preview-only (the map is titled "Flex REST API Preview - Resource Transfer and Relationships"), and may journeys rely on them? | Medium | S-08, SET-02 | Resource transfer and relationships APIs are presented as a "Preview" guide (post-stage-8 step 2) |
+| SME-123 | Which unreferenced API pages are meant to be published (`openadr_comm` / `opnadr_comm` duplicates, `subscriptions_search_el`, `service-points_events`), should the `accounts_contact_pair` map typo be fixed, and is the Simulated site operation guide still published as a standalone guide? | Low | S-10, EVT-06 | API book map reference typos and duplicate pages; Simulated site operation guide has a broken map reference (post-stage-8 step 2) |
 
 ## Verification note
 

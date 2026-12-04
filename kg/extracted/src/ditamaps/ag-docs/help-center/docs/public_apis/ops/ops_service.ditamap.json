@@ -1,0 +1,181 @@
+{
+ "source": "ag-docs/help-center/docs/public_apis/ops/ops_service.ditamap",
+ "title": "ops_service.ditamap",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "generated-site",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 9,
+ "href_count": 9,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "_index.dita",
+   "line": 7
+  },
+  {
+   "index": 1,
+   "href": "plan_flex.md",
+   "line": 8
+  },
+  {
+   "index": 2,
+   "href": "telemetry.md",
+   "line": 9
+  },
+  {
+   "index": 3,
+   "href": "forecasting.md",
+   "line": 10
+  },
+  {
+   "index": 4,
+   "href": "events-v1.md",
+   "line": 11
+  },
+  {
+   "index": 5,
+   "href": "events-v2.md",
+   "line": 12
+  },
+  {
+   "index": 6,
+   "href": "rate-tier.md",
+   "line": 13
+  },
+  {
+   "index": 7,
+   "href": "energy-constraints.md",
+   "line": 14
+  },
+  {
+   "index": 8,
+   "href": "power-constraints.md",
+   "line": 15
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "_index.dita",
+   "format": "dita",
+   "line": 7,
+   "target": "ag-docs/help-center/docs/public_apis/ops/_index.dita",
+   "target_exists": false
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "plan_flex.md",
+   "format": "markdown",
+   "otherprops": "1809",
+   "line": 8,
+   "target": "ag-docs/help-center/docs/public_apis/ops/plan_flex.md",
+   "target_exists": false
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "telemetry.md",
+   "format": "markdown",
+   "otherprops": "1810",
+   "line": 9,
+   "target": "ag-docs/help-center/docs/public_apis/ops/telemetry.md",
+   "target_exists": false
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "forecasting.md",
+   "format": "markdown",
+   "otherprops": "1811",
+   "line": 10,
+   "target": "ag-docs/help-center/docs/public_apis/ops/forecasting.md",
+   "target_exists": false
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "events-v1.md",
+   "format": "markdown",
+   "otherprops": "1812",
+   "line": 11,
+   "target": "ag-docs/help-center/docs/public_apis/ops/events-v1.md",
+   "target_exists": false
+  },
+  {
+   "index": 5,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "events-v2.md",
+   "format": "markdown",
+   "otherprops": "1814",
+   "line": 12,
+   "target": "ag-docs/help-center/docs/public_apis/ops/events-v2.md",
+   "target_exists": false
+  },
+  {
+   "index": 6,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "rate-tier.md",
+   "format": "markdown",
+   "otherprops": "1815",
+   "line": 13,
+   "target": "ag-docs/help-center/docs/public_apis/ops/rate-tier.md",
+   "target_exists": false
+  },
+  {
+   "index": 7,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "energy-constraints.md",
+   "format": "markdown",
+   "otherprops": "1820",
+   "line": 14,
+   "target": "ag-docs/help-center/docs/public_apis/ops/energy-constraints.md",
+   "target_exists": false
+  },
+  {
+   "index": 8,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "power-constraints.md",
+   "format": "markdown",
+   "otherprops": "1821",
+   "line": 15,
+   "target": "ag-docs/help-center/docs/public_apis/ops/power-constraints.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): _index.dita (line 7)",
+  "broken reference (target not found in documentation/): plan_flex.md (line 8)",
+  "broken reference (target not found in documentation/): telemetry.md (line 9)",
+  "broken reference (target not found in documentation/): forecasting.md (line 10)",
+  "broken reference (target not found in documentation/): events-v1.md (line 11)",
+  "broken reference (target not found in documentation/): events-v2.md (line 12)",
+  "broken reference (target not found in documentation/): rate-tier.md (line 13)",
+  "broken reference (target not found in documentation/): energy-constraints.md (line 14)",
+  "broken reference (target not found in documentation/): power-constraints.md (line 15)"
+ ],
+ "href_attr_regex_count": 9
+}

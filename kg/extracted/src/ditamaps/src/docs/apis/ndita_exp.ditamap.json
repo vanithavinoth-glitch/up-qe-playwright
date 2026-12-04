@@ -1,0 +1,73 @@
+{
+ "source": "src/docs/apis/ndita_exp.ditamap",
+ "title": "Flex Legacy REST API Reference Guide",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 5,
+ "href_count": 5,
+ "broken_refs": [],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "devices-v3.md",
+   "format": "markdown",
+   "line": 6,
+   "target": "src/docs/apis/devices-v3.md",
+   "target_exists": true
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "devices-v3-viewall.md",
+   "format": "markdown",
+   "line": 7,
+   "target": "src/docs/apis/devices-v3-viewall.md",
+   "target_exists": true
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "devices-v3-view.md",
+   "format": "markdown",
+   "line": 8,
+   "target": "src/docs/apis/devices-v3-view.md",
+   "target_exists": true
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "devices-v3-create.md",
+   "format": "markdown",
+   "line": 9,
+   "target": "src/docs/apis/devices-v3-create.md",
+   "target_exists": true
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "events-v3.md",
+   "format": "markdown",
+   "line": 11,
+   "target": "src/docs/apis/events-v3.md",
+   "target_exists": true
+  }
+ ],
+ "open_questions": [],
+ "href_attr_regex_count": 5
+}

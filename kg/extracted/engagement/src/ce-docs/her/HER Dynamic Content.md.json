@@ -1,0 +1,323 @@
+{
+  "source": "src/ce-docs/her/HER Dynamic Content.md",
+  "title": "Home Energy Report Dynamic Content Library",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "her-dynamic-content-library",
+      "description": "Library of all possible dynamic text blocks on a Home Energy Report (HER); the block shown is chosen by Uplight-maintained logic from the customer's energy use. Dated January 2024.",
+      "fields": [
+        { "name": "dynamic content", "required": false, "rule": "Language that varies from customer to customer, selected from the customer's recent and historical energy use",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What is dynamic content", "quote": "This is language that varies from customer to customer, and is selected based on the customer’s personal energy use" }] },
+        { "name": "selection logic ownership", "required": false, "rule": "Logic is maintained by Uplight and needs no utility review; the wording needs utility approval",
+          "evidence": [
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What does Uplight need from you", "quote": "logic that determines which piece of dynamic content to display is maintained by Uplight and does not require utility review" },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What does Uplight need from you", "quote": "the wording of the language itself requires your approval" }] },
+        { "name": "text to display (wording changes)", "required": false, "rule": "Uplight does not recommend changing default text; minor changes (e.g. use->usage, gas->natural gas, home->household) are handled via the Technical Project Manager",
+          "evidence": [
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What does Uplight need from you", "quote": "Uplight does not recommend changing language in the “text to display” column" },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What types of changes", "quote": "Changing the word “gas” to “natural gas”" },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What types of changes", "quote": "Please work with your Technical Project Manager to determine which change requests can be accommodated." }] }
+      ],
+      "constraints": [
+        { "rule": "Default text is based on behavioral science and validated by usability and A/B testing",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Home Energy Report Dynamic Content Library > What does Uplight need from you", "quote": "validated by extensive usability and A/B testing" }] }
+      ]
+    },
+    {
+      "id": "similar-home-comparison-single-fuel",
+      "description": "Text accompanying the 'How am I doing?' chart (Similar Home Comparison) on electric-only or gas-only HERs. 5 use cases; all 5 messages extracted.",
+      "fields": [
+        { "name": "Use case / Definition / Text to display", "required": false, "rule": "Table columns: Use case, Definition (logic condition/key), Text to display",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel", "quote": "The “Definition” column shows the logic condition (or key) that will result in the selection of the associated text" }] },
+        { "name": "average-home cost buffer / efficient-home cost buffer", "required": false, "rule": "Usage ranges close to, but not exactly, the average or efficient home; value of buffers not documented",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel", "quote": "refer to usage ranges that are not exactly the same as the average or efficient home, but are close" }] },
+        { "name": "placeholder $XX", "required": false, "rule": "Dollar amount more than the average or efficient home; computation not documented",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel > More Than Average", "quote": "This month, you spent about $XX more than the average home" }] },
+        { "name": "editable text in square brackets", "required": false, "rule": "Only text in square brackets (e.g. 'in your area') is recommended for change",
+          "evidence": [
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel", "quote": "it is recommended to only change the text in square brackets" },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel", "quote": "Any text changes outside of this cannot be validated with Uplight’s testing." }] },
+        { "name": "max recommended character count", "required": false, "rule": "~200 characters (Mark OT font)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel", "quote": "Max recommended character count: ~200" }] }
+      ],
+      "selection_rules": [
+        { "case": "More Than Average", "condition": "consumption > average home + avg-home cost buffer",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table", "quote": "User’s consumption is more than the average home + avg-home cost buffer." }] },
+        { "case": "Comparable To Average", "condition": "average home < consumption < average home + avg-home cost buffer",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table", "quote": "User’s consumption is more than average home and less than the average home + avg-home cost buffer." }] },
+        { "case": "More Than Efficient (but Less Than Average)", "condition": "efficient + efficient-home cost buffer < consumption < average + avg-home buffer",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table", "quote": "User’s consumption is less than average + avg-home buffer, but more than efficient + efficient-home cost buffer." }] },
+        { "case": "Comparable To Efficient", "condition": "efficient < consumption < efficient + efficient-home cost buffer (and < average + avg-home cost buffer)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table", "quote": "more than efficient homes, and less than efficient + efficient-home cost buffer." }] },
+        { "case": "Less Than Efficient", "condition": "consumption < efficient homes + efficient-home buffer",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table", "quote": "User’s consumption is less than efficient homes + efficient-home buffer." }] }
+      ],
+      "messages": [
+        { "case": "More Than Average", "text": "This month, you spent about $XX more than the average home [in your area]. [Ready to start saving? Check out the tips below.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table > More Than Average", "quote": "This month, you spent about $XX more than the average home" }] },
+        { "case": "Comparable To Average", "text": "[Almost there!] This month, you spent about $XX more than the most efficient homes [in your area]. [We want to help you be more efficient: try out the tips on this report to reduce your use.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table > Comparable To Average", "quote": "This month, you spent about $XX more than the most efficient homes" }] },
+        { "case": "More Than Efficient (but Less Than Average)", "text": "[Almost there!] This month, you only spent about $XX more than the most efficient homes [in your area]. [Just a few small changes could help increase your savings.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table > More Than Efficient", "quote": "This month, you only spent about $XX more than the most efficient homes" }] },
+        { "case": "Comparable To Efficient", "text": "[Great work!] You’re spending about the same amount as the most efficient homes [in your area]. [There are ways you can save even more. Check out the tips below.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table > Comparable To Efficient", "quote": "You’re spending about the same amount as the most efficient homes" }] },
+        { "case": "Less Than Efficient", "text": "[Way to go!] You’re among the most efficient homes [in your area]. [There still may be ways for you to save even more. Check out the tips below.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel table > Less Than Efficient", "quote": "You’re among the most efficient homes" }] }
+      ],
+      "constraints": [
+        { "rule": "When the customer does better than an average home, the average-home graphic is not shown (can be turned back on)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Single fuel", "quote": "the average home graphic is not shown (it can be turned back on if that is preferred)" }] },
+        { "rule": "Chart compares the customer's usage to similar and efficient homes; screenshots (image1, image2) exist in source and are not extracted",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison", "quote": "which compares the customer’s usage to that of similar and efficient homes" }] }
+      ]
+    },
+    {
+      "id": "similar-home-comparison-dual-fuel",
+      "description": "Text for the Similar Home Comparison chart on dual fuel (electric + gas) HERs. 5 electric use cases x 5 gas use cases = 25 messages; 6 extracted as representative.",
+      "fields": [
+        { "name": "Electric use case / Gas use case / Text to display", "required": false, "rule": "Selected by the pair (electric use case, gas use case); each takes the values More Than Average, Comparable to Average, More Than Efficient, Comparable To Efficient, Less Than Efficient",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel", "quote": "columns explains the logic condition in more common terms that will result in selection of the associated text" }] },
+        { "name": "placeholder $XX", "required": false, "rule": "Dollar amount more on electricity than the average/efficient home",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table > More Than Average / More Than Average", "quote": "This month, you spent about $XX more on electricity than the average home" }] },
+        { "name": "editable text in square brackets", "required": false, "rule": "Only text in square brackets is recommended for change",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel", "quote": "it is recommended to only change the text in square brackets" }] },
+        { "name": "max recommended character count", "required": false, "rule": "~200 characters (Mark OT font)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel", "quote": "Max recommended character count: ~200" }] }
+      ],
+      "selection_rules": [
+        { "case": "Electric and gas use-case definitions", "condition": "Per-fuel definitions are not restated in the dual fuel section; the single fuel definitions are the only ones documented for this chart (not stated whether they apply per fuel)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel", "quote": "The “Electric and Gas use case” columns explains the logic condition" }] }
+      ],
+      "messages": [
+        { "case": "electric More Than Average / gas More Than Average", "text": "This month, you spent about $XX more on electricity than the average home [in your area], and your gas use was also higher than average. [Ready to start saving? Check out the tips below.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table row 1", "quote": "and your gas use was also higher than average" }] },
+        { "case": "electric More Than Average / gas Less Than Efficient", "text": "This month, you spent about $XX more on electricity than the average home [in your area], but were among the most efficient gas homes. [To save more on electricity, try the tips below.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table row 5", "quote": "but were among the most efficient gas homes" }] },
+        { "case": "electric Comparable to Average / gas Comparable To Efficient", "text": "[Nice work!] This month, you only spent about $XX more on electricity than the most efficient homes [in your area], and you were on par with the most efficient gas homes. [With a few small changes, you could save even more!]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table row 9", "quote": "and you were on par with the most efficient gas homes" }] },
+        { "case": "electric More Than Efficient / gas Comparable To Efficient", "text": "[Nice work!] This month, your gas use was on par with the most efficient homes [in your area], and you only spent about $XX more on electricity than efficient homes. [Just a few small changes can help you save more on electricity.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table row 14", "quote": "your gas use was on par with the most efficient homes" }] },
+        { "case": "electric Comparable to Efficient / gas Comparable To Efficient", "text": "[Way to go!] You're among the most efficient homes [in your area] in electricity and gas use! [Keep up the good work by trying the savings tips below.]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table row 19", "quote": "You're among the most efficient homes" }] },
+        { "case": "electric Less Than Efficient / gas Less Than Efficient", "text": "[Way to go!] You’re among the most efficient homes [in your area] for electricity and gas use. [Great job! But there are still more ways to save ...]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel table last row", "quote": "for electricity and gas use" }] }
+      ],
+      "constraints": [
+        { "rule": "When the customer does better than an average home, the average-home graphic is not shown (can be turned back on)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Similar Home Comparison > Dual fuel", "quote": "the average home graphic is not shown" }] }
+      ]
+    },
+    {
+      "id": "use-over-time-single-fuel",
+      "description": "Single block of text under the Use Over Time chart (back of HER) for electric-only/gas-only HERs. 3 me-vs-me x 5 me-vs-others = 15 messages; 5 extracted.",
+      "fields": [
+        { "name": "Me vs me / Me vs others (last year) / Text to display", "required": false, "rule": "Text selected by whether usage increased vs the previous year (me vs me) and by comparison to average and efficient homes (me vs others)",
+          "evidence": [
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel", "quote": "The text will be selected according to whether the user’s energy usage has increased over the previous year (me vs. me)" },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel", "quote": "plus whether they’re using more or less than average and efficient homes (me vs. others)" }] },
+        { "name": "placeholders $XXX and [electricity/gas]", "required": false, "rule": "$XXX is the dollar amount more than the average/efficient home over the past year; [electricity/gas] is the fuel word, depending on the report",
+          "evidence": [
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table > Increased / More Than Average", "quote": "spent $XXX more than the average home" },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table > Decreased / Less Than Efficient", "quote": "This month, you used even less" }] },
+        { "name": "max recommended character count", "required": false, "rule": "~300 characters in 3 lines (Mark OT font)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel > Single fuel", "quote": "Max recommended character count: ~300, in 3 lines." }] },
+        { "name": "editable text in square brackets", "required": false, "rule": "Only text in square brackets recommended for change",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel > Single fuel", "quote": "it is recommended to only change the text in square brackets" }] }
+      ],
+      "selection_rules": [
+        { "case": "me vs me and me vs others definitions", "condition": "Defined in the Appendix (see entities me-vs-me-definitions and me-vs-others-definitions)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel > Single fuel", "quote": "For more information regarding the conditions/logic shown in the leftmost two columns below, refer to the appendix." }] }
+      ],
+      "messages": [
+        { "case": "Increased / More Than Average", "text": "Your use for this month has increased compared to the same month last year. Over the past year, you've spent $XXX more than the average home [in your area]. [Want to reduce your use? Try these tips!]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table row 1", "quote": "Your use for this month has increased compared to the same month last year." }] },
+        { "case": "Increased / Less Than Efficient", "text": "Although your use for this month has increased compared to the same month last year, you’re still one of the most efficient homes [in your area]. [Congratulations! ...]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table row 5", "quote": "Although your use for this month has increased compared to the same month last year" }] },
+        { "case": "Decreased / Comparable to Efficient", "text": "Your use for this month has decreased compared to the same month last year, and over the past year, you spent about the same as the most efficient homes [in your area]. [Great work! ...]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table row 9", "quote": "you spent about the same as the most efficient homes" }] },
+        { "case": "Decreased / Less Than Efficient", "text": "This month, you used even less [electricity/gas] than you did in the same month last year. [Congratulations!] Over the past year, you’ve been one of the most efficient homes [in your area]. ...",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table row 10", "quote": "than you did in the same month last year" }] },
+        { "case": "Same / Less Than Efficient", "text": "This month, you used about the same amount of [electricity/gas] as you did in the same month last year. Your home is still one of the most efficient [in your area]. [Congratulations! ...]",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: single fuel table row 15", "quote": "Your home is still one of the most efficient" }] }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "use-over-time-dual-fuel-electric",
+      "description": "Headline + Bullet 1 + Bullet 2 text under the electric-only Energy Use Over Time chart on dual fuel HERs (side-by-side electric and gas charts). 15 rows; 5 extracted.",
+      "fields": [
+        { "name": "Headline / Bullet 1 / Bullet 2", "required": false, "rule": "Three text parts per case, selected by me vs me and me vs others",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: dual fuel > Dual fuel: electric-only", "quote": "possible text variations that may appear below the electric-only “Energy Use Over Time” chart" }] },
+        { "name": "placeholder $XXX", "required": false, "rule": "Dollar amount more than average or efficient homes this year",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only table row 1", "quote": "You spent $XXX more this year than average homes." }] },
+        { "name": "max recommended character count", "required": false, "rule": "45-50 characters per line, 3 bulleted lines, per graph (Mark OT font)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only", "quote": "Max recommended character count per graph: 45-50 characters per line, for 3 bulleted lines." }] }
+      ],
+      "selection_rules": [
+        { "case": "me vs me and me vs others definitions", "condition": "Defined in the Appendix",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only", "quote": "refer to the appendix" }] }
+      ],
+      "messages": [
+        { "case": "Increased / More Than Average", "text": "H: You're using more electricity than this time last year. B1: You spent $XXX more this year than average homes. B2: Want to improve your standing? Try the tips below!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only table row 1", "quote": "Want to improve your standing? Try the tips below" }] },
+        { "case": "Increased / Comparable to Efficient", "text": "H: You're using more electricity than this time last year. B1: You spent about the same as nearby efficient homes. B2: Want to save more? Try the tips in this report!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only table row 4", "quote": "You spent about the same as nearby efficient homes." }] },
+        { "case": "Increased / Less Than Efficient", "text": "H: You're using more electricity than this time last year. B1: You’re among the most efficient homes in your area. B2: Find new ways to save in this report.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only table row 5", "quote": "Find new ways to save in this report." }] },
+        { "case": "Decreased / More Than Average", "text": "H: Good Job! Your electricity usage is down from last year. B1: You spent $XXX more this year than average homes. B2: Find new ways to save in this report.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only table row 6", "quote": "Your electricity usage is down from last year." }] },
+        { "case": "Same / Less Than Efficient", "text": "H: Your electricity usage is about the same as it was last year. B1: You’re among the most efficient homes in your area. B2: Stay ahead with the savings tips in this report.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: electric-only table row 15", "quote": "Stay ahead with the savings tips in this report." }] }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "use-over-time-dual-fuel-gas",
+      "description": "Headline + Bullet 1 + Bullet 2 text under the gas-only Energy Use Over Time chart on dual fuel HERs. 15 rows; 3 extracted.",
+      "fields": [
+        { "name": "Headline / Bullet 1 / Bullet 2", "required": false, "rule": "Three text parts per case, selected by me vs me and me vs others",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time: dual fuel > Dual fuel: gas-only", "quote": "possible text variations that may appear below the gas-only “Energy Use Over Time” chart" }] },
+        { "name": "Bullet 2 URL placeholder", "required": false, "rule": "Bullet 2 is 'Visit [energyco.com/TBD] for more tips!' in all rows; URL is a to-be-determined placeholder",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: gas-only table row 1", "quote": "energyco.com/TBD" }] },
+        { "name": "max recommended character count", "required": false, "rule": "45-50 characters per line, 3 bulleted lines, per graph (Mark OT font)",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: gas-only", "quote": "Max recommended character count per graph: 45-50 characters per line, for 3 bulleted lines." }] }
+      ],
+      "selection_rules": [
+        { "case": "me vs me and me vs others definitions", "condition": "Defined in the Appendix",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: gas-only", "quote": "refer to the appendix" }] }
+      ],
+      "messages": [
+        { "case": "Increased / More Than Average", "text": "H: Your gas usage has increased over this time last year. B1: You spent more this year than average homes. B2: Visit [energyco.com/TBD] for more tips!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: gas-only table row 1", "quote": "Your gas usage has increased over this time last year." }] },
+        { "case": "Decreased / Comparable to Efficient", "text": "H: Your gas usage has decreased since this time last year. B1: You spent about the same as efficient homes in your area. B2: Visit [energyco.com/TBD] for more tips!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: gas-only table row 9", "quote": "You spent about the same as efficient homes in your area." }] },
+        { "case": "Same / Less Than Efficient", "text": "H: Your gas usage is about the same as it was last year. B1: You’re among the most efficient homes in your area. B2: Visit [energyco.com/TBD] for more tips!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Dual fuel: gas-only table row 15", "quote": "Your gas usage is about the same as it was last year." }] }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "use-over-time-ami-use-over-time-text",
+      "description": "Use Over Time text (Headline, Bullet 1, Bullet 2) shown beside the AMI chart on the back of the HER, for electric-only/gas-only. 15 rows; 3 extracted.",
+      "fields": [
+        { "name": "Headline / Bullet 1 / Bullet 2", "required": false, "rule": "Selected by increase over the previous year plus comparison to average and efficient homes",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI", "quote": "The “Use Over Time” text will be selected according to whether the user’s electric/gas usage has increased over the previous year" }] },
+        { "name": "placeholders electricity/gas and $XXX", "required": false, "rule": "Fuel word written 'electricity/gas' in the table; $XXX dollar amount",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > Use Over Time table row 1", "quote": "more electricity/gas than this time last year" }] },
+        { "name": "max recommended character count", "required": false, "rule": "45-50 characters per line, 3 bulleted lines, per graph",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > Use Over Time (electric-only/gas-only)", "quote": "Max recommended character count per graph: 45-50 characters per line, for 3 bulleted lines." }] }
+      ],
+      "selection_rules": [
+        { "case": "me vs me and me vs others definitions", "condition": "Defined in the Appendix",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > Use Over Time (electric-only/gas-only)", "quote": "refer to the appendix" }] }
+      ],
+      "messages": [
+        { "case": "Increased / More Than Average", "text": "H: You're using more electricity/gas than this time last year. B1: You spent $XXX more this year than average homes. B2: Want to improve your standing? Try the tips below!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > Use Over Time table row 1", "quote": "Want to improve your standing? Try the tips below" }] },
+        { "case": "Decreased / More Than Average", "text": "H: Your electricity/gas usage is down from last year. B1: You spent $XXX more this year than average homes. B2: Find new ways to save in this report.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > Use Over Time table row 6", "quote": "Your electricity/gas usage is down from last year." }] },
+        { "case": "Same / Less Than Efficient", "text": "H: Your electricity/gas usage is about the same as it was last year. B1: You’re among the most efficient homes in your area. B2: Stay ahead with the savings tips in this report.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > Use Over Time table row 15", "quote": "Your electricity/gas usage is about the same as it was last year." }] }
+      ],
+      "constraints": [
+        { "rule": "Only single fuel Use Over Time + AMI is supported at this time; dual fuel is in development",
+          "evidence": [
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI", "quote": "Uplight can only support single fuel versions Use Over Time + AMI." },
+            { "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI", "quote": "Dual fuel Use Over Time + AMI is currently being developed." }] }
+      ]
+    },
+    {
+      "id": "use-over-time-ami-ami-text",
+      "description": "Text under the electric/gas-only AMI chart. Selected by usage vs previous time interval (Higher/Lower) and driver (Weather, Behavior, Weather + Behavior). 6 messages; all extracted.",
+      "fields": [
+        { "name": "Usage (compared to previous time interval)", "required": true, "rule": "Higher or Lower; when usage is the same, no text is present",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > AMI", "quote": "when usage is the same, no text is present." }] },
+        { "name": "Weather and/or Behavior", "required": true, "rule": "Weather, Behavior, or Weather + Behavior; how the driver is determined is not documented",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > AMI", "quote": "“Usage”, “Weather and/or Behavior” and “Text to display” columns" }] },
+        { "name": "placeholders XX°F and [warmer/cooler]", "required": false, "rule": "Temperature difference vs last month and direction word",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 1", "quote": "Outside temperatures are XX°F" }] },
+        { "name": "[Green] colour marker", "required": false, "rule": "Represents the colour of the bar on the chart, not editable text",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > AMI", "quote": "represents the visual color of the bar as it would appear on the chart" }] },
+        { "name": "max recommended character count", "required": false, "rule": "~160 characters in 3 lines",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Use Over Time + AMI > AMI", "quote": "Max recommended character count: ~160, in 3 lines." }] }
+      ],
+      "selection_rules": [
+        { "case": "Higher + Weather", "condition": "Usage higher and driver Weather",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 1", "quote": "It's the weather!" }] },
+        { "case": "Higher + Behavior", "condition": "Usage higher and driver Behavior",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 2", "quote": "Lifestyle factors like more people at home or a change in schedule are likely causing higher usage." }] },
+        { "case": "Higher + Weather + Behavior", "condition": "Usage higher, driver both",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 3", "quote": "are causing higher energy use." }] },
+        { "case": "Lower + Weather", "condition": "Usage lower and driver Weather",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 4", "quote": "bars show when you used less energy than in the previous month, shown in gray" }] },
+        { "case": "Lower + Behavior", "condition": "Usage lower and driver Behavior",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 5", "quote": "taken steps to cut back on your energy use" }] },
+        { "case": "Lower + Weather + Behavior", "condition": "Usage lower, driver both",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 6", "quote": "Way to go!" }] }
+      ],
+      "messages": [
+        { "case": "Higher / Weather", "text": "It's the weather! Outside temperatures are XX°F [warmer/cooler] than last month.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 1", "quote": "than last month" }] },
+        { "case": "Higher / Behavior", "text": "Lifestyle factors like more people at home or a change in schedule are likely causing higher usage. It's not the weather.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 2", "quote": "It's not the weather." }] },
+        { "case": "Higher / Weather + Behavior", "text": "Temperatures that are XX°F [warmer/cooler] and other factors (e.g., changes in schedule, more people at home, etc.) are causing higher energy use.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 3", "quote": "other factors (e.g., changes in schedule, more people at home, etc.)" }] },
+        { "case": "Lower / Weather", "text": "It's the weather! Temperatures are XX°F [warmer/cooler] than last month. [Green] bars show when you used less energy than in the previous month, shown in gray.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 4", "quote": "Temperatures are XX°F" }] },
+        { "case": "Lower / Behavior", "text": "Looks like you've taken steps to cut back on your energy use. Keep it up! [Green] bars show when you used less energy than in the previous month, shown in gray.",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 5", "quote": "Keep it up!" }] },
+        { "case": "Lower / Weather + Behavior", "text": "Outside temperatures have been XX°F [warmer/cooler] than last month. It looks like you've also taken steps to cut back on your energy use. Way to go!",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "AMI table row 6", "quote": "Outside temperatures have been XX°F" }] }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "me-vs-me-definitions",
+      "description": "Appendix: definitions of the me-vs-me key (most recent month vs same month of previous year).",
+      "fields": [
+        { "name": "Increased", "required": false, "rule": "Most recent month consumption greater than same month of previous year",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs me", "quote": "User’s consumption for the most recent month is greater than their consumption for the same month of the previous year." }] },
+        { "name": "Decreased", "required": false, "rule": "Most recent month consumption less than same month of previous year",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs me", "quote": "User’s consumption for the most recent month is less than their consumption for the same month of the previous year." }] },
+        { "name": "Same", "required": false, "rule": "Most recent month consumption the same as same month of previous year",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs me", "quote": "User’s consumption for the most recent month is the same as their consumption for the same month of the previous year." }] }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "me-vs-others-definitions",
+      "description": "Appendix: definitions of the me-vs-others (last year) key, based on total consumption over the past 13 months.",
+      "fields": [
+        { "name": "More Than Average", "required": false, "rule": "13-month total greater than average homes over the same period",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs others (last year)", "quote": "Total of user’s consumption over the past 13 months is greater than average homes over the same period." }] },
+        { "name": "Comparable to Average", "required": false, "rule": "Greater than average homes but less than average homes + average home consumption buffer",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs others (last year)", "quote": "is greater than average homes, but less than average homes + average home consumption buffer" }] },
+        { "name": "More Than Efficient (but Less Than Average)", "required": false, "rule": "Less than average homes and more than efficient homes over the same period",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs others (last year)", "quote": "is less than average homes and more than efficient homes over the same period." }] },
+        { "name": "Comparable to Efficient", "required": false, "rule": "Less than efficient homes + efficient home consumption buffer, but more than efficient",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs others (last year)", "quote": "is less than efficient homes + efficient home consumption buffer, but more than efficient over the same period." }] },
+        { "name": "Less Than Efficient", "required": false, "rule": "Less than average and less than efficient homes over the same period",
+          "evidence": [{ "file": "src/ce-docs/her/HER Dynamic Content.md", "locator": "Appendix > Me vs others (last year)", "quote": "is less than average and less than efficient homes over the same period." }] }
+      ],
+      "constraints": []
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Not individually extracted (message text only; selection keys and structure are captured): Similar Home Comparison dual fuel 19 of 25 messages; Use Over Time single fuel 10 of 15; Use Over Time dual fuel electric-only 10 of 15; dual fuel gas-only 12 of 15; Use Over Time + AMI (Use Over Time part) 12 of 15. Total 63 message rows not extracted; Similar Home single fuel (5) and AMI (6) are complete.",
+    "Screenshots of each chart/text area exist in the source (image1 to image6, stripped from the copy read); they are not extracted.",
+    "Values of the average-home cost buffer, efficient-home cost buffer, average home consumption buffer and efficient home consumption buffer are not documented.",
+    "The Appendix defines 'Same' as consumption 'the same as' the previous year; any tolerance for 'about the same' is not documented.",
+    "Data requirements (minimum months of history, how similar/average/efficient homes are chosen, how $XX/$XXX and XX°F are computed, how Weather vs Behavior is determined, which time interval AMI uses) are not documented.",
+    "Inconsistency: Similar Home single fuel defines More Than Average as more than average home + avg-home cost buffer, while the Appendix defines More Than Average as greater than average homes with no buffer (overlapping the Appendix Comparable to Average range).",
+    "Inconsistency: Similar Home single fuel defines Less Than Efficient as less than efficient homes + efficient-home buffer, while the Appendix defines Less Than Efficient as less than average and less than efficient homes without a buffer.",
+    "Similar Home single fuel definitions overlap: More Than Efficient is 'less than average + avg-home buffer' and Comparable To Average is 'less than the average home + avg-home cost buffer', so the ranges are not mutually exclusive as written.",
+    "Time window wording differs: the Appendix uses the past 13 months for me-vs-others, while message text says 'over the past year' / 'this past year'.",
+    "It is not documented whether Appendix definitions are also used for the Similar Home Comparison dual fuel table; that section lists Electric and Gas use case names without restating definitions.",
+    "Gas-only dual fuel table labels the Same row 'More Than Efficient' without '(but Less Than Average)', unlike other tables.",
+    "Typo/placeholder issues in source: Similar Home dual fuel (Comparable to Efficient / Comparable to Average row) has a malformed bracket '[in your area[]'; gas-only Bullet 2 uses the placeholder URL energyco.com/TBD.",
+    "Headline wording for the same me-vs-me value varies between tables (e.g. 'You're using more electricity' vs 'Your gas usage has increased over this time last year'); the document does not say which attributes beyond the two documented columns drive wording differences, e.g. 'Good Job!' vs 'Keep it up!' within Decreased rows.",
+    "The document does not state which product, delivery channel, or UI is used to configure or approve the text; ui is therefore 'unknown'."
+  ]
+}

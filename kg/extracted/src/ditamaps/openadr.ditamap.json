@@ -1,0 +1,55 @@
+{
+ "source": "openadr.ditamap",
+ "title": "Getting Started with OpenADR Compatibility Testing",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 2,
+ "href_count": 2,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "src/partner_docs/oadr_setup.md",
+   "line": 6
+  },
+  {
+   "index": 1,
+   "href": "src/partner_docs/xml-payload.md",
+   "line": 8
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "src/partner_docs/oadr_setup.md",
+   "format": "markdown",
+   "line": 6,
+   "target": "src/partner_docs/oadr_setup.md",
+   "target_exists": false
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "src/partner_docs/xml-payload.md",
+   "format": "markdown",
+   "outputclass": "page-break-after",
+   "line": 8,
+   "target": "src/partner_docs/xml-payload.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): src/partner_docs/oadr_setup.md (line 6)",
+  "broken reference (target not found in documentation/): src/partner_docs/xml-payload.md (line 8)"
+ ],
+ "href_attr_regex_count": 2
+}

@@ -1,0 +1,78 @@
+{
+ "source": "flex.ditamap",
+ "title": "Help Center",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 6,
+ "href_count": 6,
+ "broken_refs": [],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "src/xmlsrc/amb/_index.dita",
+   "line": 5,
+   "target": "src/xmlsrc/amb/_index.dita",
+   "target_exists": true
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "src/xmlsrc/amb/amb-prereq.dita",
+   "line": 6,
+   "target": "src/xmlsrc/amb/amb-prereq.dita",
+   "target_exists": true
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "src/xmlsrc/amb/amb-prod-tele.dita",
+   "line": 7,
+   "target": "src/xmlsrc/amb/amb-prod-tele.dita",
+   "target_exists": true
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "src/xmlsrc/amb/amb-prod-meter.dita",
+   "line": 8,
+   "target": "src/xmlsrc/amb/amb-prod-meter.dita",
+   "target_exists": true
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "src/xmlsrc/amb/amb-consume.dita",
+   "line": 9,
+   "target": "src/xmlsrc/amb/amb-consume.dita",
+   "target_exists": true
+  },
+  {
+   "index": 5,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "src/xmlsrc/flex2020/gsflex2020.dita",
+   "line": 11,
+   "target": "src/xmlsrc/flex2020/gsflex2020.dita",
+   "target_exists": true
+  }
+ ],
+ "open_questions": [],
+ "href_attr_regex_count": 6
+}

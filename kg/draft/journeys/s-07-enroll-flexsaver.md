@@ -69,6 +69,10 @@ Source: [help-flex-saver/_index.dita](../../../documentation/src/xmlsrc/help-fle
 
 Conflicts: none new. Diagram (`s-07`) not regenerated (`mmdc` not installed): Pending.
 
+## Post-stage-8 step 3 (2026-12-04): Engagement and Enrollment release notes (pointer; steps unchanged)
+
+The Engagement area's [release_notes.md](../../../documentation/src/ce-docs/release_notes.md) (October 2026) lists two FlexSaver changes: "The landing page now offers a simpler enrollment journey." and "The My Wallet section on the My Dashboard page now has a simpler design" (the Earnings and Savings sections were removed and messages consolidated). Both link to `flexsaver/overview.dita`. No steps are given, so no step above changed. The notes do not say whether the changes apply to FlexPlus (UI variant unknown), and the Marketplace page in the same area never names FlexSaver or Flex enrollment. Node `eng-release-flexsaver-enrollment` (RELATED_TO S-07, implied, low). The rest of the Engagement material (customer portal widgets, BCS, HER, Marketplace, Engagement APIs) has no Flex link and is not used by any journey.
+
 ## Prerequisites and evidence
 
 | Step | Prerequisite | Evidence; basis; confidence |

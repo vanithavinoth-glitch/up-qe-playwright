@@ -1,0 +1,37 @@
+{
+ "source": "site_sim.ditamap",
+ "title": "Simulated site operation",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 1,
+ "href_count": 1,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "src/docs/site_sim_yearly.md",
+   "line": 7
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "src/docs/site_sim_yearly.md",
+   "format": "markdown",
+   "line": 7,
+   "target": "src/docs/site_sim_yearly.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): src/docs/site_sim_yearly.md (line 7)"
+ ],
+ "href_attr_regex_count": 1
+}

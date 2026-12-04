@@ -49,6 +49,10 @@ Graph nodes `api-legacy-v3-events` and `api-legacy-dr-events` (proposed; RELATED
 - **Differences vs current (conflicts, not resolved):** create path `/api/v2/dr_events` vs `POST /api/operations/v1/events`; legacy cancel 201/400 vs events-v2 cancel 200/422/404; legacy GET operations documented with 201; `market_product_id` is "N" in the legacy table but required for absolute power commitment events in the current extraction; legacy `utility_program_uid` is described as "Unique ID of the event that you want to create or cancel." This bears on the open question below about what `utility_program_uid` references (not resolved).
 - Whether legacy create/update/opt-out is deprecated or supported is not documented.
 
+## Post-stage-8 step 3 (2026-12-04): Flex API authentication page (Engagement area folder; pointer, steps unchanged)
+
+[authentication.md](../../../documentation/src/api-spec-intro/flex-api-ref/authentication.md) repeats the token procedure: obtain the authentication server FQDN and OAuth 2.0 client credentials, then `POST https://<Auth_Server_FQDN>/api/oauth2/token` (node `api-oauth2-token`, second evidence added). Differences recorded, not resolved: it names "Uplight Flex Client Success" where the Flex overview says "Uplight Client Support"; the request lists Basic authentication and `client_id`/`client_secret` in the body and does not say whether both are required; the Engagement APIs use a different Auth0-style token request, so their authentication does not apply to the Flex APIs. This token is the prerequisite of every API step in the Flex journeys (EVT-06, S-01, S-03, S-04, SET-02, S-06).
+
 ## Open questions
 
 - Does `utility_program_uid` reference a program, and which earlier task creates the required identifier?

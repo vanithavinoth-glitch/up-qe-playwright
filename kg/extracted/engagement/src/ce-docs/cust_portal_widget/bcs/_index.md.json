@@ -1,0 +1,51 @@
+{
+  "source": "src/ce-docs/cust_portal_widget/bcs/_index.md",
+  "title": "Business Portal",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "business-portal",
+      "fields": [
+        {
+          "name": "purpose",
+          "required": null,
+          "rule": "Engage business customers through energy insights",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/_index.md", "locator": "Introductory paragraph", "quote": "Use the Business Portal to engage with your business customers through compelling energy insights." }
+          ]
+        },
+        {
+          "name": "data source",
+          "required": null,
+          "allowed": ["monthly billing data", "interval meter data"],
+          "rule": "The portal can run on either of the two data types",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/_index.md", "locator": "Introductory paragraph", "quote": "The Business Portal can run on either monthly billing data or interval meter data" }
+          ]
+        },
+        {
+          "name": "capabilities for users",
+          "required": null,
+          "rule": "Tools for energy education and digital self-service",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/_index.md", "locator": "Introductory paragraph", "quote": "valuable tools for energy education and digital self-service" }
+          ]
+        },
+        {
+          "name": "related program",
+          "required": null,
+          "rule": "Frequently implemented with the Behavioral Energy Efficiency (BEE) program",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/_index.md", "locator": "Introductory paragraph", "quote": "The Business Portal is frequently implemented with the Behavioral Energy Efficiency (BEE) program." }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Overview page only; no procedures, prerequisites, field definitions or setup steps are documented.",
+    "The abbreviation BCS used in the folder name is not expanded or explained on this page: not documented.",
+    "The page does not say whether the Business Portal is configured or enabled by the client, Uplight or both: not documented."
+  ]
+}
