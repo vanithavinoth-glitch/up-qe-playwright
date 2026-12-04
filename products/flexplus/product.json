@@ -17,6 +17,7 @@
   ],
   "forbidden_hosts": [
     "hk-prod01",
+    "us-prod04",
     "ca-prod01",
     "derms-prod01"
   ],
@@ -135,7 +136,7 @@
   "pr_spec_root": "",
   "results_file": ".qa-pipeline/logs/pytest-results.json",
   "commands": {
-    "collect": ".venv/bin/pytest tests/ui/flexplus --collect-only -q",
+    "collect": ".venv/bin/pytest tests/ui/flexplus --collect-only -q --json-report-file=none",
     "run": ".venv/bin/pytest tests/ui/flexplus",
     "run_stage": ".venv/bin/pytest tests/ui/flexplus -m \"<stage>\"",
     "run_one": ".venv/bin/pytest tests/ui/flexplus/<file>.py -k \"<test_name>\"",

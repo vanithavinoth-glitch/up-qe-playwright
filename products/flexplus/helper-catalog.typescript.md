@@ -41,3 +41,5 @@ Rule: before exploring the UI or writing any step in a spec, look here. If a hel
 | Delete entities listed in qa-auto-records.json | `cleanupCreatedEntities(page, entities)` (`data.ts`) | READY (best-effort) | Deletes only the caller's in-memory list; entity types without a Delete UI are reported SKIPPED (archived cleanup.json precedent) |
 
 Update this table in the same change that adds or alters a helper.
+| Set an account's Zip | `setAccountZip(page, accountId, zip)` (`data.ts`) | UNVERIFIED | S-01. Account Details > Edit > Zip. READY after the first live pass |
+| Create a group of the accounts that share a Zip | `createGroupByAccountZip(page, groupName, zip, expectedCount)` (`data.ts`) | UNVERIFIED | ADM-02/EVT-01. Groups are defined by attribute values (no member list); the dialog Count must equal `expectedCount`. Use a Zip only the fixture accounts have. READY after the first live pass |

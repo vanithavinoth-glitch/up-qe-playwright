@@ -1,0 +1,216 @@
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - navigation [ref=e36]:
+      - img "logo" [ref=e38]
+      - button "" [ref=e39] [cursor=pointer]
+      - generic [ref=e199]:
+        - list [ref=e200]:
+          - listitem [ref=e201]:
+            - link "Dashboard" [ref=e202] [cursor=pointer]:
+              - /url: "#/pages/sched"
+          - listitem
+          - listitem [ref=e203]:
+            - link "Monitoring" [ref=e204] [cursor=pointer]:
+              - /url: "#/pages/monitoring"
+          - listitem
+          - listitem [ref=e205]:
+            - link "Programs" [ref=e206] [cursor=pointer]:
+              - /url: "#/pages/programs"
+          - listitem
+          - listitem [ref=e207]:
+            - link "Resources" [ref=e208] [cursor=pointer]:
+              - /url: "#/pages/resources"
+          - listitem
+          - listitem [ref=e209]:
+            - link "Energy markets" [ref=e210] [cursor=pointer]:
+              - /url: "#/pages/energymarkets"
+          - listitem
+          - listitem [ref=e211]:
+            - link "Reports" [ref=e212] [cursor=pointer]:
+              - /url: "#/pages/reports/events"
+          - listitem
+          - listitem [ref=e213]:
+            - link "Messaging" [ref=e214] [cursor=pointer]:
+              - /url: "#/pages/messages"
+          - listitem
+        - list [ref=e215]:
+          - listitem [ref=e216]:
+            - generic [ref=e217] [cursor=pointer]: Tools
+          - listitem [ref=e218]:
+            - generic [ref=e219] [cursor=pointer]: Levko Karmazyn
+          - listitem
+    - generic [ref=e224]:
+      - generic [ref=e225]: Programs
+      - generic [ref=e605]:
+        - generic [ref=e607]:
+          - generic [ref=e608]: Showing 10 of 1429 programs
+          - generic [ref=e611]:
+            - generic [ref=e614] [cursor=pointer]:
+              - generic [ref=e615]: 
+              - generic [ref=e616]: 
+            - textbox [active] [ref=e804]: QA_AUTO_20261130T1320
+            - button "Close" [ref=e805] [cursor=pointer]: ×
+          - button " Add program" [ref=e620] [cursor=pointer]:
+            - generic [ref=e621]: 
+            - text: Add program
+        - table [ref=e625]:
+          - rowgroup [ref=e626]:
+            - columnheader "Program" [ref=e627]
+            - columnheader "ID" [ref=e628]
+            - columnheader "Type" [ref=e629]
+            - columnheader "Status" [ref=e630]
+            - columnheader "Alerts" [ref=e631]
+            - columnheader "Subscriptions" [ref=e632]
+            - columnheader "Market products" [ref=e633]
+            - columnheader "Actions" [ref=e634]
+          - rowgroup [ref=e635]:
+            - row "account_4231222 account_4231222 bdr Enabled 2 0 " [ref=e636]:
+              - cell "account_4231222" [ref=e637] [cursor=pointer]
+              - cell "account_4231222" [ref=e638]
+              - cell "bdr" [ref=e639]
+              - cell "Enabled" [ref=e640]
+              - cell [ref=e641]
+              - cell "2" [ref=e642]
+              - cell "0" [ref=e644]
+              - cell "" [ref=e645]:
+                - button "" [ref=e647] [cursor=pointer]
+            - row "______________________________... ________________________________________... vpp_acc_es Enabled  22 3 " [ref=e649]:
+              - cell "______________________________..." [ref=e650] [cursor=pointer]
+              - cell "________________________________________..." [ref=e651]
+              - cell "vpp_acc_es" [ref=e652]
+              - cell "Enabled" [ref=e653]
+              - cell "" [ref=e654]
+              - cell "22" [ref=e657]
+              - cell "3" [ref=e659]
+              - cell "" [ref=e660]:
+                - button "" [ref=e662] [cursor=pointer]
+            - row "______________________________... ________________________________________... vpp_acc_es Enabled  9 0 " [ref=e664]:
+              - cell "______________________________..." [ref=e665] [cursor=pointer]
+              - cell "________________________________________..." [ref=e666]
+              - cell "vpp_acc_es" [ref=e667]
+              - cell "Enabled" [ref=e668]
+              - cell "" [ref=e669]
+              - cell "9" [ref=e672]
+              - cell "0" [ref=e674]
+              - cell "" [ref=e675]:
+                - button "" [ref=e677] [cursor=pointer]
+            - row "______________________________... ________________________________________... derms_afc_es Disabled  0 0 " [ref=e679]:
+              - cell "______________________________..." [ref=e680] [cursor=pointer]
+              - cell "________________________________________..." [ref=e681]
+              - cell "derms_afc_es" [ref=e682]
+              - cell "Disabled" [ref=e683]
+              - cell "" [ref=e684]
+              - cell "0" [ref=e687]
+              - cell "0" [ref=e689]
+              - cell "" [ref=e690]:
+                - button "" [ref=e692] [cursor=pointer]
+            - row "______________________________... 426VPP vpp_dm_r Enabled 2 0 " [ref=e694]:
+              - cell "______________________________..." [ref=e695] [cursor=pointer]
+              - cell "426VPP" [ref=e696]
+              - cell "vpp_dm_r" [ref=e697]
+              - cell "Enabled" [ref=e698]
+              - cell [ref=e699]
+              - cell "2" [ref=e700]
+              - cell "0" [ref=e702]
+              - cell "" [ref=e703]:
+                - button "" [ref=e705] [cursor=pointer]
+            - row "______________________________... ________________________________________... bdr Enabled  18 0 " [ref=e707]:
+              - cell "______________________________..." [ref=e708] [cursor=pointer]
+              - cell "________________________________________..." [ref=e709]
+              - cell "bdr" [ref=e710]
+              - cell "Enabled" [ref=e711]
+              - cell "" [ref=e712]
+              - cell "18" [ref=e715]
+              - cell "0" [ref=e717]
+              - cell "" [ref=e718]:
+                - button "" [ref=e720] [cursor=pointer]
+            - row "______________________________... ________________________________________... bdr Enabled 1 0 " [ref=e722]:
+              - cell "______________________________..." [ref=e723] [cursor=pointer]
+              - cell "________________________________________..." [ref=e724]
+              - cell "bdr" [ref=e725]
+              - cell "Enabled" [ref=e726]
+              - cell [ref=e727]
+              - cell "1" [ref=e728]
+              - cell "0" [ref=e730]
+              - cell "" [ref=e731]:
+                - button "" [ref=e733] [cursor=pointer]
+            - row "______________________________... ________________________________________... derms_afc_es Disabled  0 0 " [ref=e735]:
+              - cell "______________________________..." [ref=e736] [cursor=pointer]
+              - cell "________________________________________..." [ref=e737]
+              - cell "derms_afc_es" [ref=e738]
+              - cell "Disabled" [ref=e739]
+              - cell "" [ref=e740]
+              - cell "0" [ref=e743]
+              - cell "0" [ref=e745]
+              - cell "" [ref=e746]:
+                - button "" [ref=e748] [cursor=pointer]
+            - row "______________________________... ________________________________________... cp Disabled 9 1 " [ref=e750]:
+              - cell "______________________________..." [ref=e751] [cursor=pointer]
+              - cell "________________________________________..." [ref=e752]
+              - cell "cp" [ref=e753]
+              - cell "Disabled" [ref=e754]
+              - cell [ref=e755]
+              - cell "9" [ref=e756]
+              - cell "1" [ref=e758]
+              - cell "" [ref=e759]:
+                - button "" [ref=e761] [cursor=pointer]
+            - row "______________________________... ________________________________________... vpp_dm_r Disabled  8 1 " [ref=e763]:
+              - cell "______________________________..." [ref=e764] [cursor=pointer]
+              - cell "________________________________________..." [ref=e765]
+              - cell "vpp_dm_r" [ref=e766]
+              - cell "Disabled" [ref=e767]
+              - cell "" [ref=e768]
+              - cell "8" [ref=e771]
+              - cell "1" [ref=e773]
+              - cell "" [ref=e774]:
+                - button "" [ref=e776] [cursor=pointer]
+        - generic [ref=e780]:
+          - generic:
+            - generic [ref=e782]:
+              - text: "Per page:"
+              - button "10" [ref=e784] [cursor=pointer]
+            - list [ref=e787]:
+              - listitem [ref=e788]:
+                - link "":
+                  - /url: ""
+              - listitem [ref=e789]:
+                - link "":
+                  - /url: ""
+              - listitem [ref=e790]:
+                - link "1" [ref=e791]:
+                  - /url: ""
+              - listitem [ref=e792]:
+                - link "2" [ref=e793] [cursor=pointer]:
+                  - /url: ""
+              - listitem [ref=e794]:
+                - link "3" [ref=e795] [cursor=pointer]:
+                  - /url: ""
+              - listitem [ref=e796]:
+                - link "..." [ref=e797] [cursor=pointer]:
+                  - /url: ""
+              - listitem [ref=e798]:
+                - link "" [ref=e799] [cursor=pointer]:
+                  - /url: ""
+              - listitem [ref=e801]:
+                - link "" [ref=e802] [cursor=pointer]:
+                  - /url: ""
+    - generic [ref=e25]:
+      - generic [ref=e26]: 
+      - generic [ref=e29]: 
+      - generic [ref=e32]:
+        - generic [ref=e33]: 
+        - text: PST
+      - generic [ref=e53] [cursor=pointer]: 
+      - generic [ref=e34]:
+        - text: FlexPlus
+        - button "" [ref=e55] [cursor=pointer]
+  - dialog [ref=e434]:
+    - document:
+      - generic [ref=e436]:
+        - generic [ref=e437]:
+          - paragraph [ref=e438]: Add Program
+          - button "Close" [ref=e439] [cursor=pointer]: ×
+        - generic [ref=e594]:
+          - generic [ref=e595]: Operation successful
+          - generic [ref=e596]: 
+        - button "OK" [ref=e601] [cursor=pointer]

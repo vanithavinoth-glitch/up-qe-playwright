@@ -33,7 +33,7 @@ const PY_RULES = [
   [/open_route\(\s*page\s*,\s*['"]\/?#/, "hand-built hash routes are banned: open_route(page, '/pages/...')"],
   [/APP_PASSWORD\s*[:=]\s*['"][^'"]+['"]/, 'hardcoded password'],
   [/os\.environ(\.get\(|\[)\s*['"]APP_(USER|USERNAME|PASSWORD)/, 'do not read login credentials in a spec: conftest.py signs in (login/authentication specs excepted)', (f) => !/(login|authentication)/.test(f)],
-  [/playwright\.sync_api|^\s+def\s+test_/, 'this framework is asynchronous: use playwright.async_api and async def test_ (see the existing framework/ page objects)'],
+  [/playwright\.sync_api|^\s*def\s+test_/, 'this framework is asynchronous: use playwright.async_api and async def test_ (see the existing framework/ page objects)'],
 ];
 const files = [];
 (function walk(d) {

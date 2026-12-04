@@ -6,10 +6,10 @@
  */
 const fs = require('fs');
 const P = require('./lib/product').load();
-const PY = P.language === 'python';
+const PY = P.language === 'python' && !process.argv.includes('--ts'); // --ts: read a Playwright (TypeScript) JSON report even when the profile says python
 const W = '.qa-memory/working/';
 const cases = JSON.parse(fs.readFileSync(W + 'approved-testrail-cases.json', 'utf8')).uploaded_cases;
-const RESULTS = P.results_file || '.qa-pipeline/logs/playwright-results.json';
+const RESULTS = (PY && P.results_file) || '.qa-pipeline/logs/playwright-results.json';
 if (!fs.existsSync(RESULTS)) { console.error(`${RESULTS} is missing: run the suite first (the runner writes it)`); process.exit(1); }
 const res = JSON.parse(fs.readFileSync(RESULTS, 'utf8'));
 const status = {};
