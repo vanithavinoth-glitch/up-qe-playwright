@@ -1,0 +1,153 @@
+{
+  "source": "src/docs/alerts_dashboard_newui.md",
+  "title": "Alerts dashboard",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "alert",
+      "fields": [
+        { "name": "status", "required": "not documented", "allowed": ["New", "Resolved", "Viewed", "Dismissed"], "rule": "Each new alert appears with status New; the user can change it to Resolved, Viewed or Dismissed.",
+          "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Alerts dashboard intro", "quote": "Each new alert appears with the status New. You can change the status to Resolved, Viewed, or Dismissed." }] },
+        { "name": "source", "required": "not documented", "allowed": ["FERM", "PO", "FAAS"], "rule": "Alerts are sent by Planning Optimizer (PO), Flexible Energy Resource Manager (FERM) and FAAS; the Source filter offers All, FERM, PO, FAAS.",
+          "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Filter alerts", "quote": "click the arrow icon to select All, FERM, PO, or FAAS" }] },
+        { "name": "message type (error or warning)", "required": "not documented", "allowed": ["error", "warning"], "rule": "Icons distinguish error and warning alerts for each status.",
+          "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Alerts dashboard intro, icon list", "quote": "New alert with an error message:" }] }
+      ]
+    },
+    {
+      "id": "program",
+      "fields": [],
+      "note": "Program-specific alerts are opened from the Programs page.",
+      "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Program alerts", "quote": "The new Flex UI presents a program-specific Alerts dashboard on the Programs page." }]
+    },
+    {
+      "id": "device",
+      "fields": [],
+      "note": "Device-specific alerts are on the Device Details page.",
+      "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Device alerts", "quote": "Device-specific alerts are available on the Device Details page." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "open-alerts-dashboard",
+      "name": "Open the Alerts dashboard in the new Flex UI",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["alert"],
+      "creates": [],
+      "ui_path": "Tools > Alerts Dashboard",
+      "steps": [
+        "Log on to the new Flex UI",
+        "Click Tools > Alerts Dashboard; the Alerts dashboard opens"
+      ],
+      "evidence": [
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Step 1", "quote": "Log on to the new Flex UI." },
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Step 2", "quote": "Click Tools > Alerts Dashboard. The Alerts dashboard opens." }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "check": "Alerts dashboard shows each alert in a row", "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Alerts dashboard intro", "quote": "The Alerts dashboard presents each alert in a row." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "change-alert-status",
+      "name": "Change the status of an alert",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["alert"],
+      "creates": [],
+      "ui_path": "Tools > Alerts Dashboard",
+      "steps": [
+        "Not documented: the page states the status can be changed to Resolved, Viewed or Dismissed but gives no click-by-click steps (only a screenshot reference flexplus_alerts_status.png)"
+      ],
+      "evidence": [
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Alerts dashboard intro", "quote": "You can change the status to Resolved, Viewed, or Dismissed." }
+      ],
+      "preconditions": [
+        { "needs": "alert-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Alerts dashboard intro", "quote": "Each new alert appears with the status New." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "filter-alerts",
+      "name": "Filter alerts by time range, status or source",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["alert"],
+      "creates": [],
+      "ui_path": "Tools > Alerts Dashboard > Time Range / Status / Source",
+      "steps": [
+        "By time: select the Time Range option and click the displayed date or time range; the Select Time Range window opens",
+        "Select a time range and click Set Range",
+        "By status: select the Status option and click the arrow icon to select New, Resolved, Viewed or Dismissed",
+        "By source: select the Source option and click the arrow icon to select All, FERM, PO or FAAS"
+      ],
+      "evidence": [
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Filter alerts, time", "quote": "select the Time Range option, and then click the displayed date or time range" },
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Filter alerts, time", "quote": "In the window, select a time range, and then click Set Range." },
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Filter alerts, status", "quote": "select the Status option, and then click the arrow icon to select New, Resolved, Viewed, or Dismissed" },
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Filter alerts, source", "quote": "select the Source option, and then click the arrow icon to select All, FERM, PO, or FAAS" }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "view-program-alerts",
+      "name": "View program-specific alerts",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Programs > bell icon against a program",
+      "steps": [
+        "Click Programs",
+        "Click the bell icon against a program of your choice; the Program Alerts window opens"
+      ],
+      "evidence": [
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Program alerts", "quote": "click Programs, and then click the bell icon against a program of your choice. The Program Alerts window opens." }
+      ],
+      "preconditions": [
+        { "needs": "program-with-alerts", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Program alerts, NOTE", "quote": "the bell icon doesn't appear for programs for which no alerts exist." }] }
+      ],
+      "constraints": [
+        { "text": "The bell icon does not appear for programs that have no alerts.", "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Program alerts, NOTE", "quote": "On the Programs page, the bell icon doesn't appear for programs for which no alerts exist." }] }
+      ],
+      "outcomes": [
+        { "check": "Program Alerts window opens", "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Program alerts", "quote": "The Program Alerts window opens." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "view-device-alerts",
+      "name": "View alerts raised for a device",
+      "variants": { "ui": "unknown" },
+      "operates_on": ["device"],
+      "creates": [],
+      "ui_path": "Resources > Devices > <device> > Alerts tab",
+      "steps": [
+        "Click Resources",
+        "Select the Devices option, navigate to the device of interest and click it; the Device Details page opens",
+        "Go to the Alerts tab"
+      ],
+      "evidence": [
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Device alerts, step 1", "quote": "Click Resources." },
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Device alerts, step 2", "quote": "Select the Devices option, navigate to the device of your interest, and then click the device. The Device Details page opens." },
+        { "file": "src/docs/alerts_dashboard_newui.md", "locator": "Device alerts, step 3", "quote": "Go to the Alerts tab." }
+      ],
+      "preconditions": [
+        { "needs": "device-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/alerts_dashboard_newui.md", "locator": "Device alerts, step 2", "quote": "navigate to the device of your interest" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The page says 'new Flex UI' and never says 'FlexPlus UI'; variants.ui is set to unknown because the page is not under a FlexPlus path and does not use the term FlexPlus. Whether 'new Flex UI' equals the FlexPlus UI is not documented.",
+    "How to change an alert's status (which control to click) is not documented; only a screenshot is referenced.",
+    "The page does not state any API operation, permission, or feature flag for the Alerts dashboard (not documented).",
+    "The page does not say what an alert row contains (columns/fields) - not documented."
+  ]
+}

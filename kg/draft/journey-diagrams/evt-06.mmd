@@ -28,6 +28,8 @@ q2 -.-> beh
 q3 -.-> create
 more["Stage 5 redo further operations (mapped by name, medium)<br/>PATCH /v1/events/{utility_dr_event_ID}, POST /v1/events/cancel<br/>POST /v2/events/search, PATCH /v2/events/{event_id}/cancel<br/>also V1 opt-outs, V2 accounts, devices, performance_report"]:::api
 create -.- more
+leg["Post-stage-8 (Dec 4): legacy v3 event APIs kept separate<br/>events-v3: read, search, report, baselines; cannot create or update events<br/>dr_events: POST /api/v2/dr_events create, cancel, PATCH, opt-outs<br/>no ordered call sequence across topics; deprecation status not documented"]:::note
+leg -.- start
 classDef start fill:#1e293b,stroke:#1e293b,color:#fff
 classDef step fill:#fff,stroke:#475569,color:#0f172a
 classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a

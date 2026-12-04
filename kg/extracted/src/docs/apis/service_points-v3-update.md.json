@@ -1,0 +1,64 @@
+{
+  "source": "src/docs/apis/service_points-v3-update.md",
+  "title": "Update an existing service point",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "service_point",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "Appears in the request skeleton; required status not documented on this page.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request body skeleton", "quote": "\"id\": string" }] },
+        { "name": "type", "required": null, "type": "enum", "rule": "Skeleton shows enum; the partial-update example sets it to service_points.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Partial update example", "quote": "\"type\": \"service_points\"" }] },
+        { "name": "account_id", "required": null, "type": "string", "rule": "Updatable attribute (listed twice in the skeleton).", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request body skeleton", "quote": "\"account_id\": string" }] },
+        { "name": "city", "required": null, "type": "string", "rule": "Updatable attribute; used in the documented partial update example.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Partial update example", "quote": "\"city\": city_name" }] },
+        { "name": "controllable", "required": null, "type": "boolean", "rule": "Updatable attribute.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request body skeleton", "quote": "\"controllable\": boolean" }] },
+        { "name": "custom_attributes", "required": null, "type": "object", "rule": "Updatable attribute with key-value pairs.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request body skeleton", "quote": "\"custom_attributes\": {" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-update-service-point",
+      "name": "Update an existing service point (legacy v3)",
+      "api_path": "PATCH https://<fqdn>/api/v3/service_points/{service_point_id}",
+      "operates_on": ["service_point"],
+      "creates": [],
+      "steps": [
+        "Send a PATCH request to /api/v3/service_points/{service_point_id} with Accept and Content-Type set to application/vnd.api+json",
+        "Build a request body containing only the parameters that you want to update"
+      ],
+      "parameters": [
+        { "name": "service_point_id", "in": "path", "required": null, "type": "string", "description": "ID of the service point to update; required status and description not documented on this page.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request", "quote": "PATCH https://<fqdn>/api/v3/service_points/{service_point_id}" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Header table", "quote": "Accept| application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Header table", "quote": "Content-Type| application/vnd.api+json" }] },
+        { "name": "data.id", "in": "body", "required": null, "type": "string", "description": "Shown in the request skeleton; required status not documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request body skeleton", "quote": "\"id\": string" }] },
+        { "name": "data.type", "in": "body", "required": null, "type": "enum", "description": "Shown as enum in the skeleton and as service_points in the example.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request body skeleton", "quote": "\"type\": enum" }] },
+        { "name": "data.attributes", "in": "body", "required": null, "type": "object", "description": "Any of the parameters that can be set while creating a service point (description, account_id, zip, city, state, country, transformer_id, feeder_id, substation_id, zone, service_type, distribution_system_operator, load_serving_entity, system, iso_zone, wire_segment_id, service_voltage, service_characteristics, phase_id, controllable, solar_charge_only, tou_enabled, dcm_enabled, weco_enabled, price_forecast_id, custom_attributes); descriptions are on the create page.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "After request body examples", "quote": "For a description of each parameter, see" }] }
+      ],
+      "preconditions": [
+        { "needs": "service-point-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Intro", "quote": "A PATCH request helps you update the details of an existing service point." }] }
+      ],
+      "constraints": [
+        { "text": "Request body may contain only the parameters to update (partial update).", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "After request body skeleton", "quote": "You can construct a request body with only the parameters that you want to update." }] },
+        { "text": "API clients must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "NOTE under Header", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Response table, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Response table, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] },
+        { "code": 422, "meaning": "Failed because an entry could not be processed.", "evidence": [{ "file": "src/docs/apis/service_points-v3-update.md", "locator": "Response table, 422 row", "quote": "Failed because an entry could not be processed." }] }
+      ],
+      "evidence": [
+        { "file": "src/docs/apis/service_points-v3-update.md", "locator": "Request", "quote": "PATCH https://<fqdn>/api/v3/service_points/{service_point_id}" }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 update is PATCH /api/v3/service_points/{service_point_id} with outcomes 200, 406, 422; the current page (api-ref/config/service-points/service-points_update) is not compared field by field here. Not resolved.",
+    "The request skeleton lists account_id twice, has unbalanced closing braces, omits street and time_zone (which exist on create), and is not valid JSON as written.",
+    "The page says 'use the following response body' for the city-only example, but the example is a request body.",
+    "The sentence 'You can all the parameters that can be set while creating a service point' is incomplete; it is unclear whether all create parameters (including time_zone and street) are updatable.",
+    "Required status of id and type, and whether id must match the path ID, is not documented.",
+    "Whether account_id can be changed (moving a service point between accounts) is not documented, although it appears in the skeleton.",
+    "The response body is not documented.",
+    "Authentication requirements are not stated on this page (they are on the parent page service_points-v3.md)."
+  ]
+}

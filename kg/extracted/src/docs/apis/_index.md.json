@@ -1,0 +1,67 @@
+{
+  "source": "src/docs/apis/_index.md",
+  "title": "Legacy Flex APIs",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "webservice-user",
+      "fields": [
+        { "name": "First name", "required": true, "type": "string", "rule": "Mandatory when creating the user in the Flex UI.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 4", "quote": "type at least the following mandatory details" }] },
+        { "name": "Last name", "required": true, "type": "string", "rule": "Mandatory when creating the user in the Flex UI.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 4", "quote": "type at least the following mandatory details" }] },
+        { "name": "Email", "required": true, "type": "string", "rule": "Mandatory when creating the user in the Flex UI.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 4", "quote": "type at least the following mandatory details" }] },
+        { "name": "User name", "required": true, "type": "string", "rule": "Mandatory when creating the user in the Flex UI.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 4", "quote": "type at least the following mandatory details" }] },
+        { "name": "Permissions: Webservices User", "required": true, "type": "not documented", "rule": "Select Webservices User in the Permissions section.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 5", "quote": "In the Permissions section, select Webservices User." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-create-webservice-user",
+      "name": "Create a webservice user in the Flex UI (prerequisite for legacy API calls)",
+      "api_path": "not documented (UI procedure)",
+      "operates_on": ["webservice-user"],
+      "creates": ["webservice-user"],
+      "steps": [
+        "Log on to the Flex UI as a system or application administrator.",
+        "On the home page, click Welcome, <user name>, and then click Users.",
+        "Click Create New User > Create New User.",
+        "In the Create User window, type First name, Last name, Email and User name.",
+        "In the Permissions section, select Webservices User.",
+        "Click Save."
+      ],
+      "parameters": [],
+      "preconditions": [
+        { "needs": "Logged on to the Flex UI as a system or application administrator", "basis": "stated",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 1", "quote": "Log on to the Flex UI as a system or application administrator." }] }
+      ],
+      "constraints": [
+        { "text": "Many legacy API endpoints must be run with the basic authentication credentials of a webservice user.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user", "quote": "Many Flex API endpoint requires to be run with the basic authentication credentials of a webservice user." }] },
+        { "text": "Some APIs use a special Flex API user instead; its details come from AutoGrid Customer Success.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Overview", "quote": "AutoGrid Customer Success provides you with the details of the Flex API user." }] },
+        { "text": "Program and customer data management APIs (programs, devices, service_points, accounts, events) use webservice user authentication.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Overview, first bullet", "quote": "All of the program and customer data management APIs, such as programs, devices, service_points, accounts, and events, belong to this category." }] }
+      ],
+      "outcomes": [
+        { "code": "UI", "meaning": "The new user appears in the list of users; Flex emails a verification and password reset link.",
+          "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 6", "quote": "The new user appears in the list of users." },
+                       { "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user, step 6", "quote": "You must complete the verification procedure and note down the new credentials of the webservices account." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/_index.md", "locator": "Prerequisite - Create a webservice user", "quote": "To create a webservice user in the Flex UI:" }]
+    }
+  ],
+  "open_questions": [
+    "Title-level: this is the LEGACY Flex APIs index (tag Legacy REST API); it describes authentication and a webservice-user prerequisite but names no operations or paths. Relationship to the current API pages (kg/extracted/src/api-ref/config/*) is not documented.",
+    "The page says Flex API user authentication applies to 'most' flexibility and forecasting APIs; which APIs are exceptions is not documented.",
+    "The Overview says all APIs follow basic authentication, then splits them into two groups 'based on the authentication mechanism'; wording is internally ambiguous.",
+    "Step 3 says 'Create New User > Create New User' (repeated label); whether this is a doc error is not documented.",
+    "Prerequisite section says 'Flex UI' without stating Classic vs FlexPlus UI; UI variant of the procedure is unknown. Task tagged api only because it supports API usage.",
+    "Intro text says webservice 'endpoint requires'; step 6 uses both 'webservice' and 'webservices' account naming; the permission is labelled 'Webservices User' in the UI step.",
+    "Image references only (UI evidence): ../../../media/API_image1.png (data flow diagram), flex2020_prereq_nwusr1.png, flex2020_prereq_createusr1.png; image content not read."
+  ]
+}

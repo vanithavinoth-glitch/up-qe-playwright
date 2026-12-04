@@ -1,0 +1,50 @@
+{
+  "source": "src/docs/_index.md",
+  "title": "Uplight Flex Documentation",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "flex",
+      "fields": [],
+      "relationships": [
+        {
+          "to": "dr-der-program",
+          "relation": "manages and operates",
+          "evidence": [{ "file": "src/docs/_index.md", "locator": "Uplight Flex Documentation, para 1", "quote": "enables you to manage and operate smart energy programs for your enterprise" }]
+        }
+      ],
+      "evidence": [{ "file": "src/docs/_index.md", "locator": "Uplight Flex Documentation, para 1", "quote": "Flex software enables you to manage and operate smart energy programs for your enterprise." }]
+    },
+    {
+      "id": "flexsaver-portal",
+      "fields": [
+        {
+          "name": "appearance and functionality",
+          "required": false,
+          "rule": "Highly configurable in both appearance and functionality",
+          "evidence": [{ "file": "src/docs/_index.md", "locator": "Uplight Flex Documentation, para 2", "quote": "The FlexSaver portal is highly configurable in both appearance and functionality." }]
+        }
+      ],
+      "relationships": [
+        {
+          "to": "dr-der-program",
+          "relation": "web-based customer portal you can choose to design and enable for typical DR programs",
+          "evidence": [{ "file": "src/docs/_index.md", "locator": "Uplight Flex Documentation, para 2", "quote": "you can choose to design and enable a web-based customer portal FlexSaver" }]
+        }
+      ],
+      "evidence": [{ "file": "src/docs/_index.md", "locator": "Uplight Flex Documentation, para 2", "quote": "to increase the success of your program" }]
+    },
+    {
+      "id": "dr-der-program",
+      "fields": [],
+      "relationships": [],
+      "evidence": [{ "file": "src/docs/_index.md", "locator": "Uplight Flex Documentation, para 3", "quote": "perform key DR/DER program management tasks" }]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Index page; documents no procedure. UI variant not stated (it covers the Flex UI, the FlexSaver portal and the REST APIs together), so variants.ui is unknown.",
+    "Branding conflict: this page says Uplight Flex while other pages in the set (intro/_index.md, ref_topics) say AutoGrid Flex; not resolved.",
+    "Which Flex UI (FlexPlus or classic) the section covers is not documented on this page."
+  ]
+}

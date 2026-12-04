@@ -1,0 +1,43 @@
+{
+  "source": "src/docs/apis/devices-v3.md",
+  "title": "devices",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "device",
+      "fields": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-devices-api-access",
+      "name": "Use the legacy v3 devices APIs (overview and authentication)",
+      "api_path": null,
+      "operates_on": ["device"],
+      "creates": [],
+      "steps": [
+        "View the details of the existing devices",
+        "Add new devices",
+        "Update the details of existing devices in Flex",
+        "Remove devices from the Flex UI"
+      ],
+      "parameters": [],
+      "preconditions": [
+        { "needs": "basic-authentication-credentials", "basis": "stated",
+          "evidence": [{ "file": "src/docs/apis/devices-v3.md", "locator": "Authentication", "quote": "Basic Authentication is required to use the devices APIs." }] },
+        { "needs": "user-with-webservices-role", "basis": "stated",
+          "evidence": [{ "file": "src/docs/apis/devices-v3.md", "locator": "Authentication", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "evidence": [{ "file": "src/docs/apis/devices-v3.md", "locator": "Intro", "quote": "The devices APIs help you perform the following tasks:" }]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 overview page (tag Legacy REST API). Operation paths are documented on devices-v3-create, -del, -events, -search, -update, -view and -viewall pages, not here; this page has no api_path of its own.",
+    "The intro lists 'Remove devices from the Flex UI' while devices-v3-del.md documents a permanent API delete; the page does not say whether these are the same.",
+    "The overview does not list the search or device events operations, which have their own pages.",
+    "Authentication requirements are stated here only; the operation pages do not repeat them.",
+    "Current API overview kg/extracted/src/api-ref/config/devices/_index.md.json describes the current configuration API; differences from this legacy overview are not documented in either page."
+  ]
+}

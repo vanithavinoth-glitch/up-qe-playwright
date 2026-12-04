@@ -1,0 +1,94 @@
+{
+  "source": "src/docs/apis/service_points-v3-viewall.md",
+  "title": "View all service points",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "service_point",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "Unique ID of the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row id", "quote": "Unique ID of the service point." }] },
+        { "name": "type", "required": null, "type": "enum", "rule": "Type of resource.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row type", "quote": "Type of resource." }] },
+        { "name": "status", "required": null, "type": "string", "rule": "Current status of the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row status", "quote": "The current status of the service point." }] },
+        { "name": "description", "required": null, "type": "string", "rule": "A short description.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row description", "quote": "A short description of the service point." }] },
+        { "name": "account_id", "required": null, "type": "string", "rule": "Account where the service point belongs.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row account_id", "quote": "The unique ID of the account where the service point belongs." }] },
+        { "name": "street", "required": null, "type": "string", "rule": "Street name.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row street", "quote": "The name of the street where the service point is based." }] },
+        { "name": "city", "required": null, "type": "string", "rule": "City.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row city", "quote": "The city where the service point is based." }] },
+        { "name": "zip", "required": null, "type": "string", "rule": "Postal code.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row zip", "quote": "The postal code of the area where the service point is based." }] },
+        { "name": "state", "required": null, "type": "string", "rule": "State.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row state", "quote": "The state where the service point is based." }] },
+        { "name": "country", "required": null, "type": "string", "rule": "Country.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row country", "quote": "The country where the service point is based." }] },
+        { "name": "transformer_id", "required": null, "type": "string", "rule": "Connected transformer ID.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row transformer_id", "quote": "The ID of the transformer to which this service point is connected." }] },
+        { "name": "feeder_id", "required": null, "type": "string", "rule": "Associated feeder ID.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row feeder_id", "quote": "The ID of the feeder associated with the service point." }] },
+        { "name": "substation_id", "required": null, "type": "string", "rule": "Associated substation ID.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row substation_id", "quote": "The ID of the substation associated with the service point." }] },
+        { "name": "zone", "required": null, "type": "string", "rule": "Dispatch zone.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row zone", "quote": "The dispatch zone in which this service point is located." }] },
+        { "name": "service_type", "required": null, "type": "string", "rule": "Type of the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row service_type", "quote": "The type of the service point." }] },
+        { "name": "latitude", "required": null, "type": "string", "rule": "Latitude.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row latitude", "quote": "Latitude of the service point." }] },
+        { "name": "longitude", "required": null, "type": "string", "rule": "Longitude.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row longitude", "quote": "Longitude of the service point." }] },
+        { "name": "distribution_system_operator", "required": null, "type": "string", "rule": "Distribution system operator name.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row distribution_system_operator", "quote": "The name of the distribution system operator for the service point." }] },
+        { "name": "load_serving_entity", "required": null, "type": "string", "rule": "Load-serving entity.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row load_serving_entity", "quote": "Load-serving entity for the service point." }] },
+        { "name": "system", "required": null, "type": "string", "rule": "not documented (description empty).", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body skeleton", "quote": "\"system\": string" }] },
+        { "name": "iso_zone", "required": null, "type": "string", "rule": "ISO zone.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row iso_zone", "quote": "ISO zone in which this service point is located." }] },
+        { "name": "wire_segment_id", "required": null, "type": "string", "rule": "Connected wire segment identifier.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row wire_segment_id", "quote": "Identifier for the wire segment to which this service point is connected." }] },
+        { "name": "service_voltage", "required": null, "type": "string", "rule": "Service voltage.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row service_voltage", "quote": "Service point service voltage." }] },
+        { "name": "service_characteristics", "required": null, "type": "string", "rule": "Service point attributes.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row service_characteristics", "quote": "Service point attributes" }] },
+        { "name": "phase_id", "required": null, "type": "string", "rule": "Phase ID.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row phase_id", "quote": "Service point phase ID" }] },
+        { "name": "time_zone", "required": null, "type": "string", "rule": "Time zone of the service point.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row time_zone", "quote": "Time zone in which the service point is located." }] },
+        { "name": "plannable", "required": null, "type": "boolean", "rule": "Defaults to false.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row plannable", "quote": "By default, it is set to false." }] },
+        { "name": "controllable", "required": null, "type": "boolean", "rule": "Defaults to false.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body skeleton", "quote": "\"controllable\": boolean" }] },
+        { "name": "devices_count", "required": null, "type": "int", "rule": "Number of associated devices.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row devices_count", "quote": "Number of devices associated with the service point." }] },
+        { "name": "custom_attributes", "required": null, "type": "object", "rule": "Custom attribute key-value pairs.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row custom_attributes", "quote": "Custom attribute values in key-value pairs in the JSON format." }] },
+        { "name": "airport_code", "required": null, "type": "string", "rule": "Closest airport.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row airport_code", "quote": "The closest airport in which this service point is located." }] },
+        { "name": "solar_charge_only", "required": null, "type": "boolean", "rule": "If true, storage devices charge only when solar energy is produced.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row solar_charge_only", "quote": "the energy storage devices under the service point are charged only when solar energy is produced" }] },
+        { "name": "tou_enabled", "required": null, "type": "boolean", "rule": "Optimizer shifts net consumption to low-price periods when true.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row tou_enabled", "quote": "controls within the Flex optimizer move net energy consumption from high-price periods to low-price periods" }] },
+        { "name": "dcm_enabled", "required": null, "type": "boolean", "rule": "Optimizer reduces net power demand when true.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row dcm_enabled", "quote": "the Flex optimizer controls flexible energy resources to reduce net power demand" }] },
+        { "name": "weco_enabled", "required": null, "type": "boolean", "rule": "Price-based discharge/charge when true.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row weco_enabled", "quote": "Flex discharges assets at the intervals of high-price energy and charge the same assets at the intervals of low-price energy" }] },
+        { "name": "price_forecast_id", "required": null, "type": "string", "rule": "Price forecast profile used in optimization.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row price_forecast_id", "quote": "The price forecast profile that Flex will utilize in its optimization." }] },
+        { "name": "zoneinfo_name", "required": null, "type": "string", "rule": "Timezone name.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body parameters, row zoneinfo_name", "quote": "The timezone name of the service point." }] },
+        { "name": "meta.total_count", "required": null, "type": "number", "rule": "Total count in the response meta section; no description documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response body skeleton", "quote": "\"total_count\": number" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-view-all-service-points",
+      "name": "View all service points (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/service_points?page[size]={page_size}&page[number]={page_number}&sort={sorting_parameter}",
+      "operates_on": ["service_point"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to /api/v3/service_points with Accept set to application/vnd.api+json",
+        "Optionally set page[size], page[number] and sort query parameters",
+        "Use the links section to view the next page"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Header table", "quote": "Accept| application/vnd.api+json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of service points on a single page; default 20, up to 100; example 10.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Request parameters, row page[size]", "quote": "You can view up to 100 service points on a page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "The specific page to view; default 1; example 15.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Request parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Ascending sort by id or account_name; prefix with - for descending; default id; example id, -account_name.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Request parameters, row sort", "quote": "Use the - character with the sorting parameter to sort in the descending order." }] }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Output is paginated; when page size and number are not provided, service points are arranged in sets of 20 and the first page is shown.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Request parameters, row page[number]", "quote": "Flex arranges all the service points in the sets of 20 service points, and then shows the first page with the first 20 service points." }] },
+        { "text": "Removed service points are not shown.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Intro", "quote": "The request does not show removed service points." }] },
+        { "text": "Sorting is available on id (service point ID) and account_name (name of the account where the service point belongs).", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Request parameters, row sort", "quote": "id (service point ID) and account_name (the name of the account where the service point belongs)" }] },
+        { "text": "API clients must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "NOTE under Header", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body contains jsonapi version, data array of service points, meta.total_count and links.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response table, 200 row", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Response table, 406 row", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [
+        { "file": "src/docs/apis/service_points-v3-viewall.md", "locator": "Intro", "quote": "You can view all the existing service points with the help of the GET request." }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Intro says page[number] specifies 'the number of pages to be returned', while the table says it is the specific page to view; the page[size] description says the number per page 'matches the number specified with the page[number] parameter', which contradicts the page[size] definition. Not resolved.",
+    "In the request parameters table the Default cell of page[number] contains explanatory text instead of only the default, and the Default for sort is id while the example sorts by account_name.",
+    "Sort lists account_name as a sortable parameter, but account_name is not a documented response attribute.",
+    "Only 200 and 406 are documented; no code for invalid page values is documented.",
+    "The request line uses &lbrack; and &rbrack; entities for page[size] and page[number]; decoded in api_path.",
+    "Legacy v3 view-all is GET /api/v3/service_points with page[size]/page[number]/sort; the current page (api-ref/config/service-points/service-points_viewall) is not compared field by field here; not resolved.",
+    "The system field has no description; plannable and controllable only state a default of false.",
+    "Authentication requirements are not stated on this page (they are on the parent page service_points-v3.md)."
+  ]
+}

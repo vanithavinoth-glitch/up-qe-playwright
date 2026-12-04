@@ -1,0 +1,249 @@
+{
+  "source": "src/docs/prog/flexplus/event_dashboard_newui.md",
+  "title": "Events dashboard",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "event",
+      "fields": [
+        { "name": "Event", "required": "not documented", "rule": "The unique ID of the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports, table columns", "quote": "Event: The unique ID of the event" }] },
+        { "name": "Program", "required": "not documented", "rule": "The program from which the event was created.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports, table columns", "quote": "Program: The program from which the event was created" }] },
+        { "name": "Day", "required": "not documented", "rule": "The day of the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports, table columns", "quote": "Day: The day of the event" }] },
+        { "name": "Time", "required": "not documented", "rule": "The event window.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports, table columns", "quote": "Time: The event window" }] },
+        { "name": "Market Product", "required": "not documented", "rule": "The market product associated with the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports, table columns", "quote": "Market Product: The market product associated with the event" }] },
+        { "name": "Status", "required": "not documented", "allowed": ["past", "canceled", "pending", "idle", "active"], "rule": "The status of the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports, table columns", "quote": "Status: The status of the event (past, canceled, pending, idle, or active)" }] },
+        { "name": "Event template", "required": "not documented", "rule": "Shown in the event details window.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event details window list", "quote": "Event template" }] }
+      ]
+    },
+    {
+      "id": "event-performance-report",
+      "fields": [
+        { "name": "Device Identifier", "required": "not documented", "rule": "Unique ID of the device that participated in the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Device Identifier: Unique ID of the device that participated in the event." }] },
+        { "name": "Device Model", "required": "not documented", "rule": "The model of the device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Device Model: The model of the device." }] },
+        { "name": "MAC ID", "required": "not documented", "rule": "No value if the device was added without a MAC ID.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "No value appears if the device was added to Flex without specifying a MAC ID." }] },
+        { "name": "Service ID", "required": "not documented", "rule": "Service ID of the service point that contains the device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Service ID: The service ID of the service point that contains the device." }] },
+        { "name": "Account ID", "required": "not documented", "rule": "Account ID of the account that contains the device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Account ID: The account ID of the account that contains the device." }] },
+        { "name": "Parent Account ID", "required": "not documented", "rule": "Account ID of the parent account, if any.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "if the account belongs to a parent account" }] },
+        { "name": "DR Event Received", "required": "not documented", "rule": "Indicates if the device received this event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "DR Event Received: Indicates if the device received this event." }] },
+        { "name": "Device Opt Out Time", "required": "not documented", "rule": "Time when a device opted out of the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Device Opt Out Time: Time when a device opted out of the event." }] },
+        { "name": "Participation Status", "required": "not documented", "rule": "Whether a device completely participated or opted out.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Participation Status: Device participation status" }] },
+        { "name": "Participation Duration (Minutes)", "required": "not documented", "rule": "Equals event duration if the device did not opt out after the event started.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "The value is same as the event duration if the device didn't opt out of the event after the event started." }] },
+        { "name": "Participation Start Time", "required": "not documented", "rule": "Time the device started participating.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Participation Start Time: The time when the device started participating in the event." }] },
+        { "name": "Participation End Time", "required": "not documented", "rule": "Time the device stopped participating.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Participation End Time: The time when the device stopped participating in the event." }] },
+        { "name": "Actual use (kwh)", "required": "not documented", "rule": "Actual energy used by the device during the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Actual use (kwh): Actual energy (kWh) used by the device during the event." }] },
+        { "name": "Actual use status", "required": "not documented", "rule": "Indicates if the event was completed or is in the pending state.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Actual use status: Indicates if the event was completed or is in the" }] },
+        { "name": "Baseline use (kwh)", "required": "not documented", "rule": "Load baseline of the device during the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Baseline use (kwh): The load baseline of the device during the course of the event." }] },
+        { "name": "Baseline use status", "required": "not documented", "rule": "Indicates if the event was completed or is in the pending state.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Baseline use status: Indicates if the event was completed or is in the" }] },
+        { "name": "Reduction achieved (kWh)", "required": "not documented", "rule": "Load reduction achieved by the device in kWh.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Reduction achieved (kWh): Load reduction achieved by the device (in kWh) during the event." }] },
+        { "name": "Reduction achieved (kW)", "required": "not documented", "rule": "Load reduction achieved by the device in kW.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Reduction achieved (kW): Load reduction achieved by the device (in kW) during the event." }] },
+        { "name": "Capacity Commitment (kW)", "required": "not documented", "rule": "Capacity commitment value of the device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Capacity Commitment (kW): Capacity commitment value of the device." }] },
+        { "name": "Baseline Name", "required": "not documented", "rule": "Name of the M&V baseline profile configured for the device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Baseline Name: The name of the M&V baseline profile configured in Flex for the device." }] },
+        { "name": "Baseline Method", "required": "not documented", "rule": "M&V baseline method used for the device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Baseline Method: The M&V baseline method used for the device." }] },
+        { "name": "Time Zone", "required": "not documented", "rule": "Time zone configured for the program.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Time Zone: The time zone configured for the program." }] },
+        { "name": "Notes", "required": "not documented", "rule": "Additional information provided by the Flex user while scheduling the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance report", "quote": "Additional information provided by the Flex user while scheduling the event." }] }
+      ]
+    },
+    {
+      "id": "aggregated-device-participation-report",
+      "fields": [
+        { "name": "oem", "required": "not documented", "rule": "Identifier indicating the device model (typically the OEM name).", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "oem: Identifier indicating the device model" }] },
+        { "name": "devices_targeted", "required": "not documented", "rule": "Number of devices targeted by the event.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "devices_targeted: Number of devices targeted by the event." }] },
+        { "name": "devices_peak_started", "required": "not documented", "rule": "Devices participating when the event peak started.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "Number of devices that were participating when the Flex event peak started." }] },
+        { "name": "devices_opted_out", "required": "not documented", "rule": "Number of opted-out devices.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "devices_opted_out: Number of opted-out devices." }] },
+        { "name": "devices_completed", "required": "not documented", "rule": "Devices that completely participated.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "Number of devices that completely participated in the event." }] },
+        { "name": "devices_error_encountered", "required": "not documented", "rule": "Devices that encountered an error while participating.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "Number of devices that encountered error while participating in the event." }] },
+        { "name": "device_opt_out_rate", "required": "not documented", "rule": "(devices_opted_out / devices_peak_started) * 100", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "device_opt_out_rate: Device opt out rate" }] }
+      ]
+    },
+    {
+      "id": "dispatch-feedback-record",
+      "fields": [
+        { "name": "Device", "required": "not documented", "rule": "The ID of the dispatched device.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, Details", "quote": "Device: The ID of the dispatched device" }] },
+        { "name": "Action", "required": "not documented", "allowed": ["Start", "End", "Schedule", "Update", "Delete", "Cancel"], "rule": "The stage of the event lifecycle at which the status was detected.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, Details", "quote": "This field indicates at which stage of the event lifecycle a particular status was detected." }] },
+        { "name": "Status", "required": "not documented", "allowed": ["green", "red"], "rule": "Green indicates success; red indicates failure.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, Details", "quote": "Status: Green indicates success; red indicates failure" }] },
+        { "name": "Time", "required": "not documented", "rule": "The time when the status was detected.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, Details", "quote": "Time: The time when the status was detected" }] },
+        { "name": "Source", "required": "not documented", "rule": "The device type.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, Details", "quote": "Source: The device type" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "open-events-dashboard",
+      "name": "Access the Events dashboard",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Reports > Events",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Reports > Events; the Events dashboard opens"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Step 1", "quote": "Log on to the FlexPlus UI." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Step 2", "quote": "Click Reports > Events. The Events dashboard opens." }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Events dashboard exists only in the FlexPlus UI.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Note", "quote": "The classic Flex UI doesn't provide this view." }] }
+      ],
+      "outcomes": [
+        { "check": "Events dashboard opens", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Step 2", "quote": "The Events dashboard opens." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "view-event-reports-table",
+      "name": "View events in the Events dashboard table",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Reports > Events > Events",
+      "steps": [
+        "Select the Events option; all events appear in a table, one row per event"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports", "quote": "When you select the Events option, all the events" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "The table shows events for a finite date range.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports", "quote": "The table shows the events for a finite date range." }] }
+      ],
+      "outcomes": [
+        { "check": "Table shows each event with Event, Program, Day, Time, Market Product, Status, Download CSV and Dispatch Feedback", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports", "quote": "The table presents the following details and tools for each event:" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "change-events-date-range",
+      "name": "Modify the date range of the events table",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Reports > Events > date range above table > Select Range",
+      "steps": [
+        "Click the range of days above the table; the Select Range window opens",
+        "Choose one of: Last year, Three months, One month, Next three days, Today, Custom",
+        "Click Set Range"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Modify date range, step 1", "quote": "Click the range of days above the table. The Select Range window opens." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Modify date range, step 2", "quote": "Next three days" },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Modify date range, step 3", "quote": "Click Set Range." }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "view-event-details",
+      "name": "View details of an event",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Reports > Events > Events > <event ID>",
+      "steps": [
+        "Click the event ID displayed in the table; the event details window opens"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports", "quote": "click the event ID displayed in the table. The event details window opens." }
+      ],
+      "preconditions": [
+        { "needs": "event-exists-in-selected-date-range", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "View event reports", "quote": "The table shows the events for a finite date range." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "check": "Window displays event ID, day, start time, end time, duration, status, program and event template", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event details window", "quote": "The window displays the following details:" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "filter-events-by-program",
+      "name": "Filter events by program",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event", "program"],
+      "creates": [],
+      "ui_path": "Reports > Events > Programs (above the events table)",
+      "steps": [
+        "Click Programs above the events table",
+        "Select only the programs of interest",
+        "Click Submit"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Filter events", "quote": "click Programs above the events table, select only the programs of your interest, and then click Submit." }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "download-event-csv-reports",
+      "name": "Download event reports (CSV) for an event",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Reports > Events > Events > Download CSV",
+      "steps": [
+        "Click the Download CSV button against the event; the Download Report for Event window opens",
+        "Download one of: Event performance (ZIP), Aggregated Device Participation, Event notifications, 24-hour baseline",
+        "If File not found appears against the 24-hour baseline report, click Generate report and check after some time"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Table columns, Download CSV", "quote": "Clicking the Download CSV button opens the Download Report for Event window." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance", "quote": "The report is downloaded in a ZIP format." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event notifications", "quote": "Shows records of notifications sent to the email address or phone numbers of event participants." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "24-hour baseline", "quote": "click Generate report, and then check after some time." }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Table columns, Download CSV", "quote": "Download CSV: Clicking the Download CSV button opens the Download Report for Event window." }] },
+        { "needs": "aggregated-device-participation-report-enabled-for-tenant", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation, Note", "quote": "If you need this report, contact your Uplight Flex Client Success representative." }] }
+      ],
+      "constraints": [
+        { "text": "Aggregated Device Participation covers only Google Nest, ecobee, Honeywell Home, Honeywell thermostats and Emerson Sensi thermostats.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation", "quote": "Google Nest, ecobee, Honeywell Home, Honeywell thermostats, Emerson Sensi thermostats." }] },
+        { "text": "Aggregated Device Participation is not available in all tenants.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Aggregated Device Participation, Note", "quote": "This report isn't available in all Flex tenants." }] }
+      ],
+      "outcomes": [
+        { "check": "Event performance report downloads as ZIP with per-device participation details", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Event performance", "quote": "The report is downloaded in a ZIP format." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "use-dispatch-feedback",
+      "name": "View dispatch feedback for an event",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Reports > Events > Events > dispatch feedback > Dispatch Feedback window",
+      "steps": [
+        "Click dispatch feedback against the event in the events table; the Dispatch Feedback window opens (Summary section and Details section)",
+        "Optionally use the Source filter to sort statuses by device types",
+        "Click the hyperlink on the source in a row; the Dispatch Feedback Details window opens and its Description field reveals the cause of a failure"
+      ],
+      "evidence": [
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, step 1", "quote": "Click dispatch feedback against the event in the events table. The Dispatch Feedback window opens." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, step 1", "quote": "Use the Source filter to sort statuses by device types." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, step 2", "quote": "Click the hyperlink on the source in a row. The Dispatch Feedback Details window opens." },
+        { "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, step 2", "quote": "The Description field in the window field reveals the cause of a failure." }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, step 1", "quote": "Click dispatch feedback against the event in the events table." }] }
+      ],
+      "constraints": [
+        { "text": "Available only for a subset of supported device models; not shown for DERs such as batteries, CHPs and solar PV systems.", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback, Note", "quote": "Dispatch feedback is available only for a subset of supported device models." }] }
+      ],
+      "outcomes": [
+        { "check": "Shows alerts from failed dispatches and success messages for successfully dispatched devices", "evidence": [{ "file": "src/docs/prog/flexplus/event_dashboard_newui.md", "locator": "Dispatch feedback intro", "quote": "You can also see success messages for devices that were successfully dispatched by Flex." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The page says 'The dashboard presents the following two options:' but only the Events option ('View event reports') is described; the second option is not documented.",
+    "Path 'Reports > Events' here differs from 'Dashboard > DR Management > Events' in prog/dr_event_flexplus/events_inv.md; whether they are the same view is not documented. Status values also differ (past, canceled, pending, idle, active here vs completed, canceled, deleted, idle, pending, active there). Not resolved.",
+    "Table column named 'Dispatch Feedback' and the lowercase 'dispatch feedback' control are used interchangeably; exact UI label not confirmed.",
+    "Doc errors in source: the aggregated-report note repeats 'isn't available in all Flex tenants.' twice; 'Actual use status' text carries a stray pipe character after 'pending'; 'charactiristcs' is misspelled; the Dispatch Feedback section anchor '#Dispatch-feedback' is referenced.",
+    "Whether the page's 'past' status corresponds to 'completed' used elsewhere is not documented.",
+    "No API operation is named on this page; permissions for viewing or downloading reports are not documented."
+  ]
+}

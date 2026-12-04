@@ -1,0 +1,327 @@
+{
+  "source": "src/docs/apis/events-v3.md",
+  "title": "events",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "event",
+      "fields": [
+        { "name": "id", "required": null, "type": "string", "rule": "Unique event ID (sortable).", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, sort row", "quote": "id (unique event ID)" }] },
+        { "name": "type", "required": null, "type": "string", "rule": "Resource type; example events.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Response body", "quote": "\"type\": string" }] },
+        { "name": "attributes.start_time", "required": null, "type": "datetime", "rule": "Event start time in ISO 8601 format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Request body bullets", "quote": "The event start time in the ISO 8601 format" }] },
+        { "name": "attributes.end_time", "required": null, "type": "datetime", "rule": "Event end time in ISO 8601 format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Request body bullets", "quote": "The event end time in the ISO 8601 format" }] },
+        { "name": "attributes.status", "required": null, "type": "string", "rule": "Event status; the example shows COMPLETED; allowed values not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Example response", "quote": "\"status\": \"COMPLETED\"" }] },
+        { "name": "attributes.program_id", "required": null, "type": "string", "rule": "Unique ID of the program that dispatched the event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, sort row", "quote": "the unique ID of the program that dispatched the event" }] }
+      ]
+    },
+    {
+      "id": "resource_baseline",
+      "fields": [
+        { "name": "id", "required": true, "type": "string", "rule": "Unique ID of the resource.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row id", "quote": "The unique ID of the resource" }] },
+        { "name": "type", "required": true, "type": "string", "rule": "Must always be resource_baselines.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row type", "quote": "This parameter must always be set to resource_baselines." }] },
+        { "name": "baseline_name", "required": true, "type": "string", "rule": "Name of the baseline method; example XofY.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row baseline_name", "quote": "The name of the baseline method." }] },
+        { "name": "assignment_lock", "required": null, "type": "boolean", "rule": "Appears in the request skeleton but is not described in the parameters table.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body", "quote": "\"assignment_lock\": boolean" }] },
+        { "name": "resource_type", "required": true, "type": "string", "rule": "Type of the resource: ParticipantAccount, ServicePoint or Device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row resource_type", "quote": "The type of the resource (ParticipantAccount, ServicePoint, or Device)" }] }
+      ]
+    },
+    {
+      "id": "event_report",
+      "fields": [
+        { "name": "report_data.baseline_values_kwh", "required": null, "type": "array", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"baseline_values_kwh\": array" }] },
+        { "name": "report_data.actual_shed_values_kwh", "required": null, "type": "array", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"actual_shed_values_kwh\": array" }] },
+        { "name": "report_data.timestamps", "required": null, "type": "array", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"timestamps\": array" }] },
+        { "name": "report_data.actual_load_shed_kwh", "required": null, "type": "float", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"actual_load_shed_kwh\": float" }] },
+        { "name": "report_data.actual_load_shed_pct", "required": null, "type": "float", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"actual_load_shed_pct\": float" }] },
+        { "name": "report_data.actual_load_shed_per_meter_kwh", "required": null, "type": "float", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"actual_load_shed_per_meter_kwh\": float" }] },
+        { "name": "report_data.total_energy_reduction_kwh", "required": null, "type": "float", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"total_energy_reduction_kwh\": float" }] },
+        { "name": "report_data.actual_meter_count", "required": null, "type": "int", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"actual_meter_count\": int" }] },
+        { "name": "report_data.opted_out_resources", "required": null, "type": "int", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"opted_out_resources\": int" }] },
+        { "name": "report_data.last_updated_at", "required": null, "type": "datetime", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"last_updated_at\": datetime" }] },
+        { "name": "report_data.timeseries_interval_sec", "required": null, "type": "int", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"timeseries_interval_sec\": int" }] },
+        { "name": "report_data.event_start", "required": null, "type": "datetime", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"event_start\": datetime" }] },
+        { "name": "report_data.event_end", "required": null, "type": "datetime", "rule": "Returned in the event report; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response body", "quote": "\"event_end\": datetime" }] }
+      ]
+    },
+    {
+      "id": "event_performance_report_row",
+      "fields": [
+        { "name": "Device Identifier", "required": null, "type": "string", "rule": "Unique ID of the device that participated in the event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Unique ID of the device that participated in the event." }] },
+        { "name": "Device Model", "required": null, "type": "string", "rule": "The model of the device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The model of the device." }] },
+        { "name": "MAC ID", "required": null, "type": "string", "rule": "MAC ID of the device; no value if added without a MAC ID.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "No value appears if the device was added to Flex without specifying a MAC ID." }] },
+        { "name": "Service ID", "required": null, "type": "string", "rule": "Service ID of the service point that contains the device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The service ID of the service point that contains the device." }] },
+        { "name": "Account ID", "required": null, "type": "string", "rule": "Account ID of the account that contains the device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The account ID of the account that contains the device." }] },
+        { "name": "Parent Account ID", "required": null, "type": "string", "rule": "Account ID of the parent account, if any.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The account ID of the parent account of the account (if the account belongs to a parent account)." }] },
+        { "name": "DR Event Received", "required": null, "type": "string", "rule": "Indicates if the device received this event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Indicates if the device received this event." }] },
+        { "name": "Device Opt Out Time", "required": null, "type": "string", "rule": "Time when a device opted out of the event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Time when a device opted out of the event." }] },
+        { "name": "Participation Status", "required": null, "type": "string", "rule": "Whether a device completely participated or opted out.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Device participation status (whether a device completely participated in the device or opted out of it)." }] },
+        { "name": "Participation Duration (Minutes)", "required": null, "type": "number", "rule": "Duration of participation; equals event duration if the device did not opt out after start.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The duration for which the device participated in the event." }] },
+        { "name": "Participation Start Time", "required": null, "type": "string", "rule": "When the device started participating.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The time when the device started participating in the event." }] },
+        { "name": "Participation End Time", "required": null, "type": "string", "rule": "When the device stopped participating.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The time when the device stopped participating in the event." }] },
+        { "name": "Actual use (kwh)", "required": null, "type": "number", "rule": "Actual energy (kWh) used by the device during the event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Actual energy (kWh) used by the device during the event." }] },
+        { "name": "Actual use status", "required": null, "type": "string", "rule": "Whether the event was completed or is pending.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Indicates if the event was completed or is in the pending state." }] },
+        { "name": "Baseline use (kwh)", "required": null, "type": "number", "rule": "Load baseline of the device during the event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The load baseline of the device during the course of the event." }] },
+        { "name": "Reduction achieved (kWh)", "required": null, "type": "number", "rule": "Load reduction achieved in kWh.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Load reduction achieved by the device (in kWh) during the event." }] },
+        { "name": "Reduction achieved (kW)", "required": null, "type": "number", "rule": "Load reduction achieved in kW.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Load reduction achieved by the device (in kW) during the event." }] },
+        { "name": "Capacity Commitment (kW)", "required": null, "type": "number", "rule": "Capacity commitment value of the device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Capacity commitment value of the device." }] },
+        { "name": "Baseline Name", "required": null, "type": "string", "rule": "Name of the M&V baseline profile configured for the device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The name of the M&V baseline profile configured in Flex for the device." }] },
+        { "name": "Baseline Method", "required": null, "type": "string", "rule": "M&V baseline method used for the device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The M&V baseline method used for the device." }] },
+        { "name": "Time Zone", "required": null, "type": "string", "rule": "Time zone configured for the program.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "The time zone configured for the program." }] },
+        { "name": "Notes", "required": null, "type": "string", "rule": "Additional information provided by the Flex user while scheduling the event.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body table", "quote": "Additional information provided by the Flex user while scheduling the event." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-view-all-events",
+      "name": "View all events (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": [
+        "Send a GET request to /api/v3/events with Accept set to application/vnd.api+json",
+        "Optionally set page[size], page[number] and sort query parameters",
+        "Use the links section to view the next page"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Header table", "quote": "Accept| application/vnd.api+json" }] },
+        { "name": "page[size]", "in": "query", "required": false, "type": "integer", "description": "Number of events on a single page; default 20; example 10.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Request parameters, row page[size]", "quote": "The number of events displayed on a single page." }] },
+        { "name": "page[number]", "in": "query", "required": false, "type": "integer", "description": "The specific page to view; default 1; example 15.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Request parameters, row page[number]", "quote": "The specific page in the series of pages that you want to view." }] },
+        { "name": "sort", "in": "query", "required": false, "type": "string", "description": "Ascending sort on id, program_id or start_time; prefix with - for descending; default id; example id, -program_id.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Request parameters, row sort", "quote": "start_time (event start time of the event in the ISO 8601 format)" }] }
+      ],
+      "preconditions": [
+        { "needs": "basic-authentication", "basis": "stated", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Authentication", "quote": "Basic Authentication is required to use the events APIs." }] },
+        { "needs": "user-with-webservices-role", "basis": "stated", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Authentication", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ],
+      "constraints": [
+        { "text": "Output is paginated; without page size and number, events are arranged in sets of 20 and the first page is shown.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, row page[number]", "quote": "Flex arranges all the events in the sets of 20 events, and then shows the first page with the first 20 events." }] },
+        { "text": "A maximum of 100 items per page is stated.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, row page[size]", "quote": "You can view up to 100 devices on a page." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; data array of events with start_time, end_time, status, program_id.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View all events", "quote": "You can view all the events with the help of the GET request." }]
+    },
+    {
+      "id": "legacy-v3-search-events",
+      "name": "Search events (legacy v3)",
+      "api_path": "POST https://<fqdn>/api/v3/events/search",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": [
+        "Send a POST request to /api/v3/events/search with Accept and Content-Type set to application/vnd.api+json",
+        "Set start_time, end_time or program_id in a search object in the request body"
+      ],
+      "parameters": [
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Header table", "quote": "Accept| application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Header table", "quote": "Content-Type|application/vnd.api+json" }] },
+        { "name": "search.start_time", "in": "body", "required": false, "type": "datetime", "description": "The event start time in the ISO 8601 format", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Request body bullets", "quote": "The event start time in the ISO 8601 format" }] },
+        { "name": "search.end_time", "in": "body", "required": false, "type": "datetime", "description": "The event end time in the ISO 8601 format", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Request body bullets", "quote": "The event end time in the ISO 8601 format" }] },
+        { "name": "search.program_id", "in": "body", "required": false, "type": "string", "description": "Program ID; the bullet is labelled id: The unique ID of a program.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Request body bullets", "quote": "The unique ID of a program" }] }
+      ],
+      "preconditions": [
+        { "needs": "user-with-webservices-role", "basis": "stated", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Authentication", "quote": "The user accessing the APIs must have the Webservices user role." }] }
+      ],
+      "constraints": [
+        { "text": "The response is paginated with links self, first, prev, next, last.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Response", "quote": "As the response of this request is paginated" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Search events", "quote": "search and retrieve events by specifying event start time, event end time, or program ID in the request body" }]
+    },
+    {
+      "id": "legacy-v3-view-event",
+      "name": "View the details of a specific event (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id} with Accept set to application/vnd.api+json"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": null, "type": "string", "description": "ID of the event; no description documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the details of a specific event, request line", "quote": "GET https://<fqdn>/api/v3/events/{event_id}" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the details of a specific event, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the details of a specific event", "quote": "You can view the details of a specific event with the help of the GET request." }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the details of a specific event, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the details of a specific event, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the details of a specific event", "quote": "You can view the details of a specific event" }]
+    },
+    {
+      "id": "legacy-v3-view-event-accounts",
+      "name": "View the accounts associated with a given event (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}/accounts",
+      "operates_on": ["event", "account"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id}/accounts with Accept set to application/vnd.api+json"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": null, "type": "string", "description": "ID of the event; example E1_PR1021_20191214.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the accounts associated with a given event, request line", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/accounts" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the accounts associated with a given event, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the accounts associated with a given event", "quote": "You can view the details of accounts associated with a specific event" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the accounts associated with a given event, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the accounts associated with a given event, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the accounts associated with a given event", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/accounts" }]
+    },
+    {
+      "id": "legacy-v3-view-event-service-points",
+      "name": "View the service points associated with a given event (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}/service_points",
+      "operates_on": ["event", "service_point"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id}/service_points with Accept set to application/vnd.api+json"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": null, "type": "string", "description": "ID of the event; example E1_PR1021_20191214.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the service points associated with a given event, request line", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/service_points" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the service points associated with a given event, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the service points associated with a given event", "quote": "You can view the details of service points associated with a specific event" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the service points associated with a given event, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the service points associated with a given event, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the service points associated with a given event", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/service_points" }]
+    },
+    {
+      "id": "legacy-v3-view-event-devices",
+      "name": "View the devices associated with a given event (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}/devices",
+      "operates_on": ["event", "device"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id}/devices with Accept set to application/vnd.api+json"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": null, "type": "string", "description": "ID of the event; example E1_PR1021_20191214.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event, request line", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/devices" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event", "quote": "You can view the details of the actively subscribed devices in a specific event" }] }
+      ],
+      "constraints": [
+        { "text": "Only actively subscribed devices in the event are covered.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event", "quote": "actively subscribed devices in a specific event" }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the devices associated with a given event", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/devices" }]
+    },
+    {
+      "id": "legacy-v3-view-event-report",
+      "name": "View event reports (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}/report",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id}/report with Accept set to application/vnd.api+json", "Read EventReport.report_data from the response"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": null, "type": "string", "description": "ID of the event; example example_event_id_flex032020.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Request", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/report" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports", "quote": "You can retrieve the complete details of a specific event" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful; response body EventReport with report_data.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View event reports", "quote": "You can retrieve the complete details of a specific event with the help of the GET request." }]
+    },
+    {
+      "id": "legacy-v3-view-event-baseline-method",
+      "name": "View the baseline method (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}/resources/{resource_id}/baselines",
+      "operates_on": ["event", "resource_baseline"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id}/resources/{resource_id}/baselines with Accept set to application/vnd.api+json"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": null, "type": "string", "description": "ID of the event; required status not documented for GET.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the baseline method, Request", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/resources/{resource_id}/baselines" }] },
+        { "name": "resource_id", "in": "path", "required": null, "type": "string", "description": "ID of the resource; required status not documented for GET.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the baseline method, Request", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/resources/{resource_id}/baselines" }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the baseline method, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-with-primary-subscribers-and-resource", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the baseline method", "quote": "view the baseline method of the primary subscribers of an event" }] }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the baseline method", "quote": "You can view the baseline method of the primary subscribers of an event with the help of the GET request." }]
+    },
+    {
+      "id": "legacy-v3-update-event-baseline-method",
+      "name": "Update the baseline method (legacy v3)",
+      "api_path": "PATCH https://<fqdn>/api/v3/events/{event_id}/resources/{resource_id}/baselines",
+      "operates_on": ["event", "resource_baseline"],
+      "creates": [],
+      "steps": [
+        "Send a PATCH request to /api/v3/events/{event_id}/resources/{resource_id}/baselines with Accept and Content-Type set to application/vnd.api+json",
+        "Set data.id, data.type (resource_baselines), baseline_name and resource_type in the body"
+      ],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": true, "type": "string", "description": "The unique ID of the event. Example E_resi_20200110.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request parameters, row event_id", "quote": "The unique ID of the event." }] },
+        { "name": "resource_id", "in": "path", "required": true, "type": "string", "description": "The unique ID of the resource. Example acct_20191011.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request parameters, row resource_id", "quote": "The unique ID of the resource." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Header table", "quote": "Accept| application/vnd.api+json" }] },
+        { "name": "Content-Type", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Header table", "quote": "Content-Type|application/vnd.api+json" }] },
+        { "name": "data.id", "in": "body", "required": true, "type": "string", "description": "The unique ID of the resource. Example acct_20191011.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row id", "quote": "The unique ID of the resource" }] },
+        { "name": "data.type", "in": "body", "required": true, "type": "string", "description": "Must always be resource_baselines.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row type", "quote": "This parameter must always be set to resource_baselines." }] },
+        { "name": "data.attributes.baseline_name", "in": "body", "required": true, "type": "string", "description": "The name of the baseline method. Example XofY.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row baseline_name", "quote": "The name of the baseline method." }] },
+        { "name": "data.attributes.resource_type", "in": "body", "required": true, "type": "string", "description": "ParticipantAccount, ServicePoint or Device.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body parameters, row resource_type", "quote": "The type of the resource (ParticipantAccount, ServicePoint, or Device)" }] },
+        { "name": "data.attributes.assignment_lock", "in": "body", "required": null, "type": "boolean", "description": "Shown in the request skeleton only; not described.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, Request body", "quote": "\"assignment_lock\": boolean" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-with-primary-subscribers-and-resource", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method", "quote": "update the baseline method of the primary subscribers of an event" }] }
+      ],
+      "constraints": [
+        { "text": "API clients must not assign incorrect default values to header keys.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method, NOTE under Header", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "Update the baseline method", "quote": "You can update the baseline method of the primary subscribers of an event with the help of the PATCH request." }]
+    },
+    {
+      "id": "legacy-v3-view-event-performance-report",
+      "name": "View the event performance report (legacy v3)",
+      "api_path": "GET https://<fqdn>/api/v3/events/{event_id}/performance_report",
+      "operates_on": ["event"],
+      "creates": [],
+      "steps": ["Send a GET request to /api/v3/events/{event_id}/performance_report with Accept set to application/vnd.api+json", "Read the comma-separated, multi-row response in which each row represents a device that participated"],
+      "parameters": [
+        { "name": "event_id", "in": "path", "required": true, "type": "string", "description": "The unique ID of the event. Example E_resi_20200110.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Request parameters, row event_id", "quote": "The unique ID of the event." }] },
+        { "name": "Accept", "in": "header", "required": null, "type": "string", "description": "Value application/vnd.api+json; required status not documented.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Header table", "quote": "Accept| application/vnd.api+json" }] }
+      ],
+      "preconditions": [
+        { "needs": "event-exists", "basis": "implied", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report", "quote": "You can view the performance quantities of an event with a GET request." }] }
+      ],
+      "constraints": [
+        { "text": "Response is comma-separated with one row per participating device (not JSON).", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response body", "quote": "comma-separated, multi-row format where each row represent a device that participated in the event." }] }
+      ],
+      "outcomes": [
+        { "code": 200, "meaning": "Successful", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response table", "quote": "200|Successful" }] },
+        { "code": 406, "meaning": "Failed because of incorrect input or unsupported format.", "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report, Response table", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/events-v3.md", "locator": "View the event performance report", "quote": "GET https://<fqdn>/api/v3/events/{event_id}/performance_report" }]
+    }
+  ],
+  "open_questions": [
+    "Legacy v3 events API is read, search and cancel only: the page states 'The events API cannot create or update events' and points to the dr_events API (dr_events.md). The current events-v1 create page (api-ref/ops/events-v1/events-v1_create) documents POST /api/operations/v1/events to create events. Not resolved.",
+    "The intro lists 'Cancel events' as a task, but no cancel operation is documented on this page.",
+    "The intro paragraph says page[size] sets the number of 'service points' displayed per page, and the page[size] row says 'You can view up to 100 devices on a page', although the resource is events; the page[size] row also says the number per page 'matches the number specified with the page[number] parameter'. Not resolved.",
+    "Search request body bullet says 'id: The unique ID of a program' while the skeleton and parameter name is program_id.",
+    "Several operations (view event, accounts, service points, devices, baselines GET/PATCH) document no response body; the baseline GET and PATCH operations document no response codes.",
+    "The PATCH baseline skeleton includes assignment_lock, which is not described in the request body parameters table; required status of assignment_lock is not documented.",
+    "The path parameter examples wrap IDs in braces (for example {example_event_id_flex032020}), which may be a doc error.",
+    "The view event report response skeleton starts at EventReport without enclosing braces; meanings of report_data fields are not documented.",
+    "The performance report example CSV shows empty values for baseline and reduction columns and the Time Zone column in the example differs in format (GMT-08:00) from other time zone descriptors; Actual use is labelled 'Actual use (kwh)' in the table and '(kWh)' in the CSV header.",
+    "Pagination links paragraph appears only for Search events; whether the other list operations (accounts, service points, devices) are paginated is not documented.",
+    "Authentication requirements stated: Basic Authentication and Webservices role; whether they apply identically to the current events-v1 API is not documented."
+  ]
+}

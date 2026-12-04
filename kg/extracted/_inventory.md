@@ -59,7 +59,7 @@ Counted on the filesystem on 2026-12-03. `N/M` is extracted outputs / source fil
 | `api-ref/ops/**/*.md` | 74/74 |
 | `api-ref/*.md` (root, non-recursive) | 4/4 |
 | `api-ref/**/*.md` total | 182/182 (evidence-verified by an independent validator) |
-| `docs/**/*.md` | 1/453 |
+| `docs/**/*.md` | 55/453 (1 release notes + 54 Markdown-only pages extracted in post-stage-8 step 1; 398 are generated renditions of DITA topics already extracted; 1 nested DITA export excluded) |
 
 `api-ref/specification/flex_apis.yaml` has one aggregate output (`flex_apis.yaml.json`, regenerated 2026-12-03 by deterministic parse): 96 path templates and 138 operation records; it is not a per-topic `.md.json` output and is excluded from the table above. The single `docs/` output is `docs/release_notes.md`; the other 452 `docs/` Markdown files are generated/support material that has not been inventoried for extraction scope beyond this count.
 

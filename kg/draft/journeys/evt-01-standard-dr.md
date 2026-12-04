@@ -102,6 +102,20 @@ flowchart TD
 | CONSTRAINT firstalert-one-event-at-a-time | First Alert supports only one event at a time (none idle, pending, or active). | “schedule a new event only when no other events exist in the idle, pending, or active state”; first_alert/dispatch.dita | stated | high | [ ] approve [ ] reject [ ] needs-info | Stage 2e. Consecutive-event interval is an unresolved conref (#residio-cons-event-gap). |
 | CONSTRAINT eaton-classic-dispatch-rules | Eaton dispatch is documented only in the classic UI: cycle period 30/15 min, event duration must divide into ≥2 full cycles or dispatch fails, criticality 0–255 — no FlexPlus branch exists. | “Flex doesn't round up the event duration with cycle counts if the event duration isn't completely divisible by the provided cycle period.”; eaton/dispatch.dita | stated (classic topic) | medium | [ ] approve [ ] reject [ ] needs-info | Stage 2e. FlexPlus dispatch not documented — gap in gaps.md; failure behavior makes this high-risk for SME review. |
 
+## Post-stage-8 step 1 (2026-12-04): Markdown wording of the scheduling and template pages (documented alternative; conflicts, not resolutions)
+
+Sources: [schedule_fp.md](../../../documentation/src/docs/prog/dr_event_flexplus/schedule_fp.md), [flexplus_evnt_tmplts.md](../../../documentation/src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md), [_index.md](../../../documentation/src/docs/prog/dr_event_flexplus/_index.md). Graph nodes `fp-schedule-dr-event-md` and `fp-event-template-create-md` (proposed). **No step, prerequisite or order above was changed**; the DITA-derived steps stay as written.
+
+| Point | DITA-derived wording (existing steps) | Markdown wording (this stage) |
+|---|---|---|
+| Scope | Separate topics: without templates and with templates | One page for both flows; title "Schedule DR events in the FlexPlus UI" |
+| Without-template path | `Dashboard > DR Management > Programs > Schedule Event > Continue without template` | `Dashboard > DR Management > Programs > Schedule Event` (green arrow) `> Resources > Control Strategy > Notifications > Summary > Publish`; a "Create draft event?" prompt; no "Continue without template" step |
+| With-template path | Existing steps above | `Schedule Event (Template)` (blue arrow) `> Select Event Template > Schedule from Template > Summary > Publish`; no Resources, Control Strategy or Notifications screens shown |
+| Create a template | `Event Templates > Add template` | `Event Templates > + (plus icon) > Select Program`; page stops there |
+| Program type limit | (existing page) | "relevant only for demand response programs" (type `DR-`); not for VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs |
+
+Prerequisites stated on the Markdown page: a DR program visible to the user (application administrators see all programs; users with restricted privileges see programs tied to their profile); resources subscribed to the program (implied, medium, "include all the resources that are subscribed to this program"); an existing template for the with-template flow (implied, medium). Not documented: whether Publish dispatches the event, the event stage afterwards, what a "draft event" allows, which roles may schedule, whether the template pre-populates the tabs, and how the beta DR Management dashboard is enabled. The page says the dashboard is for DR programs only yet shows all tenant programs "indiscriminately" (extractor note; not resolved). See [gaps.md](../gaps.md) and SME-106 to SME-108.
+
 ## Open questions
 
 - Is Publish the dispatch moment, or are signals sent at event start? Which stage follows Publish?

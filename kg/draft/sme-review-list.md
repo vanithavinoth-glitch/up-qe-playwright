@@ -7,7 +7,7 @@
 2. Per question: answer by number (for example "SME-014: ..."). One answer may close several journeys.
 3. Priority is carried unchanged from gaps.md. Where rows were merged, the highest priority of the merged rows is used.
 
-**Counts** (105 questions; see the end of this file for the verification note).
+**Counts** (119 questions: 105 from stage 8 plus 14 added in post-stage-8 step 1, 2026-12-04; see the end of this file for the verification note).
 
 | Group | High | Medium | Low | Total |
 |---|---:|---:|---:|---:|
@@ -18,7 +18,8 @@
 | 5. Admin (ADM-01 to ADM-03) | 2 | 9 | 1 | 12 |
 | 6. API / OpenAPI cross-check | 0 | 5 | 0 | 5 |
 | 7. Extraction and source documentation errors | 2 | 10 | 5 | 17 |
-| **Total** | **19** | **68** | **18** | **105** |
+| 8. Post-stage-8 step 1 additions (docs Markdown, SME-106 to SME-119) | 0 | 12 | 2 | 14 |
+| **Total** | **19** | **80** | **20** | **119** |
 
 Two gap rows have no question: "Classic-only upload content excluded (stage 7a)" and "Classic-only flex2020 content excluded (stage 7b)". They record exclusions (see the catalog) and are not listed here.
 
@@ -162,6 +163,29 @@ Two gap rows have no question: "Classic-only upload content excluded (stage 7a)"
 | SME-104 | Is the truncated "Alternatively" content in the FAQ topics missing from the source? | Low | Candidate (no ID); faq | FAQ topics malformed (stage 7c) |
 | SME-105 | The graph evidence items listed as unrepaired in stage 7c were repaired in stage 8 (24 items). Confirm that no further evidence quotes need correcting or removing. | Low | Graph (all journeys) | Graph evidence attribution not repaired (stage 7c) |
 
+## 8. Post-stage-8 step 1 additions (docs Markdown pages, 2026-12-04)
+
+Numbering continues from SME-105; nothing renumbered. Sources are the gaps.md rows of the same date.
+
+| No. | Question | Priority | Journeys | Source (gaps.md row) |
+|---|---|---|---|---|
+| SME-106 | Which scheduling wording is correct for FlexPlus: the DITA path (`Schedule Event > Continue without template`) or the Markdown path (green arrow under Schedule Event, "Create draft event?" prompt, blue Schedule Event (Template) arrow)? Is the with-template flow really without Resources, Control Strategy and Notifications screens? Which page title and template path (`Add template` vs plus icon) is current? | Medium | EVT-01 | FlexPlus event scheduling: Markdown vs DITA wording (post-stage-8 step 1) |
+| SME-107 | Does Publish dispatch the event? What stage does the event have afterwards, what does a "draft event" allow, and which roles may schedule events? | Medium | EVT-01 | FlexPlus event scheduling: Markdown vs DITA wording (post-stage-8 step 1) |
+| SME-108 | How does a tenant get the beta DR Management dashboard, and why does the dashboard (documented as DR-only) show all tenant programs? | Medium | EVT-01, EVT-05 | DR Management dashboard enablement and DR-only note (post-stage-8 step 1) |
+| SME-109 | Are `Reports > Events` and `Dashboard > DR Management > Events` the same view? Does "past" equal "completed", and does "deleted" exist as a status? What is the second option of the Events dashboard? | Medium | EVT-05, MM-03 | Events dashboard vs events inventory: path and status lists (post-stage-8 step 1) |
+| SME-110 | customer_data REST upload: which record types are supported beyond `A` and `D`, what HTTP codes does it return, is `version:v3,,,` required for device files, is `username` a form field, and is the API still supported? | Medium | S-08 | Legacy customer_data page vs DITA uploading topic (post-stage-8 step 1) |
+| SME-111 | Are the legacy v3 REST APIs (accounts, contacts, service points, devices, programs, subscriptions, events, dr_events) still supported next to `/api/configuration/v1` and `/api/operations/v1`, and which tenants use them? | Medium | S-01, S-03, S-04, SET-02, EVT-06 | Legacy v3 APIs vs current APIs (post-stage-8 step 1) |
+| SME-112 | Which legacy-vs-current differences are real: `start_date` required (subscriptions), `market_product_id` required (absolute power events), `time_zone` (programs), response codes 201/200/406/400/422, the `utility_program_uid` description, and the legacy cancel 201/400? | Medium | S-03, S-04, SET-02, EVT-06 | Legacy v3 APIs vs current APIs (post-stage-8 step 1) |
+| SME-113 | Are these legacy page errors typos: `/api/v3/devicess/` (double s), `{subscription_id|` in the view and update paths, 201 for GET and search, the accounts v3 group page listing only three operations, the contacts page naming "accounts APIs", and no contacts entry in the legacy table of contents? | Low | SET-02, S-04, S-01 | Legacy v3 page typos (post-stage-8 step 1) |
+| SME-114 | FAQ and Troubleshooting: why does the "pipe-delimited" FAQ answer talk about .zip files and a 10 MB limit; which API failure message maps to which device status in the dispatch failure list; and is the coincident peak email entry misplaced under SMS? | Medium | S-08, EVT-01 | FAQ and troubleshooting source issues (post-stage-8 step 1) |
+| SME-115 | SMS: which names are right for the templates (Help and Unsubscribe vs opt in, Message Templates vs Messaging Templates), which keywords are valid (help/info/stop/end/cancel/unsubscribe/quit vs "HELP, INFO or any other variable"), and where is the Message Templates page in the UI? | Medium | ADM-03 (not named on the page) | SMS and message template naming (post-stage-8 step 1) |
+| SME-116 | Planning Optimizer tenant settings (Exact Delivery, Flex Forecast Horizon, Planning Horizon, Planning Interval, Optimization Frequency): what are the allowed values and units, and does this page belong to the Plan Flex or Planning Optimizer API flow? | Medium | S-10 (not named on the page) | Planning Optimizer tenant settings (post-stage-8 step 1) |
+| SME-117 | Alerts dashboard and FlexPlus Messaging: does "new Flex UI" mean FlexPlus, how is an alert status changed, and what are the remaining steps and template types for Add Message Template? | Medium | ADM-03, MM-01 (not named on the pages) | Alerts dashboard and Messaging pages (post-stage-8 step 1) |
+| SME-118 | Grid asset, DER DLC and ecobee Grid Resiliency: where are onboarding and dispatch documented, where does exactly 1 MW fall between SCADA and the other schemes, and where is the DER DLC message delivered? | Medium | SET-02, EVT-01 | Device pages that promise more than they document (post-stage-8 step 1) |
+| SME-119 | Is the zero-byte `docs/data_model.md` a placeholder for `docs/intro/data_model.md`, and which product brand (AutoGrid or Uplight) is current across the docs Markdown pages? | Low | All journeys | Zero-byte data_model.md and branding (post-stage-8 step 1) |
+
 ## Verification note
+
+Post-stage-8 step 1 (2026-12-04): 14 rows (SME-106 to SME-119) were added in section 8 and the count table was updated by adding row 8 and recomputing the totals (19 High, 80 Medium, 20 Low = 119). Rows above were not changed.
 
 The counts in the header table were produced by counting the Priority column of each group's table in this file (see the stage 8 report). gaps.md was not edited in this pass: its header sentence ("All 21 catalog entries") and "Coverage Limits and Exclusions" bullets still carry earlier-stage figures and need a refresh (listed as Pending in the stage 8 report).

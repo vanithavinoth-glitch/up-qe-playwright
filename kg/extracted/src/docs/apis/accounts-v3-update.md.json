@@ -1,0 +1,93 @@
+{
+  "source": "src/docs/apis/accounts-v3-update.md",
+  "title": "Update an account",
+  "variants": { "ui": "api" },
+  "entities": [
+    {
+      "id": "account",
+      "fields": [
+        { "name": "attributes (see create page)", "required": "not documented", "type": "object", "rule": "Parameter descriptions are delegated to the create page.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body, note", "quote": "For the descriptions of the parameters, see" }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "legacy-v3-update-account",
+      "name": "Update an account (legacy v3)",
+      "api_path": "PATCH /api/v3/accounts/{account_id}",
+      "operates_on": ["account"],
+      "creates": [],
+      "steps": [
+        "Send PATCH to https://<fqdn>/api/v3/accounts/{account_id} with Content-Type and Accept set to application/vnd.api+json.",
+        "Provide a JSON body with data.id, data.type and data.attributes to change."
+      ],
+      "parameters": [
+        { "name": "account_id", "in": "path", "required": "not documented", "type": "string", "description": "ID of the account to update.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request line", "quote": "https://<fqdn>/api/v3/accounts/{account_id}" }] },
+        { "name": "Content-Type", "in": "header", "required": "not documented", "type": "string", "description": "Value application/vnd.api+json.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Header table, row Content-Type", "quote": "application/vnd.api+json" }] },
+        { "name": "Accept", "in": "header", "required": "not documented", "type": "string", "description": "Value application/vnd.api+json.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Header table, row Accept", "quote": "application/vnd.api+json" }] },
+        { "name": "data.id", "in": "body", "required": "not documented", "type": "string", "description": "Not described on this page.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"id\": string," }] },
+        { "name": "data.type", "in": "body", "required": "not documented", "type": "string", "description": "Not described on this page.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"type\": string," }] },
+        { "name": "attributes.account_name", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"account_name\": string," }] },
+        { "name": "attributes.parent_account_id", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"parent_account_id\": string," }] },
+        { "name": "attributes.last_move_in_date", "in": "body", "required": "not documented", "type": "datetime", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"last_move_in_date\": datetime," }] },
+        { "name": "attributes.street", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"street\": string\"," }] },
+        { "name": "attributes.zip", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"zip\": string," }] },
+        { "name": "attributes.city", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"city\": string," }] },
+        { "name": "attributes.country", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"country\": string," }] },
+        { "name": "attributes.state", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"state\": string," }] },
+        { "name": "attributes.account_type", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"account_type\": string," }] },
+        { "name": "attributes.rate_class", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"rate_class\": string," }] },
+        { "name": "attributes.first_name", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"first_name\": string," }] },
+        { "name": "attributes.last_name", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"last_name\": string," }] },
+        { "name": "attributes.email", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"email\": string\"," }] },
+        { "name": "attributes.phone", "in": "body", "required": "not documented", "type": "string", "description": "See create page for description.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"phone\": string," }] },
+        { "name": "attributes.custom_attributes", "in": "body", "required": "not documented", "type": "object", "description": "Shown as an empty object in the template.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Request body JSON", "quote": "\"custom_attributes\": {}" }] }
+      ],
+      "preconditions": [
+        { "needs": "An existing account identified by account_id", "basis": "implied",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Intro", "quote": "You can update an account with a PATCH request." }] }
+      ],
+      "constraints": [
+        { "text": "Client programs must not assign incorrect default values to the header keys.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Header NOTE", "quote": "check and make sure that the client program does not, by default, assign incorrect values to the keys." }] }
+      ],
+      "outcomes": [
+        { "code": "201", "meaning": "Successful",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Response table, row 201", "quote": "Successful" }] },
+        { "code": "400", "meaning": "Failed because of incorrect input or unsupported format.",
+          "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Response table, row 400", "quote": "Failed because of incorrect input or unsupported format." }] }
+      ],
+      "evidence": [{ "file": "src/docs/apis/accounts-v3-update.md", "locator": "Intro", "quote": "You can update an account with a PATCH request." }]
+    }
+  ],
+  "open_questions": [
+    "Title-level: LEGACY v3 page. Current page kg/extracted/src/api-ref/config/accounts/accounts_update.md.json documents PATCH .../api/configuration/v1/accounts (no account_id in the path, bulk and single-object forms, 200); this legacy page uses PATCH /api/v3/accounts/{account_id} and documents 201.",
+    "Request body JSON has stray quote characters: \"street\": string\", and \"email\": string\",.",
+    "Page links to the anchor '#Request-body-parameters-for-creating-an-account' on the same page, but that section is on accounts-v3-create.md; the link target is therefore not on this page.",
+    "Path contains {account_id} and body contains data.id; whether they must match is not documented.",
+    "Required/optional is not documented for any body field or header key; whether partial updates are allowed is not documented beyond the PATCH verb.",
+    "Success is documented as 201 for an update; not resolved.",
+    "No response body is documented."
+  ]
+}

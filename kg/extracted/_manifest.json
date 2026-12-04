@@ -4666,6 +4666,427 @@
           "content_hash": "sha256:3c3fcb01f08e944d8c96b6866fce4ffc3ded4b1dd55924626bb7abd0d67a8c37"
         }
       ]
+    },
+    {
+      "id": 73,
+      "status": "complete",
+      "scope": "step 1 (post-stage-8 coverage extension): Markdown-only src/docs pages on FlexPlus events and dashboards (8)",
+      "validation": {
+        "files": 8,
+        "files_passing": 8,
+        "evidence_quotes": 243,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/docs/alerts_dashboard_newui.md",
+          "output": "src/docs/alerts_dashboard_newui.md.json",
+          "status": "processed",
+          "content_hash": "sha256:3ba5d50109136e394533d2ff4e22155499b050f966b89ad0241009db190236ba"
+        },
+        {
+          "source": "src/docs/dashboard.md",
+          "output": "src/docs/dashboard.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a7426e36a43cf53ee41bf8b0b722a116eed36124558b007fa081e06b8d3aa483"
+        },
+        {
+          "source": "src/docs/messaging_flexplus.md",
+          "output": "src/docs/messaging_flexplus.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a810033232b7c1f36880a46e68c849127e5a14641bcc60f01af25892b3509659"
+        },
+        {
+          "source": "src/docs/prog/dr_event_flexplus/_index.md",
+          "output": "src/docs/prog/dr_event_flexplus/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:eba5550bf0e130afc6e8b16bd0d10978c27fecc51bd6d9d25e7a5f92ff0029d4"
+        },
+        {
+          "source": "src/docs/prog/dr_event_flexplus/events_inv.md",
+          "output": "src/docs/prog/dr_event_flexplus/events_inv.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6815faa8fedcc2fc9f4fc4ba77a0a9b85f9ead0512d24144666adc810ffb87ec"
+        },
+        {
+          "source": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md",
+          "output": "src/docs/prog/dr_event_flexplus/flexplus_evnt_tmplts.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1d48aa37fba991be2015da81dd851bac93f7318a60685e1c7f4e683140e76ca2"
+        },
+        {
+          "source": "src/docs/prog/dr_event_flexplus/schedule_fp.md",
+          "output": "src/docs/prog/dr_event_flexplus/schedule_fp.md.json",
+          "status": "processed",
+          "content_hash": "sha256:502313a0e53ffd5a1f05dff8401156354541f90d3e5601caaa49d494174fbfbf"
+        },
+        {
+          "source": "src/docs/prog/flexplus/event_dashboard_newui.md",
+          "output": "src/docs/prog/flexplus/event_dashboard_newui.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6e534654a0d0b3f765042fe5af3b21368295d6a52ff06f13c7e667de771cc77f"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "status": "complete",
+      "scope": "step 1: Markdown-only src/docs pages: data model, FAQ, troubleshooting, SMS, Planning Optimizer tenant settings, grid-asset matrix, ecobee grid resiliency, DER:DLC dispatch, indexes (13)",
+      "validation": {
+        "files": 13,
+        "files_passing": 13,
+        "evidence_quotes": 314,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/docs/_index.md",
+          "output": "src/docs/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:bd94e889ea8d37d8904e1b4b7f92936131c521b2d9900aa6707255ef38049516"
+        },
+        {
+          "source": "src/docs/data_model.md",
+          "output": "src/docs/data_model.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "src/docs/devices/derdlc/dispatch.md",
+          "output": "src/docs/devices/derdlc/dispatch.md.json",
+          "status": "processed",
+          "content_hash": "sha256:81e498bc898686865db77175579db43a63792837ee8b9f5e7e40be324f49fbb5"
+        },
+        {
+          "source": "src/docs/devices/ecobee-gridresiliency/_index.md",
+          "output": "src/docs/devices/ecobee-gridresiliency/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:24a5ac65433962c738a42890bf6b27bd3c10d5ccb610c5804e9ab49ead5b29d6"
+        },
+        {
+          "source": "src/docs/devices/grid-asset/matrix.md",
+          "output": "src/docs/devices/grid-asset/matrix.md.json",
+          "status": "processed",
+          "content_hash": "sha256:3ccc7926eda46e50213746fced07c348a401307985671b7ab5e8514ea1f97e87"
+        },
+        {
+          "source": "src/docs/flex2020/optimzation_tenantsettings.md",
+          "output": "src/docs/flex2020/optimzation_tenantsettings.md.json",
+          "status": "processed",
+          "content_hash": "sha256:966bfc5449a6bc08b1d7aaa4cde5c5edba9ec16b618fa17f5553a3f0d16100db"
+        },
+        {
+          "source": "src/docs/intro/_index.md",
+          "output": "src/docs/intro/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f07eaee6424a0671cf49c6f056213b19bf54330a53a6db66980b629da53894ea"
+        },
+        {
+          "source": "src/docs/intro/data_model.md",
+          "output": "src/docs/intro/data_model.md.json",
+          "status": "processed",
+          "content_hash": "sha256:49dba239329bf8b533636c0bdd702c45fd2583482f5d42fa4e84a65eb5ffea2e"
+        },
+        {
+          "source": "src/docs/perf/_index.md",
+          "output": "src/docs/perf/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:5d9f11d51bdb246653fdd61b7149776590264677ddaa9ecfc5331bb20fa516e8"
+        },
+        {
+          "source": "src/docs/ref_topics/_index.md",
+          "output": "src/docs/ref_topics/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:c1146192d962427e91a1d7a53d8140e65337ffd87f0934560678f5ca016b3164"
+        },
+        {
+          "source": "src/docs/ref_topics/faq.md",
+          "output": "src/docs/ref_topics/faq.md.json",
+          "status": "processed",
+          "content_hash": "sha256:1022197ad42e52ca4bb6ac5b13544099042f779a3a766414d13a632eec840280"
+        },
+        {
+          "source": "src/docs/ref_topics/flex_troubleshooting.md",
+          "output": "src/docs/ref_topics/flex_troubleshooting.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6f7b6739a5213d9a64345d1b8c10dc9b1a6fecc52166e9875eb82da0113f66a0"
+        },
+        {
+          "source": "src/docs/ref_topics/sms_feature.md",
+          "output": "src/docs/ref_topics/sms_feature.md.json",
+          "status": "processed",
+          "content_hash": "sha256:bfa5fdce414fbb0dc4f4225da7fa1e0714b994386ebac986abf8eb1e1e7ff0f6"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "status": "complete",
+      "scope": "step 1: legacy v3 REST API pages: accounts, contacts, legacy API index/cover/toc (12)",
+      "validation": {
+        "files": 12,
+        "files_passing": 12,
+        "evidence_quotes": 227,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/docs/apis/_index.md",
+          "output": "src/docs/apis/_index.md.json",
+          "status": "processed",
+          "content_hash": "sha256:fbeded0a4410ae7c2486f20d1d1733ca1f56b042d7c8b8608ef468d0e9913c08"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-create.md",
+          "output": "src/docs/apis/accounts-v3-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:90a542f069baeb50fd1664c523f7672242a552a89bdc718ccad36431b4aa9090"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-del.md",
+          "output": "src/docs/apis/accounts-v3-del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:76dfc839a9f4c571eddc56f288a36406034c1c0402c779c43956ced37e5ef1af"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-search.md",
+          "output": "src/docs/apis/accounts-v3-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:6fad37f78062137eae68b11d6770c3e27c03981e06d7fef52d63f75db64b4be2"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-update.md",
+          "output": "src/docs/apis/accounts-v3-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:48dfffab29704e0a5073f37b2e2507339236c01cae6538b638a5c091611cff42"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-view.md",
+          "output": "src/docs/apis/accounts-v3-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:3cd8191526f8da03115821680377ee8ce7acd9ba3fca2daa451a6240c0e5b9d9"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-viewall.md",
+          "output": "src/docs/apis/accounts-v3-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:649ccde1bae34d2e04de0745fb0f1245220a4ffecd71d146b6e4e0fec2cab372"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3-viewevents.md",
+          "output": "src/docs/apis/accounts-v3-viewevents.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8507f53df9b1de0f68fc8480fff069df4411a79afaec6448dbda70452613d0e1"
+        },
+        {
+          "source": "src/docs/apis/accounts-v3.md",
+          "output": "src/docs/apis/accounts-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:054aba95c5d703ebe147bf9c2af698eeae94b65aecfb7cfe3a3bc9800408037b"
+        },
+        {
+          "source": "src/docs/apis/contacts-v3.md",
+          "output": "src/docs/apis/contacts-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d872ca08d679612d2330c0ad0db7d10c8b6a43c5c7bcbdc9c127dbfceefc19b9"
+        },
+        {
+          "source": "src/docs/apis/cover.md",
+          "output": "src/docs/apis/cover.md.json",
+          "status": "processed",
+          "content_hash": "sha256:71aa20752c0a00a98ba20abff41af1d7125f45ed97a61ef7a19d492d36bb4347"
+        },
+        {
+          "source": "src/docs/apis/toc.md",
+          "output": "src/docs/apis/toc.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7adc30b54c93caeddd6b9538d220cbfafcff9165419be1ad9b945ad42b9ba476"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "status": "complete",
+      "scope": "step 1: legacy v3 REST API pages: devices, programs, subscriptions (10)",
+      "validation": {
+        "files": 10,
+        "files_passing": 10,
+        "evidence_quotes": 295,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/docs/apis/devices-v3-create.md",
+          "output": "src/docs/apis/devices-v3-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:e4748f432d71820a56743f6db4bd195399e44d912088a6985df40c1843da25bd"
+        },
+        {
+          "source": "src/docs/apis/devices-v3-del.md",
+          "output": "src/docs/apis/devices-v3-del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:a29ba75fbf338f522a98902a799730c4c5db81d90ae76ecdfdc3ff30cf53ecb1"
+        },
+        {
+          "source": "src/docs/apis/devices-v3-events.md",
+          "output": "src/docs/apis/devices-v3-events.md.json",
+          "status": "processed",
+          "content_hash": "sha256:876a74c2f10501ad1a684ff16d30d30b7bc3f843f557a129011432f69e87ecfb"
+        },
+        {
+          "source": "src/docs/apis/devices-v3-search.md",
+          "output": "src/docs/apis/devices-v3-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7b38e87e8251ffc8150c9df03f7c6d4b90493bc170a36baae7e4d256fc4252fc"
+        },
+        {
+          "source": "src/docs/apis/devices-v3-update.md",
+          "output": "src/docs/apis/devices-v3-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:78c007cd5f0a4f03d5c563f677340245868c6b3d1d91ee765ba1fac9752ace77"
+        },
+        {
+          "source": "src/docs/apis/devices-v3-view.md",
+          "output": "src/docs/apis/devices-v3-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:dc0bcc29cfa7a778d079a48b7828a185a4ba933d974e1b11d3331cced0642c68"
+        },
+        {
+          "source": "src/docs/apis/devices-v3-viewall.md",
+          "output": "src/docs/apis/devices-v3-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:7456fae81dd2b333d819c7ce2a5ea5f283459df95630110e0066d4ca7a0f2b11"
+        },
+        {
+          "source": "src/docs/apis/devices-v3.md",
+          "output": "src/docs/apis/devices-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:f22884a485d44b7203b8d9c763e3155febfcebebb9473d193474eb80975079c5"
+        },
+        {
+          "source": "src/docs/apis/programs-v3.md",
+          "output": "src/docs/apis/programs-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:4729d6537500a536cfc582b8112e4aea365d0e6e1f228984a41081d18b19a81c"
+        },
+        {
+          "source": "src/docs/apis/subscriptions-v3.md",
+          "output": "src/docs/apis/subscriptions-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:61b68cab994f27e88a00c91d852a022fdb58a6e1a9ce7e31cd82f1102aac2cee"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "status": "complete",
+      "scope": "step 1: legacy v3 REST API pages: service points, events v3, customer_data (10)",
+      "validation": {
+        "files": 10,
+        "files_passing": 10,
+        "evidence_quotes": 448,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/docs/apis/customer_data.md",
+          "output": "src/docs/apis/customer_data.md.json",
+          "status": "processed",
+          "content_hash": "sha256:9c164c061f584271e5b1938bc6850bd6bccb0288d383f566f01cb707290207d3"
+        },
+        {
+          "source": "src/docs/apis/events-v3.md",
+          "output": "src/docs/apis/events-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8aee8fb265a27cde91a425a330a113569e8bf7f95fa468be0a75eca48adda57c"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-create.md",
+          "output": "src/docs/apis/service_points-v3-create.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ead5e0cd585ac5bcb994719a4e69d76c3ac384e2c6878e12687038cb4cdcc9f0"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-del.md",
+          "output": "src/docs/apis/service_points-v3-del.md.json",
+          "status": "processed",
+          "content_hash": "sha256:59ffcccb45288dff7b88e07001142150a418da9c1b77d2f8eaae392b8fdddab1"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-events.md",
+          "output": "src/docs/apis/service_points-v3-events.md.json",
+          "status": "processed",
+          "content_hash": "sha256:13f6ea66f6785c14ebd673b6d785dc14eccf9b0fd1226bae3fba248d5819006f"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-search.md",
+          "output": "src/docs/apis/service_points-v3-search.md.json",
+          "status": "processed",
+          "content_hash": "sha256:8969a3b74ed6e8f2eb41dbcfc4c61cf31cb48d7711d65ddf7ce2893f278a2812"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-update.md",
+          "output": "src/docs/apis/service_points-v3-update.md.json",
+          "status": "processed",
+          "content_hash": "sha256:256e8d2105149db364bc3b83c578babed3be785fd455daba011be69a9bf4344c"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-view.md",
+          "output": "src/docs/apis/service_points-v3-view.md.json",
+          "status": "processed",
+          "content_hash": "sha256:94e7f9585c2c3a6585cbf11acc62d43e3d4c2821f257e28023bca22ecee527b2"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3-viewall.md",
+          "output": "src/docs/apis/service_points-v3-viewall.md.json",
+          "status": "processed",
+          "content_hash": "sha256:d2d55c94ca3d31dfad74d43ac2c0df68920b5900dff4081ae39ead4a90a79c5b"
+        },
+        {
+          "source": "src/docs/apis/service_points-v3.md",
+          "output": "src/docs/apis/service_points-v3.md.json",
+          "status": "processed",
+          "content_hash": "sha256:cb1badffd66de3ab82aef84f9fd18b7f5625b14f6e1821182a7ff7134f2072e3"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "status": "complete",
+      "scope": "step 1: legacy dr_events API page (1)",
+      "validation": {
+        "files": 1,
+        "files_passing": 1,
+        "evidence_quotes": 181,
+        "quotes_not_found": 0,
+        "empty_evidence": 0
+      },
+      "topics": [
+        {
+          "source": "src/docs/apis/dr_events.md",
+          "output": "src/docs/apis/dr_events.md.json",
+          "status": "processed",
+          "content_hash": "sha256:ff6eaf17c6a6845946975584764a91538d0a9d711b356adb59ad8b062fa25c1f"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "status": "exclusions-recorded",
+      "scope": "step 1 exclusions",
+      "topics": [
+        {
+          "source": "src/docs/apis/ndita/src/docs/apis/dr_events.md",
+          "status": "excluded",
+          "reason": "DITA XML export saved with a .md name (generated, sits beside ndita_exp.dita/.ditamap); user approved skipping it on 2026-12-04"
+        }
+      ],
+      "note": "The other 398 src/docs Markdown files have an xmlsrc DITA twin and are covered through the DITA extraction (not diffed against it)."
     }
   ],
   "coverage": {
@@ -4803,6 +5224,11 @@
       "extracted": 68,
       "excluded_templates_and_uncited": 2,
       "classic_prog_excluded": 27
+    },
+    "docs_markdown": {
+      "extracted": 55,
+      "total": 453,
+      "breakdown": "1 release_notes + 54 Markdown-only pages (step 1); 398 are generated renditions of extracted DITA topics; 1 nested DITA export excluded"
     }
   },
   "quality_notes": [

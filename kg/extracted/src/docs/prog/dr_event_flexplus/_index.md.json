@@ -1,0 +1,35 @@
+{
+  "source": "src/docs/prog/dr_event_flexplus/_index.md",
+  "title": "Demand response events in the FlexPlus UI",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "dr-management-dashboard",
+      "fields": [],
+      "note": "Beta feature of the FlexPlus UI that lists programs and event templates and lets users schedule events.",
+      "evidence": [
+        { "file": "src/docs/prog/dr_event_flexplus/_index.md", "locator": "Intro", "quote": "The DR Management dashboard is a beta feature." },
+        { "file": "src/docs/prog/dr_event_flexplus/_index.md", "locator": "Intro", "quote": "provides a means to schedule events directly from the FlexPlus UI" }
+      ]
+    },
+    {
+      "id": "program",
+      "fields": [
+        { "name": "type", "required": "not documented", "allowed": ["DR-"], "rule": "Dashboard is relevant only for demand response programs (type DR-); not for VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs.",
+          "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/_index.md", "locator": "Note", "quote": "relevant only for demand response programs (Flex programs of the type DR-)" }] }
+      ]
+    },
+    {
+      "id": "event-template",
+      "fields": [],
+      "note": "The dashboard presents views to see a list of existing programs and event templates.",
+      "evidence": [{ "file": "src/docs/prog/dr_event_flexplus/_index.md", "locator": "Intro", "quote": "presents views to see a list of existing programs and event templates" }]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "This is an index/overview page: it documents no procedure, UI path, precondition list or outcome, so no tasks are extracted.",
+    "Constraint recorded on the program entity: do not use the DR Management dashboard for any VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs (quote: 'Don't use this dashboard for any VPP or DERMS - Aggregate Flexible Capacity - Energy Storage programs.').",
+    "How a tenant gets the beta DR Management dashboard (feature flag / enablement) is not documented."
+  ]
+}

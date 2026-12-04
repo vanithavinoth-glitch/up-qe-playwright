@@ -1,0 +1,74 @@
+{
+  "source": "src/docs/messaging_flexplus.md",
+  "title": "Messaging template in the FlexPlus UI",
+  "variants": { "ui": "flexplus" },
+  "entities": [
+    {
+      "id": "message-template",
+      "fields": [
+        { "name": "template type", "required": true, "rule": "A template type is selected before the Add Message Template page opens; the list of template types is shown on the Messaging page. Specific type values are not documented.",
+          "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Create a template, step 2", "quote": "Select a template type, and then click Continue. The Add Message Template page opens." }] }
+      ],
+      "note": "Fields on the Add Message Template page are not documented (page ends at an empty step).",
+      "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Messaging page description", "quote": "The list of existing templates" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "open-messaging-page",
+      "name": "Access messaging templates in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["message-template"],
+      "creates": [],
+      "ui_path": "Messaging",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Messaging; the Messaging page opens"
+      ],
+      "evidence": [
+        { "file": "src/docs/messaging_flexplus.md", "locator": "Step 1", "quote": "Log on to the FlexPlus UI." },
+        { "file": "src/docs/messaging_flexplus.md", "locator": "Step 2", "quote": "Click Messaging. The Messaging page opens." }
+      ],
+      "preconditions": [],
+      "constraints": [
+        { "text": "Beta feature.", "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Note under title", "quote": "This is a beta feature." }] }
+      ],
+      "outcomes": [
+        { "check": "Messaging page shows the list of existing templates and the list of template types", "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Messaging page description", "quote": "The list of template types" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "create-message-template",
+      "name": "Create a message template in the FlexPlus UI",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["message-template"],
+      "creates": ["message-template"],
+      "ui_path": "Messaging > + (plus icon) > Add Message Template",
+      "steps": [
+        "Click the + icon",
+        "Select a template type and click Continue; the Add Message Template page opens",
+        "Not documented: the page ends with an empty third step"
+      ],
+      "evidence": [
+        { "file": "src/docs/messaging_flexplus.md", "locator": "Create a template, step 1", "quote": "Click the + icon." },
+        { "file": "src/docs/messaging_flexplus.md", "locator": "Create a template, step 2", "quote": "Select a template type, and then click Continue." }
+      ],
+      "preconditions": [
+        { "needs": "messaging-page-open", "basis": "implied", "confidence": "medium", "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Access steps", "quote": "Click Messaging. The Messaging page opens." }] }
+      ],
+      "constraints": [
+        { "text": "Beta feature.", "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Note under title", "quote": "This is a beta feature." }] }
+      ],
+      "outcomes": [
+        { "check": "Add Message Template page opens", "evidence": [{ "file": "src/docs/messaging_flexplus.md", "locator": "Create a template, step 2", "quote": "The Add Message Template page opens." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The page ends with an empty numbered step after the Add Message Template screenshot; the remaining steps, fields and success outcome for creating a template are not documented.",
+    "Template type values and how templates are linked to event notifications are not documented on this page (schedule_fp.md refers to choosing a non-default Message Template per notification).",
+    "The equivalent DITA-derived topic events/event_config/messaging_tab.dita exists in the extraction set; this page was not compared to it and no conflict is asserted."
+  ]
+}

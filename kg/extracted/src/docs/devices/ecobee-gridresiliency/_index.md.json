@@ -1,0 +1,92 @@
+{
+  "source": "src/docs/devices/ecobee-gridresiliency/_index.md",
+  "title": "ecobee Grid Resiliency",
+  "variants": { "ui": "unknown" },
+  "entities": [
+    {
+      "id": "gridresiliency-ecobee-plus-device-model",
+      "fields": [
+        {
+          "name": "Device model",
+          "required": true,
+          "allowed": ["GridResiliencyEcobeePlus"],
+          "rule": "Flex device model used to dispatch ecobee devices for Community Energy Savings emergency events",
+          "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "intro", "quote": "GridResiliencyEcobeePlus device model provides a mechanism to dispatch ecobee devices" }]
+        }
+      ],
+      "relationships": [
+        {
+          "to": "program",
+          "relation": "devices of this model go in a DR - Direct Load Control program, one such program per tenant for ecobee Community Energy Savings events",
+          "evidence": [
+            { "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 1", "quote": "Use a DR - Direct Load Control program for GridResiliencyEcobeePlus devices." },
+            { "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 2", "quote": "Use only one program for ecobee Community Energy Savings events per Flex tenant." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "intro", "quote": "ecobee offers Community Energy Savings events for its users to participate in emergency events to mitigate the risk of energy shortage." }
+      ]
+    },
+    {
+      "id": "program",
+      "fields": [
+        {
+          "name": "Program type",
+          "required": true,
+          "allowed": ["DR - Direct Load Control"],
+          "rule": "Use for GridResiliencyEcobeePlus devices",
+          "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 1", "quote": "Use a DR - Direct Load Control program for GridResiliencyEcobeePlus devices." }]
+        }
+      ],
+      "relationships": [],
+      "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 2", "quote": "Use only one program for ecobee Community Energy Savings events per Flex tenant." }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "schedule-event-gridresiliency-ecobee-plus",
+      "name": "Schedule a Flex event from a program with GridResiliencyEcobeePlus devices",
+      "operates_on": ["program", "gridresiliency-ecobee-plus-device-model"],
+      "creates": ["event"],
+      "ui_path": "not documented",
+      "steps": [
+        "Contact Uplight Flex Client Success to determine the correct control strategy (dispatch strategy) inputs for your Flex tenant",
+        "Schedule the Flex event from the program (procedure not documented on this page)"
+      ],
+      "preconditions": [
+        {
+          "needs": "correct-control-strategy-inputs-confirmed-with-client-success",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 4", "quote": "contact Uplight Flex Client Success to determine the correct control strategy (dispatch strategy) inputs for your Flex tenant" }]
+        },
+        {
+          "needs": "dr-direct-load-control-program-with-gridresiliencyecobeeplus-devices",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 1", "quote": "Use a DR - Direct Load Control program for GridResiliencyEcobeePlus devices." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Only one program per Flex tenant for ecobee Community Energy Savings events",
+          "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 2", "quote": "Use only one program for ecobee Community Energy Savings events per Flex tenant." }]
+        },
+        {
+          "text": "Do not enroll devices of other device models in that program",
+          "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 3", "quote": "Don't enroll devices with other device models in a program that you use for ecobee Community Energy Savings events." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [],
+      "evidence": [{ "file": "src/docs/devices/ecobee-gridresiliency/_index.md", "locator": "Key guidelines, bullet 4", "quote": "Before scheduling a Flex event from a program with GridResiliencyEcobeePlus devices" }]
+    }
+  ],
+  "open_questions": [
+    "Front matter description says the device model is used to onboard and dispatch ecobee thermostats, but the body documents no onboarding or dispatch procedure; not documented.",
+    "The control strategy (dispatch strategy) input names and values are not documented; they are obtained from Client Success.",
+    "UI variant not stated; unknown.",
+    "Body text has a typo (emergencie events); not resolved. Branding: this page says Uplight Flex Client Success while other pages say AutoGrid Customer Success."
+  ]
+}
