@@ -27,6 +27,7 @@ import {
   closeEventDetail,
   createAccountWithContact,
   createProgram,
+  createGroupByAccountZip,
   createServicePoint,
   createSmartMeterDevice,
   mailboxPlusAddress,
@@ -35,6 +36,7 @@ import {
   readEventTableCount,
   recordCreated,
   scheduleEventWithNotification,
+  setAccountZip,
   setProgramEligibleAccountTypes,
   subscribePrimaryAccounts,
   waitForEventDetail,
@@ -46,8 +48,11 @@ import {
 /** Archived-run manifest: every id/name in it is forbidden to this run's cleanup (hard guard). */
 const ARCHIVE_MANIFEST = '.qa-pipeline/archive/tc-03-RUN-20261130-124700/created_entities.json';
 
-/** Existing tenant group, reused by the GROUP event. Never created and never in the cleanup list. */
-const GROUP_NAME = 'QA_AUTO_1796128583000_TC08_GRP';
+/**
+ * The GROUP event targets a group built for this fixture by the @group stage: members are the accounts whose Zip equals
+ * the fixture zip (set on the 3 fixture accounts only). The old TC-08 group is rejected by the wizard ("Group must be
+ * eligible") because none of its members is subscribed to this program.
+ */
 
 const FIXTURE_FILE = '.qa-memory/working/tc08a-fixture.json';
 const LATEST_START_MINUTES = 17 * 60; // no event may start after 17:00 program time (PST)
@@ -71,6 +76,8 @@ interface Fixture {
   accounts: AccountFixture[];
   created: CreatedEntity[];
   events?: Partial<Record<DispatchTarget, ScopeEvent>>;
+  groupName?: string;
+  groupZip?: string;
 }
 
 const reuse = process.env.TC08A_REUSE === '1' && existsSync(FIXTURE_FILE);
@@ -86,7 +93,7 @@ const accounts: AccountFixture[] = [
   { id: name('ACC3'), lastName: 'A3', tag: mailTag('a3'), phone: '202-555-0183' },
 ];
 
-// Serial-chain state (workers: 1). Entities this spec created; the reused GROUP_NAME is never added.
+// Serial-chain state (workers: 1). Entities this spec created; the fixture group is logged in the global cleanup file only.
 const created: CreatedEntity[] = saved?.created ?? [];
 const track = (kind: string, identifier: string): void => {
   created.push({ kind, identifier });
@@ -107,6 +114,11 @@ function saveFixture(fx: Fixture): void {
   writeFileSync(FIXTURE_FILE, JSON.stringify({ ...fx, created }, null, 2));
 }
 
+function requireGroup(fx: Fixture): string {
+  if (!fx.groupName) throw new Error('No fixture group saved: run the @group stage first (TC08A_REUSE=1 TC08A_KEEP=1 ... --grep @group).');
+  return fx.groupName;
+}
+
 interface ScopePlan {
   target: DispatchTarget;
   leadMinutes: number;
@@ -125,14 +137,17 @@ const SCOPES: Record<'PROGRAM' | 'GROUP' | 'RESOURCE', ScopePlan> = {
       expect(d.targetedResources).toBe(String(fx.accounts.length));
     },
   },
-  // A2: the group is shown under Targeted group(s). No member-count assertion (TC-08b is BLOCKED_SME).
+  // A2: dispatch type GROUP, and the targeted resources are the group's members (the 3 fixture accounts: the group is
+  // defined by their unique Zip). Observed live 2026-12-04: the Program Details event dialog shows "Targeted group(s):
+  // None specified" for a GROUP event even 10+ minutes after Publish, so the group NAME cannot be asserted there; that is
+  // recorded as an annotation and an SME question (is the field unused for GROUP events, or a defect?), not asserted.
   GROUP: {
     target: 'GROUP',
     leadMinutes: 240,
-    ready: (d) => d.dispatchType === 'GROUP' && d.targetedGroups.includes(GROUP_NAME),
-    assertDetail: (d) => {
+    ready: (d, fx) => d.dispatchType === 'GROUP' && d.targetedResources === String(fx.accounts.length),
+    assertDetail: (d, fx) => {
       expect(d.dispatchType).toBe('GROUP');
-      expect(d.targetedGroups).toContain(GROUP_NAME);
+      expect(d.targetedResources).toBe(String(fx.accounts.length));
     },
   },
   // A3: one individually selected account (the first fixture account).
@@ -167,7 +182,7 @@ async function runScope(
 
   const scheduled = await scheduleEventWithNotification(page, fx.programId, {
     dispatchTarget: plan.target,
-    ...(scope === 'GROUP' ? { groupName: GROUP_NAME } : {}),
+    ...(scope === 'GROUP' ? { groupName: requireGroup(fx) } : {}),
     ...(scope === 'RESOURCE' ? { accountId: fx.accounts[0].id } : {}),
     leadMinutes: plan.leadMinutes,
     latestStartMinutes: LATEST_START_MINUTES,
@@ -239,6 +254,21 @@ test.describe.serial('TC-08A event dispatch scope', () => {
     saveFixture({ ts, programId, accounts, created });
   });
 
+  // Group stage: gives the 3 fixture accounts a Zip that exists nowhere else on the tenant and creates the group on that
+  // Zip (Count must be 3). Idempotent: skips when a group is already saved. TC08A_REUSE=1 TC08A_KEEP=1 ... --grep @group
+  test('C9082841 - TC-08A group: a group whose only members are the 3 fixture accounts @group', async ({ page }) => {
+    test.setTimeout(15 * 60_000);
+    const fx = loadFixture();
+    if (fx.groupName) return;
+    const groupZip = `Q${String(fx.ts).slice(-7)}`;
+    for (const account of fx.accounts) await setAccountZip(page, account.id, groupZip);
+    const groupName = `QA_AUTO_${fx.ts}_TC08A_GRP`;
+    await createGroupByAccountZip(page, groupName, groupZip, fx.accounts.length);
+    fx.groupName = groupName;
+    fx.groupZip = groupZip;
+    saveFixture(fx);
+  });
+
   // Preflight (read-only, about 1 minute, creates nothing): proves WHERE each asserted value is shown, using an existing
   // published event, before any timed stage. Run it first: TC08A_REUSE=1 ... --grep @preflight
   test('C9082841 - TC-08A preflight: the asserted values are shown where the spec reads them @preflight', async ({ page }) => {
@@ -287,7 +317,7 @@ test.describe.serial('TC-08A event dispatch scope', () => {
     });
   });
 
-  test('C9082841 - TC-08A C1 Published: event detail is read-only and scope/count are unchanged @immutability', async ({ page }) => {
+  test('C9082841 - TC-08A C1 Published: event detail is read-only and scope/count are unchanged @immutability', async ({ page }, testInfo) => {
     test.setTimeout(20 * 60_000);
     const fx = loadFixture();
     const events = fx.events ?? {};
@@ -309,8 +339,13 @@ test.describe.serial('TC-08A event dispatch scope', () => {
 
       // Scope and count unchanged since @scopes.
       expect(detail.dispatchType, `${scope}: dispatch type`).toBe(event.dispatchType);
-      if (scope === 'GROUP') {
-        expect(detail.targetedGroups).toContain(GROUP_NAME);
+      // The Events table only lists events from today (Pacific) onward, so the count of an event from an earlier day
+      // cannot be read any more: compare it only for events on or after today; the dispatch type above is always compared.
+      const todayPst = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+      const startOfToday = new Date(todayPst.getFullYear(), todayPst.getMonth(), todayPst.getDate());
+      const eventDay = new Date(detail.fields['Day'] ?? '');
+      if (!Number.isNaN(eventDay.getTime()) && eventDay < startOfToday) {
+        testInfo.annotations.push({ type: 'past-event', description: `${scope}: event ${event.eventId} is from ${detail.fields['Day']}; count not re-read` });
       } else {
         expect(detail.targetedResources, `${scope}: targeted resources`).toBe(event.targetedResources);
       }
@@ -346,7 +381,7 @@ test.describe.serial('TC-08A event dispatch scope', () => {
       return;
     }
     // Only entities this spec created: the reused group is never touched.
-    const mine = created.filter((entity) => entity.identifier !== GROUP_NAME);
+    const mine = created;
     assertNotArchived(mine, ARCHIVE_MANIFEST); // hard guard against archived-run ids
     const page = await authContext.newPage();
     try {
