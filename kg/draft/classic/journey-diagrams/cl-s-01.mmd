@@ -1,0 +1,42 @@
+---
+title: "CL-S-01 · Create the resource hierarchy in the classic UI"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+note0["Classic UI variant<br/>Classic Flex UI ('droms'). UI only no REST API is named for create/view in these topics<br/>FlexPlus counterpart: S-01 (read-only reference not changed)<br/>Confidence: Medium (steps and ordering for account → service point are stated device level comes from the CL-SET-02..."]:::note
+start --> note0
+pre["Preconditions<br/>A logged-in classic UI user. Role required to create resources: not documented in these topics<br/>For a child account: the parent account exists first. (stated, high) — createaccountsdroms<br/>For a service point: the account exists (implied, medium). createspsdroms"]:::pre
+note0 --> pre
+g0s0["A1. Create an account with a user-supplied Account ID, then search for it and open its overview to set optional...<br/>Resources › Manage › Add Account"]:::ui
+pre --> g0s0
+g0s1["A2. (Optional) Link a child account to a parent by editing Parent Account on the child<br/>Resources › Accounts › Account Overview › Parent Account"]:::ui
+g0s0 --> g0s1
+g0s2["A3. Create a service point under the account: unique Service ID, optional Time Zone, Save, then open it to edit...<br/>Resources › Accounts › Account › Service Points › Add Service Point"]:::ui
+g0s1 --> g0s2
+g0s3["A4. (Any time) Add contacts to the account<br/>Account › Contact Information › Add New Contact"]:::ui
+g0s2 --> g0s3
+g0s4["A5. Devices are added under a service point<br/>see CL-SET-02"]:::ui
+g0s3 --> g0s4
+done["Outcomes<br/>Account: (createaccountsdroms)<br/>Service point: appears in the account's Service Points section (createspsdroms)<br/>Transfer: (moveres)"]:::done
+g0s4 --> done
+diff["Classic vs FlexPlus (both kept)<br/>Create account path: Resources › Manage › Add Account / Resources › Accounts › Add Account<br/>Identifier label: Account ID / Service ID / 'Identifier' / 'Account Id' in the UI<br/>Service point create: Resources › Accounts › Account › Service... / Resources › Service Points supply Identifier...<br/>API: none named for create / POST /api/configuration/v1/accounts,..."]:::ref
+diff -.- done
+q1["Open question 1: Which roles may create accounts, service points and groups: not documented"]:::q
+q1 -.-> done
+q2["Open question 2: Whether Delete (delresdroms) works from the account list or only via Search: wording gives only"]:::q
+q2 -.-> done
+q3["Open question 3: Refresh status: no completed-status message is shown (grpclassic)"]:::q
+q3 -.-> done
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

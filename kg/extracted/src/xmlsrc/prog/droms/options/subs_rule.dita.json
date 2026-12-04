@@ -1,0 +1,238 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/subs_rule.dita",
+  "title": "Subscription Rules page",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "subscription-rules-page",
+      "description": "Classic Flex program options page where service point- or device-level subscriptions are enabled; controls what kinds of resources can enroll in a program",
+      "fields": [
+        {
+          "name": "Service point-level / device-level subscription enablement",
+          "required": "not documented",
+          "allowed": ["service point-level", "device-level"],
+          "rule": "Page is where service point- or device-level subscriptions are enabled; individual control names appear only in a screenshot",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "body, p 1", "quote": "This is where you enable service point- or device-level subscriptions." }
+          ]
+        },
+        {
+          "name": "Enrollment Confirmation Email",
+          "required": "not documented",
+          "allowed": ["enabled", "not enabled (inferred from enable wording; disabled state not described)"],
+          "rule": "When enabled, all contacts associated with an enrolled account receive the confirmation email; for device- or service-point-level enrollment the email goes to the contacts for the parent account",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 1", "quote": "all contacts associated with an enrolled account receive the confirmation email." },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 1", "quote": "the confirmation email goes to the contacts for the parent account." }
+          ]
+        },
+        {
+          "name": "Account Type eligibility",
+          "required": "not documented",
+          "allowed": ["Residential", "Commercial", "Residential and C&I", "None designated", "Subscription not Permitted at Account Level"],
+          "rule": "Program eligibility is based on Account Type (residential or C&I); a participant must meet the rules for both account type(s) and rate class(es) assigned to the program",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 1", "quote": "Program eligibility is based on the Account Type (residential or commercial and industrial (C&I)) and Rate Class values." },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Account type table, col 1 rows", "quote": "Residential and C&I" },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Account type table, col 1 rows", "quote": "Subscription not Permitted at Account Level" }
+          ]
+        },
+        {
+          "name": "Rate Class eligibility",
+          "required": "not documented",
+          "allowed": ["E1", "E2", "E1 and E2", "No Rate Class designated", "Subscription not permitted at Account Level"],
+          "rule": "Example values in the rate class table (E1, E2); Flex Administrators create rate classes on the Settings subtab",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, ul li 2", "quote": "Flex Administrators create rate classes on the Settings subtab" },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Rate class table, col 1 rows", "quote": "No Rate Class designated" },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Rate class table, col 1 rows", "quote": "Subscription not permitted at Account Level" }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "shortdesc", "quote": "Subscription rules control what kinds of resources can enroll in a program." }
+      ]
+    },
+    {
+      "id": "program-subscription",
+      "description": "Subscription of a resource (account, service point or device) to a program; a subscribed parent gives its child resources a secondary subscription",
+      "fields": [
+        {
+          "name": "Secondary subscription",
+          "required": "not documented",
+          "rule": "Created automatically for a child resource when its parent is subscribed; example: all devices under an enrolled account",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 2", "quote": "If a resource’s parent is subscribed to a program, the child resource automatically has a secondary subscription." },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 2", "quote": "if an account is enrolled in a program, all the devices under that account have secondary subscriptions." }
+          ]
+        },
+        {
+          "name": "Primary subscription",
+          "required": "not documented",
+          "rule": "Term not used in this topic; only secondary subscriptions are described",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 2", "quote": "the child resource automatically has a secondary subscription" }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 2", "quote": "If a resource’s parent is subscribed to a program, the child resource automatically has a secondary subscription." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "enable-service-point-or-device-level-subscriptions",
+      "name": "Enable service point- or device-level subscriptions for a program",
+      "variants": { "ui": "classic" },
+      "operates_on": ["subscription-rules-page", "program-subscription"],
+      "creates": [],
+      "ui_path": null,
+      "steps": [
+        "On the Subscription Rules page, enable service point-level or device-level subscriptions"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "body, p 1", "quote": "This is where you enable service point- or device-level subscriptions." }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "shortdesc", "quote": "Subscription rules control what kinds of resources can enroll in a program." }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Selections on this page change what the Programs > Resources tab offers; e.g. allowing subscriptions only at service point level leaves Service Points as the only drop-down choice",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 2", "quote": "The selections you make on the Subscription Rules page affect the available selections in the Programs > Resources tab." },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 4", "quote": "Service Points is the only selection available in the drop-down list" }
+          ]
+        },
+        {
+          "text": "A resource whose parent is subscribed automatically has a secondary subscription",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 2", "quote": "the child resource automatically has a secondary subscription" }
+          ]
+        },
+        {
+          "text": "Participant must meet eligibility rules for both account type(s) and rate class(es) assigned to the program",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 1", "quote": "To qualify for a program, a participant must meet the eligibility rules for both the account type(s) and the rate class(es) assigned to the program." }
+          ]
+        },
+        {
+          "text": "An account with no account type or rate class assigned can enroll in a program defined as having specific account eligibility; a program set to Subscription not Permitted at Account Level admits no participant (account type table)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, p 3", "quote": "If you do not assign an account type or rate class to an account, you can enroll in a program that is defined" },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Account type table, last row", "quote": "Subscription not Permitted at Account Level" }
+          ]
+        },
+        {
+          "text": "Flex checks for expired subscriptions at midnight in each tenant's time zone and removes affected devices from the device proxy; data is no longer received from unsubscribed devices",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Off-boarding devices when subscriptions end, p 1", "quote": "Flex runs a job at midnight in each tenant's time zone to check for subscriptions that have expired." },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Off-boarding devices when subscriptions end, p 1", "quote": "Flex does not receive data from the unsubcribed devices." }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Programs > Resources tab drop-down shows only the resource levels allowed on the Subscription Rules page (example: only Service Points)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 4", "quote": "Service Points is the only selection available in the drop-down list" }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "enable-enrollment-confirmation-email",
+      "name": "Enable the Enrollment Confirmation Email field",
+      "variants": { "ui": "classic" },
+      "operates_on": ["subscription-rules-page"],
+      "creates": [],
+      "ui_path": null,
+      "steps": [
+        "Enable the Enrollment Confirmation Email field on the Subscription Rules page"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 1", "quote": "When you enable the Enrollment Confirmation Email field" }
+      ],
+      "preconditions": [
+        {
+          "needs": "enrolled-account-with-contacts",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 1", "quote": "all contacts associated with an enrolled account receive the confirmation email." }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "For device-level or service-point-level enrollment, the email goes to the contacts of the parent account",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 1", "quote": "the confirmation email goes to the contacts for the parent account." }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "All contacts associated with an enrolled account receive the confirmation email",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Effects of selections made on this page, p 1", "quote": "all contacts associated with an enrolled account receive the confirmation email." }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "change-program-eligibility-rules",
+      "name": "Change a program's eligibility rules (account type and rate class)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["subscription-rules-page", "program-subscription"],
+      "creates": [],
+      "ui_path": "Account Overview page (as stated in source)",
+      "steps": [
+        "Edit the Account Type and Rate Class values on the Account Overview page"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, ul li 1", "quote": "Edit those values on the Account Overview page to change a program's eligibility rules." }
+      ],
+      "preconditions": [
+        {
+          "needs": "rate-class-created-by-flex-administrator-on-settings-subtab",
+          "basis": "stated",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Enabling and disabling subscription rules, ul li 2", "quote": "Flex Administrators create rate classes on the Settings subtab" }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Eligibility requires matching both account type(s) and rate class(es); Account Type matrix: Residential program admits Residential and no-type participants; Commercial program admits only no-type participants; Residential and C&I admits all; None designated admits only no-type; Subscription not Permitted at Account Level admits none. Rate class matrix is analogous (E1, E2, E1 and E2, none designated, not permitted)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Determining eligibility, p 1", "quote": "The table below is an example of how Flex applies account type eligibility rules:" },
+            { "file": "src/xmlsrc/prog/droms/options/subs_rule.dita", "locator": "Determining eligibility, p 2", "quote": "The table below is an example of how Flex applies rate class eligibility rules:" }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The page lists no individual options or fields beyond service point-/device-level enablement and Enrollment Confirmation Email; the actual controls appear only in the screenshot (not extracted). How each option is set (checkbox, toggle) is not documented.",
+    "Section is titled 'Enabling and disabling subscription rules' but no steps for enabling or disabling are given, and disabling is not described.",
+    "Account type table: the 'Commercial' program row shows N for participant type Commercial and Industrial (C&I) while 'Residential and C&I' shows Y; the doc does not explain this apparent inconsistency. Not resolved.",
+    "'Edit those values on the Account Overview page to change a program's eligibility rules' is ambiguous about whether the values belong to the program or to the participant account.",
+    "The terms 'primary subscription' is not used; only 'secondary subscription' is defined. Effect of the page's settings on a primary subscription is not documented.",
+    "How subscription expiry is set, and who to contact besides Uplight Client Success if the midnight job fails, is not documented beyond the stated sentence.",
+    "Navigation path to the Subscription Rules page is not stated in this topic; ui_path follows the sibling Programs > Options convention and is not stated here."
+  ]
+}

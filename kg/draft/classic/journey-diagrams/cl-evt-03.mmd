@@ -1,0 +1,58 @@
+---
+title: "CL-EVT-03 · Post-event tasks and event reporting in the classic UI"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+note0["Classic UI variant<br/>Classic Flex UI (UI plus one CSV import path no API named in the sources)<br/>FlexPlus counterpart: EVT-05 (manage scheduled and past events includes event reports and notification reports). Partial match only: EVT-05 has no documented procedure for...<br/>Confidence: High for the numbered UI steps and the Notification Status Report Medium for report preconditions (mostly..."]:::note
+start --> note0
+pre["Preconditions<br/>A completed or canceled event under Past Events (stated, medium). postevent. See conflict C1<br/>A messaging template available for the post-event notification (implied, medium). postevent<br/>For adding resources to a past event (stated, high): and — postevent<br/>For the Download Event Performance CSV (stated, medium): — eventreporting"]:::pre
+note0 --> pre
+g0s0["1. Go to the Events tab of a program<br/>Programs › program › Events tab"]:::ui
+pre --> g0s0
+g0s1["2. In Past Events, click the tool icon next to the event, then Schedule Post Event Notification the window opens...<br/>Past Events section"]:::ui
+g0s0 --> g0s1
+g0s2["3. In the Messaging Template box, select a template<br/>window"]:::ui
+g0s1 --> g0s2
+g0s3["4. Modify the notification time and date, if required<br/>window"]:::ui
+g0s2 --> g0s3
+g0s4["5. Click Next a confirmation screen appears<br/>window"]:::ui
+g0s3 --> g0s4
+g0s5["6. Click Preview<br/>confirmation screen"]:::ui
+g0s4 --> g0s5
+g0s6["7. Click Back<br/>preview"]:::ui
+g0s5 --> g0s6
+g0s7["8. Click Save<br/>confirmation screen"]:::ui
+g0s6 --> g0s7
+g0s8["1. Identify the event"]:::ui
+g0s7 --> g0s8
+g0s9["2. Identify the resources"]:::ui
+g0s8 --> g0s9
+g0s10["3. Check the subscription and no-overlap conditions (see Preconditions)"]:::ui
+g0s9 --> g0s10
+g0s11["4. Go to the program, click the Events tab"]:::ui
+g0s10 --> g0s11
+g0more["... 17 more steps on the journey page"]:::note
+g0s11 --> g0more
+done["Outcomes<br/>Notification: Job Status values In Progress or Successfully Completed banner when complete. Success message...<br/>Add or remove by CSV: — postevent. Add or remove in the UI: no outcome documented<br/>Program-level report: PDF"]:::done
+g0more --> done
+con["Constraints<br/>Post-event notification, Job Status In Progress: The notification can be scheduled to send on...<br/>Both Job Status cases<br/>Event performance CSV is regenerated on each MandV run: MandV jobs can be run on demand: Location..."]:::note
+con -.- done
+diff["Classic vs FlexPlus (both kept)<br/>Where past events are listed: Events tab › Past Events section / Dashboard › DR Management › Events<br/>Event list export: Export button in Past Events: CSV of listed... / Inventory export: documented<br/>Program-level event report: Click event link Print to PDF available no... / (EVT-05)<br/>Performance CSV: Disabled until MandV jobs run, but may... / Not documented"]:::ref
+diff -.- done
+cf["Conflicts recorded, not resolved<br/>C1. The intro says post-event notifications work for (postevent), but the extraction notes that the...<br/>C2. Download button state: it is disabled until MandV jobs run, yet (eventreporting). See CLQ-503<br/>C3. The field table lists but the sample CSV header shows . See CLQ-504"]:::gap
+cf -.- done
+q1["Open question 1: CLQ-501 to CLQ-510 in gaps-section-5.md"]:::q
+q1 -.-> done
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

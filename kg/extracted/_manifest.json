@@ -5413,12 +5413,202 @@
           "broken_refs": 0
         }
       ]
+    },
+    {
+      "id": 81,
+      "status": "complete",
+      "scope": "post-stage-8 step 4: the 27 classic prog/droms DITA topics (options, events, program_resources, droms index), all tagged variants.ui=classic; previously excluded by plan, extracted at the user's direction 2026-12-04; journey information from them is kept separately in kg/draft/classic/",
+      "sub_batches": [
+        "C1-baselines",
+        "C2-forecast-baseline",
+        "C3-program-resources",
+        "C4-events",
+        "C5-options-templates-rates",
+        "C6-constraints-subs-misc"
+      ],
+      "notes": [
+        "The C2 and C6 agent runs hung and were replaced by smaller agents; every output was independently validated.",
+        "Two agent-written ui_path values for prog_constr and subs_rule (paths not stated in the topics) were set to null."
+      ],
+      "validation": {
+        "files": 27,
+        "files_passing": 27,
+        "evidence_quotes": 1253,
+        "quotes_not_found": 0,
+        "empty_evidence": 0,
+        "tasks": 88,
+        "entities": 67
+      },
+      "topics": [
+        {
+          "source": "src/xmlsrc/prog/droms/options/analytics/baselines.dita",
+          "output": "src/xmlsrc/prog/droms/options/analytics/baselines.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:66b53aa198084a8233cd2f5e71c143da96d13b7b31ce2ec15d6453e2185ee487"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita",
+          "output": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ee71fcb53d9bef99668a893153f16d18516783c2f7db79890712f38c930c0360"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/program_resources/download_progdata.dita",
+          "output": "src/xmlsrc/prog/droms/program_resources/download_progdata.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:2a95bb2f50b1ba708e9bce32d8eab300cd8649a7bc018e4cfe5d675db3cc431f"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/program_resources/_index.dita",
+          "output": "src/xmlsrc/prog/droms/program_resources/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f01766ea9937ab732bef54c6b8c23f39993c1e2b29d257a7e39398fa6107a45a"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/program_resources/contactinfo.dita",
+          "output": "src/xmlsrc/prog/droms/program_resources/contactinfo.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:de789c74bd3d3266baba81c87aae206eb74a81fc982494b388a125fb12ab1477"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/program_resources/prog-res-mgmt.dita",
+          "output": "src/xmlsrc/prog/droms/program_resources/prog-res-mgmt.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f62a6244a94b02f600ed844202e6c069e651bf8c841cc5bee2471960321c101b"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/events/event_reporting.dita",
+          "output": "src/xmlsrc/prog/droms/events/event_reporting.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:139c68f753123c5b3d9a61b1c0f586c1f3426a4f6daab4242fcb13483a756425"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/events/_index.dita",
+          "output": "src/xmlsrc/prog/droms/events/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:73006bfb52d70176fe801d19633235b3563a086a579c30a482b34e3ad463e565"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/events/adhoc.dita",
+          "output": "src/xmlsrc/prog/droms/events/adhoc.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c3f061394566ed5756ba3ddc9f1d1fd111b35630e55e548973dfef0b55cd351b"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/events/events_droms.dita",
+          "output": "src/xmlsrc/prog/droms/events/events_droms.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ba82cdc295d7e05d86ef71cb515597ae70087dec67129e4cc729926cde2ce98d"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/events/postevent.dita",
+          "output": "src/xmlsrc/prog/droms/events/postevent.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:d9ee8d5f7aa28e977da11cd87d8affa9ba102f7fa515be76b3cd6215e8061586"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/event_template.dita",
+          "output": "src/xmlsrc/prog/droms/options/event_template.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:304932bf7193e19f42c434c83fb608888730e888d5fbd43a3da422bdd456f9e2"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/rate_planpage.dita",
+          "output": "src/xmlsrc/prog/droms/options/rate_planpage.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:636f3633a3e1a7a3556729e047e6bf1c1265ee90a167c1b4569b03d1196f053e"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/holidays.dita",
+          "output": "src/xmlsrc/prog/droms/options/holidays.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:0c7c4531a755c930ee97d2530c00990f722c4f29f27480e03894c55cc253b500"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/gen_options.dita",
+          "output": "src/xmlsrc/prog/droms/options/gen_options.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:50dafe2516774a0ef0e732262bf53097ce69223c2d0ca0c0344f8e762063f4af"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/opt.dita",
+          "output": "src/xmlsrc/prog/droms/options/opt.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c1db85c24246de7d2f2b7e43545e7c5c37035ac59a27e5b36bcd2c1e0c11192d"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/options_access.dita",
+          "output": "src/xmlsrc/prog/droms/options/options_access.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:1e0121f6fe4656f1328fe462448f0203534c8f64655aefe79f75887df859620d"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/settle_det.dita",
+          "output": "src/xmlsrc/prog/droms/options/settle_det.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:a26ebcf1d1259493062f3bd6e7afcac0cecc93c3071c6417ec4b599a4dab1697"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/util_user.dita",
+          "output": "src/xmlsrc/prog/droms/options/util_user.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:9cf8370c4c17bd143b59325af2cdabd19c9790d093985d57c6c164152bebf697"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/_index.dita",
+          "output": "src/xmlsrc/prog/droms/options/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e8fc50c8c978156e0d72be2990c4aa08c0ed4e3dce722b5fad43386d5c5170f2"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/prog_constr.dita",
+          "output": "src/xmlsrc/prog/droms/options/prog_constr.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:16fe049a25541936830c049d2d77b52a129fd8def4a816de1af35e4447a3bbe2"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/subs_rule.dita",
+          "output": "src/xmlsrc/prog/droms/options/subs_rule.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:4e111882b4d5b4d7abc456c149f8984d8fcfeec2060170ff88f9bbc98355e6ae"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/analytics/_index.dita",
+          "output": "src/xmlsrc/prog/droms/options/analytics/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:f420e9442268e3afa34f522cbdc51b7970655e29ac68056b53c98e925ca15665"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/analytics/mnv_data.dita",
+          "output": "src/xmlsrc/prog/droms/options/analytics/mnv_data.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:c51ab6e95c18aa86073fd1b475ca2290eccb7e0fefb7f1c307fc0aca24e4f664"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/options/analytics/resource_capacity.dita",
+          "output": "src/xmlsrc/prog/droms/options/analytics/resource_capacity.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:e8dd5b231395baa2eef0e0bcc962b983f47e5b7e6a59a1ab8fa000449e1f39e1"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/program_resources/contract_info.dita",
+          "output": "src/xmlsrc/prog/droms/program_resources/contract_info.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:ac92ef6589951ecfd61e3fc0ba6a0ef871b5aaac871df68f4114ae738af1a512"
+        },
+        {
+          "source": "src/xmlsrc/prog/droms/_index.dita",
+          "output": "src/xmlsrc/prog/droms/_index.dita.json",
+          "status": "processed",
+          "content_hash": "sha256:781127809e5be7e35ee4dbc1460caf9f5d09123a16c5c812a1a489e74e7b6796"
+        }
+      ]
     }
   ],
   "coverage": {
     "dita_inventory": 460,
-    "dita_outputs": 431,
-    "dita_remaining": 29,
+    "dita_outputs": 458,
+    "dita_remaining": 2,
     "stage_1_folders": {
       "src/xmlsrc/measure_analyze": {
         "processed": 23,
@@ -5568,6 +5758,12 @@
       "files": 73,
       "outputs": 73,
       "note": "separate product area; own manifest; not part of the FlexPlus N-of-M figures"
+    },
+    "classic_prog_droms": {
+      "extracted": 27,
+      "total_not_previously_extracted": 27,
+      "tag": "classic",
+      "journey_info": "kg/draft/classic/"
     }
   },
   "quality_notes": [
@@ -5577,11 +5773,9 @@
     "date": "2026-12-03",
     "method": "independent scripts (not agent self-reports): every evidence quote must be an exact substring of its declared source file after XML/markdown stripping, entity decoding and whitespace collapsing; <=25 words; no empty evidence",
     "dita": {
-      "outputs": 431,
-      "passing": 431,
-      "quotes": 4186,
-      "unmatched": 0,
-      "empty": 0
+      "outputs": 458,
+      "passing": 458,
+      "note": "431 outputs re-validated 2026-12-03 (4,186 quotes) plus the 27 classic outputs validated 2026-12-04 (1,253 quotes)"
     },
     "api_markdown": {
       "outputs": 182,

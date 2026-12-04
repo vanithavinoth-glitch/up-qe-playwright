@@ -1,0 +1,477 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/prog_constr.dita",
+  "title": "Constraints page",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "constraints-page",
+      "description": "Classic Flex program options page, divided into three sections (General, Event, and a third section that the topic also titles Event constraint section but describes as allowed dispatch periods and per-subscriber participation limits). Constraints limit how and when to dispatch events for a program.",
+      "fields": [
+        {
+          "name": "General constraint section",
+          "required": "not documented",
+          "rule": "Controls the overall program operation period and the days of the week when events can be dispatched within that period",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The General constraint section, p 1", "quote": "These constraints control the overall program operation period and the days of the week when events can be dispatched within that period" }
+          ]
+        },
+        {
+          "name": "Event constraint section",
+          "required": "not documented",
+          "rule": "Defines time periods within which events and notifications can or cannot occur, and limits on event duration",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (first), p 1", "quote": "These constraints define time periods within which events and notifications can or cannot occur, as well as limits on the duration of an event" }
+          ]
+        },
+        {
+          "name": "Periodic Constraints section (third section; heading in source also reads The Event constraint section)",
+          "required": "not documented",
+          "rule": "Defines allowed event-dispatch periods within the overall program period, and limits on program participation for individual subscribers, including whether and how often they can opt out",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (second), ul li 1", "quote": "Allowed event-dispatch periods within the overall program period" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (second), ul li 2", "quote": "Limits on program participation for individual subscribers, including whether and how often they can opt out of participation" }
+          ]
+        },
+        {
+          "name": "Monitored on Dashboard checkbox",
+          "required": "not documented",
+          "allowed": ["checked (constraint displayed on Dashboard)", "unchecked (constraint removed from Dashboard)"],
+          "rule": "Toggles whether a constraint is monitored on the Dashboard",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (second), p after ul", "quote": "You can toggle each constraint to be monitored on the Dashboard." }
+          ]
+        },
+        {
+          "name": "Every constraint field",
+          "required": "not documented",
+          "rule": "Every field is editable; pop-up menus provide allowed values where applicable; hovering over an option shows a short description",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "body, p 1", "quote": "Every field is editable, and pop-up menus provide allowed values where applicable." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "body, p 1", "quote": "Hover over any option to see a short description." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "shortdesc", "quote": "Program constraints limit how and when to dispatch events for a program." },
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "body, p 1", "quote": "The Constraints page is divided into three sections, each of which displays a separate constraint category." }
+      ]
+    },
+    {
+      "id": "event-constraint-dialog",
+      "description": "Dialog box displayed by the Add Event Constraint / Add Periodic Constraint buttons",
+      "fields": [
+        {
+          "name": "Constraint (drop-down list)",
+          "required": "not documented",
+          "rule": "Select the desired constraint; the constraints listed are set up by the Flex Program Manager at program and contract level",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "Select the desired constraint from the drop-down list and assign the appropriate value to the constraint." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "Your Flex Program Manager sets up the constraints displayed in the drop-down lists at the program and contract level." }
+          ]
+        },
+        {
+          "name": "Constraint value",
+          "required": "not documented",
+          "rule": "Assign the appropriate value to the selected constraint; allowed values depend on the constraint (not documented in this dialog description)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "assign the appropriate value to the constraint" }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "Click the Add Event Constraint or the Add Periodic Constraint button to display a dialog box." }
+      ]
+    },
+    {
+      "id": "program-constraint",
+      "description": "Program constraint types listed in the Defined program constraints table (24 rows). Once set, Flex only allows users to schedule events that adhere to the program constraints.",
+      "fields": [
+        {
+          "name": "Add/Remove Resources in Event",
+          "required": "not documented",
+          "rule": "Available only for Behavioral Demand Response, Peak Day Rebate, and Critical Peak Pricing programs; enables adding or removing resources from an active, idle, or pending event",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 1", "quote": "Available only for Behavioral Demand Response, Peak Day Rebate, and Critical Peak Pricing programs" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 1", "quote": "Enables you to add or remove resources from an active, idle, or pending event." }
+          ]
+        },
+        {
+          "name": "Blackout Dates",
+          "required": "not documented",
+          "rule": "Dates on which events are prohibited; add new dates with the green +Date option",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 2", "quote": "Dates on which events are prohibited, for example, holidays or other specific dates." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 2", "quote": "To add new blackout dates, click the green +Date option." }
+          ]
+        },
+        {
+          "name": "Canceled events will count against program's constraints",
+          "required": "not documented",
+          "rule": "For programs restricting the number of events in a period, canceled events that were pending or active decrease the remaining events available",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 3", "quote": "canceled events that were previously in a pending or active state decrease the number of remaining events available" }
+          ]
+        },
+        {
+          "name": "Consecutive Event Days",
+          "required": "not documented",
+          "rule": "Number of consecutive days for which events can be scheduled",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 4", "quote": "The number of consecutive days for which events can be scheduled" }
+          ]
+        },
+        {
+          "name": "Days of Week Available",
+          "required": "not documented",
+          "allowed": ["Day-of-week checkboxes (Saturday and Sunday named in example)"],
+          "rule": "Days of the week on which events are permitted; deselect a day's checkbox (blank) to exclude it",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 5", "quote": "The days of the week on which events are permitted." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 5", "quote": "deselect the Saturday and Sunday checkboxes (checkboxes should be blank)" }
+          ]
+        },
+        {
+          "name": "Dispatch Granularity",
+          "required": "not documented",
+          "allowed": ["entire program", "non-overlapping groups", "individual resources"],
+          "rule": "Smallest collection of resources that can be dispatched individually; also the level at which certain constraints are configured and tracked",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 6", "quote": "Determines the smallest collection of resources that can be dispatched individually." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 6", "quote": "This is also the level at which certain constraints are configured and tracked." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 6, allowed value 1", "quote": "entire program" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 6, allowed value 2", "quote": "non-overlapping groups" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 6, allowed value 3", "quote": "individual resources" }
+          ]
+        },
+        {
+          "name": "Dispatch Type",
+          "required": "not documented",
+          "allowed": ["None", "Day of", "Day-ahead"],
+          "rule": "None = no restrictions; Day of = same-day scheduling; Day-ahead = event must be scheduled the day before it is called",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 7", "quote": "None indicates no restrictions." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 7", "quote": "Day of indicates same-day scheduling." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 7", "quote": "Day-ahead indicates that the event must be scheduled the day before the event is called." }
+          ]
+        },
+        {
+          "name": "Event Days (per week, month and year)",
+          "required": "not documented",
+          "rule": "Maximum number of event days that can be scheduled weekly, monthly, and annually",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 8", "quote": "The maximum number of event days that can be scheduled weekly, monthly, and annually, respectively" }
+          ]
+        },
+        {
+          "name": "Event Hours (per day, week, month, and year)",
+          "required": "not documented",
+          "rule": "Maximum number of event hours permitted daily, weekly, monthly, and annually",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 9", "quote": "The maximum number of event hours permitted daily, weekly, monthly, and annually" }
+          ]
+        },
+        {
+          "name": "Event Hours per Rolling 24 Hour Range",
+          "required": "not documented",
+          "rule": "Maximum number of event hours allowed in a rolling 24-hour period; requires Support for multi-day events set to Yes",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 10", "quote": "The maximum number of event hours allowed in a rolling 24-hour period" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 22", "quote": "To apply the Event Hours per Rolling 24 Hour Range constraint, you must set this constraint to Yes." }
+          ]
+        },
+        {
+          "name": "Event Rescheduling",
+          "required": "not documented",
+          "rule": "Determines whether scheduled events can be rescheduled; allowed values not documented",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 11", "quote": "Determines whether scheduled events can be rescheduled" }
+          ]
+        },
+        {
+          "name": "Event Window",
+          "required": true,
+          "rule": "Permissible hours for event dispatch; at least one window is required to allow event scheduling; non-consecutive windows added with green +Window option",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 12", "quote": "Permissible hours for event dispatch." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 12", "quote": "To add non-consecutive event windows, click the green +Window option." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 12", "quote": "You must provide at least one Event Window to allow event scheduling." }
+          ]
+        },
+        {
+          "name": "Events (per day, week, month, and year)",
+          "required": "not documented",
+          "rule": "Maximum number of events permitted daily, weekly, monthly, and annually",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 13", "quote": "The maximum number of events permitted daily, weekly, monthly, and annually" }
+          ]
+        },
+        {
+          "name": "Maximum Event Duration",
+          "required": "not documented",
+          "rule": "Longest time a scheduled event can last; does not set the default event duration, which is set in the Event Template",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 14", "quote": "The longest time that a scheduled event can last" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 14", "quote": "This constraint does not dictate the default event duration, which is set in the Event Template." }
+          ]
+        },
+        {
+          "name": "Maximum Number of Buy Through Days (Yearly)",
+          "required": "not documented",
+          "rule": "Highest number of days a customer can buy through in a given year; applies only to gas contracts",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 15", "quote": "The highest number of days for which a customer can buy through during a given year" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 15", "quote": "This constraint only applies to gas contracts." }
+          ]
+        },
+        {
+          "name": "Maximum Notification Window",
+          "required": "not documented",
+          "rule": "Documented as the shortest time that a scheduled event can last (see open_questions: description appears inconsistent with the name)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 16", "quote": "The shortest time that a scheduled event can last" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 16", "quote": "This constraint does not dictate the default event duration, which is set in the Event Template." }
+          ]
+        },
+        {
+          "name": "Minimum Event Gap",
+          "required": "not documented",
+          "rule": "Minimum time required between two scheduled events; also known as the Recharge Period",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 17", "quote": "The minimum amount of time required between two scheduled events." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 17", "quote": "Also known as the Recharge Period" }
+          ]
+        },
+        {
+          "name": "Minimum Notification Window",
+          "required": "not documented",
+          "rule": "Shortest time allowed between the event notification time and the event start time",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 18", "quote": "Shortest time allowed between the event notification time and the event start time" }
+          ]
+        },
+        {
+          "name": "Notification Window",
+          "required": "not documented",
+          "rule": "Permissible hours for event notification relative to the event start time",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 19", "quote": "Permissible hours for event notification relative to the event start time" }
+          ]
+        },
+        {
+          "name": "Opt-Outs",
+          "required": "not documented",
+          "rule": "How many times a customer can choose not to participate in events during a given time period",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 20", "quote": "How many times a customer can choose not to participate in events during a given time period" }
+          ]
+        },
+        {
+          "name": "Opt-Outs Allowed",
+          "required": "not documented",
+          "allowed": ["Yes", "No"],
+          "rule": "Yes = customers can opt out of events; No = customers cannot opt out",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 21", "quote": "Yes means that customers can opt out of events" },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 21", "quote": "No means that customers cannot opt out of events" }
+          ]
+        },
+        {
+          "name": "Support for multi-day events",
+          "required": "not documented",
+          "allowed": ["Yes", "No"],
+          "rule": "Applies only to C&I Direct Load Control and Storage program types; Yes = events can span midnight; No = events within a single day only",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 22", "quote": "This constraint only applies to C&I Direct Load Control and Storage program types." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 22", "quote": "Setting this field to Yes means that scheduled events can span midnight." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 22", "quote": "Setting this field to No means that events can be scheduled only within a single day (they cannot span midnight)." }
+          ]
+        },
+        {
+          "name": "Target Dispatch",
+          "required": "not documented",
+          "allowed": ["All Participants", "Targeted Groups"],
+          "rule": "All Participants = events apply to all participants, groups not permitted, periodic constraints enforced at program level; Targeted Groups = events apply to groups defined in the event template or at event creation, periodic constraints enforced at group level",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 23", "quote": "Scheduled events apply to all participants within a program." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 23", "quote": "Groups are not permitted." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 23", "quote": "All Periodic Constraints are enforced at the program level." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 23", "quote": "Scheduled events apply to specific groups defined in the event template or when creating an event." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 23", "quote": "All Periodic Constraints are enforced at the group level." }
+          ]
+        },
+        {
+          "name": "Valid Dates",
+          "required": "not documented",
+          "rule": "Start and end dates within which events can be scheduled; multiple sets of dates can be entered; no event can be scheduled if the current date is outside the range",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 24", "quote": "The start and end dates within which events can be scheduled for the selected program." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 24", "quote": "Multiple sets of dates can be entered." },
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 24", "quote": "You cannot schedule an event if the current date is outside the range defined in the Valid Dates field." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Defined program constraints, p 3", "quote": "Your Flex Program Manager sets up the constraints in Flex." },
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Defined program constraints, p 3", "quote": "Once set, Flex only allows Flex users to schedule events that adhere to the program constraints." },
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Defined program constraints, p 4", "quote": "The table below is an alphabetical list of available program constraints." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "add-event-or-periodic-constraint",
+      "name": "Add an event constraint or periodic constraint to a program",
+      "variants": { "ui": "classic" },
+      "operates_on": ["constraints-page", "event-constraint-dialog", "program-constraint"],
+      "creates": ["program-constraint"],
+      "ui_path": null,
+      "steps": [
+        "Click the Add Event Constraint button (Event Constraints section) or the Add Periodic Constraint button (Periodic Constraints section) to display a dialog box",
+        "Select the desired constraint from the drop-down list",
+        "Assign the appropriate value to the constraint"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "Click the Add Event Constraint or the Add Periodic Constraint button to display a dialog box." },
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "Select the desired constraint from the drop-down list" },
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "assign the appropriate value to the constraint" }
+      ],
+      "preconditions": [
+        {
+          "needs": "constraints-set-up-by-flex-program-manager-at-program-and-contract-level",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "Your Flex Program Manager sets up the constraints displayed in the drop-down lists at the program and contract level." }
+          ]
+        },
+        {
+          "needs": "program-exists-and-constraints-page-open",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "shortdesc", "quote": "Program constraints limit how and when to dispatch events for a program." }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Add Event Constraint button is disabled when a value is already defined for each available event constraint",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, lq", "quote": "If you have defined a value for each available event constraint, Flex disables the Add Event Constraint button." }
+          ]
+        },
+        {
+          "text": "Once constraints are set, Flex only allows scheduling of events that adhere to them",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Defined program constraints, p 3", "quote": "Once set, Flex only allows Flex users to schedule events that adhere to the program constraints." }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "A dialog box is displayed for selecting the constraint and assigning its value. Result after saving is not documented.",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Adding a new event, p 1", "quote": "button to display a dialog box" }
+          ]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "edit-program-constraint-values",
+      "name": "Edit constraint values on the Constraints page",
+      "variants": { "ui": "classic" },
+      "operates_on": ["constraints-page", "program-constraint"],
+      "creates": [],
+      "ui_path": null,
+      "steps": [
+        "Hover over an option to see a short description (optional)",
+        "Edit the field, choosing from the pop-up menu where one is provided"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "body, p 1", "quote": "Hover over any option to see a short description." },
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "body, p 1", "quote": "Every field is editable, and pop-up menus provide allowed values where applicable." }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-constraints-set-up-by-flex-program-manager",
+          "basis": "stated",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Defined program constraints, p 3", "quote": "Your Flex Program Manager sets up the constraints in Flex." }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Multi-day events are not compatible with all event and periodic constraints; Flex asks you to remove all event window constraints before allowing multi-day events",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 22", "quote": "Flex displays error messages asking you to remove all event window constraints before allowing multi-day events." }
+          ]
+        },
+        {
+          "text": "At least one Event Window is required to allow event scheduling",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 12", "quote": "You must provide at least one Event Window to allow event scheduling." }
+          ]
+        },
+        {
+          "text": "Event Hours per Rolling 24 Hour Range requires Support for multi-day events = Yes",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 22", "quote": "To apply the Event Hours per Rolling 24 Hour Range constraint, you must set this constraint to Yes." }
+          ]
+        },
+        {
+          "text": "Events cannot be scheduled when the current date is outside the Valid Dates range",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "Table row 24", "quote": "You cannot schedule an event if the current date is outside the range defined in the Valid Dates field." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "toggle-constraint-monitored-on-dashboard",
+      "name": "Show or remove a constraint on the Dashboard",
+      "variants": { "ui": "classic" },
+      "operates_on": ["constraints-page", "program-constraint"],
+      "creates": [],
+      "ui_path": null,
+      "steps": [
+        "Click the checkbox next to the Monitored on Dashboard listing of the desired constraint"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (second), p after ul", "quote": "Click the checkbox next to any Monitored on Dashboard listing" }
+      ],
+      "preconditions": [
+        {
+          "needs": "constraint-exists-on-constraints-page",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (second), p after ul", "quote": "Click the checkbox next to any Monitored on Dashboard listing" }
+          ]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "The selected constraint is displayed on, or removed from, the Dashboard",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/prog_constr.dita", "locator": "The Event constraint section (second), p after ul", "quote": "to display the selected constraint on, or remove it from, the Dashboard." }
+          ]
+        }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The topic's third section is nested and titled 'The Event constraint section' (same as the second); its content (allowed dispatch periods, participation limits) matches what 'Adding a new event' calls Periodic Constraints. Section name not stated directly.",
+    "Which of the 24 table constraints belong to the General, Event or Periodic section is not documented in text (only in images).",
+    "Maximum Notification Window is described as 'The shortest time that a scheduled event can last', which duplicates event-duration wording and conflicts with Minimum Notification Window and the constraint name. Not resolved.",
+    "The section titled 'Adding a new event' describes adding constraints, not events. Not resolved.",
+    "Whether the Monitored on Dashboard checkbox applies to all three sections or only the section it is described under is not documented.",
+    "Navigation path to the Constraints page, required/optional status of fields, allowed numeric ranges/units, and save behaviour are not documented in this topic. ui_path follows the sibling Programs > Options convention and is not stated here."
+  ]
+}

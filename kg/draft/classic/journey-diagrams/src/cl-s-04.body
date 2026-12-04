@@ -1,0 +1,22 @@
+CL-S-04 · Subscribe resources to a program in the classic UI
+start(["Start"]):::start
+note0["Classic UI variant<br/>Classic Flex UI bulk CSV path named<br/>FlexPlus counterpart: S-04 (read-only)<br/>Confidence: Medium"]:::note
+start --> note0
+pre["Preconditions<br/>Program exists (CL-S-03) resource exists (CL-S-01). Implied<br/>The program accepts the resource level: (createaccountsdroms, stated, high)<br/>Eligibility: (subsrule)<br/>Rate classes are created by a Flex Administrator on the Settings subtab (subsrule precondition, medium). Rate..."]:::pre
+note0 --> pre
+g0s0["1. Set which resource levels may enroll (service point-level / device-level subscriptions)<br/>Programs › Options › Subscription Rules (path follows sibling..."]:::ui
+pre --> g0s0
+g0s1["2. Open the program's Resources tab optionally filter eligible / subscribed<br/>Programs tab › program › Resources tab"]:::ui
+g0s0 --> g0s1
+g0s2["3. Tick the resource(s), click Subscribe (or Unsubscribe)<br/>Resources tab › Subscribed/Unsubscribed filter"]:::ui
+g0s1 --> g0s2
+g0s3["3b. Account-level alternative, as worded in the accounts topic<br/>Programs › Program › Resources › Accounts"]:::ui
+g0s2 --> g0s3
+g0s4["4. Many resources: Flex-standard CSV upload<br/>Resources › Manage › Import from CSV"]:::ui
+g0s3 --> g0s4
+done["Outcomes<br/>(prog-res-mgmt)<br/>Child of a subscribed parent: (subsrule)<br/>Expiry: (subsrule)"]:::done
+g0s4 --> done
+diff["Classic vs FlexPlus (both kept)<br/>Entry: Program's Resources tab Subscribe button... / FlexPlus UI account-level primary...<br/>Level control: Subscription Rules page restricts drop-down... / Not described on S-04 page in these terms<br/>CSV roles: uploading/index: Flex Administrator or... / Same topic's FlexPlus section: users with...<br/>Secondary subscription: Defined in subsrule / Not compared"]:::ref
+diff -.- done
+q1["Open question 1: CLQ-107 to CLQ-110 in gaps-section-1.md. Includes: subsrule gives no control-by-control steps ('the actual controls appear only in the screenshot'), Account Type matrix inconsistency (Commercial vs Residential and CandI), roles not documented"]:::q
+q1 -.-> done

@@ -1,0 +1,43 @@
+---
+title: "CL-02 · Manage program resources, contacts and data downloads in the classic UI"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+note0["Classic UI variant<br/>Classic Flex UI CSV downloads<br/>FlexPlus counterpart: none<br/>Confidence: Medium (3 topics no ordering stated between sub-procedures)"]:::note
+start --> note0
+d1{"Which path?"}:::dec
+note0 --> d1
+g0s0["1. A. View and filter (prog-res-mgmt): Programs tab › program › Resources tab filter subscribed /..."]:::ui
+d1 -->|A. View and filter prog-res-mgmt| g0s0
+g1s0["1. B. Message participants (prog-res-mgmt): Resources tab › check participants › Message. . Save sends..."]:::ui
+d1 -->|B. Message participants prog-res-mgmt| g1s0
+g2s0["1. Display: Programs › program gear icon › Resources subtab › location link › Contact Information tab"]:::ui
+d1 -->|C. Program contacts contactinfo| g2s0
+g2s1["2. Remove: check contact › Delete"]:::ui
+g2s0 --> g2s1
+g2s2["3. Set primary: check contact › Set as Primary"]:::ui
+g2s1 --> g2s2
+g2s3["4. Add: Add New Contact › Add New Contact required fields marked"]:::ui
+g2s2 --> g2s3
+g3s0["1. D. Download program data as CSV (downloadprogdata): Path: Programs tab › program gear icon › Resources ›..."]:::ui
+d1 -->|D. Download program data as CSV...| g3s0
+done["Outcomes<br/>Downloaded file: Only primary contacts are included in the enrollment file ()"]:::done
+g0s0 --> done
+g1s0 --> done
+g2s3 --> done
+g3s0 --> done
+q1["Open question 1: CLQ-126 to CLQ-129. Includes: account vs program wording in contactinfo step 6 Delete vs Unsubscribe semantics download filters"]:::q
+q1 -.-> done
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

@@ -1,0 +1,56 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/analytics/_index.dita",
+  "title": "Analytics Options page",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "analytics-options-page",
+      "description": "Classic Flex UI program page for baselines, Resource Capacity Forecast method, and daily M&V job and data availability schedules",
+      "fields": [
+        {
+          "name": "Baselines",
+          "required": "not documented",
+          "rule": "A program's baselines can be updated on this page; no field details documented in this topic",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "shortdesc", "quote": "you can update a program's baselines and Resource Capacity Forecast method" }]
+        },
+        {
+          "name": "Resource Capacity Forecast method",
+          "required": "not documented",
+          "rule": "Updatable on this page; allowed methods are documented in resource_capacity.dita",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "shortdesc", "quote": "Resource Capacity Forecast method" }]
+        },
+        {
+          "name": "Daily run of M&V jobs (schedule)",
+          "required": "not documented",
+          "rule": "Scheduled to run daily for completed events within a configured look-back window",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "body, p 1", "quote": "schedule M&V jobs to run daily for completed events within a configured look-back window" }]
+        },
+        {
+          "name": "Daily calculation of meter data availability (schedule)",
+          "required": "not documented",
+          "rule": "Can be scheduled daily; the resulting report is available on the M&V portal",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "body, p 2", "quote": "You can also schedule the daily calculation of meter data availability." }]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "title", "quote": "Analytics Options page" }
+      ]
+    },
+    {
+      "id": "meter-data-availability-report",
+      "description": "Report on the M&V portal used to decide whether to run M&V calculations for an event participant",
+      "fields": [],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "body, p 2", "quote": "The meter data availability report, available on the M&V portal" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/_index.dita", "locator": "body, p 2", "quote": "whether to run the M&V calculations or not for an event participant" }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "This overview topic describes no tasks or steps; scheduling steps are in mnv_data.dita and the forecast method steps in resource_capacity.dita.",
+    "The topic says the page lets you 'update a program's baselines', but no baseline fields, steps or values are documented in this topic or in the other two Analytics topics read.",
+    "Navigation path to the Analytics Options page is not documented in this topic.",
+    "Preconditions for the page (permissions, feature enablement) are not documented."
+  ]
+}

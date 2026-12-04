@@ -37,15 +37,15 @@ Filesystem inventory of `documentation/src/xmlsrc/`, re-enumerated on 2026-11-27
 | `partner_device_extn` | 4/4 |
 | `partner_oadr` | 2/2 |
 | `portals` | 12/12 |
-| `prog` | 15/42 (27 classic `droms` topics excluded by plan) |
+| `prog` | 42/42 (27 classic `droms` topics extracted 2026-12-04, tagged classic) |
 | `service_points` | 6/6 |
 | `templates` | 0/1 (excluded: authoring template) |
 | `themes` | 0/0 |
 | `uploading` | 18/18 |
 | `upsuite_reports` | 13/13 |
-| **Grand total** | **431/460** |
+| **Grand total** | **458/460** |
 
-The 29 topics not extracted are all deliberate exclusions: 27 classic `prog/droms` topics, `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`. Folders `.settings` and `node_modules` also exist under `xmlsrc/` but contain no `.dita` files.
+The 2 topics not extracted are deliberate exclusions: `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`. (Until 2026-12-04 the 27 classic `prog/droms` topics were also excluded; they were extracted in post-stage-8 step 4.) Folders `.settings` and `node_modules` also exist under `xmlsrc/` but contain no `.dita` files.
 
 `amb-pdf` and `themes` are present as source folders but contain no `.dita` files. `_dita_resources` has 18 reusable DITA topic files and `templates` has one DITA topic template; both are included rather than excluded by folder name.
 

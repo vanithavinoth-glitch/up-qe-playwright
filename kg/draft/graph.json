@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "scope": "All 26 proposed FlexPlus catalog entries (26 journeys: S-01 to S-10, SET-02, EVT-01 to EVT-09, MM-01 to MM-03, ADM-01 to ADM-03; S-06 added in stage 3; S-08 in stage 7a; EVT-07, EVT-08, EVT-09, S-09, S-10 in stage 7b); proposals only. Graph holds 309 nodes and 501 edges (post-stage-8 step 1, 2026-12-04: +13 nodes, +21 edges from 54 docs Markdown pages).",
-  "coverage_note": "Source coverage at stage 8: DITA 431/460 topics extracted (29 deliberate exclusions: 27 classic prog/droms topics, templates/simple-topic, _dita_resources/sp_snippets); API Markdown 182/182 topics evidence-verified; OpenAPI flex_apis.yaml 96 paths / 138 operations. Evidence quotes were repaired and verified against the declared sources in stage 8. This graph is a set of proposed journeys and their prerequisites, not an exhaustive documentation or API inventory.",
+  "coverage_note": "Source coverage at stage 8: DITA 458/460 topics extracted (2 deliberate exclusions: templates/simple-topic, _dita_resources/sp_snippets; the 27 classic prog/droms topics were extracted 2026-12-04 and are covered separately under kg/draft/classic/); API Markdown 182/182 topics evidence-verified; OpenAPI flex_apis.yaml 96 paths / 138 operations. Evidence quotes were repaired and verified against the declared sources in stage 8. This graph is a set of proposed journeys and their prerequisites, not an exhaustive documentation or API inventory.",
   "nodes": [
     {
       "id": "S-01",
