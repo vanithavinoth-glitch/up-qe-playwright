@@ -58,6 +58,8 @@ class FlexPlusPage(BasePage):
         await self.page.goto(self.route_url(clean))
         await expect(self.page).to_have_url(re.compile("#" + re.escape(clean) + "$"))
         await expect(self.page.get_by_role("textbox", name="Username")).to_have_count(0)  # not bounced to login
+        # The tenant bootstraps slowly: "Configuring program types" / "Configuring market products" shows until it is done.
+        await expect(self.page.get_by_text(re.compile(r"Configuring (program types|market products)", re.I))).to_have_count(0, timeout=30_000)
         text = landmark or LANDMARKS.get(clean)
         if text:
             await expect(self.visible_text(text)).to_be_visible()

@@ -16,10 +16,10 @@ Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to
 0. Run **only** the tests or stage named in your prompt. If the prompt names none, ask the orchestrator; never run the whole suite by default, and report the duration.
 1. Run ONLY the spec and stage named in your prompt. Use the command template for the profile's `language` (`commands.run_stage` or `commands.run_one`; for TypeScript `npx playwright test --project=<playwright_project> <spec_file> --grep "<stage_or_test>"`, for Python `.venv/bin/pytest <spec_file> -m "<stage>" -k "<test_name>"`), never another project, and never a spec listed in `retired_specs`. Apply the profile's `run_env` variables before the command and redirect output:
    `<run_env> <command> > .qa-pipeline/logs/raw-playwright-output.txt 2>&1 || true`
-   Each run overwrites `playwright-results.json`, so `update-coverage.js` reflects the latest run only; run it after every stage.
-   Do NOT pass `--reporter` on the command line: it overrides the config and the JSON results file is not written.
-   Structured results (with full error messages) are written automatically to `.qa-pipeline/logs/playwright-results.json`.
-2. Inspect `.qa-pipeline/logs/playwright-results.json` and the per-test `test-results/*/error-context.md`. If a failure shows a blank page, nginx `503` or a Retry panel, re-run only that single failing test or stage once (never the whole spec) before reporting it as a failure. If a failure was caused by a visible UI validation error message, start that test's `error_summary` with `VALIDATION_ERROR: <exact text>` so the orchestrator reports it to the user without calling the healer.
+   Each run overwrites the profile's `results_file` (`.qa-pipeline/logs/pytest-results.json` for Python, `.qa-pipeline/logs/playwright-results.json` for TypeScript), so `update-coverage.js` reflects the latest run only; run it after every stage.
+   Do NOT pass `--reporter` (TypeScript) or override `--json-report-file` or `-p` options (Python) on the command line: it overrides the config and the JSON results file is not written.
+   Structured results (with full error messages) are written automatically to the profile's `results_file`.
+2. Inspect the profile's `results_file` and the failure diagnostics: for TypeScript the per-test `test-results/*/error-context.md`; for Python the `setup`/`call`/`teardown` crash message and `longrepr` in `results_file`, the failure screenshots under `test-results/` (see the product conftest), and `.qa-pipeline/logs/raw-playwright-output.txt`. If a failure shows a blank page, nginx `503` or a Retry panel, re-run only that single failing test or stage once (never the whole spec) before reporting it as a failure. If a failure was caused by a visible UI validation error message, start that test's `error_summary` with `VALIDATION_ERROR: <exact text>` so the orchestrator reports it to the user without calling the healer.
 3. Run `node scripts/update-coverage.js`. It writes `.qa-memory/working/execution-report.json` and `case-coverage.json` from the JSON results. Do NOT hand-write or hand-edit those files and do NOT invent counts. (The JSON below shows the shape only.)
    Shape of `execution-report.json`:
 ```json
@@ -32,7 +32,7 @@ Run `node scripts/lint-specs.js`. If it fails, STOP and report the violations to
   "failed_tests": [
     {
       "test_title": "C101 - Verify login",
-      "spec_file": "<spec_dir>/auth.spec.ts",
+      "spec_file": "<spec_dir>/<module spec file>",
       "error_summary": "Concise failure reason"
     }
   ]

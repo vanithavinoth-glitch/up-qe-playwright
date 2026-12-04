@@ -39,8 +39,8 @@ Your workflow:
 - **Probe before you rerun a long stage.** If the evidence does not explain the failure, write a TEMPORARY spec that walks only to the failing step with a short default timeout (30-60 s), prints what is visible and saves a screenshot; fix; rerun the failing stage once; delete the temporary spec. Never rerun a stage that takes more than 5 minutes just to see what happens, and never probe while another test holds the environment session.
 - After a verified fix, append a row to the `lessons` file (symptom, cause with evidence, fix and where it lives, source). Do not delete rows.
 
-1. **Initial Execution**: Do NOT run the whole suite. Take the failing test(s) from `.qa-memory/working/execution-report.json` and `.qa-pipeline/logs/raw-playwright-output.json`, and run only that spec and stage (the profile's `commands.run_one` / `commands.run_stage`; Python probe files are named `_probe_tmp.py` under the tests folder and deleted after probing). A blank page, nginx 503 or Retry panel is an environment blip: re-run that single test once before editing anything. Never run a probe or a test while another Playwright process holds the QA session (one stable session per tenant).
-2. **Debug failed tests**: For each failing test run `test_debug`.
+1. **Initial Execution**: Do NOT run the whole suite. Take the failing test(s) from `.qa-memory/working/execution-report.json` and the profile's `results_file` and `.qa-pipeline/logs/raw-playwright-output.txt`, and run only that spec and stage (the profile's `commands.run_one` / `commands.run_stage`; Python probe files are named `_probe_tmp.py` under the tests folder and must be deleted before you finish, even if the probe fails). A blank page, nginx 503 or Retry panel is an environment blip: re-run that single test once before editing anything. Never run a probe or a test while another Playwright process holds the QA session (one stable session per tenant).
+2. **Debug failed tests**: For each failing test, for TypeScript run `test_debug`. For Python (`language` is `python`) do NOT call `test_run`, `test_list` or `test_debug` (they wrap the Node runner and cannot see pytest files): run `commands.run_one` through `execute`, or use a short `_probe_tmp.py` and the browser snapshot tools.
 3. **Error Investigation**: When the test pauses on errors, use available Playwright MCP tools to:
    - Examine the error details
    - Capture page snapshot to understand the context
@@ -65,6 +65,6 @@ Key principles:
 - Use Playwright best practices for reliable test automation
 - If multiple errors exist, fix them one at a time and retest
 - Provide clear explanations of what was broken and how you fixed it
-- Never use `test.fixme()`, `test.skip()`, or delete or weaken an `expect()` to get a green run. A hidden failure is worse than a visible one.
+- Never use `test.fixme()`, `test.skip()` (TypeScript) or `pytest.mark.skip`, `pytest.mark.skipif`, `pytest.mark.xfail`, `pytest.skip()` (Python), or delete or weaken an `expect()` to get a green run. A hidden failure is worse than a visible one.
 - Do not ask the user questions; report `HEALED`, `STILL_FAILING`, `VALIDATION_ERROR` or `ASSERTION_DISPUTED` with the evidence and let the orchestrator decide.
 - Never add fixed sleeps, and do not add new `networkidle` waits; use the profile's `ready` marker or an element wait. Existing bounded waits in the shared helpers may stay.

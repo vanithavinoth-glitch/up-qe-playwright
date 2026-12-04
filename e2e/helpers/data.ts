@@ -78,6 +78,49 @@ export async function setProgramEligibleAccountTypes(page: Page, programId: stri
   for (const type of types) await expect(row).toContainText(type, { timeout: 20_000 });
 }
 
+/** Set an account's Zip: Account Details > Edit > Zip > Submit. Verified by the new value showing on the Overview. */
+export async function setAccountZip(page: Page, accountId: string, zip: string): Promise<void> {
+  await openRoute(page, `/pages/resources/account_details/${accountId}`);
+  await page.getByRole('button', { name: /Edit/ }).first().click();
+  const form = dialog(page);
+  await expect(form.getByRole('button', { name: 'Submit' })).toBeVisible({ timeout: 20_000 });
+  await form.getByRole('row').filter({ hasText: /^\s*Zip\b/ }).getByRole('textbox').fill(zip); // the input has no name attribute in the DOM
+  await form.getByRole('button', { name: 'Submit' }).click();
+  const ok = page.getByRole('button', { name: 'OK' });
+  await expectAnyVisible(ok, visibleText(page, zip));
+  if (await ok.isVisible()) await ok.click();
+  await expect(visibleText(page, zip)).toBeVisible({ timeout: 20_000 });
+}
+
+/**
+ * Create a group whose members are the accounts with a given Zip: Resources > Groups > Add group > Account > Zip > value.
+ * The group is defined by attribute values (no member list), so use a Zip that only the fixture accounts have; the
+ * dialog's Count must equal `expectedCount` before Submit (a tenant-wide value would silently target real accounts).
+ */
+export async function createGroupByAccountZip(page: Page, groupName: string, zip: string, expectedCount: number): Promise<void> {
+  await openRoute(page, '/pages/resources/groups', 'Add group');
+  await page.getByRole('button', { name: /Add group/i }).click();
+  const dlg = dialog(page);
+  await expect(dlg.locator('input#group_name')).toBeVisible({ timeout: 20_000 });
+  await dlg.locator('input#group_name').fill(groupName);
+  await dlg.getByText('Zip', { exact: true }).first().click(); // the first Zip is under Account
+  await dlg.getByTestId('search-input-box--').fill(zip);
+  await page.keyboard.press('Enter');
+  await dlg.getByText(zip, { exact: true }).first().click();
+  // The footer shows "Count:" with a refresh icon; clicking it calculates "Accounts: n  Service points: n  Devices: n".
+  const footer = dlg.getByText(/Count:/).first().locator('xpath=..');
+  await footer.scrollIntoViewIfNeeded();
+  await footer.locator('button, i, a, [role=button]').first().click();
+  await expect
+    .poll(async () => (await dlg.getByText(/Accounts:/).first().locator('xpath=..').innerText()).replace(/\s+/g, ' '), { timeout: 30_000, message: 'group member preview' })
+    .toMatch(new RegExp(`Accounts:\\s*${expectedCount}(?!\\d)`));
+  await dlg.getByRole('button', { name: 'Submit' }).click();
+  const ok = page.getByRole('button', { name: 'OK' });
+  await expectAnyVisible(ok, page.getByText(groupName).filter({ visible: true }));
+  if (await ok.isVisible()) await ok.click();
+  recordCreated('group', groupName);
+}
+
 /**
  * Create a QA_AUTO program through the UI and return its identifier.
  * `type` is the exact Program type menu option (e.g. 'DR - Behavioral Demand Response');
