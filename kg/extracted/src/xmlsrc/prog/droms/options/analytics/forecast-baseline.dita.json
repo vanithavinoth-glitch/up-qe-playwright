@@ -1,0 +1,511 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita",
+  "title": "Forecasting for planning and optimization",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "forecast-profile",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Forecast type: Battery (state of charge)", "required": "not documented", "allowed": ["SoC Averaging By Time-of-Day", "Normalized delta-SOC Regression forecast"], "default": "SoC Averaging By Time-of-Day (primary for new programs)", "rule": "Two battery SoC forecasting profiles, each with a different methodology; older programs may show Normalized delta-SOC Regression forecast as primary",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Battery", "quote": "Flex provides two different profiles for battery SoC forecasting" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Battery", "quote": "For a new program, The SoC Averaging By Time-of-Day is set as the primary profile by default." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Battery", "quote": "the Normalized delta-SOC Regression forecast may appear as the primary profile" }
+          ] },
+        { "name": "Forecast type: Gross load", "required": "not documented", "allowed": ["Gross Load X of Y Forecast", "Gross Load Regression Forecast"], "default": "Gross Load X of Y Forecast (primary)", "rule": "Two gross load forecasting profiles, each with a different methodology",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Gross load", "quote": "Flex supports two different profiles for gross load forecasting" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Gross load", "quote": "By default, the Gross Load X of Y Forecast is set as the primary profile." }
+          ] },
+        { "name": "Forecast type: PV generation", "required": "not documented", "allowed": ["PV generation forecast"], "default": "PV generation forecast", "rule": "Forecasts generation output of PV arrays",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - PV", "quote": "forecasting the generation output of PV arrays" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (PV), row Name", "quote": "PV generation forecast" }
+          ] },
+        { "name": "Forecast type: Real-time baseline", "required": "not documented", "allowed": ["X of Y real-time baseline"], "default": "X of Y real-time baseline", "rule": "Generates the baseline load of devices",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Real-time baseline", "quote": "generating the baseline load of devices" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Name", "quote": "X of Y real-time baseline" }
+          ] },
+        { "name": "Forecast type: Real-time baseline aggregation", "required": "not documented", "allowed": ["Baseline aggregation"], "default": "Baseline aggregation", "rule": "Aggregates real-time baseline load forecasts to service point and resource pool levels, using each device's real-time baseline forecast",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Real-time baseline aggregation", "quote": "aggregating the real-time baseline load forecasts to the service point and resource pool levels" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Real-time baseline aggregation, NOTE", "quote": "Flex uses the real-time baseline forecast of each individual device" }
+          ] },
+        { "name": "Primary (toggle)", "required": "not documented", "allowed": ["Yes"], "default": "not documented", "rule": "Set to Yes in the Primary column to make a profile primary; documented for Battery and Gross load sections",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Battery), Step 2", "quote": "set the toggle in the Primary column to Yes for the profile" }
+          ] },
+        { "name": "Status (profile)", "required": "not documented", "allowed": ["active", "inactive"], "default": "active", "rule": "Changing status is not recommended; jobs of an inactive profile keep running",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "By default, all primary and non-primary profiles are set to active." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "Although not recommended, you can change the status of a profile by clicking the Status cell." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "the associated training and forecasting jobs continue to run" }
+          ] },
+        { "name": "Number of past days (SoC Averaging By Time-of-Day)", "required": "not documented", "allowed": "not documented", "default": "7", "rule": "Number of past eligible days used for the average SoC per time-of-day slot; event days are not eligible",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - SoC Averaging By Time-of-Day, row Number of past days", "quote": "The number of past eligible days to use for calculating the average SoC for each time-of-day" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - SoC Averaging By Time-of-Day, row Number of past days", "quote": "Flex doesn't count event days as an eligible days." }
+          ] },
+        { "name": "Output granularity (Battery, SoC Averaging By Time-of-Day)", "required": "not documented", "allowed": "not documented", "default": "15 minutes", "rule": "Granularity of the data set used in forecasting battery SOC",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - SoC Averaging By Time-of-Day, row Output granularity", "quote": "This is the size of the interval for which the time of day is expressed." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - SoC Averaging By Time-of-Day, row Output granularity", "quote": "15 minutes" }
+          ] },
+        { "name": "Rolling trailing days (SoC Averaging By Time-of-Day)", "required": "not documented", "allowed": "not documented", "default": "21", "rule": "Number of past days considered for forecasting a specific day",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - SoC Averaging By Time-of-Day, row Rolling trailing days", "quote": "The number of past days to be considered for forecasting a specific day." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - SoC Averaging By Time-of-Day, row Rolling trailing days", "quote": "21" }
+          ] },
+        { "name": "Output granularity (Battery, Normalized delta-SOC Regression forecast)", "required": "not documented", "allowed": "not documented", "default": "60 minutes", "rule": "Forecast likely less accurate if more granular than 60 minutes",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Normalized delta-SOC Regression forecast, row Output granularity", "quote": "60 minutes" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Normalized delta-SOC Regression forecast, note", "quote": "The forecast is likely to be less accurate when the output granularity of the Normalized delta-SOC Regression methodology is changed" }
+          ] },
+        { "name": "Output granularity (Gross Load X of Y Forecast)", "required": "not documented", "allowed": "not documented", "default": "5 minutes", "rule": "Granularity of the data set used in forecasting a service point's gross load",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Gross Load X of Y Forecast, row Output granularity", "quote": "used in forecasting a service point's gross load" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Gross Load X of Y Forecast, row Output granularity", "quote": "5 minutes" }
+          ] },
+        { "name": "Include nonbusiness days (Gross Load X of Y Forecast)", "required": "not documented", "allowed": ["True", "False"], "default": "True", "rule": "Whether the methodology includes non-business days in the forecasting calculation",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Gross Load X of Y Forecast, row Include nonbusiness days", "quote": "Indicates whether the methodology should include non-business days for forecasting calculation." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Gross Load X of Y Forecast, row Include nonbusiness days", "quote": "True" }
+          ] },
+        { "name": "Output granularity (Gross Load Regression Forecast)", "required": "not documented", "allowed": "not documented", "default": "60 minutes", "rule": "Granularity of the data set used in forecasting a service point's gross load",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults - Gross Load Regression Forecast, row Output granularity", "quote": "60 minutes" }
+          ] },
+        { "name": "Output granularity (PV generation forecast)", "required": "not documented", "allowed": ["1 minute", "5 minutes", "15 minutes", "30 minutes", "60 minutes"], "default": "30 minutes", "rule": "Granularity of the data set used in forecasting a PV device's generation capacity",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (PV), row Output granularity", "quote": "forecasting a PV device's generation capacity" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (PV), row Output granularity", "quote": "30 minutes" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 3", "quote": "Available choices are:" }
+          ] },
+        { "name": "Disable auto-regressive features (PV generation forecast)", "required": "not documented", "allowed": ["true", "false"], "default": "False", "rule": "Whether the forecasting algorithm ignores auto-regressive features",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (PV), row Disable auto-regressive features", "quote": "Indicates whether the forecasting algorithm should ignore the auto-regressive features." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 4", "quote": "set the Disable auto-regressive features field to true" }
+          ] },
+        { "name": "X days required (Real-time baseline)", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "If true, Flex stops computing the baseline for forecasted days when fewer than X eligible days are found",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row X days required", "quote": "forces Flex to stop computing the baseline for forecasted days if fewer than X eligible days are found in the data set" }
+          ] },
+        { "name": "Include nonbusiness days (Real-time baseline)", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "Whether Flex can include non-business days while calculating the baseline",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Include nonbusiness days", "quote": "Indicates whether Flex can include non-business day while calculating the baseline." }
+          ] },
+        { "name": "Use only same-day type (Real-time baseline)", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "If true, weekdays are forecast only from non-event weekdays and weekends/holidays only from non-event weekends/holidays; requires Include nonbusiness days to be true",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Use only same-day type", "quote": "Flex uses only non-event weekdays to forecast weekdays and only non-event weekends or holidays to forecast weekends/holidays" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Use only same-day type", "quote": "make sure the Include nonbusiness days parameter is also set to true" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Use only same-day type", "quote": "Flex fails to generate forecasts for the future non-business days" }
+          ] },
+        { "name": "Low consumption rate (Real-time baseline)", "required": "not documented", "allowed": "not documented", "default": "0.25", "rule": "Threshold rate deciding if a day's consumption makes it eligible for the calculation",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Low consumption rate", "quote": "The threshold rate used by Flex to decide if a day's consumption makes it eligible to be included in the calculation." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Low consumption rate", "quote": "0.25" }
+          ] },
+        { "name": "Remove low-consumption days (Real-time baseline)", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Whether Flex removes days with low consumption",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Remove low-consumption days", "quote": "Indicates whether Flex needs to remove days with low consumption." }
+          ] },
+        { "name": "Rolling trailing days (Real-time baseline)", "required": "not documented", "allowed": "not documented", "default": "39", "rule": "Past days considered for forecasting a day; if fewer than y eligible days exist, only those are used",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Rolling trailing days", "quote": "only those eligible days are used" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Rolling trailing days", "quote": "39" }
+          ] },
+        { "name": "Y (Real-time baseline)", "required": "not documented", "allowed": "not documented", "default": "10", "rule": "Number of eligible days compared for the X days selection",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Y", "quote": "The number of eligible days to compare for the X days selection." }
+          ] },
+        { "name": "X (Real-time baseline)", "required": "not documented", "allowed": "not documented", "default": "8", "rule": "Number of days selected for baseline computation",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row X", "quote": "The number of days to select for baseline computation." }
+          ] },
+        { "name": "MOA flag (Real-time baseline)", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Morning-of adjustment flag; MOA parameters configurable only when true",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row MOA flag", "quote": "The morning-of adjustment flag." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters", "quote": "You can configure these parameters when the MOA flag is set to true." }
+          ] },
+        { "name": "Output granularity (Real-time baseline)", "required": "not documented", "allowed": "not documented", "default": "5 minutes", "rule": "Granularity of the data set used in calculating and forecasting baselines",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Output granularity", "quote": "The granularity of the data set generated by Flex that is used in calculating and forecasting baselines." }
+          ] },
+        { "name": "Method (Real-time baseline)", "required": "not documented", "allowed": ["Highest", "Middle"], "default": "Highest", "rule": "Method to select days for calculation",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Method", "quote": "The method to select days for calculation. Possible values:HighestMiddle" }
+          ] },
+        { "name": "Output granularity (Baseline aggregation)", "required": "not documented", "allowed": ["1 minute", "5 minutes", "15 minutes", "30 minutes", "60 minutes"], "default": "5 minutes", "rule": "Granularity used for re-sampling data for aggregation",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline aggregation), row Output granularity", "quote": "used for re-sampling the data for aggregation" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 3", "quote": "Available choices are:" }
+          ] }
+      ]
+    },
+    {
+      "id": "moa-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "MOA cap", "required": "not documented", "allowed": "not documented", "default": "1.2", "rule": "Upper limit on the size of the morning-of adjustment",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row MOA cap", "quote": "The upper limit on the size of the morning-of adjustment" } ] },
+        { "name": "MOA factor", "required": "not documented", "allowed": ["additive", "multiplicative"], "default": "additive", "rule": "Difference or ratio between average baseline and average actual inside the MOA window; select multiplicative from the drop-down list as needed",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row MOA factor", "quote": "select multiplicative from the drop-down list as needed" } ] },
+        { "name": "MOA floor", "required": "not documented", "allowed": "not documented", "default": "0.8", "rule": "Lower limit on the size of the morning-of adjustment",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row MOA floor", "quote": "The lower limit on the size of the morning-of adjustment" } ] },
+        { "name": "MOA window lookback", "required": "not documented", "allowed": "not documented", "default": "180", "rule": "Minutes preceding the event used to calculate the morning-of adjustment",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row MOA window lookback", "quote": "The number of minutes preceding the event with which to calculate the morning-of adjustment." } ] },
+        { "name": "EOA time used", "required": "not documented", "allowed": "not documented", "default": "0", "rule": "Size of the Evening of Adjustment (EOA) window, in minutes",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row EOA time used", "quote": "Size of the Evening of Adjustment (EOA) window, in minutes." } ] },
+        { "name": "EOA window look-forward", "required": "not documented", "allowed": "not documented", "default": "60", "rule": "Start of the EOA window, in minutes after an event ends",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row EOA window look-forward", "quote": "Start of the EOA window, in minutes after an event ends." } ] },
+        { "name": "MOA time used", "required": "not documented", "allowed": "not documented", "default": "120", "rule": "Size of the MOA window, in minutes",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters, row MOA time used", "quote": "Size of the MOA window, in minutes." } ] }
+      ]
+    },
+    {
+      "id": "training-job",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Training start", "required": "not documented", "allowed": "not documented", "default": "30", "rule": "Start of the training range in days, relative to the current day",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, row Training start", "quote": "Indicates the start of the training range in days, relative to the current day." } ] },
+        { "name": "Training end", "required": "not documented", "allowed": "not documented", "default": "29", "rule": "End of the training range in days, relative to the training start date",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, row Training end", "quote": "Indicates the end of the training range in days, relative to the training start date." } ] },
+        { "name": "Status (training job)", "required": "not documented", "allowed": ["Enabled", "Disabled"], "default": "Enabled", "rule": "Set to Disabled to temporarily disable the training job",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, modify step 2", "quote": "To temporarily disable the training job, set Status to Disabled." } ] },
+        { "name": "Job frequency (training job)", "required": "not documented", "allowed": ["day", "week", "hour"], "default": "Every day at 00:00 hrs.", "rule": "Frequency at which the job runs each day; day/week/hour selectable in the Every box",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, row Job frequency", "quote": "The frequency at which the job must run each day." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, row Job frequency", "quote": "Every day at 00:00 hrs." }
+          ] },
+        { "name": "Time zone (training job)", "required": "not documented", "allowed": "not documented", "default": "The tenant time zone.", "rule": "Time zone in which job frequency settings are specified",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, row Time zone", "quote": "The time zone in which the job frequency settings are specified." } ] }
+      ]
+    },
+    {
+      "id": "forecasting-job",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Forecast horizon", "required": "not documented", "allowed": "not documented", "default": "14 days", "rule": "Time range for which the job generates the forecast",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, row Forecast horizon", "quote": "Indicates the time range for which the forecast is generated by the job." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, row Forecast horizon", "quote": "14 days" }
+          ] },
+        { "name": "Status (forecasting job)", "required": "not documented", "allowed": ["Enabled", "Disabled"], "default": "Enabled", "rule": "Set to Disabled to temporarily disable the forecasting job",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, modify step 2", "quote": "To temporarily disable the forecasting job, set Status to Disabled." } ] },
+        { "name": "Job frequency (forecasting job)", "required": "not documented", "allowed": ["day", "week", "hour"], "default": "Per profile: Normalized delta-SOC (battery) daily at 02:00; PV hourly at minute 20; Real time baseline hourly at start of hour; Baseline aggregation hourly at minute 10; Gross Load X of Y and Gross Load Regression hourly at start of hour", "rule": "Default frequency differs per default profile",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, row Job frequency", "quote": "Every day at 02:00 hrs for the default Normalized delta-SOC profile (battery)" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, row Job frequency", "quote": "Every hour at the 10th minute for the default Baseline aggregation profile (real-time baseline aggregation)" }
+          ] },
+        { "name": "Time zone (forecasting job)", "required": "not documented", "allowed": "not documented", "default": "The tenant time zone.", "rule": "Time zone in which job frequency settings are specified",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, row Time zone", "quote": "The time zone in which the job frequency settings are specified." } ] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "choose-battery-forecast-profile-as-primary-classic",
+      "name": "Choose a different battery forecasting profile as primary (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecast-profile"],
+      "creates": [],
+      "ui_path": "Analytics Options page > Battery section > Primary column",
+      "steps": [
+        "On the Analytics Options page, go to the Battery section.",
+        "Set the toggle in the Primary column to Yes for the profile, and then click the OK icon."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Battery), Step 1", "quote": "go to the Battery section" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Battery), Step 2", "quote": "set the toggle in the Primary column to Yes for the profile" }
+      ],
+      "preconditions": [
+        { "needs": "battery-forecast-profiles-exist-on-program", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Battery), Step 1", "quote": "The section lists two forecasting profiles" } ] },
+        { "needs": "non-dr-program-with-default-analytics-profiles", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "a set of analytics profiles are created by default with applicable analytics methodologies" } ] }
+      ],
+      "constraints": [
+        { "text": "For older programs the Normalized delta-SOC Regression forecast may be primary; to change, create a new battery profile with the SoC Averaging By Time-of-Day methodology and make it primary (steps for creating the profile are not documented).",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Battery", "quote": "create a new battery profile with the SoC Averaging By Time-of-Day methodology, and then make it the primary battery profile" } ] },
+        { "text": "Adding more than one profile for a forecast type isn't supported.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, NOTE", "quote": "Adding more than one profile for a forecast type isn't supported." } ] }
+      ],
+      "outcomes": [
+        { "text": "The selected profile becomes the primary battery SoC forecasting profile (outcome not explicitly stated; SoC Averaging By Time-of-Day is the default primary).",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Battery", "quote": "By default, the SoC Averaging By Time-of-Day is set as the primary profile." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "choose-gross-load-forecast-profile-as-primary-classic",
+      "name": "Choose a different gross load forecasting profile as primary (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecast-profile"],
+      "creates": [],
+      "ui_path": "Analytics Options page > Gross load section > Primary column",
+      "steps": [
+        "On the Analytics Options page, go to the Gross load section.",
+        "Set the toggle in the Primary column to Yes for the profile, and then click the OK icon."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Gross load), Step 1", "quote": "go to the Gross load section" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Gross load), Step 2", "quote": "set the toggle in the Primary column to Yes for the profile" }
+      ],
+      "preconditions": [
+        { "needs": "gross-load-forecast-profiles-exist-on-program", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Choose a different forecasting profile as primary (Gross load), Step 1", "quote": "The section lists two forecasting profiles" } ] }
+      ],
+      "constraints": [
+        { "text": "Adding more than one profile for a forecast type isn't supported.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, NOTE", "quote": "Adding more than one profile for a forecast type isn't supported." } ] }
+      ],
+      "outcomes": [
+        { "text": "The selected profile becomes the primary gross load forecasting profile (outcome not explicitly stated; Gross Load X of Y Forecast is the default primary).",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Gross load", "quote": "By default, the Gross Load X of Y Forecast is set as the primary profile." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "change-forecast-profile-status-classic",
+      "name": "Change the status of a forecasting profile (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecast-profile"],
+      "creates": [],
+      "ui_path": "Analytics Options page > table under each profile > Status column",
+      "steps": [ "Click the Status cell of the profile." ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "you can change the status of a profile by clicking the Status cell." }
+      ],
+      "preconditions": [
+        { "needs": "forecast-profile-exists", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "The Status column of the table under each profile in the Flex UI indicates the status of a profile" } ] }
+      ],
+      "constraints": [
+        { "text": "Changing status is not recommended, and setting a profile inactive does not stop its training and forecasting jobs.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "Even after setting a profile inactive, the associated training and forecasting jobs continue to run." } ] }
+      ],
+      "outcomes": [
+        { "text": "The Status column shows the profile as active or inactive.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Analytics profiles for forecasting", "quote": "indicates the status of a profile—active or inactive" } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "modify-pv-forecast-profile-classic",
+      "name": "Modify the default PV generation forecast profile parameters (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecast-profile"],
+      "creates": [],
+      "ui_path": "Analytics Options page > PV section > PV generation forecast > Profile Method Settings - PV generation forecast",
+      "steps": [
+        "In the PV section of the Analytics Options page, click PV generation forecast.",
+        "Click Edit.",
+        "To change the default output granularity, set a value in the Output granularity section (1, 5, 15, 30 or 60 minutes).",
+        "To disable the auto-regressive features of the algorithm, set the Disable auto-regressive features field to true.",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 1", "quote": "click PV generation forecast" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 2", "quote": "Click Edit." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 3", "quote": "go to the Output granularity section" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 4", "quote": "To disable the auto-regressive features of the algorithm" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 5", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "pv-generation-forecast-profile-exists", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 1", "quote": "click PV generation forecast" } ] }
+      ],
+      "constraints": [
+        { "text": "In an existing VPP or DER program, modified parameters of default forecast types override the default values.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, NOTE", "quote": "the change will take effect and the default values will be overridden by the modified values" } ] }
+      ],
+      "outcomes": [
+        { "text": "The Profile Method Settings - PV generation forecast page opens after the first step.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (PV), Step 1", "quote": "The Profile Method Settings - PV generation forecast page opens." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "modify-realtime-baseline-profile-classic",
+      "name": "Modify the default Real-time baseline profile parameters (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecast-profile", "moa-parameters"],
+      "creates": [],
+      "ui_path": "Analytics Options page > Real-time baseline section > X of Y Real-time baseline > Profile Method Settings - X of Y Real-time baseline",
+      "steps": [
+        "In the Real-time baseline section of the Analytics Options page, click X of Y Real-time baseline.",
+        "Click Edit.",
+        "Change the parameters per your requirement.",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Real-time baseline), Step 1", "quote": "click X of Y Real-time baseline" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Real-time baseline), Step 2", "quote": "Click Edit." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Real-time baseline), Step 3", "quote": "Change the parameters per your requirement." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Real-time baseline), Step 4", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "x-of-y-real-time-baseline-profile-exists", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Real-time baseline), Step 1", "quote": "click X of Y Real-time baseline" } ] },
+        { "needs": "moa-flag-true-to-edit-moa-parameters", "basis": "stated",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "MOA parameters", "quote": "You can configure these parameters when the MOA flag is set to true." } ] }
+      ],
+      "constraints": [
+        { "text": "If Use only same-day type is true, Include nonbusiness days must also be true.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile defaults (Real-time baseline), row Use only same-day type", "quote": "make sure the Include nonbusiness days parameter is also set to true" } ] },
+        { "text": "The default X of Y Real time baseline profile offers no training job parameters.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, NOTE", "quote": "do not offer any training jobs parameters" } ] }
+      ],
+      "outcomes": [
+        { "text": "The Profile Method Settings - X of Y Real-time baseline page opens after the first step.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Real-time baseline), Step 1", "quote": "The Profile Method Settings - X of Y Real-time baseline page opens." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "modify-realtime-baseline-aggregation-profile-classic",
+      "name": "Modify the default Real-time baseline aggregation profile parameters (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecast-profile"],
+      "creates": [],
+      "ui_path": "Analytics Options page > Realtime baseline aggregation section > Baseline aggregation > Profile Method Settings - Baseline aggregation",
+      "steps": [
+        "In the Realtime baseline aggregation section of the Analytics Options page, click Baseline aggregation.",
+        "Click Edit.",
+        "To change the default output granularity, set a value in the Output granularity section (1, 5, 15, 30 or 60 minutes).",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 1", "quote": "click Baseline aggregation" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 2", "quote": "Click Edit." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 3", "quote": "go to the Output granularity section" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 4", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "baseline-aggregation-profile-exists", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 1", "quote": "click Baseline aggregation" } ] },
+        { "needs": "device-real-time-baseline-forecasts-available", "basis": "stated",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Real-time baseline aggregation, NOTE", "quote": "Flex uses the real-time baseline forecast of each individual device" } ] }
+      ],
+      "constraints": [
+        { "text": "The default Baseline aggregation profile offers no training job parameters.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, NOTE", "quote": "do not offer any training jobs parameters" } ] }
+      ],
+      "outcomes": [
+        { "text": "The Profile Method Settings - Baseline aggregation page opens after the first step.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Modify the default profile parameter values (Baseline aggregation), Step 1", "quote": "The Profile Method Settings - Baseline aggregation page opens." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "modify-training-job-schedule-classic",
+      "name": "Modify the default training job parameters (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["training-job"],
+      "creates": [],
+      "ui_path": "Analytics Options page > relevant section > Training cell next to a forecasting profile > Edit > Training Schedule window",
+      "steps": [
+        "In the relevant section of the Analytics Options page, go to the Training cell next to a forecasting profile, and then click Edit; the Training Schedule window opens.",
+        "To change the training range, modify the values in the Training start and Training end fields.",
+        "To temporarily disable the training job, set Status to Disabled.",
+        "To change the job frequency, click the box to the right of the Every prompt and select day, week, or hour.",
+        "For hour, select the minute of each hourly run via the at prompt; for day, select the hour and minute; for week, select the day, hour, and minute.",
+        "Hours: you can select multiple hours (multiple runs per day); minute: only one selection.",
+        "To change the default time zone, select a time zone from the Time zone box.",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 1", "quote": "go to the Training cell next to a forecasting profile, and then click Edit" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2", "quote": "To change the training range, modify the values in the Training start and Training end fields." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2", "quote": "To temporarily disable the training job, set Status to Disabled." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2", "quote": "click the box to the right of the Every prompt" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2, frequency sub-bullets", "quote": "you will be able to select the day, hour, and minute of each weekly run" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2, hour/minute selection", "quote": "You can select multiple hours, which results in multiple job runs on a single day." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2, time zone", "quote": "To change the default time zone, select a time zone of your choice from the Time zone box." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 3", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "profile-with-training-job-parameters", "basis": "stated",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, intro", "quote": "Certain profile methodologies require training a model from historical data to generate accurate forecasts." } ] },
+        { "needs": "historical-data-available-for-training-range", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, intro", "quote": "training a model from historical data" } ] }
+      ],
+      "constraints": [
+        { "text": "Default X of Y Real time baseline, Baseline aggregation, and Gross Load X of Y Forecast profiles do not offer training job parameters.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, NOTE", "quote": "do not offer any training jobs parameters" } ] },
+        { "text": "Manually scheduling training and forecast jobs is not mandatory; by default they run once a day with pre-configured output granularity (Battery and PV sections).",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Profile type - Battery", "quote": "Manually scheduling the training and forecast jobs in this section is not a mandatory task." } ] }
+      ],
+      "outcomes": [
+        { "text": "Training jobs run at the specified hours in the chosen time zone.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, Step 2, time zone", "quote": "training jobs begin to run at the specified hours in the chosen time zone" } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "modify-forecasting-job-schedule-classic",
+      "name": "Modify the default forecasting job parameters (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["forecasting-job"],
+      "creates": [],
+      "ui_path": "Analytics Options page > relevant section > Forecasting cell next to a forecasting profile > Edit > Forecasting Schedule window",
+      "steps": [
+        "In the relevant section of the Analytics Options page, go to the Forecasting cell next to a forecasting profile, and then click Edit; the Forecasting Schedule window opens.",
+        "To change the forecasting horizon, modify the value in the Forecasting horizon box.",
+        "To temporarily disable the forecasting job, set Status to Disabled.",
+        "To change the job frequency, click the box to the right of the Every prompt and select day, week, or hour, then choose minute/hour/day as prompted.",
+        "To change the default time zone, select a time zone from the Time zone box.",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 1", "quote": "go to the Forecasting cell next to a forecasting profile, and then click Edit" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 2", "quote": "To change the forecasting horizon, modify the value in the Forecasting horizon box." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 2", "quote": "To temporarily disable the forecasting job, set Status to Disabled." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 2", "quote": "click the box to the right of the Every prompt" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 2, time zone", "quote": "To change the default time zone, select a time zone of your choice from the Time zone box." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 3", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "forecasting-profile-exists", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, Step 1", "quote": "go to the Forecasting cell next to a forecasting profile" } ] },
+        { "needs": "initial-device-data-in-flex", "basis": "stated",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Body intro", "quote": "The initial device data fed into Flex helps kickstart the forecast calculation process." } ] },
+        { "needs": "trained-model-for-training-based-profiles", "basis": "implied",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Training job parameters, intro", "quote": "Certain profile methodologies require training a model from historical data to generate accurate forecasts." } ] }
+      ],
+      "constraints": [
+        { "text": "In an existing VPP or DER program, modified parameters of default forecast types override the default values.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, NOTE", "quote": "the change will take effect and the default values will be overridden by the modified values" } ] },
+        { "text": "Adding more than one profile for a forecast type isn't supported.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, NOTE", "quote": "Adding more than one profile for a forecast type isn't supported." } ] }
+      ],
+      "outcomes": [
+        { "text": "Forecasted values are produced for the profile and can be viewed on graphs in the Monitoring tab and in the GET response of the forecasting API.",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, intro", "quote": "You can view the forecasted output on the graphs available in the Monitoring tab" } ] }
+      ],
+      "api_ops": [
+        { "op": "GET forecasting API (path/operationId not documented in this topic)",
+          "evidence": [ { "file": "src/xmlsrc/prog/droms/options/analytics/forecast-baseline.dita", "locator": "Forecasting job parameters, intro", "quote": "the GET response of the forecasting API" } ] }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Navigation to the Analytics Options page (program > Options > Analytics) is not documented in this topic; ui_path values start at the Analytics Options page. The topic says only 'The Analytics Options page enables you to configure the training and forecasting schedules'.",
+    "Required/optional status of every parameter: not documented. Allowed values/ranges are documented only for Output granularity (PV, Baseline aggregation), Method (Highest/Middle), MOA factor, Status, and job frequency selectors.",
+    "Procedure to create a new battery profile with the SoC Averaging By Time-of-Day methodology is mentioned in one sentence only; no steps are documented.",
+    "Heading/intro of the 'Choose a different forecasting profile as primary' tasks says 'To set a different profile as the primary baseline profile' although the section concerns battery/gross load forecasting profiles.",
+    "Forecasting job schedule step says 'training jobs begin to run at the specified hours', which appears copied from the training procedure; not resolved.",
+    "Frequency selector text says for 'day' you select 'the hour and minute when each hourly run starts', which appears inconsistent with a daily frequency; not resolved.",
+    "Naming inconsistencies: 'Forecast horizon' (table) vs 'Forecasting horizon' (field in procedure); 'Real-time baseline aggregation' vs 'Realtime baseline aggregation'; default job-frequency row names 'Normalized delta-SOC' vs profile 'Normalized delta-SOC Regression forecast'; 'Real time baseline' vs 'Real-time baseline'.",
+    "Gross load intro says forecasting enables Flex to 'forecast the net load for each service point' while the profiles are named Gross Load; not resolved.",
+    "The default forecast list mentions real-time baseline forecasts for meters, service points and programs, static gross load for service points, and gross load forecasts (X of Y and regression), but no profile section documents the 'static gross load' forecast.",
+    "Profile Status (active/inactive) vs job Status (Enabled/Disabled) are separate settings; the topic says inactive profiles' jobs keep running, so how job status interacts with profile status is not documented.",
+    "The time-of-day footnote in the SoC Averaging By Time-of-Day table ('[1]: time-of-day:') has no definition text.",
+    "No documented procedure for running a training or forecasting job on demand or for viewing forecasts beyond the statement that output is visible in the Monitoring tab graphs and the GET forecasting API; the 'forecasting' API path is not named.",
+    "Minimum historical data requirements for training/forecasting (beyond 'initial device data' and the default training range of 30/29 days) are not documented.",
+    "Difference vs FlexPlus counterpart (not resolved): the extracted FlexPlus counterpart (kg/extracted/src/xmlsrc/prog/flexplus/analytics/forecast-baseline.dita.json) records two tasks (battery and gross-load primary profile) and one entity (forecast-profile) and no open questions; this classic topic additionally documents PV, Real-time baseline, Baseline aggregation profile edits, MOA parameters, and training and forecasting job schedule parameters. Whether FlexPlus UI supports those is not determined here.",
+    "Whole file (797 lines) was read; no sections were skipped."
+  ]
+}

@@ -1,0 +1,4199 @@
+{
+ "source": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+ "title": "External BCS Portal Tech Doc V1.3 (Business Portal technical documentation)",
+ "variants": {
+  "ui": "unknown",
+  "area": "engagement"
+ },
+ "extraction_method": "deterministic structural extraction (no model pass): headings, the repeating \"What it Solves for / What it Does / What it Looks like / Tips / Data Requirements / Configuration\" blocks, the glossary, the version table and Flex/Engage mentions; every quote is a verbatim prefix (at most 25 words) copied by the program from the source",
+ "entities": [
+  {
+   "id": "section-version-control-L109",
+   "name": "Version Control",
+   "heading_level": 1,
+   "line_start": 109,
+   "line_end": 121,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 109)",
+    "quote": "Version Control"
+   }
+  },
+  {
+   "id": "section-glossary-of-terms-L122",
+   "name": "Glossary of Terms",
+   "heading_level": 1,
+   "line_start": 122,
+   "line_end": 147,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 122)",
+    "quote": "Glossary of Terms"
+   }
+  },
+  {
+   "id": "section-overview-of-product-data-flow-L148",
+   "name": "Overview of Product/Data Flow",
+   "heading_level": 1,
+   "line_start": 148,
+   "line_end": 149,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 148)",
+    "quote": "Overview of Product/Data Flow"
+   }
+  },
+  {
+   "id": "section-product-overview-L150",
+   "name": "Product Overview",
+   "heading_level": 2,
+   "line_start": 150,
+   "line_end": 155,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 150)",
+    "quote": "Product Overview"
+   }
+  },
+  {
+   "id": "section-product-specifications-L156",
+   "name": "Product Specifications",
+   "heading_level": 2,
+   "line_start": 156,
+   "line_end": 159,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 156)",
+    "quote": "Product Specifications"
+   }
+  },
+  {
+   "id": "section-sso-L160",
+   "name": "SSO",
+   "heading_level": 3,
+   "line_start": 160,
+   "line_end": 172,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 160)",
+    "quote": "SSO"
+   }
+  },
+  {
+   "id": "section-dashboard-L173",
+   "name": "Dashboard",
+   "heading_level": 3,
+   "line_start": 173,
+   "line_end": 188,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 175,
+     "items": [
+      {
+       "level": 0,
+       "line": 175,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 175)",
+        "quote": "The Dashboard provides high-level insights into an account’s recently completed billing period."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 176,
+     "items": [
+      {
+       "level": 0,
+       "line": 176,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 176)",
+        "quote": "The Dashboard is the first page the user sees when they log into the tool. It displays high-level insights for the most recent bill period"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 177,
+     "items": []
+    },
+    {
+     "label": "Dashboard Tips",
+     "kind": "tips",
+     "line": 183,
+     "items": [
+      {
+       "level": 2,
+       "line": 184,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Dashboard Tips (line 184)",
+        "quote": "Interval data accounts show the last completed (at least 80%) bill period. Bill-only accounts display the last 12 months."
+       }
+      },
+      {
+       "level": 2,
+       "line": 185,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Dashboard Tips (line 185)",
+        "quote": "You can hover over any point on the graphs to see detailed information for a given date."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 173)",
+    "quote": "Dashboard"
+   }
+  },
+  {
+   "id": "section-2-2-2-1-expense-stats-L189",
+   "name": "2.2.2.1. Expense Stats",
+   "heading_level": 4,
+   "line_start": 189,
+   "line_end": 214,
+   "image_references": 2,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 191,
+     "items": [
+      {
+       "level": 0,
+       "line": 191,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 191)",
+        "quote": "Expense stats provide insight at a glance into an account’s recently completed billing period."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 192,
+     "items": [
+      {
+       "level": 0,
+       "line": 192,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 192)",
+        "quote": "The expense stat boxes will be displayed on the dashboard above the energy tracking report for a location with interval data. The stats are based"
+       }
+      },
+      {
+       "level": 2,
+       "line": 193,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 193)",
+        "quote": "Average Daily Spend"
+       }
+      },
+      {
+       "level": 3,
+       "line": 194,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 194)",
+        "quote": "Average daily spend is based on the bill cost divided by the number of days in the bill period"
+       }
+      },
+      {
+       "level": 2,
+       "line": 195,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 195)",
+        "quote": "Highest usage (kWh) day"
+       }
+      },
+      {
+       "level": 3,
+       "line": 196,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 196)",
+        "quote": "The Highest usage day is calculated by summing the usage from each week day (Mondays, Tuesday, Sundays, etc) and dividing by the number of times"
+       }
+      },
+      {
+       "level": 2,
+       "line": 197,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 197)",
+        "quote": "Highest usage (kWh)Period"
+       }
+      },
+      {
+       "level": 3,
+       "line": 198,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 198)",
+        "quote": "The Highest usage time period is calculated by summing the usage from each three hour period (12am \\- 3am, 1am-4am, ect) and dividing by the"
+       }
+      },
+      {
+       "level": 2,
+       "line": 199,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 199)",
+        "quote": "Carbon Emissions"
+       }
+      },
+      {
+       "level": 3,
+       "line": 200,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 200)",
+        "quote": "Provide business customers with information about their Scope 2 emissions to inform voluntary and required reporting using an Emissions Factor provided by the utility. Emissions"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 201,
+     "items": []
+    },
+    {
+     "label": "Expense Tips",
+     "kind": "tips",
+     "line": 202,
+     "items": [
+      {
+       "level": 2,
+       "line": 203,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Expense Tips (line 203)",
+        "quote": "Users can hover over ![][image3] in ‘Carbon emissions’ for more information on the statistic"
+       }
+      },
+      {
+       "level": 2,
+       "line": 204,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Expense Tips (line 204)",
+        "quote": "Carbon Emissions is optional and will be hidden on the stat box"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Expense Data Requirements",
+     "kind": "data_requirements",
+     "line": 205,
+     "items": [
+      {
+       "level": 2,
+       "line": 206,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Expense Data Requirements (line 206)",
+        "quote": "The Account must have interval data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 207,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Expense Data Requirements (line 207)",
+        "quote": "‘Carbon Emissions’ requires additional data from Client"
+       }
+      },
+      {
+       "level": 3,
+       "line": 208,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Expense Data Requirements (line 208)",
+        "quote": "Emissions Factors by zipcode"
+       }
+      },
+      {
+       "level": 3,
+       "line": 209,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Expense Data Requirements (line 209)",
+        "quote": "Global Warming Potential"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Carbon Emissions Configuration",
+     "kind": "configuration",
+     "line": 210,
+     "items": [
+      {
+       "level": 2,
+       "line": 211,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Carbon Emissions Configuration (line 211)",
+        "quote": "Carbon Emissions Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 212,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Carbon Emissions Configuration (line 212)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 213,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Carbon Emissions Configuration (line 213)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 189)",
+    "quote": "2.2.2.1. Expense Stats"
+   }
+  },
+  {
+   "id": "section-2-2-2-2-energy-tracking-report-L215",
+   "name": "2.2.2.2. Energy Tracking Report",
+   "heading_level": 4,
+   "line_start": 215,
+   "line_end": 242,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 217,
+     "items": [
+      {
+       "level": 0,
+       "line": 217,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 217)",
+        "quote": "The Energy Tracking Report allows users to explore their usage data from the more recent completed bill period with an optional weather overlay."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 218,
+     "items": [
+      {
+       "level": 0,
+       "line": 218,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 218)",
+        "quote": "This chart displays a service location’s daily energy usage (kWh) for the most recently completed billing period or the current period if the period is"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 228,
+     "items": []
+    },
+    {
+     "label": "Energy Tracking Tips",
+     "kind": "tips",
+     "line": 232,
+     "items": [
+      {
+       "level": 2,
+       "line": 233,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Tracking Tips (line 233)",
+        "quote": "The high temperature and humidity series is off as a default but can be turned on by clicking “High temperature” or “Humidity” at the bottom"
+       }
+      },
+      {
+       "level": 2,
+       "line": 234,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Tracking Tips (line 234)",
+        "quote": "The dates displayed near the chart title indicate the start and end dates of the most recently completed billing period."
+       }
+      },
+      {
+       "level": 2,
+       "line": 235,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Tracking Tips (line 235)",
+        "quote": "You can view specific data points on the Energy Tracking Report by hovering your mouse over the chart."
+       }
+      },
+      {
+       "level": 2,
+       "line": 236,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Tracking Tips (line 236)",
+        "quote": "There is a ‘Explore your usage’ button that the user can click to be taken to explore all usage for the service location"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Energy Tracking Report Data Requirements",
+     "kind": "data_requirements",
+     "line": 237,
+     "items": [
+      {
+       "level": 2,
+       "line": 238,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Tracking Report Data Requirements (line 238)",
+        "quote": "If an account has interval data, the Energy Tracking Report displays the last completed bill period or the current period if the period is over"
+       }
+      },
+      {
+       "level": 2,
+       "line": 239,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Tracking Report Data Requirements (line 239)",
+        "quote": "If an account doesn’t have interval data, bill data is used and the Monthly view will display showing the last 12 months of data."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 215)",
+    "quote": "2.2.2.2. Energy Tracking Report"
+   }
+  },
+  {
+   "id": "section-2-2-2-3-comparison-to-last-year-L243",
+   "name": "2.2.2.3. Comparison to Last Year",
+   "heading_level": 4,
+   "line_start": 243,
+   "line_end": 260,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 245,
+     "items": [
+      {
+       "level": 0,
+       "line": 245,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 245)",
+        "quote": "Compared to Last Year gives customers insights into how their usage and cost changed from the previous year as well as how the average temperature"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 246,
+     "items": [
+      {
+       "level": 0,
+       "line": 246,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 246)",
+        "quote": "The Compared to Last Year section of the Dashboard displays the average daily cost, average daily usage, and temperature for the most recently completed billing"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 247,
+     "items": []
+    },
+    {
+     "label": "Compare to Last Year Tips",
+     "kind": "tips",
+     "line": 251,
+     "items": [
+      {
+       "level": 2,
+       "line": 252,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Last Year Tips (line 252)",
+        "quote": "The delta between the latest complete period and the same period the year prior is represented by a red or green indicator if the statistic"
+       }
+      },
+      {
+       "level": 2,
+       "line": 253,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Last Year Tips (line 253)",
+        "quote": "Click or hover over the trendline to see more data."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Compare to Last Year Data Requirements",
+     "kind": "data_requirements",
+     "line": 254,
+     "items": [
+      {
+       "level": 2,
+       "line": 255,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Last Year Data Requirements (line 255)",
+        "quote": "If there is not 13 months of bill data, Compared to Last Year shows the average daily cost, average daily usage, and temperature for the"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 243)",
+    "quote": "2.2.2.3. Comparison to Last Year"
+   }
+  },
+  {
+   "id": "section-2-2-2-4-comparison-to-similar-businesses-L261",
+   "name": "2.2.2.4. Comparison to Similar Businesses",
+   "heading_level": 4,
+   "line_start": 261,
+   "line_end": 278,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 263,
+     "items": [
+      {
+       "level": 0,
+       "line": 263,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 263)",
+        "quote": "Gives users information about how their usage and cost is trending compared to the last year and compared to businesses with the same business type"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 264,
+     "items": [
+      {
+       "level": 0,
+       "line": 264,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 264)",
+        "quote": "The comparison to similar businesses section compares a location’s year-over-year trend (% increase/decrease in spending from the corresponding billing period last year) to the average"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 265,
+     "items": []
+    },
+    {
+     "label": "Compare to Similar Businesses Data Requirements",
+     "kind": "data_requirements",
+     "line": 269,
+     "items": [
+      {
+       "level": 2,
+       "line": 270,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Similar Businesses Data Requirements (line 270)",
+        "quote": "Billed usage for any of the last 3 months"
+       }
+      },
+      {
+       "level": 3,
+       "line": 271,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Similar Businesses Data Requirements (line 271)",
+        "quote": "The comparison to similar business charts requires at least one full year of data and billing data from the last 3 months. If data requirements"
+       }
+      },
+      {
+       "level": 2,
+       "line": 272,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Similar Businesses Data Requirements (line 272)",
+        "quote": "Known Business Type"
+       }
+      },
+      {
+       "level": 3,
+       "line": 273,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Similar Businesses Data Requirements (line 273)",
+        "quote": "Business type is determined by a service location's assigned SIC or NAICS code (provided by the utility). Suppose no SIC or NAICS code is assigned"
+       }
+      },
+      {
+       "level": 2,
+       "line": 274,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Similar Businesses Data Requirements (line 274)",
+        "quote": "At least 50 peers with the same Business Type for one Service Location"
+       }
+      },
+      {
+       "level": 3,
+       "line": 275,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Compare to Similar Businesses Data Requirements (line 275)",
+        "quote": "If there are less than 50 peers with the same Business Type, the following message will be displayed: *We cannot provide you with an accurate"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 261)",
+    "quote": "2.2.2.4. Comparison to Similar Businesses"
+   }
+  },
+  {
+   "id": "section-2-2-2-5-manage-your-energy-use-L279",
+   "name": "2.2.2.5. Manage Your Energy Use",
+   "heading_level": 4,
+   "line_start": 279,
+   "line_end": 289,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 281,
+     "items": [
+      {
+       "level": 0,
+       "line": 281,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 281)",
+        "quote": "Gives users a highlight of the number of solutions committed and a quick navigation link to highlight the Solutions page."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 282,
+     "items": [
+      {
+       "level": 0,
+       "line": 282,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 282)",
+        "quote": "This section of the Dashboard displays the number of energy-saving solutions committed for the service location on the [Solutions page](#2.2.3.1.-solutions-page)."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 283,
+     "items": []
+    },
+    {
+     "label": "Manage Your Energy Use Tips",
+     "kind": "tips",
+     "line": 287,
+     "items": [
+      {
+       "level": 2,
+       "line": 288,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Your Energy Use Tips (line 288)",
+        "quote": "Count will display the number of solutions marked as “Will do” or “Complete” out of the total solutions available to that location"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 279)",
+    "quote": "2.2.2.5. Manage Your Energy Use"
+   }
+  },
+  {
+   "id": "section-2-2-2-6-engage-your-coworkers-uplight-as-idp-only-L290",
+   "name": "2.2.2.6. Engage Your Coworkers (Uplight as IdP Only)",
+   "heading_level": 4,
+   "line_start": 290,
+   "line_end": 304,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 292,
+     "items": [
+      {
+       "level": 0,
+       "line": 292,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 292)",
+        "quote": "Gives users a highlight of the number of users associated with the account and a quick link for users to invite their co-workers to register"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 293,
+     "items": [
+      {
+       "level": 0,
+       "line": 293,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 293)",
+        "quote": "Users who select the “Invite Your Co-workers” link will be redirected to the Invite Users page under Account Settings. Here, a user can view the"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 294,
+     "items": []
+    },
+    {
+     "label": "Engage Your Coworkers Data Requirements",
+     "kind": "data_requirements",
+     "line": 300,
+     "items": [
+      {
+       "level": 2,
+       "line": 301,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Engage Your Coworkers Data Requirements (line 301)",
+        "quote": "This is limited to setups where Uplight is IdP"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 290)",
+    "quote": "2.2.2.6. Engage Your Coworkers (Uplight as IdP Only)"
+   }
+  },
+  {
+   "id": "section-2-2-2-7-location-dropdown-L305",
+   "name": "2.2.2.7. Location Dropdown",
+   "heading_level": 4,
+   "line_start": 305,
+   "line_end": 319,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 307,
+     "items": [
+      {
+       "level": 0,
+       "line": 307,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 307)",
+        "quote": "This gives users the ability to quickly switch between their different accounts."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 308,
+     "items": [
+      {
+       "level": 0,
+       "line": 308,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 308)",
+        "quote": "When the user is tied to multiple accounts they can use the location drop down in the CEP navigation bar to navigate between the accounts."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 309,
+     "items": []
+    },
+    {
+     "label": "Location Dropdown Tips",
+     "kind": "tips",
+     "line": 313,
+     "items": [
+      {
+       "level": 2,
+       "line": 314,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Tips (line 314)",
+        "quote": "An alias can be set for accounts Account Settings (Manage Accounts) for easy differentiation, these aliases will be seen in this dropdown."
+       }
+      },
+      {
+       "level": 2,
+       "line": 315,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Tips (line 315)",
+        "quote": "The check mark shows which account is selected for that user."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Location Dropdown Data Requirements",
+     "kind": "data_requirements",
+     "line": 316,
+     "items": [
+      {
+       "level": 2,
+       "line": 317,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Data Requirements (line 317)",
+        "quote": "This is only available for users with multiple locations."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 305)",
+    "quote": "2.2.2.7. Location Dropdown"
+   }
+  },
+  {
+   "id": "section-2-2-2-8-portfolio-view-L320",
+   "name": "2.2.2.8. Portfolio View",
+   "heading_level": 4,
+   "line_start": 320,
+   "line_end": 336,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 322,
+     "items": [
+      {
+       "level": 0,
+       "line": 322,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 322)",
+        "quote": "Portfolio view provides a way for multi-account Customers to compare associated entities in a single list and provide a way to filter/rank those based on"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 323,
+     "items": [
+      {
+       "level": 0,
+       "line": 323,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 323)",
+        "quote": "Portfolio view allows multi-account users to view summaries of the energy costs and usage across all accounts to better manage accounts and budgets. Allowing for"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 324,
+     "items": []
+    },
+    {
+     "label": "Portfolio View Tips",
+     "kind": "tips",
+     "line": 328,
+     "items": [
+      {
+       "level": 2,
+       "line": 329,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Portfolio View Tips (line 329)",
+        "quote": "An alias can be set for accounts Account Settings (Manage Accounts) for easy differentiation."
+       }
+      },
+      {
+       "level": 2,
+       "line": 330,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Portfolio View Tips (line 330)",
+        "quote": "Custom groups can be configured in the [Manage Location Groups](#2.2.9.5.-manage-location-groups) tab in Account Settings."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Location Dropdown Data Requirements",
+     "kind": "data_requirements",
+     "line": 331,
+     "items": [
+      {
+       "level": 2,
+       "line": 332,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Data Requirements (line 332)",
+        "quote": "This is only available for users with multiple locations."
+       }
+      },
+      {
+       "level": 2,
+       "line": 333,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Data Requirements (line 333)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 334,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Data Requirements (line 334)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 335,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Location Dropdown Data Requirements (line 335)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 320)",
+    "quote": "2.2.2.8. Portfolio View"
+   }
+  },
+  {
+   "id": "section-solutions-L337",
+   "name": "Solutions:",
+   "heading_level": 3,
+   "line_start": 337,
+   "line_end": 338,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 337)",
+    "quote": "Solutions:"
+   }
+  },
+  {
+   "id": "section-2-2-3-1-solutions-page-L339",
+   "name": "2.2.3.1. Solutions Page",
+   "heading_level": 4,
+   "line_start": 339,
+   "line_end": 360,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 341,
+     "items": [
+      {
+       "level": 0,
+       "line": 341,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 341)",
+        "quote": "Once customers understand how they are using energy in their facility, they are looking for ways to bring down their bottom line. On the solutions"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 342,
+     "items": [
+      {
+       "level": 0,
+       "line": 342,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 342)",
+        "quote": "The Solutions page provides a list of recommended actions a business can take to reduce its energy bill. Solutions are broken out into Capital solutions"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 343,
+     "items": []
+    },
+    {
+     "label": "Solutions Page Tips",
+     "kind": "tips",
+     "line": 347,
+     "items": [
+      {
+       "level": 2,
+       "line": 349,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Tips (line 349)",
+        "quote": "The Solutions page can be filtered by end-use or \"load\" category (lighting, HVAC, refrigeration, office equipment, etc.)."
+       }
+      },
+      {
+       "level": 2,
+       "line": 351,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Tips (line 351)",
+        "quote": "Selecting one of the solution tiles will display more information about that solution."
+       }
+      },
+      {
+       "level": 2,
+       "line": 352,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Tips (line 352)",
+        "quote": "Solutions can have Next Step information with links so the user can take action."
+       }
+      },
+      {
+       "level": 2,
+       "line": 353,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Tips (line 353)",
+        "quote": "Solutions configurable by, and are specific to, the business type of the account and any segmentation implemented by the utility."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Solutions Page Configuration",
+     "kind": "configuration",
+     "line": 354,
+     "items": [
+      {
+       "level": 2,
+       "line": 355,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Configuration (line 355)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 356,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Configuration (line 356)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 357,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Page Configuration (line 357)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 339)",
+    "quote": "2.2.3.1. Solutions Page"
+   }
+  },
+  {
+   "id": "section-2-2-3-2-solutions-tiles-L361",
+   "name": "2.2.3.2. Solutions Tiles",
+   "heading_level": 4,
+   "line_start": 361,
+   "line_end": 425,
+   "image_references": 6,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 363,
+     "items": [
+      {
+       "level": 0,
+       "line": 363,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 363)",
+        "quote": "Once customers understand how they are using energy in their facility, they are looking for ways to bring down their bottom line. On the solutions"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 364,
+     "items": []
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 405,
+     "items": []
+    },
+    {
+     "label": "Solutions Detail Data Requirements",
+     "kind": "data_requirements",
+     "line": 419,
+     "items": [
+      {
+       "level": 2,
+       "line": 420,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Detail Data Requirements (line 420)",
+        "quote": "Solutions are configured based on the business type."
+       }
+      },
+      {
+       "level": 2,
+       "line": 421,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Detail Data Requirements (line 421)",
+        "quote": "If the account does not have bill data, the user will not see an estimated savings value."
+       }
+      },
+      {
+       "level": 2,
+       "line": 422,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Solutions Detail Data Requirements (line 422)",
+        "quote": "The user will only see the solutions applicable to the account’s business type."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 361)",
+    "quote": "2.2.3.2. Solutions Tiles"
+   }
+  },
+  {
+   "id": "section-cost-savings-L426",
+   "name": "Cost & Savings",
+   "heading_level": 3,
+   "line_start": 426,
+   "line_end": 443,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 428,
+     "items": [
+      {
+       "level": 0,
+       "line": 428,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 428)",
+        "quote": "Shows users how much they spend on electric energy use for a specific period of time giving them insights into spending over time."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 429,
+     "items": [
+      {
+       "level": 0,
+       "line": 429,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 429)",
+        "quote": "The Cost and Savings page displays a service location’s monthly (billing period) costs for the current and previous years. Use the “Year” field to toggle"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 430,
+     "items": []
+    },
+    {
+     "label": "Cost & Savings Tips",
+     "kind": "tips",
+     "line": 434,
+     "items": [
+      {
+       "level": 2,
+       "line": 435,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Tips (line 435)",
+        "quote": "Users can use the “Year” field to toggle between calendar years."
+       }
+      },
+      {
+       "level": 2,
+       "line": 436,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Tips (line 436)",
+        "quote": "Users can download monthly cost data in several formats using the ☰ menu at the top right of the chart."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Cost & Savings Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 437,
+     "items": [
+      {
+       "level": 2,
+       "line": 438,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Data Requirements \\+ Configuration (line 438)",
+        "quote": "A minimum of 1 bill is required, if the customer does not have a bill yet, they will see an error message stating: “No data"
+       }
+      },
+      {
+       "level": 2,
+       "line": 439,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Data Requirements \\+ Configuration (line 439)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 440,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Data Requirements \\+ Configuration (line 440)",
+        "quote": "Visible: All accounts will see the chart, accounts without bill data see an error message."
+       }
+      },
+      {
+       "level": 3,
+       "line": 441,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Data Requirements \\+ Configuration (line 441)",
+        "quote": "Driven By Data: Accounts without bill data will not see an option to select the Cost & Savings Chart."
+       }
+      },
+      {
+       "level": 3,
+       "line": 442,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Cost & Savings Data Requirements \\+ Configuration (line 442)",
+        "quote": "Hidden: No accounts will see Cost & Savings Chart."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 426)",
+    "quote": "Cost & Savings"
+   }
+  },
+  {
+   "id": "section-energy-data-L444",
+   "name": "Energy Data",
+   "heading_level": 3,
+   "line_start": 444,
+   "line_end": 445,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 444)",
+    "quote": "Energy Data"
+   }
+  },
+  {
+   "id": "section-2-2-5-1-interactive-features-L446",
+   "name": "2.2.5.1. Interactive Features",
+   "heading_level": 4,
+   "line_start": 446,
+   "line_end": 449,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 446)",
+    "quote": "2.2.5.1. Interactive Features"
+   }
+  },
+  {
+   "id": "section-downloading-chart-images-data-L450",
+   "name": "Downloading Chart Images & Data",
+   "heading_level": 5,
+   "line_start": 450,
+   "line_end": 457,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 450)",
+    "quote": "Downloading Chart Images & Data"
+   }
+  },
+  {
+   "id": "section-zooming-in-on-chart-data-L458",
+   "name": "Zooming In on Chart Data",
+   "heading_level": 5,
+   "line_start": 458,
+   "line_end": 479,
+   "image_references": 1,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 458)",
+    "quote": "Zooming In on Chart Data"
+   }
+  },
+  {
+   "id": "section-selecting-meters-L480",
+   "name": "Selecting Meters",
+   "heading_level": 5,
+   "line_start": 480,
+   "line_end": 501,
+   "image_references": 2,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 480)",
+    "quote": "Selecting Meters"
+   }
+  },
+  {
+   "id": "section-2-2-5-2-electric-usage-chart-L502",
+   "name": "2.2.5.2. Electric Usage Chart",
+   "heading_level": 4,
+   "line_start": 502,
+   "line_end": 542,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 504,
+     "items": [
+      {
+       "level": 0,
+       "line": 504,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 504)",
+        "quote": "Allows customers to dig deeper into their energy usage and analyze trends and key insights by comparing periods."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 505,
+     "items": [
+      {
+       "level": 0,
+       "line": 505,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 505)",
+        "quote": "The Usage chart displays a service location’s historical energy usage. Data can be displayed at the monthly (billing period), daily, hourly, or 15 minute resolution"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 523,
+     "items": []
+    },
+    {
+     "label": "Energy Usage Tips",
+     "kind": "tips",
+     "line": 527,
+     "items": [
+      {
+       "level": 2,
+       "line": 528,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Tips (line 528)",
+        "quote": "Temperature data points in the future represent forecasted weather."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Energy Usage Data Requirements & Configuration",
+     "kind": "configuration",
+     "line": 529,
+     "items": [
+      {
+       "level": 2,
+       "line": 530,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 530)",
+        "quote": "Electric interval data is the default. Accounts with interval data can toggle between:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 531,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 531)",
+        "quote": "period view, daily data"
+       }
+      },
+      {
+       "level": 3,
+       "line": 532,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 532)",
+        "quote": "period view, hourly data"
+       }
+      },
+      {
+       "level": 3,
+       "line": 533,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 533)",
+        "quote": "year view, daily data"
+       }
+      },
+      {
+       "level": 3,
+       "line": 534,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 534)",
+        "quote": "year view, period data"
+       }
+      },
+      {
+       "level": 2,
+       "line": 535,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 535)",
+        "quote": "Accounts with monthly bill data only can only view energy usage at the year view, period data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 536,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 536)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 537,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 537)",
+        "quote": "Visible: All accounts will see the chart, accounts any interval or billing data will see an error message for the Electric Usage Chart."
+       }
+      },
+      {
+       "level": 3,
+       "line": 538,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 538)",
+        "quote": "Driven By Data: Accounts without any data will not see an option to select the Electric Usage on the Energy Data tab."
+       }
+      },
+      {
+       "level": 3,
+       "line": 539,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Energy Usage Data Requirements & Configuration (line 539)",
+        "quote": "Hidden: No accounts will see Electric Usage Chart."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 502)",
+    "quote": "2.2.5.2. Electric Usage Chart"
+   }
+  },
+  {
+   "id": "section-electric-usage-statbox-L543",
+   "name": "Electric Usage Statbox",
+   "heading_level": 5,
+   "line_start": 543,
+   "line_end": 587,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 545,
+     "items": [
+      {
+       "level": 0,
+       "line": 545,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 545)",
+        "quote": "The Electric Usage Stat Box on the Electric Usage tab provides insights into energy costs and usage during the bill period or calendar year selected."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 546,
+     "items": [
+      {
+       "level": 0,
+       "line": 546,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 546)",
+        "quote": "Electric Usage Stat Box on the Electric Usage tab is above the Electric Usage chart and display totals for the billing period or calendar year"
+       }
+      },
+      {
+       "level": 2,
+       "line": 547,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 547)",
+        "quote": "Days in Cycle"
+       }
+      },
+      {
+       "level": 2,
+       "line": 548,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 548)",
+        "quote": "Amount Spent"
+       }
+      },
+      {
+       "level": 2,
+       "line": 549,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 549)",
+        "quote": "Total kWh Usage"
+       }
+      },
+      {
+       "level": 2,
+       "line": 550,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 550)",
+        "quote": "Average Temperature"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 551,
+     "items": []
+    },
+    {
+     "label": "Electric Usage Statbox Data Requirements & Configuration",
+     "kind": "configuration",
+     "line": 555,
+     "items": [
+      {
+       "level": 2,
+       "line": 556,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 556)",
+        "quote": "Days (Days in Cycle)"
+       }
+      },
+      {
+       "level": 3,
+       "line": 557,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 557)",
+        "quote": "Yearly View"
+       }
+      },
+      {
+       "level": 4,
+       "line": 558,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 558)",
+        "quote": "Bill only accounts \\- number of days in the calendar year or within the last 12 bill periods (based on the selected view)."
+       }
+      },
+      {
+       "level": 4,
+       "line": 559,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 559)",
+        "quote": "Accounts with interval data \\-"
+       }
+      },
+      {
+       "level": 5,
+       "line": 560,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 560)",
+        "quote": "Current Period: number of days in the calendar year that have transpired. January 1- current date"
+       }
+      },
+      {
+       "level": 5,
+       "line": 561,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 561)",
+        "quote": "Complete Period: number of days in the calendar year"
+       }
+      },
+      {
+       "level": 3,
+       "line": 562,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 562)",
+        "quote": "Period View"
+       }
+      },
+      {
+       "level": 4,
+       "line": 563,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 563)",
+        "quote": "Accounts with interval data (only) \\-"
+       }
+      },
+      {
+       "level": 5,
+       "line": 564,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 564)",
+        "quote": "Current period: number of days in the cycle that have transpired."
+       }
+      },
+      {
+       "level": 5,
+       "line": 565,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 565)",
+        "quote": "Complete period: The number of days in the completed bill period based on the actual bill start and end date."
+       }
+      },
+      {
+       "level": 2,
+       "line": 566,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 566)",
+        "quote": "Spending (Amount Spent)"
+       }
+      },
+      {
+       "level": 3,
+       "line": 567,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 567)",
+        "quote": "Bill Cost Data required"
+       }
+      },
+      {
+       "level": 3,
+       "line": 568,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 568)",
+        "quote": "In a Yearly View"
+       }
+      },
+      {
+       "level": 4,
+       "line": 569,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 569)",
+        "quote": "Sum of all of the total bill cost from bill records from all bills within the calendar year."
+       }
+      },
+      {
+       "level": 3,
+       "line": 570,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 570)",
+        "quote": "In a Period View"
+       }
+      },
+      {
+       "level": 4,
+       "line": 571,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 571)",
+        "quote": "Accounts with interval data (only) \\-"
+       }
+      },
+      {
+       "level": 5,
+       "line": 572,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 572)",
+        "quote": "Current period: N/A"
+       }
+      },
+      {
+       "level": 5,
+       "line": 573,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 573)",
+        "quote": "Complete period: Bill cost from that period"
+       }
+      },
+      {
+       "level": 2,
+       "line": 574,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 574)",
+        "quote": "Usage (Total kWh Usage)"
+       }
+      },
+      {
+       "level": 3,
+       "line": 575,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 575)",
+        "quote": "In a Yearly View"
+       }
+      },
+      {
+       "level": 4,
+       "line": 576,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 576)",
+        "quote": "Bill only accounts \\- Sum of the total usage from bills within the calendar year OR within the last 12 months bill period, based on"
+       }
+      },
+      {
+       "level": 4,
+       "line": 577,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 577)",
+        "quote": "Accounts with interval data \\-"
+       }
+      },
+      {
+       "level": 5,
+       "line": 578,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 578)",
+        "quote": "Current Period: Sum of all of the total usage from bills within the calendar year \\+ interval data to date within the period"
+       }
+      },
+      {
+       "level": 5,
+       "line": 579,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 579)",
+        "quote": "Complete Period: Sum of all of the total usage from bill\\_dates within the calendar year \\+ interval data to date within the period"
+       }
+      },
+      {
+       "level": 3,
+       "line": 580,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 580)",
+        "quote": "In a Period View"
+       }
+      },
+      {
+       "level": 4,
+       "line": 581,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 581)",
+        "quote": "Accounts with interval data (only) \\-"
+       }
+      },
+      {
+       "level": 5,
+       "line": 582,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 582)",
+        "quote": "Current period: Sum of interval usage to date within the period"
+       }
+      },
+      {
+       "level": 5,
+       "line": 583,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 583)",
+        "quote": "Complete period: Sum of Total Bill usage from bills"
+       }
+      },
+      {
+       "level": 2,
+       "line": 584,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 584)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 585,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 585)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 586,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Electric Usage Statbox Data Requirements & Configuration (line 586)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 543)",
+    "quote": "Electric Usage Statbox"
+   }
+  },
+  {
+   "id": "section-2-2-5-3-demand-chart-L588",
+   "name": "2.2.5.3. Demand Chart",
+   "heading_level": 4,
+   "line_start": 588,
+   "line_end": 621,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 590,
+     "items": [
+      {
+       "level": 0,
+       "line": 590,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 590)",
+        "quote": "Allows users to dig deeper into their energy demand. This granular data allows users to pinpoint when peak demand occurs, helping them manage and reduce"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 591,
+     "items": [
+      {
+       "level": 0,
+       "line": 591,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 591)",
+        "quote": "The Demand chart displays a location’s electric demand (kW) over a 24-hour period (12am to 11:59pm)."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 601,
+     "items": []
+    },
+    {
+     "label": "Demand Chart Tips",
+     "kind": "tips",
+     "line": 605,
+     "items": [
+      {
+       "level": 2,
+       "line": 607,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Chart Tips (line 607)",
+        "quote": "The time displayed on the X-axis indicates the top of the hour or interval (For example, 1pm represents 1-1:15pm)."
+       }
+      },
+      {
+       "level": 2,
+       "line": 609,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Chart Tips (line 609)",
+        "quote": "Locations with Time of Use rates will show a breakdown of demand. See on-peak (light blue) and off-peak (dark blue)."
+       }
+      },
+      {
+       "level": 2,
+       "line": 611,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Chart Tips (line 611)",
+        "quote": "Users can hover over a data point on the graph to view the exact kW value."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Demand Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 613,
+     "items": [
+      {
+       "level": 2,
+       "line": 614,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Data Requirements \\+ Configuration (line 614)",
+        "quote": "This chart requires 15 or 30 min electric interval data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 615,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Data Requirements \\+ Configuration (line 615)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 616,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Data Requirements \\+ Configuration (line 616)",
+        "quote": "Visible: All accounts will see the chart, accounts without interval data and accounts with 60 min interval data will see an error message for the"
+       }
+      },
+      {
+       "level": 3,
+       "line": 617,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Data Requirements \\+ Configuration (line 617)",
+        "quote": "Driven By Data: Accounts without interval data and accounts with 60 min interval data will not see an option to select the Demand Chart on"
+       }
+      },
+      {
+       "level": 3,
+       "line": 618,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Data Requirements \\+ Configuration (line 618)",
+        "quote": "Hidden: No accounts will see Demand Chart."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 588)",
+    "quote": "2.2.5.3. Demand Chart"
+   }
+  },
+  {
+   "id": "section-2-2-5-4-average-usage-profile-chart-L622",
+   "name": "2.2.5.4. Average Usage Profile Chart",
+   "heading_level": 4,
+   "line_start": 622,
+   "line_end": 648,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 624,
+     "items": [
+      {
+       "level": 0,
+       "line": 624,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 624)",
+        "quote": "The Average Usage chart provides valuable insights into a location's energy consumption patterns."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 625,
+     "items": [
+      {
+       "level": 0,
+       "line": 625,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 625)",
+        "quote": "The Average Usage chart displays a location's average usage (kWh) over 24 hours for a given billing period or calendar year. Data points are displayed"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 635,
+     "items": []
+    },
+    {
+     "label": "Average Usage Profile Tips",
+     "kind": "tips",
+     "line": 639,
+     "items": [
+      {
+       "level": 2,
+       "line": 640,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Tips (line 640)",
+        "quote": "Users can hover over the graph to view exact usage data for specific data points."
+       }
+      },
+      {
+       "level": 2,
+       "line": 641,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Tips (line 641)",
+        "quote": "The time displayed on the X-axis indicates the top of the hour (for example, 1 pm represents 1-2 pm). Views may vary depending on the"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Average Usage Profile Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 642,
+     "items": [
+      {
+       "level": 2,
+       "line": 643,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Data Requirements \\+ Configuration (line 643)",
+        "quote": "This chart requires electric interval data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 644,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Data Requirements \\+ Configuration (line 644)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 645,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Data Requirements \\+ Configuration (line 645)",
+        "quote": "Visible: All accounts will see the chart, accounts without interval data will see an error message for the Average Usage Profile."
+       }
+      },
+      {
+       "level": 3,
+       "line": 646,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Data Requirements \\+ Configuration (line 646)",
+        "quote": "Driven By Data: Accounts without interval data will not see an option to select the Average Usage Profile on the Energy Data tab."
+       }
+      },
+      {
+       "level": 3,
+       "line": 647,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Usage Profile Data Requirements \\+ Configuration (line 647)",
+        "quote": "Hidden: No accounts will see Average Usage Profile."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 622)",
+    "quote": "2.2.5.4. Average Usage Profile Chart"
+   }
+  },
+  {
+   "id": "section-2-2-5-5-average-demand-profile-chart-L649",
+   "name": "2.2.5.5. Average Demand Profile Chart",
+   "heading_level": 4,
+   "line_start": 649,
+   "line_end": 681,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 651,
+     "items": [
+      {
+       "level": 0,
+       "line": 651,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 651)",
+        "quote": "The Average Demand chart provides valuable insights into a location's energy demand patterns. Customers can compare weekday and weekend demand, allowing them to assess how"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 652,
+     "items": [
+      {
+       "level": 0,
+       "line": 652,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 652)",
+        "quote": "The Average Demand Profile chart displays a location's average demand (kW) over 24 hours for a billing period or calendar year. Data points are displayed"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 664,
+     "items": []
+    },
+    {
+     "label": "Average Demand Profile Tips",
+     "kind": "tips",
+     "line": 668,
+     "items": [
+      {
+       "level": 2,
+       "line": 669,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Tips (line 669)",
+        "quote": "Users can hover over the graph to view exact usage data for specific data points."
+       }
+      },
+      {
+       "level": 2,
+       "line": 670,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Tips (line 670)",
+        "quote": "The time displayed on the X-axis indicates the top of the hour or 15-minute interval (For example., 1 pm represents 1-1:15 for 15-minute intervals)."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Average Demand Profile Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 671,
+     "items": [
+      {
+       "level": 2,
+       "line": 672,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Data Requirements \\+ Configuration (line 672)",
+        "quote": "This chart requires 15 or 30 min electric interval data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 673,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Data Requirements \\+ Configuration (line 673)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 674,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Data Requirements \\+ Configuration (line 674)",
+        "quote": "Visible: All accounts will see the chart, accounts without interval data and accounts with 60 min interval data will see an error message for the"
+       }
+      },
+      {
+       "level": 3,
+       "line": 675,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Data Requirements \\+ Configuration (line 675)",
+        "quote": "Driven By Data: Accounts without interval data and accounts with 60 min interval data will not see an option to select the Average Demand Profile"
+       }
+      },
+      {
+       "level": 3,
+       "line": 676,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Average Demand Profile Data Requirements \\+ Configuration (line 676)",
+        "quote": "Hidden: No accounts will see Average Demand Profile."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 649)",
+    "quote": "2.2.5.5. Average Demand Profile Chart"
+   }
+  },
+  {
+   "id": "section-2-2-5-6-usage-heatmap-L682",
+   "name": "2.2.5.6. Usage Heatmap",
+   "heading_level": 4,
+   "line_start": 682,
+   "line_end": 711,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 684,
+     "items": [
+      {
+       "level": 0,
+       "line": 684,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 684)",
+        "quote": "Provides the user with a visual representation of the facility’s usage throughout the billing period selected to identify times of high consumption quickly."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 685,
+     "items": [
+      {
+       "level": 0,
+       "line": 685,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 685)",
+        "quote": "The Usage Heatmap displays a location’s energy usage (kWh) in hourly intervals for every day of a billing period on one page. The data points"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 695,
+     "items": []
+    },
+    {
+     "label": "Usage Heatmap Tips",
+     "kind": "tips",
+     "line": 699,
+     "items": [
+      {
+       "level": 2,
+       "line": 700,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Heatmap Tips (line 700)",
+        "quote": "The time shown on the X-axis indicates the top of the hour (For example., 1 pm represents 1-2 pm for hourly intervals)."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Usage Heatmap Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 701,
+     "items": [
+      {
+       "level": 2,
+       "line": 702,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Heatmap Data Requirements \\+ Configuration (line 702)",
+        "quote": "This chart requires electric interval data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 703,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Heatmap Data Requirements \\+ Configuration (line 703)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 704,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Heatmap Data Requirements \\+ Configuration (line 704)",
+        "quote": "Visible: All accounts will see the chart, accounts without interval data will see an error message for the Usage Heatmap."
+       }
+      },
+      {
+       "level": 3,
+       "line": 705,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Heatmap Data Requirements \\+ Configuration (line 705)",
+        "quote": "Driven By Data: Accounts without interval data will not see an option to select the Usage Heatmap on the Energy Data tab."
+       }
+      },
+      {
+       "level": 3,
+       "line": 706,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Heatmap Data Requirements \\+ Configuration (line 706)",
+        "quote": "Hidden: No accounts will see Usage Heatmap."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 682)",
+    "quote": "2.2.5.6. Usage Heatmap"
+   }
+  },
+  {
+   "id": "section-2-2-5-7-demand-heatmap-L712",
+   "name": "2.2.5.7. Demand Heatmap",
+   "heading_level": 4,
+   "line_start": 712,
+   "line_end": 741,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 714,
+     "items": [
+      {
+       "level": 0,
+       "line": 714,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 714)",
+        "quote": "This provides the user with a visual representation of the facility’s demand throughout the billing period selected to quickly identify times of high demand."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 715,
+     "items": [
+      {
+       "level": 0,
+       "line": 715,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 715)",
+        "quote": "The Demand Heatmap displays a location’s electric demand (kW) in 15 min or 30 min intervals for every day of a billing period on one"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 725,
+     "items": []
+    },
+    {
+     "label": "Demand Heatmap Tips",
+     "kind": "tips",
+     "line": 729,
+     "items": [
+      {
+       "level": 2,
+       "line": 730,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Heatmap Tips (line 730)",
+        "quote": "The time displayed on the X-axis indicates the start of the interval (For example., 1 pm represents 1-1:15 for 15-minute intervals)."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Demand Heatmap Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 731,
+     "items": [
+      {
+       "level": 2,
+       "line": 732,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Heatmap Data Requirements \\+ Configuration (line 732)",
+        "quote": "This chart requires 15 or 30 min electric interval data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 733,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Heatmap Data Requirements \\+ Configuration (line 733)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 734,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Heatmap Data Requirements \\+ Configuration (line 734)",
+        "quote": "Visible: All accounts will see the chart, accounts without interval data and accounts with 60 min interval data will see an error message for the"
+       }
+      },
+      {
+       "level": 3,
+       "line": 735,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Heatmap Data Requirements \\+ Configuration (line 735)",
+        "quote": "Driven By Data: Accounts without interval data and accounts with 60 min interval data will not see an option to select the Demand Heatmap on"
+       }
+      },
+      {
+       "level": 3,
+       "line": 736,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Demand Heatmap Data Requirements \\+ Configuration (line 736)",
+        "quote": "Hidden: No accounts will see Demand Heatmap."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 712)",
+    "quote": "2.2.5.7. Demand Heatmap"
+   }
+  },
+  {
+   "id": "section-2-2-5-8-usage-breakdown-L742",
+   "name": "2.2.5.8. Usage Breakdown",
+   "heading_level": 4,
+   "line_start": 742,
+   "line_end": 760,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 744,
+     "items": [
+      {
+       "level": 0,
+       "line": 744,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 744)",
+        "quote": "Shows Users a breakdown of how various categories in the home make up their energy bill."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 745,
+     "items": [
+      {
+       "level": 0,
+       "line": 745,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 745)",
+        "quote": "The Usage Breakdown chart displays a breakdown of a location’s electric usage by end-use or load category (lighting, heating, cooling, etc.). The location’s assigned business"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 746,
+     "items": []
+    },
+    {
+     "label": "Usage Breakdown Tips",
+     "kind": "tips",
+     "line": 750,
+     "items": [
+      {
+       "level": 2,
+       "line": 752,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Breakdown Tips (line 752)",
+        "quote": "Users can improve the accuracy of their usage breakdown data by completing the [Business Profile](#2.2.9.1.-business-profile) survey found under Account Settings."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Usage Breakdown Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 754,
+     "items": [
+      {
+       "level": 2,
+       "line": 755,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Breakdown Data Requirements \\+ Configuration (line 755)",
+        "quote": "Electric data is required"
+       }
+      },
+      {
+       "level": 2,
+       "line": 756,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Breakdown Data Requirements \\+ Configuration (line 756)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 757,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Breakdown Data Requirements \\+ Configuration (line 757)",
+        "quote": "Visible: All accounts will see the usage breakdown if they have electric data"
+       }
+      },
+      {
+       "level": 3,
+       "line": 758,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Breakdown Data Requirements \\+ Configuration (line 758)",
+        "quote": "Driven By Data: Accounts without electric data will not see an option to select the Usage Breakdown on the Energy Data tab."
+       }
+      },
+      {
+       "level": 3,
+       "line": 759,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Usage Breakdown Data Requirements \\+ Configuration (line 759)",
+        "quote": "Hidden: No accounts will see Usage Breakdown."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 742)",
+    "quote": "2.2.5.8. Usage Breakdown"
+   }
+  },
+  {
+   "id": "section-2-2-5-9-rate-advisor-L761",
+   "name": "2.2.5.9. Rate Advisor",
+   "heading_level": 4,
+   "line_start": 761,
+   "line_end": 780,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 763,
+     "items": [
+      {
+       "level": 0,
+       "line": 763,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 763)",
+        "quote": "Rate Advisor creates opportunity for rate education by providing alternative rate scenarios for the User based on the rates available for their account."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 764,
+     "items": [
+      {
+       "level": 0,
+       "line": 764,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 764)",
+        "quote": "Rate Advisor shows Users up to eight electric rate scenarios to help Users understand the optimal rate and how to manage towards that. This widget"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 765,
+     "items": []
+    },
+    {
+     "label": "Rate Advisor Tips",
+     "kind": "tips",
+     "line": 773,
+     "items": [
+      {
+       "level": 2,
+       "line": 774,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rate Advisor Tips (line 774)",
+        "quote": "The utility provides a rate matrix that will allow Uplight to know what other rates the User is eligible for based upon the User’s current"
+       }
+      },
+      {
+       "level": 2,
+       "line": 775,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rate Advisor Tips (line 775)",
+        "quote": "Pricing information requires at least 12 months of billing data."
+       }
+      },
+      {
+       "level": 2,
+       "line": 776,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rate Advisor Tips (line 776)",
+        "quote": "Users can enroll in rates directly from Rate Advisor. Enroll Now button can either link to a Utility URL or can trigger the Enrollment Flow"
+       }
+      },
+      {
+       "level": 2,
+       "line": 777,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rate Advisor Tips (line 777)",
+        "quote": "Users can obtain more accurate pricing information by completing the personalized quiz."
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 761)",
+    "quote": "2.2.5.9. Rate Advisor"
+   }
+  },
+  {
+   "id": "section-rate-advisor-enrollment-flow-L781",
+   "name": "Rate Advisor Enrollment Flow",
+   "heading_level": 5,
+   "line_start": 781,
+   "line_end": 789,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 783,
+     "items": [
+      {
+       "level": 0,
+       "line": 783,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 783)",
+        "quote": "When the User has decided to enroll in a new rate on Rate Advisor, they can execute a “check-out” process that confirms their selection of"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 784,
+     "items": [
+      {
+       "level": 0,
+       "line": 784,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 784)",
+        "quote": "Users can click “Enroll Now” on their chosen rate and will be taken to a Pre-Enrollment page where they will review details about the rate"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 786,
+     "items": []
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 781)",
+    "quote": "Rate Advisor Enrollment Flow"
+   }
+  },
+  {
+   "id": "section-resources-L790",
+   "name": "Resources",
+   "heading_level": 3,
+   "line_start": 790,
+   "line_end": 803,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 792,
+     "items": [
+      {
+       "level": 0,
+       "line": 792,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 792)",
+        "quote": "Provides another in-platform location for clients to link to important content within their own website."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 793,
+     "items": [
+      {
+       "level": 0,
+       "line": 793,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 793)",
+        "quote": "Users can access helpful resources by selecting the Resources tab. The right-hand side of this page will display information and links to the utility provider"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 794,
+     "items": []
+    },
+    {
+     "label": "Resources Configuration",
+     "kind": "configuration",
+     "line": 798,
+     "items": [
+      {
+       "level": 2,
+       "line": 799,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Resources Configuration (line 799)",
+        "quote": "Resources content can be configured by the utility."
+       }
+      },
+      {
+       "level": 2,
+       "line": 800,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Resources Configuration (line 800)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 801,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Resources Configuration (line 801)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 802,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Resources Configuration (line 802)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 790)",
+    "quote": "Resources"
+   }
+  },
+  {
+   "id": "section-2-2-7-1-frequently-asked-questions-L804",
+   "name": "2.2.7.1. Frequently Asked Questions",
+   "heading_level": 4,
+   "line_start": 804,
+   "line_end": 822,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 806,
+     "items": [
+      {
+       "level": 0,
+       "line": 806,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 806)",
+        "quote": "Provides answers to basic questions for users."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 807,
+     "items": [
+      {
+       "level": 0,
+       "line": 807,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 807)",
+        "quote": "The FAQ section includes frequently asked questions regarding the customer engagement portal. View responses by selecting the plus sign and expanding the entry."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 808,
+     "items": []
+    },
+    {
+     "label": "FAQ Tips",
+     "kind": "tips",
+     "line": 812,
+     "items": [
+      {
+       "level": 2,
+       "line": 813,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "FAQ Tips (line 813)",
+        "quote": "Responses can be viewed by selecting the '+' and expanding the entry."
+       }
+      },
+      {
+       "level": 2,
+       "line": 814,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "FAQ Tips (line 814)",
+        "quote": "FAQ titles and content are searchable."
+       }
+      }
+     ]
+    },
+    {
+     "label": "FAQ Configuration",
+     "kind": "configuration",
+     "line": 815,
+     "items": [
+      {
+       "level": 2,
+       "line": 816,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "FAQ Configuration (line 816)",
+        "quote": "FAQ content can be configured by the utility."
+       }
+      },
+      {
+       "level": 2,
+       "line": 817,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "FAQ Configuration (line 817)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 818,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "FAQ Configuration (line 818)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 819,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "FAQ Configuration (line 819)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 804)",
+    "quote": "2.2.7.1. Frequently Asked Questions"
+   }
+  },
+  {
+   "id": "section-2-2-7-2-glossary-L823",
+   "name": "2.2.7.2. Glossary",
+   "heading_level": 4,
+   "line_start": 823,
+   "line_end": 839,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 825,
+     "items": [
+      {
+       "level": 0,
+       "line": 825,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 825)",
+        "quote": "Provides users definitions of frequently used, or industry specific, terms"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 826,
+     "items": [
+      {
+       "level": 0,
+       "line": 826,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 826)",
+        "quote": "The glossary contains definitions of industry terms used in the platform. View responses by selecting the plus sign and expanding the entry."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 827,
+     "items": []
+    },
+    {
+     "label": "Glossary Tips",
+     "kind": "tips",
+     "line": 831,
+     "items": [
+      {
+       "level": 2,
+       "line": 832,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Glossary Tips (line 832)",
+        "quote": "Responses can be viewed by selecting the '+' and expanding the entry."
+       }
+      },
+      {
+       "level": 2,
+       "line": 833,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Glossary Tips (line 833)",
+        "quote": "Glossary titles and content are searchable."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Glossary Configuration",
+     "kind": "configuration",
+     "line": 834,
+     "items": [
+      {
+       "level": 2,
+       "line": 835,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Glossary Configuration (line 835)",
+        "quote": "Glossary content can be configured by the utility."
+       }
+      },
+      {
+       "level": 2,
+       "line": 836,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Glossary Configuration (line 836)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 837,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Glossary Configuration (line 837)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 838,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Glossary Configuration (line 838)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 823)",
+    "quote": "2.2.7.2. Glossary"
+   }
+  },
+  {
+   "id": "section-download-my-data-L840",
+   "name": "Download My Data",
+   "heading_level": 3,
+   "line_start": 840,
+   "line_end": 857,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 842,
+     "items": [
+      {
+       "level": 0,
+       "line": 842,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 842)",
+        "quote": "Allows users to download data for use in other applications or for more analysis."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 843,
+     "items": [
+      {
+       "level": 0,
+       "line": 843,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 843)",
+        "quote": "Download My Data allows end users and admins to pick a specific location and download usage or demand data in CSV or XML format. Demand"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 844,
+     "items": []
+    },
+    {
+     "label": "Download Data Tips",
+     "kind": "tips",
+     "line": 848,
+     "items": [
+      {
+       "level": 2,
+       "line": 849,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data Tips (line 849)",
+        "quote": "Time zones are based on location time zones, not user time zones."
+       }
+      }
+     ]
+    },
+    {
+     "label": "Download Data  Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 850,
+     "items": [
+      {
+       "level": 2,
+       "line": 851,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data  Requirements \\+ Configuration (line 851)",
+        "quote": "This feature is available for accounts with interval data only. Accounts without interval data will not see an option to Download Data."
+       }
+      },
+      {
+       "level": 3,
+       "line": 852,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data  Requirements \\+ Configuration (line 852)",
+        "quote": "Demand data can only be downloaded as a csv."
+       }
+      },
+      {
+       "level": 3,
+       "line": 853,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data  Requirements \\+ Configuration (line 853)",
+        "quote": "Temperature data can only be downloaded as a csv."
+       }
+      },
+      {
+       "level": 2,
+       "line": 854,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data  Requirements \\+ Configuration (line 854)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 855,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data  Requirements \\+ Configuration (line 855)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 2,
+       "line": 856,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Download Data  Requirements \\+ Configuration (line 856)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 840)",
+    "quote": "Download My Data"
+   }
+  },
+  {
+   "id": "section-account-settings-L858",
+   "name": "Account Settings",
+   "heading_level": 3,
+   "line_start": 858,
+   "line_end": 859,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 858)",
+    "quote": "Account Settings"
+   }
+  },
+  {
+   "id": "section-2-2-9-1-business-profile-L860",
+   "name": "2.2.9.1. Business Profile",
+   "heading_level": 4,
+   "line_start": 860,
+   "line_end": 880,
+   "image_references": 2,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 862,
+     "items": [
+      {
+       "level": 0,
+       "line": 862,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 862)",
+        "quote": "These responses help to customize a location's Usage Breakdown chart and Solutions recommendations."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 863,
+     "items": [
+      {
+       "level": 0,
+       "line": 863,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 863)",
+        "quote": "The Business Profile contains questions about a business’ facility, operations, and equipment. If the Business Profile is incomplete, the default Usage Breakdown for the business"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 867,
+     "items": []
+    },
+    {
+     "label": "Business Profile Tips",
+     "kind": "tips",
+     "line": 871,
+     "items": [
+      {
+       "level": 2,
+       "line": 873,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Business Profile Tips (line 873)",
+        "quote": "Users can access the Business Profile page by selecting the profile completion icon next to their username in the upper right-hand corner of the page,"
+       }
+      },
+      {
+       "level": 2,
+       "line": 875,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Business Profile Tips (line 875)",
+        "quote": "If all questions in a category have been completed, a green check mark will display next to that category on the right-hand sidebar."
+       }
+      },
+      {
+       "level": 2,
+       "line": 877,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Business Profile Tips (line 877)",
+        "quote": "The profile completion icon reflects the completion progress of the Business Profile questionnaire. If all questions are answered, the icon will display 100%."
+       }
+      },
+      {
+       "level": 2,
+       "line": 879,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Business Profile Tips (line 879)",
+        "quote": "Users must complete all questions in any section for the changes to appear across the platform. For example, if there are five questions about lighting,"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 860)",
+    "quote": "2.2.9.1. Business Profile"
+   }
+  },
+  {
+   "id": "section-2-2-9-2-manage-accounts-L881",
+   "name": "2.2.9.2. Manage Accounts",
+   "heading_level": 4,
+   "line_start": 881,
+   "line_end": 888,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 883,
+     "items": [
+      {
+       "level": 0,
+       "line": 883,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 883)",
+        "quote": "Account Management provides a bird's eye view of a CEP User’s associated Accounts and Service Locations."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 884,
+     "items": [
+      {
+       "level": 0,
+       "line": 884,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 884)",
+        "quote": "The Manage Accounts page allows users to label their accounts with nicknames, set their default location (if they have access to multiple locations), and download"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 885,
+     "items": []
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 881)",
+    "quote": "2.2.9.2. Manage Accounts"
+   }
+  },
+  {
+   "id": "section-2-2-9-3-rename-meters-L889",
+   "name": "2.2.9.3. Rename Meters",
+   "heading_level": 4,
+   "line_start": 889,
+   "line_end": 909,
+   "image_references": 0,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 891,
+     "items": [
+      {
+       "level": 0,
+       "line": 891,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 891)",
+        "quote": "Allows users to create human readable labels for individual meters."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 892,
+     "items": [
+      {
+       "level": 0,
+       "line": 892,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 892)",
+        "quote": "The Rename Meters page allows users to create human readable labels for individual meters to easily identify them on energy data charts."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 893,
+     "items": []
+    },
+    {
+     "label": "Rename Meters Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 897,
+     "items": [
+      {
+       "level": 2,
+       "line": 899,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rename Meters Data Requirements \\+ Configuration (line 899)",
+        "quote": "This page is only available to locations with multiple meters."
+       }
+      },
+      {
+       "level": 2,
+       "line": 901,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rename Meters Data Requirements \\+ Configuration (line 901)",
+        "quote": "Rename Meters is not available for locations with more than 30 meters."
+       }
+      },
+      {
+       "level": 2,
+       "line": 902,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rename Meters Data Requirements \\+ Configuration (line 902)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 903,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rename Meters Data Requirements \\+ Configuration (line 903)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 904,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Rename Meters Data Requirements \\+ Configuration (line 904)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 889)",
+    "quote": "2.2.9.3. Rename Meters"
+   }
+  },
+  {
+   "id": "section-2-2-9-4-manage-meter-groups-L910",
+   "name": "2.2.9.4. Manage Meter Groups",
+   "heading_level": 4,
+   "line_start": 910,
+   "line_end": 928,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 912,
+     "items": [
+      {
+       "level": 0,
+       "line": 912,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 912)",
+        "quote": "Allows users to create and manage custom groups of meters to easily identify and filter energy data charts."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 913,
+     "items": [
+      {
+       "level": 0,
+       "line": 913,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 913)",
+        "quote": "The Manage Meter Groups page allows users to create and manage groups of meters. Meter groups can be created by clicking the \"Add Meter Group\""
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 914,
+     "items": []
+    },
+    {
+     "label": "Manage Meter Groups Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 918,
+     "items": [
+      {
+       "level": 2,
+       "line": 920,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Meter Groups Data Requirements \\+ Configuration (line 920)",
+        "quote": "This page is only available to locations with multiple meters."
+       }
+      },
+      {
+       "level": 2,
+       "line": 922,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Meter Groups Data Requirements \\+ Configuration (line 922)",
+        "quote": "Manage Meter Groups not available for locations with more than 30 meters."
+       }
+      },
+      {
+       "level": 2,
+       "line": 923,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Meter Groups Data Requirements \\+ Configuration (line 923)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 924,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Meter Groups Data Requirements \\+ Configuration (line 924)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 925,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Meter Groups Data Requirements \\+ Configuration (line 925)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 910)",
+    "quote": "2.2.9.4. Manage Meter Groups"
+   }
+  },
+  {
+   "id": "section-2-2-9-5-manage-location-groups-L929",
+   "name": "2.2.9.5. Manage Location Groups",
+   "heading_level": 4,
+   "line_start": 929,
+   "line_end": 946,
+   "image_references": 1,
+   "blocks": [
+    {
+     "label": "What it Solves for",
+     "kind": "solves_for",
+     "line": 931,
+     "items": [
+      {
+       "level": 0,
+       "line": 931,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Solves for (line 931)",
+        "quote": "Allows users to view insights into specific groups of locations within Portfolio View."
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Does",
+     "kind": "does",
+     "line": 932,
+     "items": [
+      {
+       "level": 0,
+       "line": 932,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "What it Does (line 932)",
+        "quote": "Users can create and customize groups of locations within Portfolio View. Creating groups allows users to view high-level portfolio view insights targeted at that specific"
+       }
+      }
+     ]
+    },
+    {
+     "label": "What it Looks like",
+     "kind": "looks_like",
+     "line": 933,
+     "items": []
+    },
+    {
+     "label": "Manage Location Groups Data Requirements \\+ Configuration",
+     "kind": "configuration",
+     "line": 937,
+     "items": [
+      {
+       "level": 2,
+       "line": 939,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Location Groups Data Requirements \\+ Configuration (line 939)",
+        "quote": "This page is only available to users with multiple locations."
+       }
+      },
+      {
+       "level": 2,
+       "line": 941,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Location Groups Data Requirements \\+ Configuration (line 941)",
+        "quote": "Configuration Options are:"
+       }
+      },
+      {
+       "level": 3,
+       "line": 942,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Location Groups Data Requirements \\+ Configuration (line 942)",
+        "quote": "Visible"
+       }
+      },
+      {
+       "level": 3,
+       "line": 943,
+       "evidence": {
+        "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+        "locator": "Manage Location Groups Data Requirements \\+ Configuration (line 943)",
+        "quote": "Hidden"
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 929)",
+    "quote": "2.2.9.5. Manage Location Groups"
+   }
+  },
+  {
+   "id": "section-overview-of-data-L947",
+   "name": "Overview of Data",
+   "heading_level": 1,
+   "line_start": 947,
+   "line_end": 948,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 947)",
+    "quote": "Overview of Data"
+   }
+  },
+  {
+   "id": "section-gridx-L949",
+   "name": "GridX",
+   "heading_level": 2,
+   "line_start": 949,
+   "line_end": 956,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 949)",
+    "quote": "GridX"
+   }
+  },
+  {
+   "id": "section-cookies-L957",
+   "name": "Cookies",
+   "heading_level": 2,
+   "line_start": 957,
+   "line_end": 960,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 957)",
+    "quote": "Cookies"
+   }
+  },
+  {
+   "id": "section-portal-customization-L961",
+   "name": "Portal Customization",
+   "heading_level": 1,
+   "line_start": 961,
+   "line_end": 962,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 961)",
+    "quote": "Portal Customization"
+   }
+  },
+  {
+   "id": "section-what-can-be-customized-configured-L963",
+   "name": "What can be Customized / Configured?",
+   "heading_level": 2,
+   "line_start": 963,
+   "line_end": 1006,
+   "image_references": 0,
+   "blocks": [],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "heading (line 963)",
+    "quote": "What can be Customized / Configured?"
+   }
+  },
+  {
+   "id": "glossary-of-terms",
+   "name": "Glossary of Terms",
+   "terms": [
+    {
+     "term": "Advanced Metering Infrastructure",
+     "line": 124,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 124)",
+      "quote": "“Advanced Metering Infrastructure”** or **“AMI”** is an advanced utility meter that allows for two-way communication in order to collect detailed metering information about the User’s"
+     }
+    },
+    {
+     "term": "Billing Period",
+     "line": 126,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 126)",
+      "quote": "“Billing Period”** is the time between meter readings. It does not refer to the time when the bill was sent or when the payment was"
+     }
+    },
+    {
+     "term": "Customer Engagement Portal",
+     "line": 128,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 128)",
+      "quote": "“Customer Engagement Portal”** or **“CEP”** refers to the portion of the Business Portal accessed by Business Users."
+     }
+    },
+    {
+     "term": "Customer",
+     "line": 130,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 130)",
+      "quote": "“Customer”** refers to Uplight’s utility customer."
+     }
+    },
+    {
+     "term": "Demand",
+     "line": 132,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 132)",
+      "quote": "“Demand”** is the level at which electricity is delivered to users at a given point in time. Electric demand is measured in kilowatts."
+     }
+    },
+    {
+     "term": "Hosted Portal",
+     "line": 134,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 134)",
+      "quote": "“Hosted Portal”** means a collection of widgets that live on an Uplight hosted web page. The User will typically click out from the Customer website"
+     }
+    },
+    {
+     "term": "NAICS Code",
+     "line": 136,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 136)",
+      "quote": "“NAICS Code”** The North American Industry Classification System (NAICS) was established in 1997 to identify a firm's primary business activity. NAICS replaced the original SIC"
+     }
+    },
+    {
+     "term": "Portal",
+     "line": 138,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 138)",
+      "quote": "“Portal”** or **“Business Portal”** means an electronic gateway to a collection of digital widgets providing Customer information, accessible over the Internet through a web and"
+     }
+    },
+    {
+     "term": "Service Location",
+     "line": 140,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 140)",
+      "quote": "“Service Location”** means the premise where the Customer service is being delivered."
+     }
+    },
+    {
+     "term": "Solutions",
+     "line": 142,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 142)",
+      "quote": "“Solutions”** means the Customer approved collection of possible energy saving actions available to Users."
+     }
+    },
+    {
+     "term": "Tenant",
+     "line": 144,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 144)",
+      "quote": "“Tenant”** means a Customer’s specific operating company, usually a location subsidiary under a larger Customer company."
+     }
+    },
+    {
+     "term": "User",
+     "line": 146,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Glossary of Terms (line 146)",
+      "quote": "“User”** refers to the end customer of Uplight’s Customer that may or may not access a Platform."
+     }
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "Glossary of Terms (line 124)",
+    "quote": "“Advanced Metering Infrastructure”** or **“AMI”** is an advanced utility meter that allows for two-way communication in order to collect detailed metering information about the User’s"
+   }
+  },
+  {
+   "id": "version-control",
+   "name": "Version Control",
+   "rows": [
+    {
+     "version": "Version 1.0",
+     "date": "2024/09/20",
+     "changes_fragment": "Creation of external version",
+     "line": 115,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Version Control (line 115)",
+      "quote": "Version 1.0 | 2024/09/20 | Creation of external version"
+     }
+    },
+    {
+     "version": "Version 1.1",
+     "date": "2025/02/04",
+     "changes_fragment": "Updated Images, formatting/TOC",
+     "line": 116,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Version Control (line 116)",
+      "quote": "Version 1.1 | 2025/02/04 | Updated Images, formatting/TOC"
+     }
+    },
+    {
+     "version": "Version 1.2",
+     "date": "2025/03/27",
+     "changes_fragment": "Updated Images, formatting/TOC and content \\- Bill Compare, Rate Advisor, Rate Enrollment",
+     "line": 117,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Version Control (line 117)",
+      "quote": "Version 1.2 | 2025/03/27 | Updated Images, formatting/TOC and content \\- Bill Compare, Rate Advisor, Rate Enrollment"
+     }
+    },
+    {
+     "version": "Version 1.3",
+     "date": "2025/04/01",
+     "changes_fragment": "Updated Images Added language ‘or the current period if the period is over 80% complete’ for the dashboard page as functionality has changed. Added info",
+     "line": 118,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "Version Control (line 118)",
+      "quote": "Version 1.3 | 2025/04/01 | Updated Images Added language ‘or the current period if the period is over 80% complete’ for the dashboard page as"
+     }
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "Version Control (line 115)",
+    "quote": "Version 1.0 | 2024/09/20 | Creation of external version"
+   }
+  },
+  {
+   "id": "flex-engage-mentions",
+   "name": "Sentences that name Flex, FlexPlus or Engage",
+   "mentions": [
+    {
+     "term": "Engage",
+     "line": 31,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "mention (line 31)",
+      "quote": "[2.2.2.6. Engage Your Coworkers (Uplight as IdP Only) 12](#2.2.2.6.-engage-your-coworkers-\\(uplight-as-idp-only\\))"
+     }
+    },
+    {
+     "term": "Engage",
+     "line": 118,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "mention (line 118)",
+      "quote": "on Emissions in 2.2.2.1 Expense Stats Added section 2.2.2.6 Engage Your Coworkers |"
+     }
+    },
+    {
+     "term": "Engage",
+     "line": 290,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "mention (line 290)",
+      "quote": "#### **2.2.2.6. Engage Your Coworkers (Uplight as IdP Only)** {#2.2.2.6.-engage-your-coworkers-(uplight-as-idp-only)}"
+     }
+    },
+    {
+     "term": "Engage",
+     "line": 300,
+     "evidence": {
+      "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+      "locator": "mention (line 300)",
+      "quote": "4. Engage Your Coworkers Data Requirements:"
+     }
+    }
+   ],
+   "evidence": {
+    "file": "src/ce-docs/cust_portal_widget/bcs/External BCS Portal Tech Doc  V1.3.md",
+    "locator": "mention (line 31)",
+    "quote": "[2.2.2.6. Engage Your Coworkers (Uplight as IdP Only) 12](#2.2.2.6.-engage-your-coworkers-\\(uplight-as-idp-only\\))"
+   }
+  }
+ ],
+ "tasks": [],
+ "open_questions": [
+  "Structural extraction only: items are recorded as verbatim fragments (first 25 words of each item), so long list items and prose are not captured in full.",
+  "Free prose outside the labelled blocks (for example the Product Overview and Product Specifications narrative and the cookie/privacy discussion) is not extracted beyond headings.",
+  "No task objects were created: the Rate Advisor Enrollment Flow and similar flows are recorded as section entities with their labelled blocks, not as procedures with prerequisites.",
+  "The document embeds about 40 screenshots (base64 images, removed before reading); screenshots are not extracted.",
+  "The table of contents (lines 5-100) is not recorded; headings are taken from the document body.",
+  "Source quirks: some headings are empty (a bare \"#\"), numbering restarts inside nested lists, and the Expense Stats list starts at item 3 in places."
+ ],
+ "counts": {
+  "sections": 49,
+  "labelled_block_items": 254,
+  "glossary_terms": 12,
+  "version_rows": 4,
+  "flex_engage_mentions": 4
+ }
+}

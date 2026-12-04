@@ -1,0 +1,120 @@
+{
+  "source": "src/ce-docs/upsuite_reports/application_activity.md",
+  "title": "Application activity CSV report",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "application-activity-csv-report",
+      "fields": [
+        { "name": "Application UUID", "rule": "Unique identifier for the application; identifies the application, not necessarily a unique device.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Application UUID", "quote": "This identifies the application, not necessarily a unique device." }] },
+        { "name": "Application Date", "rule": "Date and time the customer submitted the application; for Marketplace applications, the date of the device purchase.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Application Date", "quote": "For Marketplace applications, this is the date of the device purchase." }] },
+        { "name": "Device ID", "rule": "Serial number of the device; for Marketplace applications can be blank until the device ships.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Device ID", "quote": "For Marketplace applications, this can be blank until the device ships." }] },
+        { "name": "Device Origin", "rule": "Channel the application came from.", "allowed": ["marketplace", "byod"], "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Device Origin", "quote": "The values include: marketplace and byod. Applications started through FlexSaver show as byod." }] },
+        { "name": "Brand", "rule": "Manufacturer or brand name of the device; new brands may be added over time.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Brand", "quote": "New brands may be added over time." }] },
+        { "name": "Full Name", "rule": "Full name the applicant provided.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Full Name", "quote": "Shows the full name the applicant provided." }] },
+        { "name": "Email", "rule": "Email address the applicant provided.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Email", "quote": "Shows the email address the applicant provided." }] },
+        { "name": "Phone Number", "rule": "Phone number the applicant provided.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Phone Number", "quote": "Shows the phone number the applicant provided." }] },
+        { "name": "Street Address", "rule": "Street address the applicant provided, including any unit number.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Street Address", "quote": "Shows the street address the applicant provided, including any unit number." }] },
+        { "name": "City", "rule": "City of the application address.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row City", "quote": "Specifies the city of the application address." }] },
+        { "name": "State", "rule": "State of the application address.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row State", "quote": "Specifies the state of the application address." }] },
+        { "name": "Zipcode", "rule": "ZIP or postal code of the application address.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Zipcode", "quote": "Shows the ZIP or postal code of the application address." }] },
+        { "name": "Account ID", "rule": "Customer's utility account ID when Uplight can match the applicant to an account; can be blank for BYOD applications that aren't matched yet.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Account ID", "quote": "Can be blank for BYOD applications that aren't matched yet." }] },
+        { "name": "Location ID", "rule": "Unique identifier for the premise or service point when Uplight can match the applicant to a location; can be blank if there's no match yet.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Location ID", "quote": "Shows the unique identifier for the premise or service point when Uplight can match the applicant to a location." }] },
+        { "name": "Application Open", "rule": "true while the application is still being processed; false once it has reached a final outcome such as enrolled, rejected, cancelled or expired.", "allowed": ["true", "false"], "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Application Open", "quote": "Indicates whether the application is still being processed" }] },
+        { "name": "Application Status", "rule": "Current status of the application; see application-status entity.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Application Status", "quote": "Shows the current status of the application." }] },
+        { "name": "Rejection Reason", "rule": "Why the application was rejected; see rejection-reason entity.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Rejection Reason", "quote": "States why the application was rejected." }] },
+        { "name": "Status Updated Date", "rule": "Date and time the application was last updated; can be blank until processing begins.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Status Updated Date", "quote": "Can be blank until processing begins." }] },
+        { "name": "Fulfillment Date", "rule": "Date and time a Marketplace device shipped; if chargebacks are enabled the chargeback period starts on this date. Marketplace only.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Fulfillment Date", "quote": "If chargebacks are enabled for your program, the chargeback period starts on this date." }] },
+        { "name": "Chargeback Captured Date", "rule": "Date the customer was charged back; blank if enrolled within the chargeback period, period not ended, chargebacks not enabled, or application is BYOD. Marketplace only.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Chargeback Captured Date", "quote": "Records the date the customer was charged back." }] },
+        { "name": "Chargeback State", "rule": "Outcome of the chargeback: successful or failed; blank for BYOD or when chargebacks don't apply. Marketplace only.", "allowed": ["successful", "failed"], "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Chargeback State", "quote": "Shows the outcome of the chargeback: successful or failed." }] },
+        { "name": "Rejection Notes", "rule": "More detail about a rejected application, in free text.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions, table row Rejection Notes", "quote": "Provides more detail about a rejected application, in free text." }] }
+      ],
+      "note": "Each row in the report is one application. One device can appear on more than one row if several applications were submitted for it.",
+      "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report column definitions", "quote": "Each row in the report is one application." }]
+    },
+    {
+      "id": "application-status",
+      "fields": [
+        { "name": "PURCHASED", "rule": "The customer placed a Marketplace order, but the device hasn't shipped yet.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The customer placed a Marketplace order, but the device hasn't shipped yet." }] },
+        { "name": "SHIPPED", "rule": "The Marketplace device shipped; a serial number is usually available.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The Marketplace device shipped. A serial number is usually available." }] },
+        { "name": "AVAILABLE_FOR_REVIEW", "rule": "Uplight couldn't match the application to a utility account automatically; needs review before approve or reject.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "Uplight couldn't match the application to a utility account automatically" }] },
+        { "name": "QUEUED_FOR_MEV", "rule": "The application was updated or reviewed and is waiting to be processed again.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The application was updated or reviewed and is waiting to be processed again." }] },
+        { "name": "ENROLLED", "rule": "The application was approved and the customer is enrolled in the program.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The application was approved and the customer is enrolled in the program." }] },
+        { "name": "REJECTED", "rule": "The application wasn't accepted; check rejection_reason and rejection_notes for details.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The application wasn't accepted." }] },
+        { "name": "EXPIRED", "rule": "The enrollment wasn't completed in time; if chargebacks are enabled for the program, the customer is charged back.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The enrollment wasn't completed in time." }] },
+        { "name": "CANCELLED", "rule": "The application or Marketplace order was cancelled before it was completed.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The application or Marketplace order was cancelled before it was completed." }] },
+        { "name": "RETURNED", "rule": "The Marketplace device or order was returned.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The Marketplace device or order was returned." }] },
+        { "name": "PARTIAL_RETURN", "rule": "Part of the Marketplace order was returned.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "Part of the Marketplace order was returned." }] },
+        { "name": "CHARGEBACK_FAILED", "rule": "The chargeback couldn't be completed.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The chargeback couldn't be completed." }] },
+        { "name": "OTHER", "rule": "The application has a status that doesn't fit any of the other categories.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Application statuses", "quote": "The application has a status that doesn't fit any of the other categories." }] }
+      ],
+      "note": "Allowed values of the Application Status column."
+    },
+    {
+      "id": "rejection-reason",
+      "fields": [
+        { "name": "INVALID_ADDRESS", "rule": "The address couldn't be verified or matched.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The address couldn't be verified or matched." }] },
+        { "name": "INELIGIBLE_ADDRESS", "rule": "The address is outside the program's service area or eligibility rules.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The address is outside the program's service area or eligibility rules." }] },
+        { "name": "INELIGIBLE_EQUIPMENT", "rule": "The device, model or equipment type doesn't qualify for the program.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The device, model or equipment type doesn't qualify for the program." }] },
+        { "name": "ACCOUNT_CLOSED", "rule": "The utility account linked to the application is closed.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The utility account linked to the application is closed." }] },
+        { "name": "ACCOUNT_DISQUALIFIED", "rule": "The account doesn't meet one or more of the program's eligibility rules.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The account doesn't meet one or more of the program's eligibility rules." }] },
+        { "name": "DEVICE_AUTH_FAILURE", "rule": "The device couldn't be connected to or authorized with the device manufacturer.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The device couldn't be connected to or authorized with the device manufacturer." }] },
+        { "name": "ELIGIBILITY_API_STATUS_INELIGIBLE", "rule": "Your utility's eligibility check found the customer not eligible.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "Your utility's eligibility check found the customer not eligible." }] },
+        { "name": "OTHER", "rule": "The application was rejected for a reason not listed above; check rejection_notes for details.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Rejection reasons", "quote": "The application was rejected for a reason not listed above." }] }
+      ],
+      "note": "Documented values for rejection reasons."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "obtain-application-activity-csv-report",
+      "name": "Obtain the daily application activity CSV report from SFTP",
+      "operates_on": ["application-activity-csv-report"],
+      "creates": [],
+      "ui_path": "not documented (file delivery via SFTP, not a UI)",
+      "steps": [
+        "Contact your Uplight account manager to request access to the report folder",
+        "Open the SFTP site and go to the outgoing/oe_application_activity_reports folder",
+        "Pick the most recent file, which shows the latest status of every known application"
+      ],
+      "step_evidence": [
+        { "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, intro", "quote": "To request access to the report folder, contact your Uplight account manager." },
+        { "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, File location", "quote": "Files are available on the SFTP site in the outgoing/oe_application_activity_reports folder" },
+        { "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, File contents", "quote": "so the most recent file always shows the latest status" }
+      ],
+      "preconditions": [
+        {
+          "needs": "access to the organization's SFTP report folder, requested through the Uplight account manager",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, intro", "quote": "To request access to the report folder, contact your Uplight account manager." }]
+        }
+      ],
+      "constraints": [
+        { "text": "Generated daily and delivered to the organization's SFTP server.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, intro", "quote": "Uplight generates the application activity CSV report daily and delivers it to your organization's secure file transfer" }] },
+        { "text": "Delivery window: a new file every day between 09:00 and 10:00 UTC.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, Delivery schedule", "quote": "A new file is delivered every day between 09:00 and 10:00 UTC." }] },
+        { "text": "Full file, not a delta file: each file is a complete snapshot of all known applications.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, File contents", "quote": "Each file is a complete snapshot of all known applications and the status of each application when the file was created." }] },
+        { "text": "File name format {Utility Partner Name}_OE_Application_Report_{date}T{time}.csv", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, File name", "quote": "{Utility Partner Name}_OE_Application_Report_{date}T{time}.csv" }] },
+        { "text": "Files are kept indefinitely.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, File retention", "quote": "Files are kept indefinitely." }] },
+        { "text": "Covers Marketplace and BYOD applications.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Intro", "quote": "It also covers bring your own device" }] }
+      ],
+      "outcomes": [
+        { "text": "A complete snapshot file with one row per application and its current status is available each day.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/application_activity.md", "locator": "Report delivery, File contents", "quote": "The application activity CSV report is a full file, not a delta file." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Markdown twin vs DITA twin (src/xmlsrc/upsuite_reports/application_activity.dita): body text is identical after normalisation (only whitespace around parentheses differs); the DITA source additionally carries the metadata label 'Flex' with weight 93, which the Markdown front matter does not.",
+    "The File location text has a stray period and backtick ('folder.`.'), so the exact SFTP path is ambiguous; the enrollment report gives a path without the word 'folder'.",
+    "Who within the organization may download the files is not documented; only access to the report folder via the Uplight account manager is stated.",
+    "Status text refers to columns as `rejection_reason` and `rejection_notes` (snake_case) while the column table names them 'Rejection Reason' and 'Rejection Notes'; the actual CSV header names are not documented.",
+    "QUEUED_FOR_MEV: the abbreviation MEV is not expanded in this topic.",
+    "The mapping from Application Status values to Application Open (true/false) is not documented; the text lists only enrolled, rejected, cancelled or expired as final outcomes, and RETURNED, PARTIAL_RETURN, CHARGEBACK_FAILED and OTHER are not classified.",
+    "Chargeback State is described as successful or failed, while Application Status has CHARGEBACK_FAILED and EXPIRED mentions charge-back; the relationship between these is not documented.",
+    "Date/time format and time zone of Application Date, Status Updated Date, Fulfillment Date and Chargeback Captured Date are not documented.",
+    "CSV column order, header row, encoding and delimiter quoting are not documented; the table is said only to outline the columns included.",
+    "Device Origin allowed values are lowercase (marketplace, byod) here, while the Enrollment CSV report documents BYOD, Marketplace, Migrated and OTHER.",
+    "Whether the SFTP report folder permits access for several users or how credentials are set up is not documented."
+  ]
+}

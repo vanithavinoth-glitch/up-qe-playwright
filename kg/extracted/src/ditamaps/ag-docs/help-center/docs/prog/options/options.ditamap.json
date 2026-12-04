@@ -1,0 +1,212 @@
+{
+ "source": "ag-docs/help-center/docs/prog/options/options.ditamap",
+ "title": "options.ditamap",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "generated-site",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 11,
+ "href_count": 11,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "_index.md",
+   "line": 7
+  },
+  {
+   "index": 1,
+   "href": "gen_options.md",
+   "line": 8
+  },
+  {
+   "index": 2,
+   "href": "subs_rule.md",
+   "line": 9
+  },
+  {
+   "index": 3,
+   "href": "prog_constr.md",
+   "line": 10
+  },
+  {
+   "index": 4,
+   "href": "event_template.md",
+   "line": 11
+  },
+  {
+   "index": 5,
+   "href": "settle_det.md",
+   "line": 12
+  },
+  {
+   "index": 7,
+   "href": "holidays.md",
+   "line": 14
+  },
+  {
+   "index": 8,
+   "href": "util_user.md",
+   "line": 15
+  },
+  {
+   "index": 9,
+   "href": "opt.md",
+   "line": 16
+  },
+  {
+   "index": 10,
+   "href": "rate_planpage.md",
+   "line": 17
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "_index.md",
+   "format": "markdown",
+   "otherprops": "75",
+   "line": 7,
+   "target": "ag-docs/help-center/docs/prog/options/_index.md",
+   "target_exists": false
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "gen_options.md",
+   "format": "markdown",
+   "otherprops": "77",
+   "line": 8,
+   "target": "ag-docs/help-center/docs/prog/options/gen_options.md",
+   "target_exists": false
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "subs_rule.md",
+   "format": "markdown",
+   "otherprops": "78",
+   "line": 9,
+   "target": "ag-docs/help-center/docs/prog/options/subs_rule.md",
+   "target_exists": false
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "prog_constr.md",
+   "format": "markdown",
+   "otherprops": "79",
+   "line": 10,
+   "target": "ag-docs/help-center/docs/prog/options/prog_constr.md",
+   "target_exists": false
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "event_template.md",
+   "format": "markdown",
+   "otherprops": "80",
+   "line": 11,
+   "target": "ag-docs/help-center/docs/prog/options/event_template.md",
+   "target_exists": false
+  },
+  {
+   "index": 5,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "settle_det.md",
+   "format": "markdown",
+   "otherprops": "81",
+   "line": 12,
+   "target": "ag-docs/help-center/docs/prog/options/settle_det.md",
+   "target_exists": false
+  },
+  {
+   "index": 6,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "analytics/analytics.ditamap",
+   "format": "ditamap",
+   "otherprops": "82-89",
+   "line": 13,
+   "target": "ag-docs/help-center/docs/prog/options/analytics/analytics.ditamap",
+   "target_exists": true
+  },
+  {
+   "index": 7,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "holidays.md",
+   "format": "markdown",
+   "otherprops": "91",
+   "line": 14,
+   "target": "ag-docs/help-center/docs/prog/options/holidays.md",
+   "target_exists": false
+  },
+  {
+   "index": 8,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "util_user.md",
+   "format": "markdown",
+   "otherprops": "93",
+   "line": 15,
+   "target": "ag-docs/help-center/docs/prog/options/util_user.md",
+   "target_exists": false
+  },
+  {
+   "index": 9,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "opt.md",
+   "format": "markdown",
+   "otherprops": "94",
+   "line": 16,
+   "target": "ag-docs/help-center/docs/prog/options/opt.md",
+   "target_exists": false
+  },
+  {
+   "index": 10,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "rate_planpage.md",
+   "format": "markdown",
+   "otherprops": "95",
+   "line": 17,
+   "target": "ag-docs/help-center/docs/prog/options/rate_planpage.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): _index.md (line 7)",
+  "broken reference (target not found in documentation/): gen_options.md (line 8)",
+  "broken reference (target not found in documentation/): subs_rule.md (line 9)",
+  "broken reference (target not found in documentation/): prog_constr.md (line 10)",
+  "broken reference (target not found in documentation/): event_template.md (line 11)",
+  "broken reference (target not found in documentation/): settle_det.md (line 12)",
+  "broken reference (target not found in documentation/): holidays.md (line 14)",
+  "broken reference (target not found in documentation/): util_user.md (line 15)",
+  "broken reference (target not found in documentation/): opt.md (line 16)",
+  "broken reference (target not found in documentation/): rate_planpage.md (line 17)"
+ ],
+ "href_attr_regex_count": 11
+}

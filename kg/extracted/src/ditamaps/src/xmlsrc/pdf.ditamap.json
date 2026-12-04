@@ -1,0 +1,58 @@
+{
+ "source": "src/xmlsrc/pdf.ditamap",
+ "title": "Flex Partner Integration SDK",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 4,
+ "href_count": 4,
+ "broken_refs": [],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "partner_device_extn/_index.dita",
+   "line": 5,
+   "target": "src/xmlsrc/partner_device_extn/_index.dita",
+   "target_exists": true
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "partner_device_extn/config.dita",
+   "line": 6,
+   "target": "src/xmlsrc/partner_device_extn/config.dita",
+   "target_exists": true
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "partner_device_extn/topics-consume.dita",
+   "line": 7,
+   "target": "src/xmlsrc/partner_device_extn/topics-consume.dita",
+   "target_exists": true
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "partner_device_extn/topics-publish.dita",
+   "line": 8,
+   "target": "src/xmlsrc/partner_device_extn/topics-publish.dita",
+   "target_exists": true
+  }
+ ],
+ "open_questions": [],
+ "href_attr_regex_count": 4
+}

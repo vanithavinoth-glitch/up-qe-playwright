@@ -1,0 +1,128 @@
+{
+ "source": "ag-docs/help-center/docs/prog/events/events.ditamap",
+ "title": "events.ditamap",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "generated-site",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 6,
+ "href_count": 6,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "_index.md",
+   "line": 7
+  },
+  {
+   "index": 1,
+   "href": "schedule.md",
+   "line": 8
+  },
+  {
+   "index": 2,
+   "href": "adhoc.md",
+   "line": 10
+  },
+  {
+   "index": 3,
+   "href": "event_reporting.md",
+   "line": 12
+  },
+  {
+   "index": 4,
+   "href": "event_dashboard_newui.md",
+   "line": 13
+  },
+  {
+   "index": 5,
+   "href": "postevent.md",
+   "line": 15
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "_index.md",
+   "format": "markdown",
+   "otherprops": "62",
+   "line": 7,
+   "target": "ag-docs/help-center/docs/prog/events/_index.md",
+   "target_exists": false
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "schedule.md",
+   "format": "markdown",
+   "otherprops": "63",
+   "line": 8,
+   "target": "ag-docs/help-center/docs/prog/events/schedule.md",
+   "target_exists": false
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "adhoc.md",
+   "format": "markdown",
+   "otherprops": "66",
+   "line": 10,
+   "target": "ag-docs/help-center/docs/prog/events/adhoc.md",
+   "target_exists": false
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "event_reporting.md",
+   "format": "markdown",
+   "otherprops": "69",
+   "line": 12,
+   "target": "ag-docs/help-center/docs/prog/events/event_reporting.md",
+   "target_exists": false
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "event_dashboard_newui.md",
+   "format": "markdown",
+   "otherprops": "70",
+   "line": 13,
+   "target": "ag-docs/help-center/docs/prog/events/event_dashboard_newui.md",
+   "target_exists": false
+  },
+  {
+   "index": 5,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "postevent.md",
+   "format": "markdown",
+   "otherprops": "72",
+   "line": 15,
+   "target": "ag-docs/help-center/docs/prog/events/postevent.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): _index.md (line 7)",
+  "broken reference (target not found in documentation/): schedule.md (line 8)",
+  "broken reference (target not found in documentation/): adhoc.md (line 10)",
+  "broken reference (target not found in documentation/): event_reporting.md (line 12)",
+  "broken reference (target not found in documentation/): event_dashboard_newui.md (line 13)",
+  "broken reference (target not found in documentation/): postevent.md (line 15)"
+ ],
+ "href_attr_regex_count": 6
+}

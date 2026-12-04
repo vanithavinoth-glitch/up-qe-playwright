@@ -1,0 +1,128 @@
+{
+ "source": "src/docs/apis/legacy_flex_api.ditamap",
+ "title": "Flex Legacy REST API Reference Guide",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 10,
+ "href_count": 10,
+ "broken_refs": [],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "customer_data.md",
+   "format": "markdown",
+   "line": 7,
+   "target": "src/docs/apis/customer_data.md",
+   "target_exists": true
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "accounts-v3.md",
+   "format": "markdown",
+   "line": 9,
+   "target": "src/docs/apis/accounts-v3.md",
+   "target_exists": true
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "accounts-v3-create.md",
+   "format": "markdown",
+   "line": 11,
+   "target": "src/docs/apis/accounts-v3-create.md",
+   "target_exists": true
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "accounts-v3-update.md",
+   "format": "markdown",
+   "line": 13,
+   "target": "src/docs/apis/accounts-v3-update.md",
+   "target_exists": true
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "accounts-v3-view.md",
+   "format": "markdown",
+   "line": 15,
+   "target": "src/docs/apis/accounts-v3-view.md",
+   "target_exists": true
+  },
+  {
+   "index": 5,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "accounts-v3-viewall.md",
+   "format": "markdown",
+   "line": 17,
+   "target": "src/docs/apis/accounts-v3-viewall.md",
+   "target_exists": true
+  },
+  {
+   "index": 6,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "service_points-v3.md",
+   "format": "markdown",
+   "line": 19,
+   "target": "src/docs/apis/service_points-v3.md",
+   "target_exists": true
+  },
+  {
+   "index": 7,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "devices-v3.md",
+   "format": "markdown",
+   "line": 21,
+   "target": "src/docs/apis/devices-v3.md",
+   "target_exists": true
+  },
+  {
+   "index": 8,
+   "tag": "topicref",
+   "parent": 7,
+   "depth": 1,
+   "href": "devices-v3-viewall.md",
+   "format": "markdown",
+   "line": 22,
+   "target": "src/docs/apis/devices-v3-viewall.md",
+   "target_exists": true
+  },
+  {
+   "index": 9,
+   "tag": "topicref",
+   "parent": 7,
+   "depth": 1,
+   "href": "devices-v3-view.md",
+   "format": "markdown",
+   "line": 23,
+   "target": "src/docs/apis/devices-v3-view.md",
+   "target_exists": true
+  }
+ ],
+ "open_questions": [],
+ "href_attr_regex_count": 10
+}

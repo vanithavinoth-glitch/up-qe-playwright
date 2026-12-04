@@ -1,0 +1,47 @@
+{
+  "source": "src/ce-docs/portals/widget_library/welcome.md",
+  "title": "Welcome widget",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "welcome-widget",
+      "name": "Welcome widget",
+      "kind": "widget",
+      "description": "Entry section of the portal that orients the user to their account and available features.",
+      "fields": [
+        { "name": "account details", "required": false, "rule": "Displays customer name, account number, and service address", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Key functionality", "quote": "Displays customer name, account number, and service address." }] },
+        { "name": "navigation links", "required": false, "rule": "Optional navigation links to other portal sections", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Key functionality", "quote": "Provides optional navigation links to other portal sections." }] },
+        { "name": "account selector display preference", "required": false, "allowed": ["account number", "service location"], "rule": "Fully configurable", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Key functionality", "quote": "is fully configurable." }] }
+      ],
+      "constraints": [
+        { "text": "Delivered as part of the hosted portal experience; appears at top of main page after login", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Intro, paragraph 2", "quote": "It appears at the top of the main portal page as the first section a user sees after logging in." }] },
+        { "text": "Not commonly used as embedded; Utility handles account switching in that case", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Intro, paragraph 2", "quote": "It is not commonly used as an embedded experience" }] },
+        { "text": "Navigation is hidden if fewer than three widgets are available", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Key functionality", "quote": "Hides navigation if fewer than three widgets are available." }] },
+        { "text": "Navigation visibility depends on number of enabled widgets", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Basic considerations and limitations", "quote": "Navigation visibility depends on the number of enabled widgets." }] },
+        { "text": "Default account selection depends on login context or predefined ordering", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Basic considerations and limitations", "quote": "Default account selection depends on login context or predefined ordering." }] },
+        { "text": "Configuration options are limited to predefined settings", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Basic considerations and limitations", "quote": "Configuration options are limited to predefined settings." }] }
+      ],
+      "outcomes": [
+        { "text": "Account selector dropdown is shown for users with multiple service locations", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "What it looks like", "quote": "If multiple service locations exist, a dropdown selector is displayed to switch between them." }] },
+        { "text": "Selecting an account refreshes the page and updates all other widget data", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Key functionality", "quote": "Refreshes the page to update all other widget data displayed on the hosted portal data according to the selected account." }] }
+      ]
+    },
+    {
+      "id": "welcome-data-requirements",
+      "name": "Welcome widget data requirements",
+      "kind": "data-requirement",
+      "description": "Input data needed by the Welcome widget.",
+      "fields": [
+        { "name": "Account file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly." }] },
+        { "name": "Service Location file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/welcome.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly." }] }
+      ],
+      "constraints": []
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "How navigation links and the account selector preference are configured (who sets them, where) is not documented.",
+    "The 'fewer than three widgets' rule is stated for hiding navigation; whether it counts the Welcome widget itself is not documented.",
+    "The page describes 'predefined ordering' for default account selection but does not document the ordering rules."
+  ]
+}

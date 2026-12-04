@@ -1,0 +1,64 @@
+{
+  "source": "src/ul-api-ref/metadata.md",
+  "title": "Metadata",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "meta-object",
+      "fields": [
+        {
+          "name": "meta",
+          "required": null,
+          "type": "object",
+          "rule": "Found in the API response payload; holds non-standard meta information about the request, response, or API itself.",
+          "evidence": [{ "file": "src/ul-api-ref/metadata.md", "locator": "Metadata", "quote": "The object holds non-standard meta information about the request, response, or API itself." }]
+        },
+        {
+          "name": "meta.pagination",
+          "required": null,
+          "type": "object",
+          "rule": "Pagination metadata; example has page_size, page_num, page_length and totals (records, pages, estimated).",
+          "evidence": [{ "file": "src/ul-api-ref/metadata.md", "locator": "Example API response payloads, Pagination", "quote": "\"pagination\": {" }]
+        },
+        {
+          "name": "meta.notice",
+          "required": null,
+          "type": "string",
+          "rule": "Deprecation notice text in the example.",
+          "evidence": [{ "file": "src/ul-api-ref/metadata.md", "locator": "Example API response payloads, Deprecation", "quote": "This endpoint will be deprecated June 30, 2024." }]
+        },
+        {
+          "name": "meta.warnings",
+          "required": null,
+          "type": "array",
+          "rule": "Array of warning objects, each with a message and an event object carrying an id (per example).",
+          "evidence": [{ "file": "src/ul-api-ref/metadata.md", "locator": "Example API response payloads, Warnings", "quote": "Event analytics have been created with an alternate modeling strategy because of insufficient data." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "read-uplight-response-metadata",
+      "name": "Read the meta object in an Uplight API response",
+      "api_path": null,
+      "operates_on": ["meta-object"],
+      "creates": [],
+      "steps": [
+        "Read the meta object in the response payload next to data",
+        "Use meta.pagination for paging, meta.notice for deprecation notices and meta.warnings for warnings"
+      ],
+      "steps_evidence": [
+        { "file": "src/ul-api-ref/metadata.md", "locator": "Metadata", "quote": "object is found in the API response payload." },
+        { "file": "src/ul-api-ref/metadata.md", "locator": "Metadata", "quote": "the meta object could hold legal information, documentation, deprecation notices" }
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": []
+    }
+  ],
+  "open_questions": [
+    "Compared with api-spec-intro/ce-api-ref/metadata.md: identical examples; this page says 'the API response payload' where the Engagement page says 'the Customer Engagement API response payload'. Not resolved."
+  ]
+}

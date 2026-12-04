@@ -1,0 +1,10 @@
+{
+  "source": "src/ce-api-ref/_index.md",
+  "title": "Engagement and Enrollment APIs",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [],
+  "tasks": [],
+  "open_questions": [
+    "Topic only states: 'This section presents descriptive topics on Engagement and Enrollment REST APIs.' No entities, tasks, endpoints or parameters are documented here."
+  ]
+}

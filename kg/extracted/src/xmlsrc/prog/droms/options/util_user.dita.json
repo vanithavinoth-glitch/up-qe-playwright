@@ -1,0 +1,62 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/util_user.dita",
+  "title": "Utility User Notification page",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "utility-user-notification-page",
+      "description": "Options page listing all Flex users and the notifications they currently receive",
+      "fields": [
+        {
+          "name": "Subscribe to Notifications",
+          "required": "not documented",
+          "rule": "Per-user selectable subscription option; hovering over each option shows a tool tip explaining it. Option values not listed",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "body, p 1", "quote": "click in the Subscribe to Notifications field for the Flex user of interest" },
+            { "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "body, p 2", "quote": "As you hover over each selection, a tool tip explains what that option provides." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "shortdesc", "quote": "This page lists all Flex users and the notifications they currently receive." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "change-utility-user-notification-subscription",
+      "name": "Subscribe a Flex user to notifications or change their subscription",
+      "variants": { "ui": "classic" },
+      "operates_on": ["utility-user-notification-page"],
+      "creates": [],
+      "ui_path": "Programs > Options > Utility User Notification (menu path not documented in this topic)",
+      "steps": [
+        "Click in the Subscribe to Notifications field for the Flex user of interest",
+        "Click the desired subscription option to select it"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "body, p 1", "quote": "click in the Subscribe to Notifications field for the Flex user of interest" },
+        { "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "body, p 2", "quote": "Click the desired subscription option to select it." }
+      ],
+      "preconditions": [
+        {
+          "needs": "flex-user-exists-in-listing",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "body, p 3", "quote": "Your Flex Administrator can add or remove users in the Users tab of the Flex Administrator settings." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Users are added/removed in the Users tab of Flex Administrator settings, not on this page",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/util_user.dita", "locator": "body, p 3", "quote": "Your Flex Administrator can add or remove users in the Users tab of the Flex Administrator settings." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Subscription option names and notification types are not listed; save behavior and outcome are not documented."
+  ]
+}

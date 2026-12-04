@@ -1,0 +1,517 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/analytics/baselines.dita",
+  "title": "M&V baselines",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "baseline-method",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Baseline method (Analytics Methodology)", "required": "not documented", "allowed": ["High X of Y", "Middle X of Y", "Preceding base point", "Matching day pair", "Weather-based regression"], "default": "not documented", "rule": "Supported baseline calculation methodologies; Weather-Based Regression is not configurable on Flex pages",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Supported baseline methodologies", "quote": "Flex supports these baseline calculation methodologies:" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression", "quote": "Weather-based Regression is not configurable on Flex pages." }
+          ] },
+        { "name": "Duration for determination of X (High X of Y)", "required": "not documented", "allowed": ["24h", "Allowed event windows", "Event hours"], "default": "not documented", "rule": "How the Y eligible days are ranked to select X",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y", "quote": "The following settings are available for Duration for determination of X" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y, 24h", "quote": "24h - Uses the average value over the entire day to rank the Y eligible days" }
+          ] },
+        { "name": "Middle X of Y (method behaviour)", "required": "not documented", "default": "not documented", "rule": "Variation of High X of Y; chooses the days in the middle",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y", "quote": "Instead of choosing the days with the highest average value, Flex chooses the days in the middle." }
+          ] },
+        { "name": "Preceding base point (method behaviour)", "required": "not documented", "default": "not documented", "rule": "Only calculated when an event occurs; no forecasting required",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Preceding base point", "quote": "is only calculated when an event occurs" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Preceding base point", "quote": "does not require forecasting" }
+          ] },
+        { "name": "Matching day pair (method behaviour)", "required": "not documented", "default": "not documented", "rule": "Baseline computed using the 10 best similar day pairs (MSE similarity); needs at least 150 days of kWh data for VEE; cannot handle negative sheds",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair", "quote": "The baseline for the forecast day is computed using the 10 best pairs." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair", "quote": "Flex must have access to kWh data for at least 150 days prior to the forecast day." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair", "quote": "Matching Day Pair cannot handle negative sheds." }
+          ] },
+        { "name": "Weather-based regression (method behaviour)", "required": "not documented", "default": "Flex defaults to include 30 days' worth of data", "rule": "Model configured at tenant level; retrained daily; activation via Uplight Flex Customer Success",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression", "quote": "Flex defaults to include 30 days' worth of data." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression", "quote": "Models are retrained daily using past days" }
+          ] }
+      ]
+    },
+    {
+      "id": "baseline-profile",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Default baseline profiles", "required": "not documented", "allowed": ["High 8 of 10", "Middle 8 of 10", "Matching Day Pair", "Preceding Base Point", "Weather-Based Regression", "Custom"], "default": "not documented", "rule": "Six default profiles, each representing a baseline method; Custom isn't mapped to any method and relies on manual inputs in the M&V portal; Weather-Based Regression requires additional configuration by Uplight Flex Customer Success",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro", "quote": "Flex provides the following six default baseline profiles" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro, Custom", "quote": "isn't mapped to any baseline method and relies on inputs provided manually in the M&V portal" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro, Weather-Based Regression", "quote": "requires additional configuration by Uplight Flex Customer Success" }
+          ] },
+        { "name": "Primary (toggle)", "required": "not documented", "allowed": ["Yes"], "default": "not documented", "rule": "Setting Yes makes the profile the program's primary profile, applied to all contracts by default",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 4", "quote": "set the toggle in the Primary column to Yes for the method" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro", "quote": "The primary baseline profile for a program is applied to all the contracts by default." }
+          ] },
+        { "name": "Status", "required": "not documented", "allowed": ["active", "inactive"], "default": "active", "rule": "Only a non-primary profile can have its status changed",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "By default, all primary and non-primary profiles are set to active." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "You can, however, change the status of a non-primary profile by clicking the Status cell." }
+          ] },
+        { "name": "Profile Type", "required": "not documented", "allowed": ["M&V Baseline"], "default": "not documented", "rule": "Make sure M&V Baseline is selected",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 5", "quote": "Make sure that M&V Baseline is selected in the Profile Type box." }
+          ] },
+        { "name": "Analytics Methodology", "required": "not documented", "default": "not documented", "rule": "Select a methodology of your choice",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 6", "quote": "In the Analytics Methodology box, select a methodology of your choice" }
+          ] },
+        { "name": "Profile name", "required": "not documented", "default": "not documented", "rule": "Name for a new profile; default profile names can also be changed",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 7", "quote": "Type a name for the new profile." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 6", "quote": "If you like, you can change the profile name." }
+          ] },
+        { "name": "Override Default Program Baseline (Contract Baseline tab)", "required": "not documented", "allowed": ["Yes"], "default": "not documented", "rule": "Set to Yes, then select a baseline profile for the contract; needs contract baseline functionality enabled",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, Step 3", "quote": "set the Override Default Program Baseline field to Yes" }
+          ] }
+      ]
+    },
+    {
+      "id": "best-baseline-selection-settings",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Best Baseline selection", "required": "not documented", "allowed": ["Enabled"], "default": "not documented", "rule": "Only for environments with contract-level baselines",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 4", "quote": "Set the Best Baseline selection setting to Enabled." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, intro", "quote": "For environments with contract-level baselines, you can enable the best baseline selection setting." }
+          ] },
+        { "name": "Metrics", "required": true, "allowed": ["RMSE", "MAPE", "R-squared"], "default": "not documented", "rule": "Select at least one metric",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 5", "quote": "At least one or more of the following metrics must be selected: RMSE, MAPE, R-squared." }
+          ] },
+        { "name": "Look-back window start time (minutes)", "required": "not documented", "default": "not documented", "rule": "Start of the look-back window for the metrics calculation",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 6.1", "quote": "Specify the start time (in minutes)." }
+          ] },
+        { "name": "Look-back window end time (minutes)", "required": "not documented", "default": "not documented", "rule": "Relative to the start time; example start=300, end=210, event at 3pm gives the 10am-1:30pm window",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 6.2", "quote": "Specify the end time (in minutes) relative to the start time." },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, example", "quote": "the selected metrics will be computed on the 10am-1:30pm window of that event date" }
+          ] }
+      ]
+    },
+    {
+      "id": "high-x-of-y-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "X days required", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true stops baseline computation if fewer than X eligible days found",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row X days required", "quote": "if fewer than X eligible days are found in the data set" }] },
+        { "name": "Allow negative baseline", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true enables calculation and display of negative baselines",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Allow negative baseline", "quote": "enables Flex to calculate and show negative baselines, whenever applicable" }] },
+        { "name": "Calculation granularity", "required": "not documented", "allowed": ["5-minute", "15-minute", "30-minute", "60-minute"], "default": "The granularity of the original meter data.", "rule": "Override of original meter data granularity",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Calculation granularity", "quote": "You can override the default with the 5-minute, 15-minute, 30-minute, or 60-minute granularity." }] },
+        { "name": "Include non-business days", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "Whether non-business days can be included in the baseline",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Include non-business days", "quote": "Indicates whether Flex can include non-business day while calculating the baseline." }] },
+        { "name": "Use same day type only", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "If true, Include non-business days must also be true",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Use same day type only", "quote": "make sure the Include nonbusiness days parameter is also set to true" }] },
+        { "name": "Use event hours for determination of X", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Average over event hours or whole day when forecasting event days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Use event hours for determination of X", "quote": "Indicates whether Flex will average the consumption over event hours or the whole day when forecasting event days." }] },
+        { "name": "Non-business Y", "required": "not documented", "default": "0", "rule": "0 means the standard Y days are used",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Non-business Y", "quote": "If set to 0, Flex will default to the standard Y days." }] },
+        { "name": "Non-business X", "required": "not documented", "default": "0", "rule": "0 means the standard X days are used",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Non-business X", "quote": "If set to 0, Flex will default to the standard X days." }] },
+        { "name": "Program events always ineligible", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Consult Uplight Flex Customer Success before modifying",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Program events always ineligible", "quote": "Consult with Uplight Flex Customer Success for additional guidance before modifying this parameter." }] },
+        { "name": "Inclusive ties", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true includes all days on a tie when selecting X days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Inclusive ties", "quote": "When set to true, Flex includes all the days." }] },
+        { "name": "Low consumption threshold", "required": "not documented", "default": "0.25", "rule": "Threshold for removing low-consumption days, as specified by NYISO",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Low consumption threshold", "quote": "The threshold to use for removing low-consumption days, as specified by NYISO." }] },
+        { "name": "Participant devices only", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "If true, baselines only for devices participating in the event",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Participant devices only", "quote": "If true, Flex computes baselines only for devices participating in event." }] },
+        { "name": "Remove day prior event", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Mark the day prior to the event as ineligible",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Remove day prior event", "quote": "Indicates whether to mark the day prior to the event as ineligible." }] },
+        { "name": "Weekend as business day", "required": "not documented", "default": "none (when left blank); no Default column value", "rule": "Consider certain weekend days as business days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Weekend as business day", "quote": "If left blank, the parameter is set to none." }] },
+        { "name": "Rolling trailing days", "required": "not documented", "default": "29", "rule": "Trailing day limit to find Y days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Rolling trailing days", "quote": "The trailing day limit to find Y days." }] },
+        { "name": "Y Value", "required": "not documented", "default": "10", "rule": "Window of historical non-event weekdays from which X days are selected",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Y Value", "quote": "The window of historical, non-event weekdays from which X days are selected." }] },
+        { "name": "X Value", "required": "not documented", "default": "10", "rule": "Highest number of days from which to calculate the baseline",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row X Value", "quote": "The highest number of days from which to calculate the baseline." }] },
+        { "name": "DOA flag", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Day-of adjustment flag",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row DOA flag", "quote": "The day-of adjustment flag." }] },
+        { "name": "Treatment of negative shed", "required": "not documented", "allowed": ["unchanged", "per_interval", "per_event_window"], "default": "unchanged", "rule": "Whether negative shed is nullified",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Treatment of negative shed", "quote": "Possible values: unchanged, per_interval, per_event_window." }] },
+        { "name": "Event missing data threshold", "required": "not documented", "default": "0", "rule": "Percentage of event data required to compute the baseline; 0 always computes, 100 requires every event data point",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Event missing data threshold", "quote": "If set to 0, the baseline will always be computed even if event data is missing." }] },
+        { "name": "Low consumption day removal", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Remove low-consumption days as specified by NYISO",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Low consumption day removal", "quote": "if you want to remove the days of low consumption, as specified by NYISO." }] },
+        { "name": "Remove notification date", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Mark the day of event notification as ineligible",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "High X of Y parameters, row Remove notification date", "quote": "Indicates whether to mark the day of event notification as ineligible." }] }
+      ]
+    },
+    {
+      "id": "middle-x-of-y-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "X days required", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true stops baseline computation if fewer than X eligible days found",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row X days required", "quote": "if fewer than X eligible days are found in the data set" }] },
+        { "name": "Allow negative baseline", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true enables calculation and display of negative baselines",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Allow negative baseline", "quote": "A negative baseline indicates a condition when the energy consumer can add energy back to the grid." }] },
+        { "name": "Calculation granularity", "required": "not documented", "allowed": ["5-minute", "15-minute", "30-minute", "60-minute"], "default": "The granularity of the original meter data.", "rule": "Override of original meter data granularity",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Calculation granularity", "quote": "By default, Flex calculates baselines with the granularity of the original meter data." }] },
+        { "name": "Event hours", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Average consumption over event hours when forecasting event days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Event hours", "quote": "Indicates whether Flex will average consumption over event hours when forecasting event days." }] },
+        { "name": "Treatment of negative shed", "required": "not documented", "allowed": ["unchanged", "per_interval", "per_event_window"], "default": "unchanged", "rule": "Row appears twice in this table (see open_questions)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Treatment of negative shed", "quote": "Possible values: unchanged, per_interval, per_event_window." }] },
+        { "name": "Program events always ineligible", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Consult Uplight Flex Customer Success before modifying",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Program events always ineligible", "quote": "each resource's event participation status is ignored while calculating the baseline" }] },
+        { "name": "Include non-business days", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "Whether non-business days can be included in the baseline",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Include non-business days", "quote": "Indicates whether Flex can include non-business day while calculating the baseline." }] },
+        { "name": "Use same day type only", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "If true, Include non-business days must also be true",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Use same day type only", "quote": "make sure the Include nonbusiness days parameter is also set to true" }] },
+        { "name": "Use event hours for determination of X", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Average consumption over event hours when forecasting event days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Use event hours for determination of X", "quote": "Indicates whether Flex will average consumption over event hours when forecasting event days." }] },
+        { "name": "Non-business Y", "required": "not documented", "default": "0", "rule": "0 means the standard Y days are used",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Non-business Y", "quote": "If set to 0, Flex will default to the standard Y days." }] },
+        { "name": "Non-business X", "required": "not documented", "default": "0", "rule": "0 means the standard X days are used",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Non-business X", "quote": "If set to 0, Flex will default to the standard X days." }] },
+        { "name": "Remove notification date", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Mark the day of event notification as ineligible",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Remove notification date", "quote": "Indicates whether Flex will mark the day of event notification as ineligible." }] },
+        { "name": "Participant devices only", "required": "not documented", "allowed": ["true", "false"], "default": "true", "rule": "If true, baselines only for devices participating in the event",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Participant devices only", "quote": "If true, Flex computes baselines only for devices participating in event." }] },
+        { "name": "Remove day prior event", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Mark the day prior to the event as ineligible",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Remove day prior event", "quote": "Indicates whether to mark the day prior to the event as ineligible." }] },
+        { "name": "Weekend as business day", "required": "not documented", "default": "none (when left blank); no Default column value", "rule": "Consider certain weekend days as business days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Weekend as business day", "quote": "If left blank, the parameter is set to none." }] },
+        { "name": "Rolling trailing days", "required": "not documented", "default": "29", "rule": "Trailing day limit to find Y days",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Rolling trailing days", "quote": "The trailing day limit to find Y days." }] },
+        { "name": "Y Value", "required": "not documented", "default": "10", "rule": "Window of historical non-event weekdays from which X days are selected",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row Y Value", "quote": "The window of historical, non-event weekdays from which X days are selected." }] },
+        { "name": "X Value", "required": "not documented", "default": "8", "rule": "Highest number of days from which to calculate the baseline",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row X Value", "quote": "The highest number of days from which to calculate the baseline." }] },
+        { "name": "DOA flag", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Day-of adjustment flag; see MOA parameters",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Middle X of Y parameters, row DOA flag", "quote": "The day-of adjustment flag." }] }
+      ]
+    },
+    {
+      "id": "preceding-base-point-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "Allow negative baseline", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true enables calculation and display of negative baselines",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Preceding base point parameters, row Allow negative baseline", "quote": "enables Flex to calculate and show negative baselines, whenever applicable" }] },
+        { "name": "Calculation granularity", "required": "not documented", "allowed": ["5-minute", "15-minute", "30-minute", "60-minute"], "default": "The granularity of the original meter data.", "rule": "Override of original meter data granularity",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Preceding base point parameters, row Calculation granularity", "quote": "You can override the default with the 5-minute, 15-minute, 30-minute, or 60-minute granularity." }] },
+        { "name": "lookback_sec", "required": "not documented", "default": "1800", "rule": "Lookback window in seconds prior to notification time",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Preceding base point parameters, row lookback_sec", "quote": "Lookback window, in seconds, prior to notification time, over which the baseline will be calculated." }] },
+        { "name": "Treatment of negative shed", "required": "not documented", "allowed": ["unchanged", "per_interval", "per_event_window"], "default": "unchanged", "rule": "Whether negative shed is nullified",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Preceding base point parameters, row Treatment of negative shed", "quote": "Possible values: unchanged, per_interval, per_event_window" }] }
+      ]
+    },
+    {
+      "id": "matching-day-pair-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "DOA flag", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Day-of adjustment flag; see MOA parameters",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair parameters, row DOA flag", "quote": "The day-of adjustment flag." }] },
+        { "name": "Calculation granularity", "required": "not documented", "allowed": ["5-minute", "15-minute", "30-minute", "60-minute"], "default": "The granularity of the original meter data.", "rule": "Override of original meter data granularity",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair parameters, row Calculation granularity", "quote": "You can override the default with the 5-minute, 15-minute, 30-minute, or 60-minute granularity." }] },
+        { "name": "Treatment of negative shed", "required": "not documented", "allowed": ["unchanged", "per_interval", "per_event_window"], "default": "unchanged", "rule": "Whether negative shed is nullified",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair parameters, row Treatment of negative shed", "quote": "Possible values: unchanged, per_interval, per_event_window" }] },
+        { "name": "Allow negative baseline", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true enables calculation and display of negative baselines",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Matching day pair parameters, row Allow negative baseline", "quote": "enables Flex to calculate and show negative baselines, whenever applicable" }] }
+      ]
+    },
+    {
+      "id": "weather-based-regression-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "DOA flag", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "Day-of adjustment flag; see MOA parameters",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression parameters, row DOA flag", "quote": "The day-of adjustment flag." }] },
+        { "name": "Calculation granularity", "required": "not documented", "allowed": ["5-minute", "15-minute", "30-minute", "60-minute"], "default": "The granularity of the original meter data.", "rule": "Override of original meter data granularity",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression parameters, row Calculation granularity", "quote": "You can override the default with the 5-minute, 15-minute, 30-minute, or 60-minute granularity." }] },
+        { "name": "Treatment of negative shed", "required": "not documented", "allowed": ["unchanged", "per_interval", "per_event_window"], "default": "unchanged", "rule": "Whether negative shed is nullified",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression parameters, row Treatment of negative shed", "quote": "Possible values: unchanged, per_interval, per_event_window" }] },
+        { "name": "Allow negative baseline", "required": "not documented", "allowed": ["true", "false"], "default": "false", "rule": "true enables calculation and display of negative baselines",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression parameters, row Allow negative baseline", "quote": "enables Flex to calculate and show negative baselines, whenever applicable" }] }
+      ]
+    },
+    {
+      "id": "moa-parameters",
+      "variants": { "ui": "classic" },
+      "fields": [
+        { "name": "DOA cap", "required": "not documented", "default": "1.2", "rule": "Upper limit on the size of the day-of adjustment",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row DOA cap", "quote": "The upper limit on the size of the day-of adjustment" }] },
+        { "name": "DOA factor", "required": "not documented", "allowed": ["additive", "multiplicative"], "default": "additive", "rule": "Difference or ratio between average baseline and average actual; select multiplicative from the drop-down list as needed",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row DOA factor", "quote": "select multiplicative from the drop-down list as needed" }] },
+        { "name": "DOA floor", "required": "not documented", "default": "0.8", "rule": "Lower limit on the size of the day-of adjustment",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row DOA floor", "quote": "The lower limit on the size of the day-of adjustment" }] },
+        { "name": "Morning-of window start", "required": "not documented", "default": "180", "rule": "Minutes preceding the event used to calculate the day-of adjustment",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row Morning-of window start", "quote": "The number of minutes preceding the event with which to calculate the day-of adjustment." }] },
+        { "name": "EOA time used", "required": "not documented", "default": "0", "rule": "Size of the Evening of Adjustment (EOA) window, in minutes",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row EOA time used", "quote": "Size of the Evening of Adjustment (EOA) window, in minutes." }] },
+        { "name": "EOA window look-forward", "required": "not documented", "default": "60", "rule": "Start of the EOA window, in minutes after an event ends",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row EOA window look-forward", "quote": "Start of the EOA window, in minutes after an event ends." }] },
+        { "name": "MOA time used", "required": "not documented", "default": "120", "rule": "Size of the MOA window, in minutes",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "MOA parameters, row MOA time used", "quote": "Size of the MOA window, in minutes." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "choose-baseline-profile-as-primary-classic",
+      "name": "Choose a different baseline profile as primary (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["baseline-profile"],
+      "creates": [],
+      "ui_path": "Program > Options > Analytics Options > M&V baseline section > Primary column",
+      "steps": [
+        "Open the program in the Flex UI.",
+        "Go to Options.",
+        "Go to Analytics Options; the M&V baseline section lists six baseline profiles.",
+        "Set the toggle in the Primary column to Yes for the method, and then click the OK icon."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 1", "quote": "Open the program in the Flex UI." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 2", "quote": "Go to Options." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 3", "quote": "The M&V baseline section lists six baseline profiles" },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 4", "quote": "set the toggle in the Primary column to Yes for the method, and then click" }
+      ],
+      "preconditions": [
+        { "needs": "program-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 1", "quote": "Open the program in the Flex UI." }] },
+        { "needs": "baseline-profile-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Choose a different baseline profile as primary, Step 4", "quote": "To select a different baseline method for the program" }] }
+      ],
+      "constraints": [
+        { "text": "You can set one of the six default profiles, or a newly created profile, as primary.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro", "quote": "You can also create a new profile and set that as primary." }] }
+      ],
+      "outcomes": [
+        { "text": "The primary baseline profile is applied to all contracts of the program by default.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro", "quote": "The primary baseline profile for a program is applied to all the contracts by default." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "change-baseline-profile-status-classic",
+      "name": "Set a non-primary baseline profile active or inactive (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["baseline-profile"],
+      "creates": [],
+      "ui_path": "Program > Options > Analytics Options > M&V baseline section > Status column",
+      "steps": [
+        "Click the Status cell of the non-primary profile to change its status between active and inactive."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "You can, however, change the status of a non-primary profile by clicking the Status cell." }
+      ],
+      "preconditions": [
+        { "needs": "non-primary-baseline-profile-exists", "basis": "stated",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "change the status of a non-primary profile" }] }
+      ],
+      "constraints": [
+        { "text": "All primary and non-primary profiles are active by default.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "By default, all primary and non-primary profiles are set to active." }] },
+        { "text": "Previously calculated baselines of an inactivated profile remain on the system and appear on the M&V portal.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "continue to remain on the system and appear on the M&V portal" }] }
+      ],
+      "outcomes": [
+        { "text": "Future M&V baseline calculations for the program exclude the inactive profile.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Profile status", "quote": "Flex will run all the future M&V baseline calculations for the program without the profile that has been set inactive" }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "modify-default-baseline-profile-classic",
+      "name": "Modify a default baseline profile (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["baseline-profile"],
+      "creates": [],
+      "ui_path": "Program > Options > Analytics Options > <profile> > Profile Method Settings > Edit",
+      "steps": [
+        "Open the program in the Flex UI.",
+        "Go to Options.",
+        "Go to Analytics Options.",
+        "Click the profile that you want to modify; the Profile Method Settings - <profile_name> screen appears.",
+        "Click Edit.",
+        "Modify the values in the editable fields; optionally change the profile name.",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 1", "quote": "Open the program in the Flex UI." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 2", "quote": "Go to Options." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 3", "quote": "Go to Analytics Options." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 4", "quote": "Click the profile that you want to modify." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 5", "quote": "Click Edit." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 6", "quote": "Modify the values in the editable fields." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 7", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "program-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 1", "quote": "Open the program in the Flex UI." }] },
+        { "needs": "baseline-profile-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 4", "quote": "Click the profile that you want to modify." }] }
+      ],
+      "constraints": [
+        { "text": "For default profiles only a subset of parameters can be modified.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Modify the default baseline profiles, Step 6 NOTE", "quote": "For default profiles, you can modify only a subset of parameters." }] },
+        { "text": "Names and parameter values of the default profiles can be changed.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro", "quote": "You can modify the names and change the values of the parameters of the default baseline profiles listed above." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "create-baseline-profile-classic",
+      "name": "Create a new baseline profile (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program", "baseline-method"],
+      "creates": ["baseline-profile"],
+      "ui_path": "Program > Options > Analytics Options > Add Analytics Profile > Add Analytics Profile",
+      "steps": [
+        "Open the program in the classic Flex UI.",
+        "Go to Options.",
+        "Go to Analytics Options.",
+        "Click Add Analytics Profile > Add Analytics Profile; the Add Analytics Profile window opens.",
+        "Make sure M&V Baseline is selected in the Profile Type box.",
+        "In the Analytics Methodology box, select a methodology, and then click Save; the Add Analytics Profile - Profile window opens.",
+        "Type a name for the new profile.",
+        "Modify the values in the editable fields, as required.",
+        "Click Save."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 1", "quote": "Open the program in the classic Flex UI." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 2", "quote": "Go to Options." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 3", "quote": "Go to Analytics Options." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 4", "quote": "Click Add Analytics Profile > Add Analytics Profile." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 5", "quote": "Make sure that M&V Baseline is selected in the Profile Type box." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 6", "quote": "In the Analytics Methodology box, select a methodology of your choice, and then click Save." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 7", "quote": "Type a name for the new profile." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 8", "quote": "Modify the values in the editable fields, as required." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 9", "quote": "Click Save." }
+      ],
+      "preconditions": [
+        { "needs": "program-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 1", "quote": "Open the program in the classic Flex UI." }] }
+      ],
+      "constraints": [
+        { "text": "Weather-Based Regression needs additional configuration by Uplight Flex Customer Success and is not configurable on Flex pages.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Weather-based regression", "quote": "Weather-based Regression is not configurable on Flex pages." }] }
+      ],
+      "outcomes": [
+        { "text": "The new profile can be set as primary or assigned to a contract (if contract baseline functionality is enabled).",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Create a new baseline profile, Step 9", "quote": "You can set this baseline profile to primary or assign this profile to a contract (if the contract baseline functionality is enabled)." }] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "assign-baseline-profile-to-contract-classic",
+      "name": "Assign a non-primary baseline profile to a contract (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["baseline-profile", "program"],
+      "creates": [],
+      "ui_path": "Program > Resources > Contract Details > View > Contract Baseline tab",
+      "steps": [
+        "Go to the Resources tab of the program.",
+        "Click View in the Contract Details field against a resource of your choice.",
+        "Go to the Contract Baseline tab, set Override Default Program Baseline to Yes, and select a baseline profile."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, Step 1", "quote": "Go to the Resources tab of the program." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, Step 2", "quote": "Click View in the Contract Details field against a resource of your choice." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, Step 3", "quote": "set the Override Default Program Baseline field to Yes, and then select a baseline profile." }
+      ],
+      "preconditions": [
+        { "needs": "contract-baseline-functionality-enabled", "basis": "stated",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, intro", "quote": "If the contract baseline functionality is enabled for your Flex deployment" }] },
+        { "needs": "non-primary-baseline-profile-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, intro", "quote": "To assign a non-primary baseline profile to a contract:" }] },
+        { "needs": "program-resource-with-contract-exists", "basis": "implied",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Set baseline profiles at the contract level, Step 2", "quote": "against a resource of your choice" }] }
+      ],
+      "constraints": [
+        { "text": "Different baseline profiles per contract are only available with contract baseline functionality enabled.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Body intro", "quote": "In a Flex deployment with the contract baseline functionality enabled, you can configure different contracts with different baseline profiles." }] }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "enable-best-baseline-selection-classic",
+      "name": "Enable best baseline selection (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program", "best-baseline-selection-settings"],
+      "creates": [],
+      "ui_path": "Program > Options > Analytics Option tab > Best Baseline selection",
+      "steps": [
+        "Log on to the Flex UI as a system or application administrator.",
+        "Go to a program.",
+        "Go to the Options > Analytics Option tab.",
+        "Set the Best Baseline selection setting to Enabled.",
+        "Select at least one metric: RMSE, MAPE or R-squared.",
+        "Define the look-back window for the metrics calculation.",
+        "Specify the start time (in minutes).",
+        "Specify the end time (in minutes) relative to the start time."
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 1", "quote": "Log on to the Flex UI as a system or application administrator." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 2", "quote": "Go to a program." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 3", "quote": "Go to the Options > Analytics Option tab." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 4", "quote": "Set the Best Baseline selection setting to Enabled." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 5", "quote": "Select at least one or more of these metrics." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 6", "quote": "Define the look-back window for the metrics calculation." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 6.1", "quote": "Specify the start time (in minutes)." },
+        { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 6.2", "quote": "Specify the end time (in minutes) relative to the start time." }
+      ],
+      "preconditions": [
+        { "needs": "contract-level-baselines-environment", "basis": "stated",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, intro", "quote": "For environments with contract-level baselines, you can enable the best baseline selection setting." }] },
+        { "needs": "system-or-application-administrator-login", "basis": "stated",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 1", "quote": "Log on to the Flex UI as a system or application administrator." }] }
+      ],
+      "constraints": [
+        { "text": "At least one of RMSE, MAPE, R-squared must be selected.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, Step 5", "quote": "At least one or more of the following metrics must be selected: RMSE, MAPE, R-squared." }] },
+        { "text": "Best baseline selection runs in M&V workflows after baseline calculations and before aggregations.",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, algorithm", "quote": "M&V workflows will include it after baseline calculations, and before aggregations." }] },
+        { "text": "Algorithm applies to each device without a locked baseline assignment; users can lock assignments in the M&V portal to avoid overwrite on recalculation.",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, algorithm", "quote": "each device that does not have the baseline assignment locked" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, closing note", "quote": "the user has the possibility to lock these assignments in the M&V portal" }
+          ] }
+      ],
+      "outcomes": [
+        { "text": "Baselines are automatically compared and selected per the best-fit (lowest average rank) algorithm, reducing manual resource-level event review.",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, intro", "quote": "automatically comparing and selecting baselines based on the best-fit algorithm" },
+            { "file": "src/xmlsrc/prog/droms/options/analytics/baselines.dita", "locator": "Enable best baseline selection, algorithm", "quote": "The baseline with the lowest average rank is the selected baseline" }
+          ] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Difference vs FlexPlus counterpart: classic page documents six tasks/sections (primary, status, modify default, create, contract-level assignment, best baseline selection); the extracted FlexPlus counterpart records only four tasks (primary, status, modify, create) and no contract-level or best-baseline-selection task. Not resolved here.",
+    "Difference vs FlexPlus counterpart: classic UI path is Program > Options > Analytics Options (Add Analytics Profile > Add Analytics Profile); the FlexPlus counterpart path is Program > Analytics Profiles > M&V > Add Profile. Not resolved here.",
+    "Difference vs FlexPlus counterpart: classic primary-selection step uses a Primary column toggle set to Yes then an OK icon; the FlexPlus counterpart describes a star icon. Not resolved here.",
+    "Difference vs FlexPlus counterpart: the FlexPlus open questions mention a High 8 of 10 vs X Value conflict and a duplicated Treatment of negative shed row in Middle X of Y; the same patterns are visible in this classic page (High X of Y X Value default 10; Middle X of Y X Value default 8; Treatment of negative shed listed twice). Not resolved here.",
+    "Doc inconsistency: default profile is named 'High 8 of 10' but the High X of Y parameters table lists X Value default 10 (Middle X of Y table lists 8).",
+    "Doc inconsistency: six default profiles are listed (including Custom) but 'Supported baseline methodologies' lists five methods; Custom is not mapped to any method.",
+    "Doc inconsistency: the Weather-Based Regression profile is said to need additional configuration by Uplight Flex Customer Success and not be configurable on Flex pages, yet a Weather-based regression parameters table with editable-looking parameters is provided.",
+    "Doc inconsistency: Matching Day Pair 'cannot handle negative sheds' but its parameters table includes 'Allow negative baseline' and 'Treatment of negative shed'.",
+    "Doc inconsistency: High X of Y text describes 'Duration for determination of X' with three settings (24h, Allowed event windows, Event hours), while the parameters table has a boolean 'Use event hours for determination of X' and no 'Duration for determination of X' row.",
+    "Doc inconsistency: Middle X of Y parameters table lists both 'Event hours' and 'Use event hours for determination of X' with near-identical descriptions, and lists 'Treatment of negative shed' twice; whether these are distinct parameters is not documented.",
+    "The Middle X of Y parameters table omits Inclusive ties, Low consumption threshold, Event missing data threshold and Low consumption day removal, which appear in the High X of Y table; whether these apply to Middle X of Y is not documented.",
+    "'Weekend as business day' row has a merged Description/Default cell; allowed values and default are not documented (only 'If left blank, the parameter is set to none').",
+    "Required vs optional is not documented for any parameter or field on this page.",
+    "Page naming varies: 'Analytics Options' vs 'Analytics Option tab'; step 1 says 'Flex UI' in most procedures but 'classic Flex UI' in the create procedure.",
+    "Best baseline selection algorithm text is garbled: references 'Baseline Chosen (5)' with an unexplained formula, and 'configured accuracy metrics' / 'configured lookback window' without defining how they are configured beyond the UI steps.",
+    "Preceding Base Point text says it averages power in MW over a period preceding the minimum notification window, while the lookback_sec parameter says the window is prior to notification time; relationship not documented.",
+    "'Run jobs' / baseline calculation triggering is not documented on this page; only that M&V workflows run best baseline selection after baseline calculations and before aggregations.",
+    "How to enable contract baseline functionality is not documented on this page; it is referenced only as an 'enabled' condition.",
+    "How a custom profile's manual inputs are supplied in the M&V portal is not documented on this page."
+  ]
+}

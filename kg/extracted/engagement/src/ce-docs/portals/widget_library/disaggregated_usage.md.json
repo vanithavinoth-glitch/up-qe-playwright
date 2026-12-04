@@ -1,0 +1,49 @@
+{
+  "source": "src/ce-docs/portals/widget_library/disaggregated_usage.md",
+  "title": "Disaggregated Usage widget",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "disaggregated-usage-widget",
+      "purpose": "Provides an estimated breakdown of how categories in a home (such as heating, cooling and appliances) contribute to the customer's total energy bill, using modeling.",
+      "where_it_appears": "Hosted portal experience or embedded widget; typically placed above or below other energy usage visualizations.",
+      "evidence": [
+        { "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Intro", "quote": "estimated breakdown of how different categories in a home contribute to a customer’s total energy bill" },
+        { "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Intro", "quote": "Typically, this is placed above or below other energy usage visualizations." }
+      ],
+      "fields": [
+        { "name": "Account file", "required": true, "rule": "Required for the widget to display correctly.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly." }] },
+        { "name": "Service Location file", "required": true, "rule": "Required for the widget to display correctly.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly." }] },
+        { "name": "Billing Data", "required": true, "rule": "Minimum of 12 months of historical billing data to train the model.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Data requirements", "quote": "A minimum of 12 months of historical billing data is required to train the model." }] },
+        { "name": "Interval Data", "required": false, "rule": "Optional, increases model accuracy.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Data requirements", "quote": "This is optional, but will increase accuracy of the model." }] },
+        { "name": "Value display mode", "required": "not documented", "rule": "Category values shown as either cost or percentage of the total bill; whether this is configurable is not documented.",
+          "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "What it looks like", "quote": "Values are shown as either cost or percentage of the total bill." }] }
+      ],
+      "behaviours": [
+        { "text": "Orders categories from highest to lowest contribution.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Key functionality", "quote": "Orders categories from highest to lowest contribution." }] },
+        { "text": "Uses interval data when available, otherwise a home characteristics-based estimate.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Basic considerations and limitations", "quote": "defaulting to a home characteristics–based estimate when interval data is unavailable" }] },
+        { "text": "Displays results in a consistent format whether or not interval data is used.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Key functionality", "quote": "Displays results in a consistent format regardless if model is able to utilize interval data or not." }] },
+        { "text": "Supports electric and dual fuel configurations.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Key functionality", "quote": "Supports electric and dual fuel configurations." }] }
+      ],
+      "constraints": [
+        { "text": "Category definitions and ordering are fixed and not configurable.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Basic considerations and limitations", "quote": "Category definitions and ordering are fixed and not configurable." }] },
+        { "text": "No kWh at category level; only cost or percentages.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Basic considerations and limitations", "quote": "Does not display usage in kWh at the category level, only cost or percentages can be shown." }] },
+        { "text": "Accuracy increases with interval data compared with billing data only.", "evidence": [{ "file": "src/ce-docs/portals/widget_library/disaggregated_usage.md", "locator": "Basic considerations and limitations", "quote": "Accuracy increases with interval data as opposed to just billing data." }] }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Key functionality says electric and dual fuel are supported; gas-only support is not documented, and this differs from the library index note that widgets accommodate single versus dual fuel accounts unless noted.",
+    "The full list of categories is not documented (only heating, cooling and appliances are given as examples).",
+    "Page says category ordering is fixed and not configurable, but also that categories are ordered highest to lowest contribution; whether 'fixed' means the ordering rule or a static order is unclear.",
+    "How the cost vs. percentage display is selected (user toggle, configuration, or default) is not documented.",
+    "Image alt text on this page reads 'Custom Content' (copy of the Custom Content widget); possible documentation error.",
+    "Page front matter has 'weight: NaN'; ordering in navigation is unclear.",
+    "Behaviour when fewer than 12 months of billing data exist is not documented."
+  ]
+}

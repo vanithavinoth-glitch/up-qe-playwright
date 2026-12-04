@@ -1,0 +1,51 @@
+{
+  "source": "src/ce-docs/her/eher/personalization/user-over-single.md",
+  "title": "Use Over Time - Single fuel",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "module-use-over-time-single-fuel",
+      "description": "Dynamic text beneath the Use Over Time chart on the back of the Home Energy Report (electric-only or gas-only)",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/user-over-single.md", "locator": "Use Over Time - Single fuel", "quote": "It shows the user’s energy use over the past year, along with comparison lines showing average and efficient homes." }
+      ],
+      "fields": [
+        {
+          "name": "selection dimensions",
+          "required": "not documented",
+          "allowed": ["Me vs me: Increased, Decreased, Same", "Me vs others (last year): More Than Average, Comparable to Average, More Than Efficient (but Less Than Average), Comparable to Efficient, Less Than Efficient"],
+          "rule": "Text selected by whether usage increased over previous year (me vs. me) plus whether usage is above or below average and efficient homes (me vs. others); 3 x 5 = 15 text variants",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/user-over-single.md", "locator": "Use Over Time - Single fuel", "quote": "has increased over the previous year (me vs. me)" },
+            { "file": "src/ce-docs/her/eher/personalization/user-over-single.md", "locator": "Use Over Time - Single fuel", "quote": "(me vs. others)" }
+          ]
+        },
+        {
+          "name": "text to display",
+          "required": "not documented",
+          "rule": "One paragraph per combination with $XXX cost placeholder; [electricity/gas] placeholder in some variants",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/user-over-single.md", "locator": "Single fuel table, Increased / More Than Average", "quote": "Your use for this month has increased compared to the same month last year." }
+          ]
+        },
+        {
+          "name": "editable text",
+          "required": false,
+          "rule": "Only text in square brackets should be changed; max recommended ~300 characters in 3 lines (Mark OT font)",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/user-over-single.md", "locator": "Single fuel", "quote": "only change the text in square brackets" },
+            { "file": "src/ce-docs/her/eher/personalization/user-over-single.md", "locator": "Single fuel", "quote": "Max recommended character count: ~300, in 3 lines." }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "The page refers to 'the appendix' for the conditions/logic of the 'Me vs me' and 'Me vs others (last year)' columns, but this page has no appendix; the definitions appear only in use-over-ami.md (appendix) and are not stated here.",
+    "The page covers electric-only or gas-only but says the text appears beneath the 'Electric Use Over Time' chart; gas-only chart naming is not documented.",
+    "Data requirements (usage history length, average/efficient home benchmarks, buffers) are not documented on this page.",
+    "Text variants contain bracketed placeholders [electricity/gas] and $XXX; how they are populated is not documented.",
+    "No procedure or prerequisites documented; tasks left empty."
+  ]
+}

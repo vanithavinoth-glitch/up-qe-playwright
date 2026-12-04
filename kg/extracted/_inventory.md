@@ -37,15 +37,15 @@ Filesystem inventory of `documentation/src/xmlsrc/`, re-enumerated on 2026-11-27
 | `partner_device_extn` | 4/4 |
 | `partner_oadr` | 2/2 |
 | `portals` | 12/12 |
-| `prog` | 15/42 (27 classic `droms` topics excluded by plan) |
+| `prog` | 42/42 (27 classic `droms` topics extracted 2026-12-04, tagged classic) |
 | `service_points` | 6/6 |
 | `templates` | 0/1 (excluded: authoring template) |
 | `themes` | 0/0 |
 | `uploading` | 18/18 |
 | `upsuite_reports` | 13/13 |
-| **Grand total** | **431/460** |
+| **Grand total** | **458/460** |
 
-The 29 topics not extracted are all deliberate exclusions: 27 classic `prog/droms` topics, `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`. Folders `.settings` and `node_modules` also exist under `xmlsrc/` but contain no `.dita` files.
+The 2 topics not extracted are deliberate exclusions: `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`. (Until 2026-12-04 the 27 classic `prog/droms` topics were also excluded; they were extracted in post-stage-8 step 4.) Folders `.settings` and `node_modules` also exist under `xmlsrc/` but contain no `.dita` files.
 
 `amb-pdf` and `themes` are present as source folders but contain no `.dita` files. `_dita_resources` has 18 reusable DITA topic files and `templates` has one DITA topic template; both are included rather than excluded by folder name.
 
@@ -122,3 +122,10 @@ Only `kg/extracted/` files were written for this step. `documentation/` was trea
 ## Final Reconciliation (stage 8, 2026-12-03)
 
 A fresh enumeration finds **460 `.dita` files** (unchanged) and **431 `*.dita.json` source-topic outputs** under `kg/extracted/src/xmlsrc/` (the legacy aggregates `devices/ecobee.json` and `prog/flexplus.json` are not counted). The 29 topics without an output are all deliberate exclusions: 27 classic `prog/droms` topics (out of scope by plan), `templates/simple-topic.dita` (authoring template) and `_dita_resources/sp_snippets.dita` (0 citations). API Markdown: 182 sources, 182 outputs. OpenAPI: `flex_apis.yaml` holds 96 paths and 138 operations, all recorded. Every folder is therefore either extracted N of N or listed above with a reason for exclusion. The in-table totals above match `_summary.md` and `journey-catalog.md`.
+## DITA Maps (post-stage-8 step 2, 2026-12-04)
+
+`documentation/` contains **31 `.ditamap` files** (excluding `node_modules` and `.git`): 20 source maps (7 in the `documentation/` root, 5 under `src/xmlsrc/`, 4 under `src/docs/`, 3 under `src/api-ref/`, 1 at `src/device_extn.ditamap`) and 11 generated-site copies under `ag-docs/help-center/`. All 31 are parsed and recorded in `kg/extracted/src/ditamaps/` (manifest batch 80). The source maps reference only 14 of the 460 `xmlsrc` DITA topics; see `kg/draft/ditamap-crosscheck.md`.
+
+## Engagement area (post-stage-8 step 3, 2026-12-04)
+
+`documentation/src/ce-docs/`, `api-spec-intro/`, `ul-api-ref/` and `ce-api-ref/` (73 files: 70 Markdown, 2 `.docx`, 1 empty `toc.yaml`) belong to the separate Engagement product area. They are extracted into `kg/extracted/engagement/` with their own manifest and inventory, and are not counted in the FlexPlus figures above. See `kg/extracted/engagement/_inventory.md`.

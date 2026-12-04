@@ -1,0 +1,46 @@
+---
+title: "CL-03 · Contracts, commitments and unavailability in the classic UI"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+note0["Classic UI variant<br/>Classic Flex UI<br/>FlexPlus counterpart: none as a journey page. Pair topic: prog/flexplus/contracts (extracted, not re-read differences below come from the classic extraction's open...<br/>Confidence: Low-Medium (one large topic, contractinfo, plus links to subsrule, baselines and contactinfo)"]:::note
+start --> note0
+pre["Preconditions<br/>Participant account on the program's Accounts subtab (or account with program subscriptions), see CL-S-04<br/>Contacts exist at account level<br/>Contract constraints feature<br/>Commitments page: only when program Resource Capacity Option = Commitment-Based Shed (below)"]:::pre
+note0 --> pre
+g0s0["1. Open contract info (from program): Programs tab › program › Resources › Accounts › account › Contract Details..."]:::ui
+pre --> g0s0
+g0s1["2. Open contract info (from account): Resources tab › account › Program Subscriptions › program › Contract..."]:::ui
+g0s0 --> g0s1
+g0s2["3. Assign contacts: Contract Overview › Assigned Contacts › Edit"]:::ui
+g0s1 --> g0s2
+g0s3["4. IVR priority: Contract Overview › Assigned Contacts › IVR Settings › Notify with Priority drag Save"]:::ui
+g0s2 --> g0s3
+g0s4["5. Contract constraints: Contract Constraints page › add / delete / Refresh"]:::ui
+g0s3 --> g0s4
+g0s5["6. Enable commitments: Program › Options › Resource Capacity Option<br/>(full quote cut in the extract see source)"]:::ui
+g0s4 --> g0s5
+g0s6["7. Add commitment: Contract Commitments › Add New Contract Commitments"]:::ui
+g0s5 --> g0s6
+g0s7["8. Unavailable periods: Contract › Unavailable Periods › Add New Period / delete"]:::ui
+g0s6 --> g0s7
+g0s8["9. Contract baseline: Programs › program › Resources › account › View › Contract › Contract Baseline"]:::ui
+g0s7 --> g0s8
+done["Outcomes<br/>Constraint appears in list: Commitments page appears only when the option is set. Baseline"]:::done
+g0s8 --> done
+diff["Classic vs FlexPlus (both kept)<br/>Commitment types: Load Shed Commitment, Firm Demand,... / Load Shed Commitment and Firm Demand...<br/>Commitments gate: Resource Capacity Option = Commitment-Based... / No such gate stated<br/>Baseline/constraint gate: Enabled by Uplight Client Support / Tenant configured to allow baseline overrides<br/>Assigned contacts, IVR,...: Present / Neither present in extract"]:::ref
+diff -.- done
+q1["Open question 1: CLQ-130 to CLQ-133 in gaps-section-1.md"]:::q
+q1 -.-> done
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

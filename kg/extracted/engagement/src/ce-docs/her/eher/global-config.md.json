@@ -1,0 +1,95 @@
+{
+  "source": "src/ce-docs/her/eher/global-config.md",
+  "title": "Global configuration",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "eher-global-config",
+      "description": "Global formatting configuration of eHERs (font, colors, buttons, links)",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Global configuration", "quote": "You can customize the format, color scheme, fonts, and related aspects of reports." },
+        { "file": "src/ce-docs/her/eher/global-config.md", "locator": "front matter description", "quote": "contact your Uplight account manager" }
+      ],
+      "fields": [
+        {
+          "name": "Font",
+          "required": "not documented",
+          "allowed": ["Arial (most widely accepted)", "other fonts (may not be supported by all email clients)"],
+          "rule": "A font of choice can be specified; Arial is the most widely accepted for email compatibility",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Font", "quote": "Arial is the most widely accepted font for consistent email compatibility." },
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Font", "quote": "Some custom fornts may not be supported by all email clients." }
+          ]
+        },
+        {
+          "name": "Font size and font color",
+          "required": false,
+          "rule": "Not configurable",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Font", "quote": "Font sizes and colors aren't configurable." }
+          ]
+        },
+        {
+          "name": "Colors",
+          "required": "not documented",
+          "rule": "Configurable to brand standards unless otherwise noted; all colors converted to RGB or Hexadecimal; Uplight uses default colors when brand colors are limited (default values shown only in an image)",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Color configuration", "quote": "eHER colors are configurable to meet your brand standards, unless otherwise noted." },
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Color configuration", "quote": "All colors for an eHER are converted to RGB or Hexadecimal colors." },
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Color configuration", "quote": "Uplight will use the following default colors" }
+          ]
+        },
+        {
+          "name": "Button color and text",
+          "required": "not documented",
+          "rule": "Configurable; maximum 20 characters of button text; width must not exceed 200px",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links", "quote": "Button color and text are configurable. Maximum character count: 20." },
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links", "quote": "Button width must not be wider than 200px." }
+          ]
+        },
+        {
+          "name": "Button height",
+          "required": false,
+          "rule": "Not configurable",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links", "quote": "Button height isn't configurable." }
+          ]
+        },
+        {
+          "name": "Link color and length",
+          "required": "not documented",
+          "rule": "Link colors configurable; maximum 50 characters per link; only one link at a time per report",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links", "quote": "Link colors are configurable. Maximum character count for a link: 50." },
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links", "quote": "A report can only have one link at a time." }
+          ]
+        },
+        {
+          "name": "Button/link color scope",
+          "required": "not documented",
+          "rule": "Colors chosen for buttons and links apply globally to all Uplight Customer Engagement products for the utility",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links", "quote": "colors chosen for buttons and links are applied globally to all Uplight Customer Engagement products for your utility business" }
+          ]
+        },
+        {
+          "name": "WCAG AA contrast",
+          "required": "not documented",
+          "rule": "Uplight tries to ensure colors pass WCAG AA contrast on their backgrounds; non-compliant brand colors are reported to the utility",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/global-config.md", "locator": "Buttons and links (Note)", "quote": "Any brand colors that don't meet these standards are reported to you." }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "The description says to use the Uplight Program Manager console or contact the account manager, but no console navigation, steps or fields are documented.",
+    "Default colors are shown only in an image (ce_eher_default-colors.png); values are not documented in text.",
+    "Font setting says a font of choice can be specified but does not list the allowed fonts or whether it is required; the dynamic-content pages cite 'Mark OT font' for character limits while this page recommends Arial.",
+    "A report 'can only have one link at a time', but the eHER overview describes optional links and multiple buttons pointing to external pages; how these interact is not documented.",
+    "The introduction says 'format' can be customized, but no format (layout) parameters are documented on this page."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "source": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md",
+  "title": "Customer Insights Dashboard",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "dashboard-customer-insights",
+      "fields": [
+        { "name": "purpose", "kind": "definition", "rule": "Breaks down the customer base by service location characteristics and household attributes; filter into groups to track trends or create targeted marketing campaigns",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Intro", "quote": "You can filter customers into specific groups to track trends or create targeted marketing campaigns." }] },
+        { "name": "default filters", "kind": "behaviour", "rule": "Predefined filters are applied by default on opening",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Using filters", "quote": "By default, the Customer Insights Dashboard applies predefined filters to show initial values upon opening." }] },
+        { "name": "refresh behaviour", "kind": "refresh", "rule": "Charts update automatically as filters are applied; data refresh schedule not documented",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "View report widgets", "quote": "As you apply filters, the dashboard automatically updates several charts" }] },
+        { "name": "data source", "kind": "source", "rule": "Segments derived from demographics and service location data",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Intro", "quote": "view customer segments derived from demographics and service location data." }] }
+      ]
+    },
+    {
+      "id": "customer-insights-widgets",
+      "fields": [
+        { "name": "Map", "kind": "chart", "rule": "Customer locations based on the service address postal code",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "View report widgets", "quote": "Shows the customer locations based on the service address postal code." }] },
+        { "name": "Properties by Dwelling Type", "kind": "chart", "rule": "Percentage distribution of service locations across each property category",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "View report widgets", "quote": "Shows the percentage distribution of service locations across each property category." }] },
+        { "name": "Properties by Heating Type", "kind": "chart", "rule": "Percentage distribution of heating fuel types for each category",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "View report widgets", "quote": "Shows the percentage distribution of heating fuel types for each category." }] },
+        { "name": "Accounts by Income", "kind": "chart", "rule": "Distribution of household income: number of households within each income bracket",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "View report widgets", "quote": "showing the number of households within each income bracket." }] },
+        { "name": "Marketing List Export", "kind": "list", "rule": "Customer records: full name, email address, Account ID, Service Location ID, commodity type and address",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "View report widgets", "quote": "Shows the customer records including full name, email address, Account ID, Service Location ID, commodity type, and address." }] }
+      ]
+    },
+    {
+      "id": "customer-insights-filters",
+      "fields": [
+        { "name": "Filter categories", "kind": "filter-category", "rule": "Service Location Characteristics, Household Demographics, Propensity Models",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Using filters", "quote": "The dashboard organizes filters into three categories to help you segment your customers:" }] },
+        { "name": "Dwelling Type", "kind": "filter", "rule": "Architectural style of the building (e.g. Single-Family Home, Apartment)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The architectural style of the building" }] },
+        { "name": "Square Footage", "kind": "filter", "rule": "Total size of the home's living area; min or max value",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The total size of the home's living area." }] },
+        { "name": "Year Built", "kind": "filter", "rule": "Year the home was originally constructed; min or max value",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The year the home was originally constructed." }] },
+        { "name": "Address Zip Code", "kind": "filter", "rule": "Geographic area or Zip Code where the home is located",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The specific geographic area or Zip Code where the home is located." }] },
+        { "name": "Commodity Type", "kind": "filter", "rule": "Type of energy service at the service location; Gas or Electric returns all accounts receiving that service, including those with both fuels",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "Selecting Gas or Electric returns all accounts receiving that service, including those with both fuels." }] },
+        { "name": "Heat Type", "kind": "filter", "rule": "Equipment used to heat the home (e.g. Furnace, Heat Pump)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The specific equipment used to heat the home" }] },
+        { "name": "Fuel Type", "kind": "filter", "rule": "Primary energy source used in heating the home (e.g. Electric vs. Gas)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The primary energy source used in heating the home" }] },
+        { "name": "Type of Cooling Appliance", "kind": "filter", "rule": "Equipment used to cool the home (e.g. Central AC, Window Unit)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Service location characteristics", "quote": "The specific equipment used to cool the home" }] },
+        { "name": "Estimated Household Income", "kind": "filter", "rule": "Estimated annual income range of the household; min or max value",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Household demographics", "quote": "The estimated annual income range of the household." }] },
+        { "name": "Ownership", "kind": "filter", "rule": "Resident's ownership status (e.g. Homeowner vs. Renter)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Household demographics", "quote": "The resident's ownership status" }] },
+        { "name": "Total Occupants", "kind": "filter", "rule": "Number of people living in the home; min or max value",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Household demographics", "quote": "The number of people living in the home." }] },
+        { "name": "Number of EVs", "kind": "filter", "rule": "Number of electric vehicles available in the home; min or max value",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Household demographics", "quote": "The number of electric vehicles available in the home." }] },
+        { "name": "EV Propensity", "kind": "filter", "rule": "Likelihood to buy an Electric Vehicle",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Propensity models", "quote": "Likelihood to buy an Electric Vehicle." }] },
+        { "name": "Smart Thermostat Propensity", "kind": "filter", "rule": "Likelihood to buy a Smart Thermostat",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Propensity models", "quote": "Likelihood to buy a Smart Thermostat." }] },
+        { "name": "Time of Use Propensity", "kind": "filter", "rule": "Likelihood to join a Time of Use rate plan",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Propensity models", "quote": "Likelihood to join a Time of Use rate plan." }] },
+        { "name": "Demand Response Propensity", "kind": "filter", "rule": "Likelihood to join a Demand Response program",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Propensity models", "quote": "Likelihood to join a Demand Response program." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "export-marketing-list",
+      "name": "Export the marketing list",
+      "operates_on": ["dashboard-customer-insights"],
+      "creates": [],
+      "ui_path": "Customer Insights Dashboard > customer list grid > More options (three dots) > Export",
+      "steps": ["Apply filters in the dashboard to define your target audience", "Select More options (the three dots icon) on the top right of the customer list grid", "Select Export and choose the preferred file format"],
+      "step_evidence": [
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Export the marketing list, step 1", "quote": "Apply filters in the dashboard to define your target audience." },
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Export the marketing list, step 2", "quote": "on the top right of the customer list grid." },
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Export the marketing list, step 3", "quote": "Select Export and choose the preferred file format." }
+      ],
+      "preconditions": [
+        { "needs": "customer-segment-defined-with-filters", "basis": "stated", "confidence": "high",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Export the marketing list", "quote": "Once you have defined a customer segment in the Customer Insights Dashboard" }] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "File saves automatically to the computer's default download location",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/customer_insights.md", "locator": "Export the marketing list, step 3", "quote": "The file automatically saves to your computer's default download location." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Propensity Models filter availability: 'This filter is available only if you purchased the propensity models feature from Uplight.' How to purchase or enable is not documented.",
+    "Constraint: 'Use only one propensity filter at a time. Combining them may return no results.' The Propensity text also mentions 'top N customers' but how N is set is not documented.",
+    "Export file formats are not enumerated (only 'the preferred file format').",
+    "Data sources, refresh frequency and the specific predefined default filter values are not documented.",
+    "The Heat Type / Fuel Type filter definitions overlap (both describe heating); distinction not clarified beyond examples.",
+    "Compared with earlier DITA-twin extraction (customer_insights.dita.json): it has only 5 quotes, all found in this Markdown; no contradiction found; full field-level comparison not done.",
+    "Front-matter description reads 'about the ,,' (blank product name); the intro paragraph is complete. Documentation defect, not resolved."
+  ]
+}

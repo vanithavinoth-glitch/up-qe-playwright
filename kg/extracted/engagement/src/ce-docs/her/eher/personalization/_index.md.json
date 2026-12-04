@@ -1,0 +1,56 @@
+{
+  "source": "src/ce-docs/her/eher/personalization/_index.md",
+  "title": "Dynamic content and personalization",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "dynamic-content",
+      "description": "Language that varies per customer and is selected from the dynamic content library by Uplight logic",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "Dynamic content and personalization", "quote": "Each report contains some dynamic content." }
+      ],
+      "fields": [
+        {
+          "name": "selection logic",
+          "required": "not documented",
+          "rule": "Based on the customer's recent and historical energy use; maintained by Uplight and does not need utility review",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "Dynamic content and personalization", "quote": "The piece of dynamic content each customer sees on their report is selected using logic based on their energy-use patterns." },
+            { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "What Uplight needs from you", "quote": "is maintained by Uplight" }
+          ]
+        },
+        {
+          "name": "text to display (wording)",
+          "required": "not documented",
+          "rule": "Utility must approve the wording; Uplight does not recommend changing the default text",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "What Uplight needs from you", "quote": "the wording of the language itself requires your approval" },
+            { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "What Uplight needs from you (Note)", "quote": "Uplight doesn't recommend changing language in the" }
+          ]
+        },
+        {
+          "name": "change requests",
+          "required": "not documented",
+          "rule": "Which changes can be accommodated is determined via the Uplight Account Manager",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "What types of changes can you make to dynamic content?", "quote": "Contact your Uplight Account Manager to determine which change requests can be accommodated." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamic-content-library",
+      "description": "Library containing all possible pieces (text variations) of dynamic content a customer could see",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/_index.md", "locator": "Dynamic content and personalization", "quote": "The dynamic content library contains all possible pieces of dynamic content" }
+      ],
+      "fields": []
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "The page tells the reader to review the 'text to display' column in 'the tables below', but this page has no tables; the tables are in the child pages (similar-home-comparison, use-over-ami, user-over-dual, user-over-single).",
+    "The approval process (how, to whom, turnaround) for reviewing wording is not documented.",
+    "Page states 'Each report contains some dynamic content'; whether paper HER uses the same dynamic content library is not documented."
+  ]
+}

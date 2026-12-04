@@ -1,0 +1,108 @@
+{
+  "source": "src/xmlsrc/prog/droms/_index.dita",
+  "title": "Programs in the classic Flex UI",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "classic-programs-tab",
+      "description": "Classic Flex UI tab for creating programs, viewing/editing existing ones, and viewing subscribed participants and their DR event performance.",
+      "fields": [
+        {
+          "name": "Create New Program button",
+          "required": "not documented",
+          "rule": "Sets up a new program",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 1", "quote": "Click the Create New Program button to set up a new program." }
+          ]
+        },
+        {
+          "name": "program link",
+          "required": "not documented",
+          "rule": "Opens the Programs subtabs for that program; the subtab last worked in displays first",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 2", "quote": "The subtab you last worked in displays first." }
+          ]
+        },
+        {
+          "name": "resources link",
+          "required": "not documented",
+          "rule": "Opens the Resources subtab listing all resources currently subscribed to the program",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 3", "quote": "with a list of all resources currently subscribed to this program" }
+          ]
+        },
+        {
+          "name": "Schedule Event button",
+          "required": "not documented",
+          "rule": "Per listed program; schedules an event for that program",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 4", "quote": "Schedule an event for a listed program by clicking its Schedule Event button." }
+          ]
+        },
+        {
+          "name": "gear button",
+          "required": "not documented",
+          "rule": "Displays the list of available subtabs",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 5", "quote": "Click the gear button to display the list of available subtabs." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > paragraph 2", "quote": "is where you create new programs, view and edit existing ones, and view subscribed participants and their performance in DR events." }
+      ]
+    },
+    {
+      "id": "classic-resources-tab",
+      "description": "Classic Flex UI tab where Program Managers maintain resources (participant accounts, service points, devices); each listed resource links to a detail page.",
+      "fields": [],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > paragraph 2", "quote": "Program Managers can access both the Programs and the Resources tabs to maintain programs and resources" },
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > paragraph 2", "quote": "Each listed resource links to a page that provides more detail about the selected resource." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "navigate-classic-programs-tab",
+      "name": "Navigate the Programs tab (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["classic-programs-tab"],
+      "creates": [],
+      "ui_path": "Programs tab",
+      "steps": [
+        "Click Create New Program to set up a new program",
+        "Click a program link to open the Programs subtabs for that program",
+        "Click the resources link to open the Resources subtab listing subscribed resources",
+        "Click a program's Schedule Event button to schedule an event for it",
+        "Click the gear button to display the available subtabs"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 1", "quote": "Click the Create New Program button to set up a new program." },
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 2", "quote": "Click a program link to open the Programs subtabs populated with information about that program." },
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 3", "quote": "Click the resources link to open the Resources subtab" },
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 4", "quote": "Schedule an event for a listed program by clicking its Schedule Event button." },
+        { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 5", "quote": "Click the gear button to display the list of available subtabs." }
+      ],
+      "preconditions": [
+        { "needs": "classic Flex UI access with a user role permitting program management", "basis": "implied", "evidence": [ { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > paragraph 2", "quote": "Depending on your Flex user role, you can add new resources, edit information about existing resources" } ] },
+        { "needs": "existing program (for program link, resources link, Schedule Event, gear button)", "basis": "implied", "evidence": [ { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 4", "quote": "Schedule an event for a listed program" } ] }
+      ],
+      "constraints": [
+        { "text": "The Delete function in the tools menu only works for inactive programs.", "evidence": [ { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > last paragraph", "quote": "The Delete function in the tools menu only works for inactive programs." } ] }
+      ],
+      "outcomes": [
+        { "text": "The Programs subtabs open populated with the selected program's information.", "evidence": [ { "file": "src/xmlsrc/prog/droms/_index.dita", "locator": "Body > numbered list item 2", "quote": "Click a program link to open the Programs subtabs populated with information about that program." } ] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "The topic refers to an illustration ('The illustration below explains how to navigate the Programs tab') whose image is not present in the DITA; the numbered items appear to correspond to callouts, which cannot be verified.",
+    "The topic mentions a 'tools menu' with a Delete function, but item 5 describes a 'gear button'; whether they are the same control is not documented.",
+    "The overview does not list the subtab names; they are not documented in this topic.",
+    "What 'inactive' means for programs is not documented here.",
+    "The topic says Program Managers can access both the Programs and Resources tabs; which other roles can see which tabs is not documented.",
+    "Classic vs FlexPlus: this topic is a navigation overview with no FlexPlus counterpart in the contracts extract (kg/extracted/src/xmlsrc/prog/flexplus/contracts.dita.json); equivalence of classic tab navigation with FlexPlus navigation is not resolved here."
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/rate_planpage.dita",
+  "title": "Rate plans",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "rate-plan",
+      "description": "Defines electricity tariffs for program participants; consists of one or more rate tiers; each service point can be configured with one unique rate plan",
+      "fields": [
+        {
+          "name": "Rate plan name",
+          "required": "not documented",
+          "rule": "Typed in the Add Rate Plan window; Flex assigns an auto-generated ID",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans in Flex, step 1.4", "quote": "Type a name, and then click Submit." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans in Flex, step 1.4", "quote": "Flex assigns an auto-generated ID to the newly created rate plan." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, p 3", "quote": "Each rate plan within Flex consists of one or more rate tiers." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, p 5", "quote": "Each service point in Flex can be configured with one unique rate plan." }
+      ]
+    },
+    {
+      "id": "rate-tier",
+      "description": "Specifies the actual price of energy or power (demand) for a fixed time period; configured under a rate plan as TOU or DCM tiers",
+      "fields": [
+        {
+          "name": "Day type",
+          "required": "not documented",
+          "allowed": ["Default", "Weekday", "Weekend", "Saturday", "Sunday", "Holiday"],
+          "rule": "Default: all days of the week; Weekday: all weekdays; Weekend: all weekend days; Saturday; Sunday; Holiday: all holidays (configured within a program). When overlapping, the more specific configuration is preferred",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Manage Tiers, TOU step 2", "quote": "Holiday: Applies to all holidays. Holidays are configured within a program." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Manage Tiers, TOU step 2", "quote": "Flex gives preference to the more specific rate tier configuration." }
+          ]
+        },
+        {
+          "name": "Tier (name)",
+          "required": "not documented",
+          "rule": "Name typed under the Tier column of the Add Tiers window",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Manage Tiers, TOU step 4", "quote": "type a name under the Tier column and type the price under the Price column" }]
+        },
+        {
+          "name": "Price",
+          "required": "not documented",
+          "rule": "TOU: price per unit of energy (kWh); DCM: price per unit of power (kW)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, ul li 1", "quote": "expressed in price per unit of energy (kWh)" },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, ul li 2", "quote": "expressed in price per unit of power (kW)" }
+          ]
+        },
+        {
+          "name": "Start / end time",
+          "required": "not documented",
+          "default": "Blank row representing a 24-hour tier (00:00 to 00:00)",
+          "rule": "For TOU, adjust start time only (end time updates automatically); for DCM, adjust start and end times",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Manage Tiers, TOU step 3", "quote": "a rate tier of 24-hour duration (00:00 to 00:00)" },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Manage Tiers, TOU step 5", "quote": "adjust the start time only. The end time is updated automatically." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 5", "quote": "adjust the start and end times" }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, p 3", "quote": "A rate tier specifies the actual price of energy or power (demand) for a fixed time period." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "classic-rate-plans-redirect",
+      "name": "Rate Plans section under the classic Options tab",
+      "variants": { "ui": "classic" },
+      "operates_on": ["rate-plan"],
+      "creates": [],
+      "ui_path": "Programs > Options > Rate Plans (redirects to FlexPlus UI)",
+      "steps": [
+        "Open the Rate Plans section under the Options tab; Flex redirects you to the FlexPlus UI"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, p after note", "quote": "the Rate Plans section under the Options tab redirects you to the FlexPlus UI" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Rate plans and rate tiers cannot be configured in the classic Flex UI",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, p after note", "quote": "Rate plans and rate tiers can't be configured in the classic Flex UI." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, note", "quote": "The classic Flex UI doesn't provide any tools to manage rate plans." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        {
+          "name": "rate-plan and rate-tier-set APIs (operations not named)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, note", "quote": "For more information about using the rate-plan and rate-tier-set APIs for rate plans management, see the Flex REST API Reference Guide." }]
+        }
+      ]
+    },
+    {
+      "id": "create-rate-plan-flexplus",
+      "name": "Add a new rate plan (FlexPlus UI steps in this topic)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": [],
+      "creates": ["rate-plan"],
+      "ui_path": "Resources > Rate Plans > + (Add Rate Plan)",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Resources, and then select Rate Plans",
+        "Click the plus icon; the Add Rate Plan window opens",
+        "Type a name, and then click Submit"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 1.1", "quote": "Log on to the FlexPlus UI." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 1.2", "quote": "To add a new rate plan, click Resources, and then select Rate Plans." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 1.3", "quote": "The Add Rate Plan window opens." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 1.4", "quote": "Type a name, and then click Submit." }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "New rate plan appears in the Rate Plans list with an auto-generated ID",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 1.4", "quote": "The new rate plan appears in the Rate Plans list." }]
+        }
+      ],
+      "api_ops": [
+        {
+          "name": "rate-plan API (operation not named)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "conbody, note", "quote": "Use the FlexPlus UI or REST APIs to create, modify, and view rate plans." }]
+        }
+      ]
+    },
+    {
+      "id": "configure-tou-rate-tiers-flexplus",
+      "name": "Configure Time-of-use (TOU) rate tiers in a rate plan (FlexPlus UI steps)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["rate-plan"],
+      "creates": ["rate-tier"],
+      "ui_path": "Resources > Rate Plans > <rate plan> > Manage Tiers > Time Of Use (Energy)",
+      "steps": [
+        "From the Rate Plans list, click the new rate plan; the Edit Rate Plan window opens",
+        "Click Manage Tiers; the Manage Rate Plan Tiers window opens",
+        "Select Time Of Use (Energy)",
+        "In the Imported from grid to site section, decide for which day type you want to add rate tiers",
+        "Against the day type, click the plus icon; the Add Tiers window opens",
+        "In the default row, type a name under Tier and the price under Price",
+        "To add another tier, click Add Tier, type a name and adjust the start time only",
+        "Click Publish",
+        "(Only if exporting energy to the grid) In the Exported from site to grid section, repeat the day type and tier steps"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 2", "quote": "The Edit Rate Plan window opens." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 3", "quote": "Click Manage Tiers. The Manage Rate Plan Tiers window opens." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 1", "quote": "select Time Of Use (Energy)." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 2", "quote": "decide for which day type you want to add rate tiers." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 3", "quote": "Against the day type of your choice, click the plus icon." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 4", "quote": "In the default row, type a name under the Tier column and type the price under the Price column." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 5", "quote": "If you want to specify another price tier, click Add Tier. A new row appears." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 6", "quote": "Click Publish." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 7", "quote": "Follow this step only if you plan to export energy to the grid from your site." }
+      ],
+      "preconditions": [
+        {
+          "needs": "rate-plan-exists",
+          "basis": "implied",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 2", "quote": "From the Rate Plans list, navigate to the new rate plan, and then click the plan." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "TOU and DCM rates can both be configured within a single rate plan",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 3", "quote": "You can configure both TOU and DCM rates within a single rate plan." }]
+        },
+        {
+          "text": "Overlapping tiers for several day types: more specific day type wins (e.g. Sunday over Weekend, Weekend over Default)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "TOU, step 2", "quote": "Flex gives preference to the more specific rate tier configuration." }]
+        },
+        {
+          "text": "Export tiers help Flex determine the economic value of energy export",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Create rate plans, step 3", "quote": "This configuration helps Flex determine the economic value of energy export." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "configure-dcm-rate-tiers-flexplus",
+      "name": "Configure Demand Charge Management (DCM) rate tiers in a rate plan (FlexPlus UI steps)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["rate-plan"],
+      "creates": ["rate-tier"],
+      "ui_path": "Resources > Rate Plans > <rate plan> > Manage Tiers > Demand Charge Management",
+      "steps": [
+        "In the Manage Rate Plan Tiers window, select Demand Charge Management",
+        "Decide for which day type you want to add rate tiers",
+        "Against the day type, click the plus icon; the Add Tiers window opens",
+        "In the default row, type a name under Tier and the price under Price",
+        "To add another tier, click Add Tier, type a name and adjust the start and end times",
+        "Click Publish"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 1", "quote": "select Demand Charge Management." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 2", "quote": "Decide for which day type you want to add rate tiers." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 3", "quote": "Against the day type of your choice, click the plus icon." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 4", "quote": "In the default row, type a name under the Tier column and type the price under the Price column." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 5", "quote": "adjust the start and end times" },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 6", "quote": "Click Publish." }
+      ],
+      "preconditions": [
+        {
+          "needs": "rate-plan-exists-and-manage-rate-plan-tiers-window-open",
+          "basis": "implied",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 1", "quote": "In the Manage Rate Plan Tiers window, select Demand Charge Management." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Overlapping tiers for several day types: more specific day type wins",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "DCM rates, step 2", "quote": "Flex gives preference to the more specific rate tier configuration." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "associate-rate-plan-with-service-point-flexplus",
+      "name": "Associate a rate plan with a service point (FlexPlus UI steps)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point", "rate-plan"],
+      "creates": [],
+      "ui_path": "Resources > Service Points > <service point> > Rate Plans > + (Select Rate Plan)",
+      "steps": [
+        "Log on to the FlexPlus UI",
+        "Click Resources, and then select Service Points",
+        "Navigate to the service point of your choice",
+        "Go to the Rate Plans page within the service point",
+        "Click the plus icon; the Select Rate Plan window opens",
+        "Click an available rate plan, and then click Select"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 1", "quote": "Log on to the FlexPlus UI." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 2", "quote": "Click Resources, and then select Service Points." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 3", "quote": "Navigate to the service point of your choice." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 4", "quote": "Go to the Rate Plans page within the service point." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 5", "quote": "The Select Rate Plan window opens." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 6", "quote": "Click an available rate plan, and then click Select." }
+      ],
+      "preconditions": [
+        {
+          "needs": "rate-plan-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 6", "quote": "Click an available rate plan" }]
+        },
+        {
+          "needs": "service-point-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, step 3", "quote": "Navigate to the service point of your choice." }]
+        },
+        {
+          "needs": "association-required-for-optimization",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, p 1", "quote": "you must associate your service points with existing rate plans" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Only one rate plan per service point; Switch Rate Plan to change; one rate plan may be used by multiple service points across programs",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, after steps", "quote": "You can associate only one rate plan with a service point." },
+            { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, after steps", "quote": "You can use a single rate plan with multiple service points that are subscribed to the same program or distributed across multiple programs." }
+          ]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": [
+        {
+          "name": "service_point_rate_plans API (operation not named)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Associate rate plans, note", "quote": "using the service_point_rate_plans API to create the rate plans - service point association" }]
+        }
+      ]
+    },
+    {
+      "id": "remove-rate-plan-from-service-point-flexplus",
+      "name": "Remove a rate plan from a service point (FlexPlus UI steps)",
+      "variants": { "ui": "flexplus" },
+      "operates_on": ["service-point", "rate-plan"],
+      "creates": [],
+      "ui_path": "Resources > Service Points > <service point> > Rate Plans > Delete",
+      "steps": [
+        "In the FlexPlus UI, click Resources, and then select Service Points",
+        "Navigate to the service point of your choice",
+        "Go to the Rate Plans page within the service point",
+        "Click Delete"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Remove, step 1", "quote": "In the FlexPlus UI, click Resources, and then select Service Points." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Remove, step 2", "quote": "Navigate to the service point of your choice." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Remove, step 3", "quote": "Go to the Rate Plans page within the service point." },
+        { "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Remove, step 4", "quote": "Click Delete." }
+      ],
+      "preconditions": [
+        {
+          "needs": "rate-plan-associated-with-service-point",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/rate_planpage.dita", "locator": "Remove, intro", "quote": "You can remove a rate plan from a service point." }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Source bullet for DCM contains a broken entity: 'Demand charge management for peak power usage#x2014;expressed in price per unit of power (kW)'.",
+    "The TOU export step says 'repeat steps 3 through 6' but the day-type decision is step 2 of that list; numbering reference is ambiguous.",
+    "The classic UI Rate Plans page itself is only described as a redirect to the FlexPlus UI; all procedural steps in this file are FlexPlus UI steps (this file is conref'd into FlexPlus topics).",
+    "Whether adding a tier after 'Click Publish' is required for the rate plan to take effect on service points is not documented.",
+    "The Tier Info button and Switch Rate Plan are mentioned only briefly; no steps are documented.",
+    "Required/optional flags for Tier, Price and times are not documented; price units/currency not documented."
+  ]
+}

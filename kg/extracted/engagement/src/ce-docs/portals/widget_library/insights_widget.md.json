@@ -1,0 +1,67 @@
+{
+  "source": "src/ce-docs/portals/widget_library/insights_widget.md",
+  "title": "Usage Insights widgets",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "insights-overview-widget",
+      "name": "Insights Overview widget",
+      "kind": "widget",
+      "description": "High-level summary of recent usage and cost trends; appears first as the summary module with a link to the Explore view.",
+      "fields": [
+        { "name": "summary data range", "required": false, "rule": "Up to 13 months of usage and cost data", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "Displays up to 13 months of usage and cost data in a high-level summary view." }] },
+        { "name": "Near Real Time tab", "required": false, "rule": "Optional tab showing a Near Real Time line graph; available only if a Near Real Time API connection is available", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "What it looks like", "quote": "An optional tab can surface a Near Real Time line graph if a Near Real Time API connection is available." }] }
+      ],
+      "constraints": [
+        { "text": "Offered within a hosted portal or as embedded widgets", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Intro, paragraph 2", "quote": "This widget pair is offered as either within a hosted portal experience or can be used as embedded widgets." }] },
+        { "text": "Overview shows a bar chart by bill cycle with option to expand to Explore on a new page", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "What it looks like", "quote": "A bar chart showing energy usage and cost over time as a simple summary by bill cycle view" }] }
+      ],
+      "outcomes": [
+        { "text": "Overview appears first as the summary module, linking to Explore", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Intro, paragraph 2", "quote": "The Overview appears first as the summary module, with a link that opens the Explore view in a dedicated detailed page or section." }] }
+      ]
+    },
+    {
+      "id": "insights-explore-widget",
+      "name": "Insights Explore widget",
+      "kind": "widget",
+      "description": "In-depth graph view of historical usage and cost with more detailed data and filters.",
+      "fields": [
+        { "name": "historical range", "required": false, "rule": "Up to 36 months of historical data", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "Enables navigation to a detailed view with up to 36 months of historical data." }] },
+        { "name": "time interval", "required": false, "allowed": ["billing cycle", "monthly", "daily", "hourly when available"], "rule": "Multiple time intervals supported", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "Supports multiple time intervals, including billing cycle, monthly, daily, and hourly when available." }] },
+        { "name": "view type", "required": false, "allowed": ["usage", "cost"], "rule": "Toggle between usage and cost views", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "Allows toggling between usage and cost views." }] },
+        { "name": "overlays", "required": false, "allowed": ["temperature", "rate changes", "production data"], "rule": "Optional overlays", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "Provides optional overlays such as temperature, rate changes, or production data." }] },
+        { "name": "download format", "required": false, "allowed": ["CSV", "XML"], "rule": "XML meets Green Button Standard formatting; can be officially certified if required", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "Usage or Billing data can be downloaded as CSV or XML." }, { "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Key functionality", "quote": "XML download meets Green Button Standard formatting and this feature can be officially certified if required." }] }
+      ],
+      "constraints": [
+        { "text": "Data availability depends on utility data and may vary by customer", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Basic considerations and limitations", "quote": "Data availability depends on utility data provided and may vary by customer." }] },
+        { "text": "Granularity depends on meter type and may limit available views", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Basic considerations and limitations", "quote": "Granularity of data depends on meter type and may limit available views." }] },
+        { "text": "Historical range capped by available data, up to 36 months", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Basic considerations and limitations", "quote": "Historical range is capped based on available data, up to 36 months" }] },
+        { "text": "Date range adjusts dynamically to available data", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Basic considerations and limitations", "quote": "Date range reflects available data and adjusts dynamically" }] },
+        { "text": "Data gaps are shown as missing values", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Basic considerations and limitations", "quote": "Gaps in data are displayed as missing values in the chart." }] }
+      ],
+      "outcomes": [
+        { "text": "Interface has visible controls for switching views, selecting time ranges and toggling data types", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "What it looks like", "quote": "visible controls for switching views, selecting time ranges, and toggling data types" }] }
+      ]
+    },
+    {
+      "id": "insights-data-requirements",
+      "name": "Insights widgets data requirements",
+      "kind": "data-requirement",
+      "description": "Input data files needed by the Insights widgets.",
+      "fields": [
+        { "name": "Account file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Data requirements", "quote": "Account, Service Location, Billing, and Interval files are required for the widget" }] },
+        { "name": "Service Location file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Data requirements", "quote": "Account, Service Location, Billing, and Interval files are required for the widget" }] },
+        { "name": "Billing file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Data requirements", "quote": "Account, Service Location, Billing, and Interval files are required for the widget" }] },
+        { "name": "Interval file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/insights_widget.md", "locator": "Data requirements", "quote": "Account, Service Location, Billing, and Interval files are required for the widget" }] }
+      ],
+      "constraints": []
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "Interval file is listed as required, but hourly and daily intervals are described as 'when available' and Near Real Time as optional; the doc does not state what happens if interval data is absent.",
+    "Overview range (up to 13 months) and Explore range (up to 36 months) are stated; the title description says 'up to three years'. Consistent, but the file format/field schema for Account, Service Location, Billing and Interval files is not documented.",
+    "Configuration parameters (how overlays, tabs or download options are enabled) are not documented.",
+    "Near Real Time API connection requirements are not documented."
+  ]
+}

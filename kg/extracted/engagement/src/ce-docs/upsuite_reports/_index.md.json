@@ -1,0 +1,107 @@
+{
+  "source": "src/ce-docs/upsuite_reports/_index.md",
+  "title": "Utility reports",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "customer-intelligence-hub-reports",
+      "fields": [
+        {
+          "name": "Format",
+          "rule": "Interactive dashboards in UpSuite",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Comparison table, Customer Intelligence Hub column", "quote": "Format: Interactive dashboards in UpSuite" }]
+        },
+        {
+          "name": "Use case",
+          "rule": "Exploring, filtering, visual trends",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Comparison table, Customer Intelligence Hub column", "quote": "Exploring, filtering, visual trends" }]
+        },
+        {
+          "name": "Access",
+          "rule": "Sign in to UpSuite",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Comparison table, Customer Intelligence Hub column", "quote": "Access: Sign in to UpSuite" }]
+        }
+      ],
+      "note": "Described as interactive dashboards you can view when you sign in to UpSuite.",
+      "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Intro list", "quote": "Customer Intelligence Hub reports are interactive dashboards you can view when you sign in to UpSuite." }]
+    },
+    {
+      "id": "csv-reports",
+      "fields": [
+        {
+          "name": "Format",
+          "rule": "Offline data files sent on a regular schedule.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Comparison table, CSV Reports column", "quote": "Format: Offline data files sent on a regular schedule." }]
+        },
+        {
+          "name": "Use case",
+          "rule": "Offline analysis, BI tools, audits",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Comparison table, CSV Reports column", "quote": "Offline analysis, BI tools, audits" }]
+        },
+        {
+          "name": "Access",
+          "rule": "SFTP",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Comparison table, CSV Reports column", "quote": "Access: SFTP" }]
+        }
+      ],
+      "note": "Described as offline data files that Uplight sends you on a regular schedule.",
+      "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Intro list", "quote": "CSV reports are offline data files that Uplight sends you on a regular schedule." }]
+    },
+    {
+      "id": "report-selection-guide",
+      "fields": [
+        {
+          "name": "Customer Insights Dashboard",
+          "rule": "Understand residential customer segments: explore customers by demographics and service location.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Customer Insights Dashboard to explore customers by demographics and service location." }]
+        },
+        {
+          "name": "Commercial Customer Insights Dashboard",
+          "rule": "Understand commercial customer segments: explore business customers by industry and service location.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Commercial Customer Insights Dashboard to explore business customers by industry and service location." }]
+        },
+        {
+          "name": "Demand Stack Dashboard",
+          "rule": "Compare enrollment across programs: review participation and overlap across Uplight programs.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Demand Stack Dashboard to review participation and overlap across Uplight programs." }]
+        },
+        {
+          "name": "HERs Savings Dashboard",
+          "rule": "Review Home Energy Reports savings: view monthly savings data.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the HERs Savings Dashboard to view monthly savings data." }]
+        },
+        {
+          "name": "Data Ingestion Dashboard",
+          "rule": "Monitor data ingestion: follow data through the intake, standardization, and delivery stages.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Data Ingestion Dashboard to follow data through the intake, standardization, and delivery stages." }]
+        },
+        {
+          "name": "Data Quality Dashboard",
+          "rule": "Investigate data quality: review data usability and identify data issues.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Data Quality Dashboard to review data usability and identify data issues." }]
+        },
+        {
+          "name": "Email Engagement Dashboard / Web Engagement Dashboard",
+          "rule": "Review email or web engagement: explore customer interactions.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Email Engagement Dashboard or the Web Engagement Dashboard to explore customer interactions." }]
+        },
+        {
+          "name": "Enrollment CSV report",
+          "rule": "Analyze customer and device enrollment records: review enrollment details.",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/_index.md", "locator": "Choose a report", "quote": "Use the Enrollment CSV report to review enrollment details." }]
+        }
+      ],
+      "note": "Mapping from information need to report, as documented under 'Choose a report'."
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "No documented procedures in this topic; it is an overview and report-selection guide, so no tasks are extracted.",
+    "Markdown twin vs DITA twin (src/xmlsrc/upsuite_reports/_index.dita): body text is identical after normalisation; the only difference is that the DITA source carries the metadata label 'Flex' (with weight 90), while the Markdown front matter has weight 90 but no such label. Product-area attribution of this content is therefore unclear.",
+    "Intro says 'Customer Intelligence Hub reports' are dashboards, but the Choose a report section names dashboards (for example 'Customer Insights Dashboard') without stating they belong to the Customer Intelligence Hub; the mapping is not documented.",
+    "The comparison table gives 'Access: SFTP' for CSV reports, while csv_reports/_index.md says 'Uplight delivers most reports to your secure file transfer (SFTP) folder', implying some CSV reports may be delivered another way; not documented.",
+    "The 'Choose a report' list mentions only the Enrollment CSV report and does not mention the Application Activity CSV report, which is listed in csv_reports/_index.md.",
+    "Who can sign in to UpSuite to view the dashboards, and any permissions or prerequisites, are not documented.",
+    "Report names use 'Utility reports' (page title) and 'UpSuite' / 'Customer Intelligence Hub' interchangeably; the relationship is not documented."
+  ]
+}

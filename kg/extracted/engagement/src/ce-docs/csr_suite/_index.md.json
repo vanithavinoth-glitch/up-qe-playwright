@@ -1,0 +1,265 @@
+{
+  "source": "src/ce-docs/csr_suite/_index.md",
+  "title": "CSR Suite",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "csr-suite",
+      "fields": [],
+      "note": "Centralized application within UpSuite for customer support.",
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "CSR Suite (intro)", "quote": "The CSR Suite is a centralized application within UpSuite designed to streamline customer support." }
+      ]
+    },
+    {
+      "id": "upsuite",
+      "fields": [],
+      "note": "Application in which CSR Suite is accessed via Customer Support.",
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Accessing the CSR Suite, step 1", "quote": "Sign in to UpSuite." }
+      ]
+    },
+    {
+      "id": "role-support-agent",
+      "fields": [],
+      "note": "Users of CSR Suite are called support agents, agents, customer service representatives or CSRs. Named roles or permissions are not documented.",
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "CSR Suite (intro)", "quote": "enables support agents to efficiently search for residential and business accounts" },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "allows customer service representatives to review key attributes of the home" },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage HER and eHER enrollment", "quote": "The customer support representatives can manage HER and eHER enrollment from the Communication History page." }
+      ]
+    },
+    {
+      "id": "capability-account-search",
+      "fields": [],
+      "note": "Search residential and business accounts.",
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "CSR Suite (intro)", "quote": "It empowers agents to search for both residential and business accounts" }
+      ]
+    },
+    {
+      "id": "capability-communication-history",
+      "fields": [],
+      "note": "View history of communications sent to a customer.",
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "CSR Suite (intro)", "quote": "view a comprehensive history of all communications sent to a customer." }
+      ]
+    },
+    {
+      "id": "csr-search-criteria",
+      "fields": [
+        { "name": "Customer Name", "required": false, "rule": "The full name associated with the account.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "The full name associated with the account." } ] },
+        { "name": "Account ID", "required": false, "rule": "The unique identifier provided by the utility.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "The unique identifier provided by the utility." } ] },
+        { "name": "Email Address", "required": false, "rule": "The primary email address on file.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "The primary email address on file." } ] },
+        { "name": "Residential / Commercial toggle", "required": false, "rule": "Filters customers by type.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "toggle to filter customers by type." } ] }
+      ],
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "enter one of the following into the search bar:" }
+      ]
+    },
+    {
+      "id": "communication-history-record",
+      "fields": [
+        { "name": "What Was Sent", "required": false, "rule": "Type or name of the communication sent to the customer.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history, table row What Was Sent", "quote": "Shows the type or name of the communication that was sent to the customer" } ] },
+        { "name": "Sent Date", "required": false, "rule": "Date the communication was sent.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history, table row Sent Date", "quote": "Shows the date when the communication was sent." } ] },
+        { "name": "Sent To", "required": false, "rule": "Recipient email address where the communication was delivered.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history, table row Sent To", "quote": "email address where the communication was delivered." } ] },
+        { "name": "Status", "required": false, "rule": "Delivery status, such as sent or error.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history, table row Status", "quote": "Indicates the delivery status of the communication, such as sent or error." } ] },
+        { "name": "View", "required": false, "rule": "Link to open the details of the sent communication.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history, table row View", "quote": "Provides a link to open and view the details of the sent communication." } ] }
+      ],
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history", "quote": "provides visibility into all automated communications sent to a customer." }
+      ]
+    },
+    {
+      "id": "her-eher-enrollment",
+      "fields": [
+        { "name": "Treatment Group", "required": false, "rule": "Read-only; shows the HER or eHER treatment group assigned to the account.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage HER and eHER enrollment", "quote": "A read-only field that shows the HER or eHER treatment group assigned to the account." } ] },
+        { "name": "Products", "required": false, "rule": "Enrollment status for HER (Paper) and eHER (Email); can be updated by opting in or out.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage HER and eHER enrollment", "quote": "Displays the enrollment status for HER and eHER communications." }, { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage HER and eHER enrollment", "quote": "can update the enrollment status by opting in or opting out at any time." } ] }
+      ],
+      "constraints": [
+        { "text": "Visibility of enrollment status on Communication History requires contacting the Account Manager.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage HER and eHER enrollment", "quote": "To view HER and eHER enrollment status on the Communication History page, contact your Uplight Account Manager." } ] }
+      ],
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage HER and eHER enrollment", "quote": "The customer support representatives can manage HER and eHER enrollment from the Communication History page." }
+      ]
+    },
+    {
+      "id": "home-profile",
+      "fields": [
+        { "name": "Dwelling Type", "required": false, "rule": "Classification of the residential structure.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "The classification of the residential structure" } ] },
+        { "name": "Square Feet", "required": false, "rule": "Total square footage of the home's living area.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "The total square footage of the home" } ] },
+        { "name": "Year Built", "required": false, "rule": "Calendar year the home was constructed.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "The calendar year the home was constructed." } ] },
+        { "name": "Heating Fuel", "required": false, "rule": "Primary energy source used to heat the home.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "The primary energy source used to heat the home." } ] },
+        { "name": "Heating Type", "required": false, "rule": "Primary climate control system used to heat the property; shows only valid options for the selected Heating Fuel.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "The primary climate control system used to heat the property" }, { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Edit the Home Profile, Note", "quote": "the Heating Type field displays only the valid options for that energy type." } ] },
+        { "name": "HVAC Cooling Config", "required": false, "rule": "Type of cooling equipment installed at the home.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "The type of cooling equipment installed at the home." } ] },
+        { "name": "Pool", "required": false, "rule": "Yes or No for presence of a swimming pool.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "Displays Yes or No to indicate if a swimming pool is present at the property." } ] },
+        { "name": "Electric Vehicle", "required": false, "rule": "Number of electric vehicles associated with the household.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "Displays the number of electric vehicles associated with the household." } ] }
+      ],
+      "constraints": [
+        { "text": "Displayed read-only in the Home Profile section.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "section in CSR Suite is a read-only display" } ] },
+        { "text": "Editing is available from the Communication History page.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Edit the Home Profile", "quote": "can update Home Profile attributes directly from the Communication History page." } ] },
+        { "text": "Edited changes can take up to 24 hours to appear.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Edit the Home Profile", "quote": "Changes made with the Edit option can take up to 24 hours to appear." } ] },
+        { "text": "A History option shows the history of changes to these attributes.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Edit the Home Profile", "quote": "Select History to view the history of changes to these attributes." } ] }
+      ],
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Home Profile", "quote": "review key attributes of the home, including dwelling type, square footage, and heating systems." }
+      ]
+    },
+    {
+      "id": "impersonation",
+      "fields": [
+        { "name": "User impersonation", "required": false, "rule": "View an individual user's energy usage, bill forecast, and bill comparisons.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation", "quote": "View an individual user" } ] },
+        { "name": "Account impersonation", "required": false, "rule": "View consolidated energy tracking data, including average usage and cost savings, for the entire account.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation", "quote": "View consolidated energy tracking data, including average usage and cost savings, for the entire account." } ] },
+        { "name": "Log In as Residential User / Log In as Residential Account", "required": false, "rule": "Shown depending on utility configuration on UpSuite; opens the Residential Portal.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 3", "quote": "Depending on your utility configuration on UpSuite, you see either Log In as Residential User or Log In as Residential Account." } ] },
+        { "name": "Log In as Business User / Log In as Business Account", "required": false, "rule": "Both shown if the account has multiple users; opens the Customer Engagement Portal.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 3", "quote": "If your account has multiple users, you see both Log In as Business User and Log In as Business Account." } ] }
+      ],
+      "constraints": [
+        { "text": "Feature is enabled for an environment via the Uplight Account Manager.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation, Note", "quote": "To enable this impersonation feature for your environment, contact your Uplight Account Manager." } ] },
+        { "text": "A warning appears when enabled without complete configuration.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation", "quote": "A warning appears in the CSR Suite when the impersonation feature is enabled without a complete configuration." } ] },
+        { "text": "Business accounts with no associated users: account level only.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 3", "quote": "If a business account has no associated users, the Impersonation feature is only available at the account level." } ] }
+      ],
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation", "quote": "launch a ride-along session in the Residential Portal or Customer Engagement Portal." }
+      ]
+    },
+    {
+      "id": "residential-portal",
+      "fields": [],
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation", "quote": "Residential Portal or Customer Engagement Portal." }
+      ]
+    },
+    {
+      "id": "customer-engagement-portal",
+      "fields": [],
+      "note": "Opened for commercial/business impersonation.",
+      "evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 3", "quote": "to open the user" }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "access-csr-suite",
+      "name": "Access the CSR Suite",
+      "operates_on": ["csr-suite"],
+      "creates": [],
+      "ui_path": "UpSuite > Customer Support > CSR Suite",
+      "steps": [
+        "Sign in to UpSuite",
+        "Click Customer Support, and then select the CSR Suite"
+      ],
+      "step_evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Accessing the CSR Suite, step 1", "quote": "Sign in to UpSuite." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Accessing the CSR Suite, step 2", "quote": "Click Customer Support, and then select the CSR Suite." }
+      ],
+      "preconditions": [
+        { "needs": "upsuite-access", "basis": "implied", "confidence": "medium", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Accessing the CSR Suite, step 1", "quote": "Sign in to UpSuite." } ] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "The CSR Suite search screen appears.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Accessing the CSR Suite", "quote": "The CSR Suite search screen appears, where you can search for customers using the account ID, email, or customer name." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "search-for-account",
+      "name": "Search for an account",
+      "operates_on": ["csr-search-criteria"],
+      "creates": [],
+      "ui_path": "CSR Suite > search page",
+      "steps": [
+        "Enter a Customer Name, Account ID or Email Address into the search bar",
+        "Select the Residential or Commercial toggle to filter by customer type",
+        "Optionally press Enter or select the Filter icon to lock the current results, then enter additional criteria in the secondary filter box",
+        "Optionally select Locations on an account row to view locations",
+        "Optionally sort by a column header or copy an Account ID or Email with the copy icon"
+      ],
+      "step_evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "enter one of the following into the search bar:" },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "select the Residential or Commercial toggle to filter customers by type." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Filter results", "quote": "press Enter or select the Filter icon. This locks the current search results." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage multiple locations", "quote": "If an account has multiple locations, select Locations on the account row to view them." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Sort by column", "quote": "Select any column header" }
+      ],
+      "preconditions": [
+        { "needs": "csr-suite-open", "basis": "implied", "confidence": "medium", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Search for account", "quote": "On the CSR Suite search page, select the" } ] }
+      ],
+      "constraints": [
+        { "text": "Secondary filter box refines locked primary results.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Filter results", "quote": "In the secondary filter box, enter additional criteria to further refine the results." } ] }
+      ],
+      "outcomes": [
+        { "text": "Per-location information viewable for multi-location accounts; Communication History selectable on a location row.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "Manage multiple locations", "quote": "select Communication History on that specific location row." } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "view-communication-history",
+      "name": "View communication history",
+      "operates_on": ["communication-history-record"],
+      "creates": [],
+      "ui_path": "CSR Suite > CSR Search > more options (three dots) > Communication History",
+      "steps": [
+        "Locate the customer in CSR Search",
+        "Select the more options icon (three dots) next to the account",
+        "Select Communication History",
+        "Select View next to a communication history record to view its content"
+      ],
+      "step_evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To view communication history, step 1", "quote": "Locate the customer in CSR Search." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To view communication history, step 2", "quote": "Select the more options icon" },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To view communication history, step 3", "quote": "Select Communication History." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To view communication history, step 4", "quote": "Select View next to a communication history record to view its content." }
+      ],
+      "preconditions": [
+        { "needs": "customer-account-exists-and-found-in-search", "basis": "stated", "confidence": "high", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To view communication history, step 1", "quote": "Locate the customer in CSR Search." } ] }
+      ],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Communication history table shows What Was Sent, Sent Date, Sent To, Status, View.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "View communication history", "quote": "The communication history displays the following details:" } ] }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "impersonate-user-or-account",
+      "name": "Impersonate a user or account (ride-along session)",
+      "operates_on": ["impersonation"],
+      "creates": [],
+      "ui_path": "CSR Suite > CSR Search > more options (three dots) > Log In as ...",
+      "steps": [
+        "Locate the customer in CSR Search",
+        "Select the more options icon (three dots) next to the account",
+        "Select a Log In as Residential User/Account or Log In as Business User/Account option"
+      ],
+      "step_evidence": [
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 1", "quote": "Locate the customer in CSR Search." },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 2", "quote": "Select the more options icon" },
+        { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 3", "quote": "You can select the following options:" }
+      ],
+      "preconditions": [
+        { "needs": "impersonation-feature-enabled-for-environment", "basis": "stated", "confidence": "high", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation, Note", "quote": "To enable this impersonation feature for your environment, contact your Uplight Account Manager." } ] },
+        { "needs": "impersonation-configuration-complete", "basis": "implied", "confidence": "medium", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "User and account impersonation", "quote": "enabled without a complete configuration." } ] },
+        { "needs": "customer-account-found-in-search", "basis": "stated", "confidence": "high", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 1", "quote": "Locate the customer in CSR Search." } ] }
+      ],
+      "constraints": [
+        { "text": "Business account with no associated users: only account-level impersonation.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account, step 3", "quote": "If a business account has no associated users, the Impersonation feature is only available at the account level." } ] }
+      ],
+      "outcomes": [
+        { "text": "The corresponding residential or commercial portal opens in a new tab.", "evidence": [ { "file": "src/ce-docs/csr_suite/_index.md", "locator": "To impersonate user or account (end)", "quote": "The system opens the corresponding residential or commercial portal in a new tab" } ] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "UI variant not stated; set to unknown (CSR Suite is an UpSuite application).",
+    "Comparison with src/xmlsrc/csr_suite/_index.dita extraction: a keyword spot-check of the DITA source (24 hours note, new tab, location expand/collapse, copy icon, Heating Type, business login options, Account Manager) found the same content; no substantive difference detected. The Markdown has no inline source difference noted beyond formatting; the DITA was not fully diffed.",
+    "Roles/permissions needed to use CSR Suite, manage HER/eHER enrollment or impersonate are not documented.",
+    "What a 'complete configuration' for impersonation means, and the text of the warning, are not documented.",
+    "Home Profile: which attributes are editable and how edits are saved are not documented; only the Edit option, History option and 24-hour delay are stated. No ordered procedure, so no edit task is recorded.",
+    "HER/eHER management has no ordered procedure (how to opt in or out is not documented); recorded as an entity only. HER and eHER abbreviations are not expanded.",
+    "Impersonation step 3 says 'Commercial users: If your account has multiple users' (wording refers to your account rather than the customer account); ambiguity not resolved.",
+    "Impersonation outcome sentence ends without a full stop in the source; the text appears possibly truncated.",
+    "The impersonation notes refer to 'Customer Engagement Portal' for business accounts and 'Residential Portal' for residential; the relation of these portals to Flex/FlexPlus or FlexSaver is not documented.",
+    "Communication History is described as 'automated communications' sent; Search page says to select 'more options icon' on an account row, whereas Manage multiple locations says to select Communication History on the location row; both paths documented, not reconciled."
+  ]
+}

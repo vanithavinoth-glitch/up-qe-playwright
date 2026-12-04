@@ -1,0 +1,47 @@
+{
+  "source": "src/ce-docs/portals/widget_library/peer_compare.md",
+  "title": "Peer Compare widget",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "peer-compare-widget",
+      "name": "Peer Compare widget",
+      "kind": "widget",
+      "description": "Shows how a customer's energy usage compares to similar homes in their area for each billing period, against average and more energy-efficient homes.",
+      "fields": [
+        { "name": "optional content area", "required": false, "rule": "Custom content area with image, text, and call to action", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Key functionality", "quote": "Supports custom content area with image, text, and call to action." }] },
+        { "name": "update home details link", "required": false, "rule": "Link to update home details via the Home Profile widget", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Key functionality", "quote": "Includes a link to update home details via the Home Profile widget." }] }
+      ],
+      "constraints": [
+        { "text": "Offered within a hosted portal or as an embedded widget", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Intro, paragraph 2", "quote": "This widget is offered as either within a hosted portal experience or can be used as an embedded widget." }] },
+        { "text": "Typically placed above or below other energy usage visualizations", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Intro, paragraph 2", "quote": "Typically, this is placed above or below other energy usage visualizations." }] },
+        { "text": "Comparison depends on available customer bill data", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Basic considerations and limitations", "quote": "Comparison depends on available customer bill data." }] },
+        { "text": "Optional content area does not expand to fill space when not configured", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Basic considerations and limitations", "quote": "Optional content area does not expand to fill space when not configured." }] },
+        { "text": "Insights may be less accurate if home profile data is incomplete", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Basic considerations and limitations", "quote": "Insights may be less accurate if home profile data is incomplete." }] }
+      ],
+      "outcomes": [
+        { "text": "Chart shows user usage alongside average and efficient home benchmarks across billing periods", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "What it looks like", "quote": "A comparison chart displaying the user’s energy usage alongside average and efficient home benchmarks across billing periods." }] },
+        { "text": "Comparisons update when home details are modified", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Key functionality", "quote": "Reflects updated comparisons when home details are modified." }] }
+      ]
+    },
+    {
+      "id": "peer-compare-data-requirements",
+      "name": "Peer Compare data requirements",
+      "kind": "data-requirement",
+      "description": "Input data needed by the Peer Compare widget.",
+      "fields": [
+        { "name": "Account file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly" }] },
+        { "name": "Service Location file", "required": true, "rule": "Required for correct display", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Data requirements", "quote": "Account and Service Location files are required for the widget to display correctly" }] },
+        { "name": "Billing Data", "required": true, "rule": "Minimum of 12 months of historical billing data to train the Peer Compare model", "evidence": [{ "file": "src/ce-docs/portals/widget_library/peer_compare.md", "locator": "Data requirements", "quote": "A minimum of 12 months of historical billing data is required to train the Peer Compare model" }] }
+      ],
+      "constraints": []
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "The Home Profile widget is referenced but not documented on this page; how home details are captured is not documented.",
+    "How the optional content area (image, text, call to action) is configured is not documented.",
+    "Billing Data is not listed in the 'required for the widget to display correctly' files sentence, only as a model-training minimum; whether it is also required for display is not documented.",
+    "Definition of 'similar homes' and 'efficient homes' is not documented."
+  ]
+}

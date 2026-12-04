@@ -2,7 +2,25 @@
 
 **Status:** All entries are `proposed` (26 journeys; nothing is approved). This is a candidate catalog, not an approved journey graph. Final coverage, the journey roster and the stage 8 changes are in the last two sections ("Changes this stage (stage 8 consolidation, 2026-12-03)" and "Final coverage"); the SME review list is [sme-review-list.md](sme-review-list.md).
 
-**Coverage (filesystem-verified 2026-12-03; docs Markdown line added 2026-12-04):** docs Markdown 55 of 453 extracted, 398 covered through their DITA twins, 1 (classic `dashboard.md`) excluded from journeys (counts as supplied for post-stage-8 step 1); DITA 431/460 (29 not extracted: 27 Classic `prog`/droms topics, `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`, all deliberate exclusions; `uploading` 18/18), API Markdown 182/182 (evidence-verified: re-extracted 2026-12-03, 4,041 evidence quotes verbatim, 160 tasks, 1,187 parameters, manifest batch 60 complete; cross-check 129 operations in both spec and Markdown / 29 Markdown-only / 9 spec-only), OpenAPI YAML 96/96 paths with 138 operation records, Release Notes 1/1.
+**Coverage (filesystem-verified 2026-12-03; docs Markdown line added 2026-12-04):** docs Markdown 55 of 453 extracted (1 release notes + 54 Markdown-only pages), 398 covered through their DITA twins, 1 excluded (the nested DITA-export duplicate `apis/ndita/src/docs/apis/dr_events.md`; classic `dashboard.md` is extracted and tagged classic but kept out of journeys) (filesystem-counted 2026-12-04); DITA 458/460 (2 not extracted: `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita`, both deliberate exclusions; the 27 Classic `prog/droms` topics were extracted on 2026-12-04, tagged classic, and their journey information is kept separately in `kg/draft/classic/`; `uploading` 18/18), API Markdown 182/182 (evidence-verified: re-extracted 2026-12-03, 4,041 evidence quotes verbatim, 160 tasks, 1,187 parameters, manifest batch 60 complete; cross-check 129 operations in both spec and Markdown / 29 Markdown-only / 9 spec-only), OpenAPI YAML 96/96 paths with 138 operation records, Release Notes 1/1.
+
+## Changes this stage (post-stage-8 step 3, 2026-12-04)
+
+The Engagement product area (`ce-docs`, `api-spec-intro`, `ul-api-ref`, `ce-api-ref`; 73 files) was extracted into the separate folder `kg/extracted/engagement/` (own manifest, inventory and summary). **No journey, gap row or SME question was created from it. Journey check (same day, user asked for the FlexPlus-relevant parts):** only two slices touch Flex: the October 2026 release notes (FlexSaver enrollment journey and My Wallet, pointer on S-07, node `eng-release-flexsaver-enrollment`) and the Flex API authentication page (second evidence on `api-oauth2-token`, pointer on EVT-06). Portal widgets, BCS, HER, Marketplace and the Engagement APIs have no Flex link and are not used. `graph.json` is now 310 nodes and 502 edges; journey count stays 26; diagrams updated for S-07 and EVT-06. The Engagement extraction is not part of the FlexPlus coverage figures. Notes that touch Flex (release-note pointers to `flexsaver/overview.dita`, the Engagement vs Flex API authentication differences, empty sources) are in `kg/extracted/engagement/_summary.md`.
+
+## Changes this stage (post-stage-8 step 2, 2026-12-04)
+
+All 31 `.ditamap` files were parsed deterministically (manifest batch 80; `kg/extracted/src/ditamaps/`). Findings are in [ditamap-crosscheck.md](ditamap-crosscheck.md). No journey page, journey ID or graph node was changed.
+
+| # | Item | Change | Reason / evidence |
+|---|---|---|---|
+| 1 | Map extraction | 31 maps parsed (20 source, 11 generated-site); 506 nodes, 485 `href` attributes (matches an independent regex count), 98 broken references (32 in source maps). | Deterministic parser; line numbers recorded per node. |
+| 2 | Publication coverage | The source maps reference only 14 of 460 `xmlsrc` DITA topics, so the maps cannot show which DITA topics are published. The maps that would (flexuiadmmin, programstab, mgrres, ref_topics) are not in the tree. | `flex_book.ditamap` and the other maps' broken references. |
+| 3 | API book coverage | `mapjs-1.ditamap` references 168 of 182 API Markdown topics. The 14 not referenced include all six `ev-charging-sessions` pages, which are also absent from `flex_apis.yaml` (stage 6). Recorded, not resolved. | `mapjs-1.ditamap`; stage 6 cross-check. |
+| 4 | Preview APIs | `mapjs.ditamap` is titled "Flex REST API Preview - Resource Transfer and Relationships" (service-point transfer, device transfer, relationships). | `src/api-ref/mapjs.ditamap`. |
+| 5 | Journey-order check | API book order (accounts, service points, devices, programs, ... subscriptions) is consistent with the 3 `REQUIRES` edges among legacy API nodes (3 checked, 0 contradictions) and with S-01 before SET-02 before S-03/S-04. UI step order could not be compared (maps missing). | [ditamap-crosscheck.md](ditamap-crosscheck.md). |
+| 6 | Gaps and SME questions | 5 gap rows added to `gaps.md`; 4 questions added to `sme-review-list.md` (SME-120 to SME-123). | Findings 2-5 above. |
+| 7 | Coverage lines corrected | The header and Final coverage lines wrongly named the classic `dashboard.md` as the excluded docs page; the excluded page is the nested DITA-export duplicate. | Manifest batch 79. |
 
 ## Changes this stage (post-stage-8 step 1, 2026-12-04)
 
@@ -354,7 +372,7 @@ No journey IDs were renumbered or dropped in stage 4. S-07 is an addition.
 
 This catalog is based on current extracted facts plus direct checks of cited source documentation. It is not exhaustive:
 
-- Current coverage (filesystem-verified 2026-12-03, independent scripts): **DITA 431/460** (29 deliberate exclusions, below), **API Markdown 182/182**, **OpenAPI `flex_apis.yaml` 96 paths / 138 operations with operation-level records**, **release notes 1/1** ([extraction summary](../extracted/_summary.md)). Every extraction output passes an independent evidence check (DITA 4,186 quotes, API 4,041 quotes, 0 unmatched, 0 empty). `graph.json` has 296 nodes and 480 edges, all `proposed`. The per-stage figures in the dated "Changes this stage" tables below are history and were not edited.
+- Current coverage (filesystem-verified 2026-12-03, independent scripts): **DITA 458/460** (2 deliberate exclusions, below), **API Markdown 182/182**, **OpenAPI `flex_apis.yaml` 96 paths / 138 operations with operation-level records**, **release notes 1/1** ([extraction summary](../extracted/_summary.md)). Every extraction output passes an independent evidence check (DITA 5,439 quotes, API 4,041 quotes, 0 unmatched, 0 empty; the DITA figure includes the 1,253 quotes of the classic extraction of 2026-12-04). `graph.json` has 296 nodes and 480 edges, all `proposed`. The per-stage figures in the dated "Changes this stage" tables below are history and were not edited.
 - Current DITA coverage by immediate source area (extracted outputs / inventoried topics):
 
 | Source area | N/M |
@@ -389,11 +407,11 @@ This catalog is based on current extracted facts plus direct checks of cited sou
 | `themes` | 0/0 |
 | `uploading` | 18/18 |
 | `upsuite_reports` | 13/13 |
-| **Grand total** | **431/460** |
+| **Grand total** | **458/460** |
 
 (Table refreshed 2026-12-03 from per-folder filesystem counts of `*.dita.json` against source `.dita`, and rechecked in stage 8 with the same method; the `xmlsrc/` root is 3/3 (`csv_download_flexplus`, `navigate`, `release_notes`). Reasons for the three folders that are not N/N are in "Final coverage".)
 
-- Not extracted: 27 Classic `prog/droms` topics, `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita` (all deliberate exclusions; 29 in total).
+- Not extracted: `templates/simple-topic.dita` and `_dita_resources/sp_snippets.dita` (both deliberate exclusions; 2 in total). The 27 Classic `prog/droms` topics were extracted on 2026-12-04.
 
 - No source area is "still uncovered". Every folder is N of N except `prog` (15/42), `templates` (0/1) and `_dita_resources` (17/18), which have a stated reason (see "Final coverage"). `amb-pdf` and `themes` contain 0 topics. `flexuiadmin` (18/18), `monitor` (9/9), the stage-1 folders (`measure_analyze` 23/23, `portals` 12/12, `upsuite_reports` 13/13, `partner_oadr` 2/2, `partner_device_extn` 4/4), the stage-4 folders, `uploading`, `flex2020` and the small folders are complete.
 - API Markdown is 182/182 (160 tasks, 1,187 parameters), YAML is 96 paths with operation-level records for all 138 operations, and release notes are 1/1. Cross-check: 129 operations appear in both the spec and the Markdown, 29 are Markdown-only and 9 are spec-only ([extraction summary](../extracted/_summary.md)).
@@ -465,6 +483,8 @@ The three program journeys are defined once in Shared Sub-Journeys: S-03 creates
 | ADM-03 | Set preferred event-notification languages | **FlexPlus UI**; available languages are preconfigured for the tenant. Language selection can then be used by notification templates. | EVT-01 or EVT-04 when configuring notifications/templates | [Event notification language](../../documentation/src/xmlsrc/flexuiadmin/flexplusadmin/lang_pref.dita); [Event notification snippets](../../documentation/src/xmlsrc/_dita_resources/event_snippets.dita). Extracted: [`lang_pref.dita.json`](../extracted/src/xmlsrc/flexuiadmin/flexplusadmin/lang_pref.dita.json). |
 
 ## Classic UI Exclusions
+
+**Post-stage-8 step 4 (2026-12-04), classic journey information kept separately:** 20 proposed classic pages, 94 classic gap rows and a classic catalog are in [kg/draft/classic/](classic/classic-catalog.md) (gaps: [classic-gaps.md](classic/classic-gaps.md)). They are not merged into this catalog, `graph.json`, `gaps.md` or the SME list, and no FlexPlus journey page was changed.
 
 **Post-stage-8 step 1 (2026-12-04), excluded from journeys, `variants.ui = classic`:** [dashboard.md](../../documentation/src/docs/dashboard.md) ("Dashboard in the classic Flex UI": Dashboard tab enabled by Customer Success; scheduling from the Events chart and the Capacity chart; Resources link and event scheduler role). Also in docs Markdown, not excluded but flagged: the coincident peak notification emails entry in `ref_topics/flex_troubleshooting.md` is tagged classic only by `droms_*` screenshot names, and `ref_topics/sms_feature.md` shows `droms_*` screenshots with the UI variant not stated; both stay in gaps.md as facts, not journeys.
 
@@ -541,8 +561,8 @@ Checked on 2026-12-03 by per-folder filesystem count of `*.dita.json` against so
 
 | Source | N of M | Reason where not N of N |
 |---|---:|---|
-| DITA topics (`documentation/src/xmlsrc/`), all folders | 431 of 460 | 29 deliberate exclusions (below) |
-| `prog` | 15 of 42 | 27 Classic `prog/droms` topics excluded by plan (Classic UI, out of scope); the 2 extracted `droms` outputs are tagged classic and unused |
+| DITA topics (`documentation/src/xmlsrc/`), all folders | 458 of 460 | 2 deliberate exclusions (below) |
+| `prog` | 42 of 42 | The 27 Classic `prog/droms` topics were extracted on 2026-12-04 and tagged classic; their journey information is kept separately in `kg/draft/classic/`, not in the FlexPlus journeys |
 | `templates` | 0 of 1 | `templates/simple-topic.dita` is a template, not product documentation |
 | `_dita_resources` | 17 of 18 | `_dita_resources/sp_snippets.dita` is support material (snippet source) |
 | `amb-pdf`, `themes` | 0 of 0 | Contain no topics |
@@ -550,6 +570,7 @@ Checked on 2026-12-03 by per-folder filesystem count of `*.dita.json` against so
 | API Markdown (`api-ref/`) | 182 of 182 | None |
 | OpenAPI `flex_apis.yaml` | 96 of 96 paths; 138 operations with records | None. Cross-check: 129 operations in both spec and Markdown, 29 Markdown-only, 9 spec-only |
 | Release notes | 1 of 1 | None |
-| Docs Markdown (`documentation/src/docs/`), added 2026-12-04 | 55 of 453 | 398 covered through their DITA twins; 1 excluded (`dashboard.md`, classic Dashboard tab). Counts as supplied for post-stage-8 step 1, not recounted from the filesystem in this step |
+| Docs Markdown (`documentation/src/docs/`), added 2026-12-04 | 55 of 453 | 398 covered through their DITA twins; 1 excluded (nested DITA-export duplicate `apis/ndita/src/docs/apis/dr_events.md`, skipped by approval). Classic `dashboard.md` is extracted (tagged classic) and kept out of journeys. Counts verified from the filesystem and manifest batches 73-79 |
+| DITA maps (`.ditamap`), added 2026-12-04 | 31 of 31 parsed | 20 source maps + 11 generated-site maps (excluded from checks); 98 broken references (32 in source maps); see [ditamap-crosscheck.md](ditamap-crosscheck.md). Structure only: the maps reference just 14 of 460 `xmlsrc` DITA topics |
 
 Journeys: 26, all `proposed`; nothing approved. Complete extraction does not mean complete journeys: see [gaps.md](gaps.md) and [sme-review-list.md](sme-review-list.md).
