@@ -33,7 +33,7 @@ const PY_RULES = [
   [/open_route\(\s*page\s*,\s*['"]\/?#/, "hand-built hash routes are banned: open_route(page, '/pages/...')"],
   [/APP_PASSWORD\s*[:=]\s*['"][^'"]+['"]/, 'hardcoded password'],
   [/os\.environ(\.get\(|\[)\s*['"]APP_(USER|USERNAME|PASSWORD)/, 'do not read login credentials in a spec: conftest.py signs in (login/authentication specs excepted)', (f) => !/(login|authentication)/.test(f)],
-  [/from\s+playwright\.async_api|async\s+def\s+test_|await\s+page\./, 'use the synchronous API (playwright.sync_api); async tests are not supported by this suite'],
+  [/playwright\.sync_api|^\s+def\s+test_/, 'this framework is asynchronous: use playwright.async_api and async def test_ (see the existing framework/ page objects)'],
 ];
 const files = [];
 (function walk(d) {
@@ -57,13 +57,17 @@ for (const f of files) {
     }
   });
   if (PY) {
-    // Test names carry the TestRail id; every imported helper must be in the helper catalog (reuse-first).
-    for (const m of src.matchAll(/^def\s+(test_\w+)/gm)) {
-      if (!/^test_c\d+_/.test(m[1])) { bad++; console.error(`${f}: test name must match test_c<TestRail id>_<slug>: "${m[1]}"`); }
-    }
-    for (const m of src.matchAll(/^from\s+helpers[\w.]*\s+import\s+(\([^)]*\)|[^\n]+)/gm)) {
+    // Every test carries its TestRail id as @pytest.mark.testrail("C<id>"); every imported framework name is in the catalog.
+    const lines = src.split('\n');
+    lines.forEach((line, i) => {
+      if (!/^\s*async\s+def\s+test_/.test(line)) return;
+      const above = lines.slice(Math.max(0, i - 8), i).join('\n');
+      if (!/@pytest\.mark\.testrail\(\s*['"]C\d+['"]/.test(above)) { bad++; console.error(`${f}:${i + 1}: test needs @pytest.mark.testrail("C<TestRail id>") on the lines above it`); }
+    });
+    if (!/pytest\.mark\.asyncio\(\s*loop_scope\s*=\s*['"]session['"]\s*\)/.test(src)) { bad++; console.error(`${f}:1: add pytestmark = pytest.mark.asyncio(loop_scope="session") (the logged-in session lives on the session event loop)`); }
+    for (const m of src.matchAll(/^from\s+framework[\w.]*\s+import\s+(\([^)]*\)|[^\n]+)/gm)) {
       for (const n of m[1].replace(/[()]/g, '').split(',').map((x) => x.trim().split(/\s+as\s+/)[0]).filter(Boolean)) {
-        if (catalog && !catalog.includes(n)) { bad++; console.error(`${f}: imported helper "${n}" is not in ${catalogPath}`); }
+        if (catalog && !catalog.includes(n)) { bad++; console.error(`${f}: imported name "${n}" is not in ${catalogPath}`); }
       }
     }
     continue;
@@ -72,22 +76,28 @@ for (const f of files) {
   const titles = [...src.matchAll(/\btest(?:\.fixme)?\(\s*[`'"](.+?)[`'"]/g)].map((m) => m[1]);
   titles.filter((t) => !new RegExp(P.testrail_title_pattern).test(t)).forEach((t) => { bad++; console.error(`${f}: test title must match the TestRail pattern ${P.testrail_title_pattern} (e.g. \"C123 - ...\"): "${t}"`); });
 }
-// Reuse-first: every public helper function must be listed in the helper catalog.
+// Reuse-first: every public helper function / method / class must be listed in the helper catalog.
 const helperDir = P.helpers_dir;
-if (catalog && fs.existsSync(helperDir)) {
-  for (const hf of fs.readdirSync(helperDir).filter((n) => (PY ? /\.py$/ : /\.ts$/).test(n) && n !== '__init__.py')) {
-    const hsrc = fs.readFileSync(path.join(helperDir, hf), 'utf8');
-    const re = PY ? /^def\s+([a-z]\w*)/gm : /^export\s+(?:async\s+)?function\s+(\w+)/gm;
+const helperFiles = [];
+(function walk(x) {
+  if (!fs.existsSync(x)) return;
+  for (const e of fs.readdirSync(x, { withFileTypes: true })) {
+    const q = path.join(x, e.name);
+    if (e.isDirectory()) { if (e.name !== '__pycache__') walk(q); }
+    else if ((PY ? /\.py$/ : /\.ts$/).test(e.name) && e.name !== '__init__.py' && (!P.helper_files || P.helper_files.includes(q))) helperFiles.push(q);
+  }
+})(helperDir);
+if (catalog) {
+  for (const hf of helperFiles) {
+    const hsrc = fs.readFileSync(hf, 'utf8');
+    const re = PY ? /^\s*(?:async\s+)?(?:def|class)\s+([A-Za-z]\w*)/gm : /^export\s+(?:async\s+)?function\s+(\w+)/gm;
     for (const m of hsrc.matchAll(re)) {
-      if (!catalog.includes(m[1])) { bad++; console.error(`${helperDir}/${hf}: helper "${m[1]}" is not in ${catalogPath}: add a row in the same change`); }
-    }
-    if (PY) for (const m of hsrc.matchAll(/^    def\s+([a-z]\w*)/gm)) {
-      if (!catalog.includes(m[1])) { bad++; console.error(`${helperDir}/${hf}: method "${m[1]}" is not in ${catalogPath}: add a row in the same change`); }
+      if (!catalog.includes(m[1])) { bad++; console.error(`${hf}: helper "${m[1]}" is not in ${catalogPath}: add a row in the same change`); }
     }
   }
 }
 // A Python suite must not grow TypeScript or JavaScript specs or helpers.
-if (PY) for (const d of [P.spec_dir, P.helpers_dir]) {
+if (PY) for (const d of [P.spec_dir]) {
   (function walk(x) {
     if (!fs.existsSync(x)) return;
     for (const e of fs.readdirSync(x, { withFileTypes: true })) {

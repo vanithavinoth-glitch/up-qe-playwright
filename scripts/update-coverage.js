@@ -15,17 +15,19 @@ const res = JSON.parse(fs.readFileSync(RESULTS, 'utf8'));
 const status = {};
 const projectNames = new Set();
 if (PY) {
-  // pytest-json-report: tests[] with nodeid (path::test_c<id>_<slug>[browser]) and outcome passed/failed/skipped/error.
+  // pytest-json-report: tests[] with nodeid, outcome and metadata.testrail (ids from @pytest.mark.testrail).
   // A TestRail id can appear on several tests (stages); a case is PASSED only if all its tests passed.
   const rank = { FAILED: 3, SKIPPED: 2, PASSED: 1 };
   for (const t of res.tests || []) {
-    const m = /::test_c(\d+)_/i.exec(t.nodeid);
-    if (!m) continue;
-    const id = 'C' + m[1];
+    const ids = ((t.metadata && t.metadata.testrail) || []).map(String);
+    const fallback = /::test_c(\d+)_/i.exec(t.nodeid);
+    if (!ids.length && fallback) ids.push('C' + fallback[1]);
     const st = t.outcome === 'passed' ? 'PASSED' : t.outcome === 'skipped' ? 'SKIPPED' : 'FAILED';
     const phase = ['setup', 'call', 'teardown'].map((k) => t[k]).find((x) => x && x.outcome === 'failed') || {};
     const msg = ((phase.crash && phase.crash.message) || phase.longrepr || '').split('\n')[0].slice(0, 300);
-    if (!status[id] || rank[st] > rank[status[id].status]) status[id] = { status: st, spec_file: (P.pr_spec_root || 'py/') + t.nodeid.split('::')[0], error: st === 'FAILED' ? msg : null };
+    for (const id of ids) {
+      if (!status[id] || rank[st] > rank[status[id].status]) status[id] = { status: st, spec_file: (P.pr_spec_root || '') + t.nodeid.split('::')[0], error: st === 'FAILED' ? msg : null };
+    }
   }
   projectNames.add('flexplus-py');
 }

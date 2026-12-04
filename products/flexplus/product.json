@@ -21,9 +21,9 @@
     "derms-prod01"
   ],
   "playwright_project": "flexplus",
-  "spec_dir": "py/tests",
-  "helpers_dir": "py/helpers",
-  "seed_spec": "py/conftest.py",
+  "spec_dir": "tests/ui/flexplus",
+  "helpers_dir": "framework",
+  "seed_spec": "tests/ui/flexplus/conftest.py",
   "data_prefix": "QA_AUTO_",
   "testrail_title_pattern": "^C\\d+ - ",
   "retired_specs": [],
@@ -49,9 +49,11 @@
     "SSL_CERT_FILE": ".qa-pipeline/corp-ca-bundle.pem"
   },
   "pr_stage_paths": [
-    "py/",
+    "tests/",
+    "framework/",
+    "conftest.py",
+    "pytest.ini",
     "products/",
-    "pyproject.toml",
     ".qa-memory/episodic/",
     ".qa-memory/semantic/"
   ],
@@ -129,13 +131,21 @@
     ]
   },
   "language": "python",
-  "test_framework": "pytest-playwright (synchronous API)",
-  "pr_spec_root": "py/",
+  "test_framework": "pytest-playwright (asynchronous API, page objects in framework/pages, existing repo framework)",
+  "pr_spec_root": "",
   "results_file": ".qa-pipeline/logs/pytest-results.json",
   "commands": {
-    "collect": ".venv/bin/pytest py --collect-only -q",
-    "run": ".venv/bin/pytest py",
-    "run_stage": ".venv/bin/pytest py -m \"<stage>\"",
-    "run_one": ".venv/bin/pytest py/tests/<file>.py -k \"<test_name>\""
-  }
+    "collect": ".venv/bin/pytest tests/ui/flexplus --collect-only -q",
+    "run": ".venv/bin/pytest tests/ui/flexplus",
+    "run_stage": ".venv/bin/pytest tests/ui/flexplus -m \"<stage>\"",
+    "run_one": ".venv/bin/pytest tests/ui/flexplus/<file>.py -k \"<test_name>\"",
+    "browsers": "add --browser chromium|firefox|webkit; headless by default, --headed to watch"
+  },
+  "helper_files": [
+    "framework/pages/flexplus_page.py",
+    "framework/pages/programs_page.py",
+    "framework/utils/records.py",
+    "framework/utils/flex_api.py",
+    "framework/utils/flex_auth.py"
+  ]
 }

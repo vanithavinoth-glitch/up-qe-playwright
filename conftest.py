@@ -16,6 +16,14 @@ def config():
     """Configuration fixture."""
     return get_config()
 
+def pytest_json_runtest_metadata(item, call):
+    """Put the TestRail ids from @pytest.mark.testrail(...) into the JSON report (read by scripts/update-coverage.js)."""
+    if call.when != "call":
+        return {}
+    ids = [str(a) for m in item.iter_markers("testrail") for a in m.args]
+    return {"testrail": ids}
+
+
 def pytest_addoption(parser):
     """Add browser options for the async Playwright fixtures."""
     parser.addoption(
