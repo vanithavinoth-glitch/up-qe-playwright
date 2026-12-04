@@ -7,8 +7,8 @@ Every create is logged with records.record_created.
 """
 import requests
 
-from helpers.auth import api_base_url, get_oauth_token
-from helpers.records import record_created
+from framework.utils.flex_auth import api_base_url, get_oauth_token
+from framework.utils.records import record_created
 
 
 class FlexApi:
