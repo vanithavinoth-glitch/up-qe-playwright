@@ -4,6 +4,8 @@ One login per session; the anchor tab stays open until the session ends (FlexPlu
 logged-in tab closes). Every test gets its own NEW tab in that context, so one failing test cannot break the rest.
 Bounded waits: Playwright's defaults are unlimited, which once hung a run for 22 minutes.
 """
+from pathlib import Path
+
 import pytest
 from playwright.sync_api import BrowserContext, Page, expect
 
@@ -23,6 +25,23 @@ def auth_context(browser):
     yield context
     anchor.close()
     context.close()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Failure diagnostics: pytest-playwright only captures pages from its own `context` fixture, and ours come from
+    the shared session context, so save a screenshot of the test's page ourselves."""
+    outcome = yield
+    rep = outcome.get_result()
+    if rep.when == "call" and rep.failed:
+        p = item.funcargs.get("page") or item.funcargs.get("fresh_page")
+        if p is not None:
+            out = Path("test-results/py")
+            out.mkdir(parents=True, exist_ok=True)
+            try:
+                p.screenshot(path=str(out / f"{item.name}.png"), timeout=10_000)
+            except Exception:  # noqa: BLE001 - diagnostics must never mask the real failure
+                pass
 
 
 @pytest.fixture
