@@ -1,0 +1,16 @@
+# Classic gaps and conflicts, section 5 (CL-EVT-03)
+
+All items are proposed questions for the SME. Nothing is resolved here.
+
+| ID | Severity | Question / conflict | Evidence |
+|---|---|---|---|
+| CLQ-501 | High | The topic is titled "Post-event tasks" but has no M&V run or settlement steps. How does a user run M&V and settlement for a past event in classic Flex, and in what order relative to the notification and reports? Not documented. | postevent: «You can also add resources to or remove resources from past events.» |
+| CLQ-502 | High | Conflict: post-event notifications are said to work for completed and canceled events, but the extraction says the tool icon used as the entry point is absent for canceled or deleted events (per events_droms, not read here). Which is right? | postevent: «post-event notifications for completed and canceled events» |
+| CLQ-503 | High | Conflict: the Download Event Performance CSV button is disabled until M&V jobs run, yet may appear enabled before the next run, when the CSV may be incomplete. What is the real button behavior, and how does a user know the CSV is complete? | event_reporting: «the download button may appear enabled even before the subsequent run of the M&V jobs» |
+| CLQ-504 | Low | Conflict: field table says «Device Mode», sample CSV header says Device Model. Which is the real column name? | event_reporting: «The model of the device.» |
+| CLQ-505 | Medium | Does adding or removing resources on a past event trigger recalculation of M&V or settlement? Not documented. | postevent: «You can also add resources to or remove resources from past events.» |
+| CLQ-506 | Low | Column is named «Targeted Resources» here; the extraction says events_droms uses «Target Resources». Also unclear whether program-level reports exist for events called at the resource level. | event_reporting: «navigate to the events list in the Programs > Events tab and select Targeted Resources.» |
+| CLQ-507 | Medium | The CSV format rules (AutoGrid-standard) are referenced by an xref not defined in the topic. Where are they documented, and what happens to invalid rows? | postevent: «AutoGrid-standard CSV file format requirements» |
+| CLQ-508 | Medium | Is Include Secondary Resources required when adding resources? In the add steps it follows Not Targeted; the remove steps have no Not Targeted step. | postevent: «Select the Include Secondary Resources option.» |
+| CLQ-509 | Medium | Report contents (past events CSV, program-level report, targeted resource report) and how to choose the alternate baseline are shown only in images. Where are they documented in text? Where is the M&V portal and who may access it? | event_reporting: «This is a portion of a past events report with expanded columns to show column headers:» |
+| CLQ-510 | Low | Status color legend mixes channel wording (for example Email "Processed" described via the network provider; SMS "Sent" listed under green; Deferred is red). Confirm the intended mapping. Also: role permissions, the default post-event notification time, whether Preview is required, and the success message after Save are not documented. | event_reporting: «Processed: Indicates the network provider (phone) has confirmed the message was accepted.» |

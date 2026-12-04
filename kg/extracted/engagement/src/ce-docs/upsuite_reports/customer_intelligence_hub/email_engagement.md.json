@@ -1,0 +1,133 @@
+{
+  "source": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md",
+  "title": "Email Engagement Dashboard",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "dashboard-email-engagement",
+      "fields": [
+        { "name": "purpose", "kind": "definition", "rule": "Track and analyze customers' interactions with email-delivered reports, widgets, alerts and updates sent by Uplight",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Intro", "quote": "how your customers interact with email-delivered reports, widgets, alerts, and updates sent by Uplight." }] },
+        { "name": "data availability", "kind": "data-requirement", "rule": "No data older than January 2025",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Intro note", "quote": "The report doesn't show data older than January 2025." }] },
+        { "name": "presentation", "kind": "definition", "rule": "Bar charts and tables showing monthly and quarterly engagement statistics",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Using the report", "quote": "bar charts and tables to show monthly and quarterly engagement statistics" }] }
+      ]
+    },
+    {
+      "id": "email-key-metrics",
+      "fields": [
+        { "name": "Delivered", "kind": "kpi", "rule": "Percentage of sent emails that successfully reached the recipient's inbox",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Key metrics", "quote": "The percentage of sent emails that successfully reached the recipient's inbox." }] },
+        { "name": "Open", "kind": "kpi", "rule": "Number of distinct recipients who opened the email",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Key metrics", "quote": "The number of distinct recipients who opened the email." }] },
+        { "name": "Click Thru Rate", "kind": "kpi", "rule": "Number of distinct recipients who clicked a link within the email",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Key metrics", "quote": "The number of distinct recipients who clicked a link within the email." }] },
+        { "name": "Unsubscribe", "kind": "kpi", "rule": "Number of customers who opted out of future communications",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Key metrics", "quote": "The number of customers who opted out of future communications." }] },
+        { "name": "Thumbs Up", "kind": "kpi", "rule": "Content was relevant or helpful",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Key metrics", "quote": "Indicates the content was relevant or helpful." }] },
+        { "name": "Thumps Down (sic)", "kind": "kpi", "rule": "Content was not useful or relevant to the customer",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Key metrics", "quote": "Indicates the content was not useful or relevant to the customer." }] }
+      ]
+    },
+    {
+      "id": "email-widgets",
+      "fields": [
+        { "name": "Month Over Month", "kind": "chart", "rule": "Trends over time comparing delivery, opens and clicks month to month; select a single metric to filter out the others",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Month Over Month", "quote": "Select a single metric to filter out the others." }] },
+        { "name": "Total Delivered Emails", "kind": "chart-series", "rule": "Total volume of emails successfully sent to customers",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Month Over Month", "quote": "The total volume of emails successfully sent to customers." }] },
+        { "name": "Total Opened Emails", "kind": "chart-series", "rule": "Number of unique recipients who opened the communication",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Month Over Month", "quote": "The number of unique recipients who opened the communication." }] },
+        { "name": "Total Clicked Emails", "kind": "chart-series", "rule": "Volume of unique engagement with links inside the emails",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Month Over Month", "quote": "The volume of unique engagement with links inside the emails." }] },
+        { "name": "Total Unsubscriptions", "kind": "chart-series", "rule": "Count of customers who opted out of a specific email communication type (product)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Month Over Month", "quote": "The count of customers who opted out of a specific email communication type" }] },
+        { "name": "Engagement Stats by Quarter", "kind": "table", "rule": "How many customers interacted with emails in each fiscal quarter; columns Product, Email Quarter, Delivered, Opened, Clicked, Unsubscribed",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Quarter", "quote": "shows how many customers interacted with your emails during each fiscal quarter." }] },
+        { "name": "Email Quarter (column)", "kind": "column", "rule": "Fiscal quarter and year of the reported data (e.g. 2025-Q1)",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Quarter", "quote": "The specific fiscal quarter and year for the reported data" }] },
+        { "name": "Product (column)", "kind": "column", "rule": "Specific email communication type, such as TOU Monthly Updates or TOU On Event Energy Usage Alerts",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Quarter", "quote": "The specific email communication type, such as TOU Monthly Updates or TOU On Event Energy Usage Alerts." }] },
+        { "name": "Engagement Counts", "kind": "table", "rule": "Cumulative view of total interaction volume by communication type; columns Product, Sent, Delivered, Opened, Thumbs Up / Thumbs Down, Bounced, Unsubscriptions",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Counts", "quote": "provides a cumulative view of total interaction volume categorized by communication type." }] },
+        { "name": "Sent", "kind": "column", "rule": "Total number of emails initiated from the system",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Counts", "quote": "The total number of emails initiated from the system." }] },
+        { "name": "Bounced", "kind": "column", "rule": "Number of emails that could not be delivered to the recipient's inbox",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Counts", "quote": "The number of emails that could not be delivered to the recipient's inbox." }] },
+        { "name": "Engagement Stats by Month", "kind": "table", "rule": "Monthly breakdown of performance rates per email product; columns Product, Email Month, Delivered Rate, Opened Rate, Clicked Rate, Unsubscribed Rate",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month", "quote": "provides a detailed monthly breakdown of performance rates for each email product." }] },
+        { "name": "Delivered Rate", "kind": "column", "rule": "Percentage of emails successfully reaching recipients' inboxes",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month", "quote": "The percentage of emails successfully reaching recipients' inboxes." }] },
+        { "name": "Opened Rate", "kind": "column", "rule": "Percentage of unique recipients who opened the email",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month", "quote": "The percentage of unique recipients who opened the email." }] },
+        { "name": "Clicked Rate", "kind": "column", "rule": "Percentage of unique recipients who clicked a link",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month", "quote": "The percentage of unique recipients who clicked a link within the email." }] },
+        { "name": "Unsubscribed Rate", "kind": "column", "rule": "Percentage of recipients who opted out of a specific communication type during that month",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month", "quote": "during that month." }] },
+        { "name": "Total Clicked Rate", "kind": "summary", "rule": "Total percentage of opened messages where a link was selected",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month summary", "quote": "Total percentage of opened messages where a link was selected." }] },
+        { "name": "Total Opened Rate", "kind": "summary", "rule": "Total percentage of delivered messages viewed by recipients",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Engagement Stats by Month summary", "quote": "Total percentage of delivered messages viewed by recipients." }] }
+      ]
+    },
+    {
+      "id": "email-detail-view",
+      "fields": [
+        { "name": "Detailed view access", "kind": "access", "rule": "Month over Month: right-click a chart element > Detailed View; Quarter: select a quarter from Email Quarter column; Counts: select a product from Products column; Month: select a month from Email Month column",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Right-click any chart element and select Detailed View." }] },
+        { "name": "Account Id / Service Location Id / Email Address", "kind": "detail-field", "rule": "Account identifier, service location identifier and recipient's email address",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Displays the unique identifier for the service location." }] },
+        { "name": "Email Send Date", "kind": "detail-field", "rule": "Date and time the email was sent",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Displays the date and time the email was sent." }] },
+        { "name": "Was Delivered / Opened / Clicked / Thumbsup / Thumbsdown / Bounced / Unsubscribed", "kind": "detail-field", "rule": "Per-recipient flags for each event, e.g. Was Bounced: whether the email could not be delivered",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Displays whether the email could not be delivered." }] }
+      ]
+    },
+    {
+      "id": "email-filters",
+      "fields": [
+        { "name": "Product", "kind": "filter", "rule": "Show data for specific email types",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Using filters", "quote": "Filter your dashboard to show data for specific email types." }] },
+        { "name": "Email Month", "kind": "filter", "rule": "Select a specific date range to analyze engagement over time",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "Using filters", "quote": "Select a specific date range to analyze engagement over time." }] }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "view-email-engagement-detail",
+      "name": "View detailed email engagement data",
+      "operates_on": ["dashboard-email-engagement"],
+      "creates": [],
+      "ui_path": "Email Engagement Dashboard > chart or table element > Detailed View",
+      "steps": ["Month over Month: right-click any chart element and select Detailed View", "Engagement Stats by Quarter: select a quarter from the Email Quarter column", "Engagement Counts: select a product from the Products column", "Engagement Stats by Month: select a month from the Email Month column"],
+      "step_evidence": [
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Right-click any chart element and select Detailed View." },
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Select a quarter from the Email Quarter column." },
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Select a product from the Products column." },
+        { "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Select a month from the Email Month column." }
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "outcomes": [
+        { "text": "Detail fields shown include Account Id, Service Location Id, Email Address, send date and event flags",
+          "evidence": [{ "file": "src/ce-docs/upsuite_reports/customer_intelligence_hub/email_engagement.md", "locator": "View detailed data", "quote": "Displays the recipient’s email address." }] }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Key metrics: 'Click Thru Rate' is defined as a number of distinct recipients, not a rate; 'Open' similarly defined as a number while 'Delivered' is a percentage. 'Thumps Down' is spelled so in the source.",
+    "'Total Clicked Rate' is defined as percentage of opened messages where a link was selected, while 'Clicked Rate' is defined as percentage of unique recipients who clicked a link; denominators differ/unclear.",
+    "Engagement Counts 'Opened' is 'total number of times recipients opened the emails' while Engagement Stats by Quarter 'Opened' is 'unique recipients'; counting basis differs.",
+    "Engagement Stats by Quarter summary 'Total Clicked' is 'number of times links ... were clicked' while its column Clicked is 'unique engagement'; basis differs.",
+    "Month Over Month 'Total Delivered Emails' defined as 'successfully sent'; Engagement Counts distinguishes Sent from Delivered.",
+    "Detailed view for Engagement Counts says 'Products column' while the column is named 'Product'.",
+    "'Email Month' filter described as a date range; the table column Email Month is a single month. Fiscal quarter definition is not documented.",
+    "Statement 'Use the Export option to copy dashboard data to your clipboard' appears under Key metrics; the export path is not documented here and conflicts in wording with _index.md export (download/email).",
+    "Data source, refresh frequency and the list of email products are not documented beyond examples.",
+    "Compared with earlier DITA-twin extraction (email_engagement.dita.json): it has only 3 quotes, all found in this Markdown; no contradiction found; full field-level comparison not done."
+  ]
+}

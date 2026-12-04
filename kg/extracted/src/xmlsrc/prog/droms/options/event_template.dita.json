@@ -1,0 +1,557 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/event_template.dita",
+  "title": "Event Templates page",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "event-templates-page",
+      "description": "Options page listing event templates for a program; lets you select, delete, set default and open templates, and create new ones",
+      "fields": [
+        {
+          "name": "Template selection checkbox / Name checkbox",
+          "required": "not documented",
+          "rule": "Select one or more templates; the Name checkbox selects all listed templates",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, ul li 1", "quote": "you may select more than one" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, ul li 2", "quote": "to select all listed templates with one click" }
+          ]
+        },
+        {
+          "name": "Default template (yellow star)",
+          "required": true,
+          "rule": "Each program must have one default event template; only a template that specifies a relative time can be designated the default. Yellow star marks the default",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p after ul", "quote": "Each program must have one default event template." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p after ul", "quote": "You can designate any event template that specifies a relative time as the default." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p after lq", "quote": "The yellow star indicates the default template." }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p 1", "quote": "Flex provides a generic event template for each demand response program." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p 1", "quote": "You can modify generic templates to suit your needs." }
+      ]
+    },
+    {
+      "id": "event-template",
+      "description": "Template specifying patterns of schedule values for events (with program constraints); created through a four-step wizard: Scheduling, Target groups, Dispatch strategy (or Rate Tier), Save and confirm",
+      "fields": [
+        {
+          "name": "Time type (Specific Time / Relative Time)",
+          "required": "not documented",
+          "allowed": ["Specific Time", "Relative Time"],
+          "rule": "Drop-down list in Step 1",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 2", "quote": "Select Specific Time or Relative Time from the drop-down list." }]
+        },
+        {
+          "name": "Day (Same Day / Next Day)",
+          "required": "not documented",
+          "allowed": ["Same Day", "Next Day"],
+          "rule": "Drop-down list in Step 1",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 3", "quote": "Select Same Day or Next Day from the drop-down list." }]
+        },
+        {
+          "name": "Event Start Time",
+          "required": "not documented",
+          "rule": "Pick via clock icon; display is 12-hour or 24-hour as defined by the Flex Administrator; scheduled in program time zone or service point time zone depending on how programs are defined. Changing duration updates end time and vice versa",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 4", "quote": "Your Flex Administrator defines how times are displayed, 12-hour format (01:00 a.m., 01:00 p.m.) or 24-hour format (01:00, 13:00)." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 4", "quote": "Events can be scheduled either in the program time zone or the service point time zone" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 4", "quote": "if you update the end time, Flex updates the duration automatically" }
+          ]
+        },
+        {
+          "name": "Event End Time",
+          "required": "not documented",
+          "rule": "Select via clock icon the time at which the event should conclude",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 5", "quote": "Click the clock icon, then select the time at which the event should conclude." }]
+        },
+        {
+          "name": "Start-time increment buttons",
+          "required": "not documented",
+          "rule": "Buttons increment the Event Start Time by the number of minutes shown on the button; changing start time updates notification time and event time automatically",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 6", "quote": "Click the buttons to increment the Event Start Time by the number of minutes shown on the button." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 6", "quote": "Flex updates the notification time and event time automatically" }
+          ]
+        },
+        {
+          "name": "Default Duration",
+          "required": "not documented",
+          "rule": "How long an event lasts if the template is not edited before the event is called; can type over existing value; must conform to the contract terms for the selected program",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 7", "quote": "defines how long an event will last if the event template is not edited before the event is called" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 7", "quote": "make sure that value conforms to the terms given in the contract for the selected program" }
+          ]
+        },
+        {
+          "name": "Storage Control",
+          "required": "not documented",
+          "allowed": ["Power", "Fully charge", "Fully discharge"],
+          "rule": "Appears only for DER and VPP programs; beta feature. Power: amount by which participant must reduce usage (default shows total calculated power of underlying devices; a higher value may be specified; positive = send power to grid, negative = draw from grid). Fully charge / Fully discharge supported only if the battery device protocol is AutoGrid Message Bus",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 8", "quote": "This option appears only for the DER and VPP programs" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 8, lq", "quote": "This is a beta feature." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, Storage Control, Power", "quote": "By default, Flex shows the total calculated power that the underlying power-generating devices are capable of producing." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, Storage Control, Power", "quote": "A positive value signifies Flex will attempt to send power to the grid during the event" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, Storage Control, Fully charge", "quote": "This option is supported only if the device protocol of the battery is AutoGrid Message Bus." }
+          ]
+        },
+        {
+          "name": "Reason",
+          "required": "not documented",
+          "rule": "Reason for the event selected from a drop-down list; values not listed",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 9", "quote": "Select the reason for the event from the drop-down list." }]
+        },
+        {
+          "name": "Mandatory Event",
+          "required": false,
+          "default": "not documented",
+          "rule": "Checked: participants must respond; blank: participants may opt out",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 10", "quote": "leaving the checkbox blank allows participants to opt out of responding to the event" }]
+        },
+        {
+          "name": "Notifications",
+          "required": "not documented",
+          "default": "All applicable notification types selected",
+          "rule": "Uncheck any type that does not apply; use drop-downs and clock icons to define message template and times for each notification",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 11", "quote": "defaults to select all applicable notification types" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 11", "quote": "Use the drop-down lists and clock icons to define the message template to use and the applicable times for each desired notification" }
+          ]
+        },
+        {
+          "name": "Target Groups checkboxes (All Groups / individual groups / No Groups)",
+          "required": "not documented",
+          "rule": "Lists groups defined on the main Resources tab; select groups for which the template can be called. No Groups: dispatch individual resources only. Step enabled only when Dispatch Granularity is Non-overlapping Groups or Individual Resources",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 2 - Target groups > Target Groups, p 1", "quote": "This page lists the groups defined on the main Resources tab." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 2 - Target groups, last p", "quote": "To enable group-based dispatch, set the Dispatch Granularity to Non-overlapping Groups or Individual Resources." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, ul li 2", "quote": "If you deselect devices from one overlapping group, they are deselected automatically from the other groups to which they belong." }
+          ]
+        },
+        {
+          "name": "Number of Resources",
+          "required": "not documented",
+          "rule": "Read-only count at bottom of page showing resources affected; Refresh Count button updates it",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, ul li 3", "quote": "shows how many individual resources will be affected by this event" }]
+        },
+        {
+          "name": "Dispatch strategy: Temperature (Raise/Lower By or Set To)",
+          "required": "not documented",
+          "allowed": ["Raise/Lower By", "Set To"],
+          "rule": "Select method from drop-down lists, then type degrees; Flex suggests a number of degrees on click. For Honeywell devices, degrees Celsius; input varies by device type; page may repeat per device brand",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Temperature as dispatch strategy, p 1", "quote": "Flex displays a suggested number of degrees that you can accept or modify as needed" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 3 - Dispatch strategy, lq", "quote": "enter temperature targets in degrees Celsius" }
+          ]
+        },
+        {
+          "name": "Dispatch strategy: Duty Cycle",
+          "required": "not documented",
+          "rule": "Type the desired percentage; Flex does not suggest a percentage",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Duty cycle as dispatch strategy, p 1", "quote": "Flex does not suggest a percentage" }]
+        },
+        {
+          "name": "Event Template Name",
+          "required": "not documented",
+          "default": "Flex-generated name",
+          "rule": "Only alphanumeric characters, hyphens (-) and underscores (_)",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4 - Save and confirm, ul li 1", "quote": "Flex generates a name for the template and displays it in the Event Template Name field." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4 - Save and confirm, ul li 1", "quote": "Use only alphanumeric characters, hyphens (-), and underscores (_) in the template name." }
+          ]
+        },
+        {
+          "name": "Description",
+          "required": false,
+          "default": "Optional",
+          "rule": "Specify when and how to apply the template; alphanumeric characters only, not exceeding 255 characters; the word 'optional' does not appear in event reports",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4 - Save and confirm, ul li 2", "quote": "Use only alphanumeric characters (not exceeding 255 characters) in the description text." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4 - Save and confirm, ul li 2", "quote": "Flex defaults the field to Optional" }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p 1", "quote": "event templates specify patterns of schedule values for events, such as the next available time slot" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, ol step 1", "quote": "The four steps shown at the top of the page indicate the four steps in the template creation process." }
+      ]
+    },
+    {
+      "id": "dispatch-granularity-setting",
+      "description": "Constraints-page setting that enables or disables the Target Groups step",
+      "fields": [
+        {
+          "name": "Dispatch Granularity",
+          "required": "not documented",
+          "allowed": ["Entire program", "Non-overlapping groups", "Individual resources"],
+          "rule": "Defines the level at which certain constraints are configured and tracked and the smallest collection of resources dispatched individually; set to Non-overlapping Groups or Individual Resources to enable group-based dispatch",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 2 - Target groups, p 2", "quote": "The drop-down list in the Dispatch Granularity field contains three options:" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 2 - Target groups, ul li 1", "quote": "Entire program, which schedules every participant in a given program for an event" }
+          ]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 2 - Target groups, p 1", "quote": "Flex enables or disables the Target Groups step depending on how you define the dispatch granularity associated with your program." }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "manage-event-templates-list",
+      "name": "Select, delete, or set default event templates on the Event Templates page",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event-templates-page", "event-template"],
+      "creates": [],
+      "ui_path": "Programs > Options > Event Templates",
+      "steps": [
+        "Click the checkbox next to a listed template (or the Name checkbox to select all)",
+        "Click Delete to remove the selected template(s), or Set to defaults to designate the selected template as the program default"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, ul li 1-2", "quote": "Click the checkbox next to any listed template to select it" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, ul li 3", "quote": "button to remove the selected template, or templates." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, ul li 4", "quote": "to designate the selected template as the default for the program" }
+      ],
+      "preconditions": [
+        {
+          "needs": "event-template-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, ul li 1", "quote": "Click the checkbox next to any listed template to select it" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Each program must have one default template; only a relative-time template can be the default",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p after ul", "quote": "Each program must have one default event template." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p after ul", "quote": "You can designate any event template that specifies a relative time as the default." }
+          ]
+        },
+        {
+          "text": "Dashboard Events Chart draws from the default event template",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, lq", "quote": "The Flex Dashboard displays program information on the Events Chart that draws from the default event template." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Yellow star appears next to the template designated as default",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, p after lq", "quote": "the star appears next to that template" }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "open-or-edit-event-template",
+      "name": "View or edit an existing event template",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event-template"],
+      "creates": [],
+      "ui_path": "Programs > Options > Event Templates > <template name link>",
+      "steps": [
+        "Click the template name link to open it for viewing or editing"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, last p", "quote": "Each template listing is a link. Click any link to view or edit the selected template." }
+      ],
+      "preconditions": [
+        {
+          "needs": "event-template-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "body, last p", "quote": "Each template listing is a link." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Program Managers can modify existing templates at any time",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1 - Scheduling, p 1", "quote": "Program Managers can modify existing templates at any time to respond to the demand situation at hand." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "access-create-event-template-from-programs-tab",
+      "name": "Open Create Event Template window from the Programs tab",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Programs > (tools icon next to program) > Create New Template",
+      "steps": [
+        "Click the Programs tab",
+        "Click the tools icon next to your desired program and select Create New Template from the drop-down list"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Creating event templates, From the Programs tab, step 1", "quote": "Click the Programs tab." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Creating event templates, From the Programs tab, step 2", "quote": "select Create New Template from the drop-down list" }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Creating event templates, From the Programs tab, step 2", "quote": "next to your desired program" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Event templates are created in the classic Flex UI",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Creating event templates, p 3", "quote": "Use the classic Flex UI to create event templates." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Flex displays the Create Event Template window",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Creating event templates, From the Programs tab, step 2", "quote": "Flex displays the Create Event Template window." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "access-create-event-template-from-options",
+      "name": "Open Create Event Template from Programs > Options > Event Templates",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": [],
+      "ui_path": "Programs > (tools icon) > Options > Event Templates > Create Event Template",
+      "steps": [
+        "Click the Programs tab",
+        "Click the tools icon next to your desired program and select Options from the drop-down list",
+        "Click Event Templates in the list on the right side of the page",
+        "Click the Create Event Template button to construct a new template, or click an existing template name to open it for editing"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Creating event templates, From Programs > Options > Event Templates, step 1", "quote": "Click the Programs tab." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "step 2", "quote": "select Options from the drop-down list. Flex displays the Options page." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "step 3", "quote": "Click Event Templates in the list on the right side of the page." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "step 4", "quote": "Click the Create Event Template button to construct a new template or click an existing template name to open it for editing." }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "step 2", "quote": "next to your desired program" }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "Flex displays the Options page and then the Event Templates page",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "step 2", "quote": "Flex displays the Options page." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "event-template-step1-scheduling",
+      "name": "Event template wizard Step 1 - Scheduling",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program"],
+      "creates": ["event-template"],
+      "ui_path": "Create Event Template window > Step 1 - Scheduling",
+      "steps": [
+        "Check that the heading under the four steps shows the correct program",
+        "Select Specific Time or Relative Time",
+        "Select Same Day or Next Day",
+        "Click the clock icon and select the event start time",
+        "Click the clock icon and select the event end time",
+        "Optionally click the buttons to increment the Event Start Time",
+        "Set the Default Duration",
+        "(DER and VPP programs only) Select Storage Control: Power, Fully charge or Fully discharge",
+        "Select the reason for the event",
+        "Check or clear the Mandatory Event checkbox",
+        "Clear checkboxes for notification types that do not apply; set message template and times for each desired notification",
+        "Click Next to move forward"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 1", "quote": "The heading under the four steps displays the program for which the template will be created." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 2", "quote": "Select Specific Time or Relative Time from the drop-down list." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 3", "quote": "Select Same Day or Next Day from the drop-down list." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 4", "quote": "the time at which the event should begin" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 5", "quote": "Click the clock icon, then select the time at which the event should conclude." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 6", "quote": "Click the buttons to increment the Event Start Time by the number of minutes shown on the button." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 7", "quote": "You can type a new default value over any existing value" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 8", "quote": "Make a selection in the Storage Control field:" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 9", "quote": "Select the reason for the event from the drop-down list." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 10", "quote": "Clicking the Mandatory Event checkbox means that participants must respond to the event" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 11", "quote": "Click any checkbox that does not apply to disable that notification type." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 12", "quote": "click the Next button to move forward in the process." }
+      ],
+      "preconditions": [
+        {
+          "needs": "create-event-template-window-open-for-correct-program",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 1", "quote": "If you do not see the correct program, go to the Programs tab, select the appropriate program, and access the Event Templates page again." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Flex shows an error and blocks moving on if program constraints are violated",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 12", "quote": "You must correct the problem before continuing." }]
+        },
+        {
+          "text": "Storage Control visible only for DER and VPP programs; beta; when rescheduling an event cannot switch between target power and Fully charge/discharge modes",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 8", "quote": "This option appears only for the DER and VPP programs" },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 8, lq", "quote": "You cannot change a preconfigured target power setting to the Fully charge or Fully discharge mode while rescheduling an event." }
+          ]
+        },
+        {
+          "text": "Some programs show Rate Tier as third step instead of Dispatch Strategy; Rate Tier page is disabled and ignored",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, lq after ol", "quote": "The Rate Tier page is disabled; Flex ignores it in the Event Template process." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Completed step turns the next step green; steps not relevant to the program are grayed out",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 1, ol step 1", "quote": "Flex turns the next step green. Flex grays out steps that are not relevant to the program to which your template applies." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "event-template-step2-target-groups",
+      "name": "Event template wizard Step 2 - Target groups",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event-template"],
+      "creates": [],
+      "ui_path": "Create Event Template window > Step 2 - Target groups",
+      "steps": [
+        "Select the groups for which the template can be called (All Groups to select all), leaving No Groups blank; or select No Groups to dispatch individual resources only",
+        "Click Refresh Count to see how many resources the event will affect",
+        "Click Next to set up the reduction strategy"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, p 1", "quote": "Click the appropriate checkboxes to specify groups for which this event template can be called" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, last p", "quote": "click the No Groups checkbox at the top of the page" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, ul li 3", "quote": "Click the Refresh Count button to see how many resources your event will affect" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, ul li 4", "quote": "click the Next button to set up the reduction strategy for the event" }
+      ],
+      "preconditions": [
+        {
+          "needs": "dispatch-granularity-non-overlapping-groups-or-individual-resources",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 2 - Target groups, last p", "quote": "To enable group-based dispatch, set the Dispatch Granularity to Non-overlapping Groups or Individual Resources." }]
+        },
+        {
+          "needs": "groups-defined-on-resources-tab",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, p 1", "quote": "This page lists the groups defined on the main Resources tab." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Contacts of unselected groups are not notified of the dispatch",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, p 1", "quote": "Contacts for groups whose checkboxes are blank are not notified of the dispatch." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Number of Resources field shows affected resource count",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Target Groups, ul li 3", "quote": "shows how many individual resources will be affected by this event" }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "event-template-step3-dispatch-strategy",
+      "name": "Event template wizard Step 3 - Dispatch strategy",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event-template"],
+      "creates": [],
+      "ui_path": "Create Event Template window > Step 3 - Dispatch strategy",
+      "steps": [
+        "For Temperature: select Raise/Lower By or Set To from the drop-down lists and type the degrees in the available fields",
+        "For Duty Cycle: type the desired percentage in the available field",
+        "Repeat for each brand of targeted devices if the page repeats",
+        "Click Next"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Temperature as dispatch strategy, p 1", "quote": "Select the cooling or heating method to signal (Raise/Lower By or Set To) from the drop-down lists" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Duty cycle as dispatch strategy, p 1", "quote": "Type the desired percentage in the available field." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 3 - Dispatch strategy, lq", "quote": "You might see two or more iterations of the Dispatch Strategy page, one for each brand of targeted devices." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Duty cycle as dispatch strategy, p 2", "quote": "When the fields are complete and correct, click the Next button." }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-targets-devices-that-can-reduce-usage",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 3 - Dispatch strategy, p 1", "quote": "Flex enables the Dispatch Strategy page for devices that can reduce usage, such as thermostats, air conditioners, or water heaters." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Temperature inputs vary by device type; Honeywell targets use degrees Celsius",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 3 - Dispatch strategy, lq", "quote": "The temperature inputs vary based on the device type." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    },
+    {
+      "id": "event-template-step4-save-and-confirm",
+      "name": "Event template wizard Step 4 - Save and confirm",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event-template"],
+      "creates": ["event-template"],
+      "ui_path": "Create Event Template window > Step 4 - Save & Confirm",
+      "steps": [
+        "Click Next to review the template on the Save & Confirm page",
+        "Edit the generated Event Template Name as desired",
+        "Specify a Description",
+        "Review the Event Template Summary; use Back to correct entries and Next to return",
+        "Click Save"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, p 1", "quote": "click the Next button to review it" },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, ul li 1", "quote": "Edit the name as desired." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, ul li 2", "quote": "Use the Description field to specify when and how to apply the template." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, ul li 3", "quote": "Review the entries in the Event Template Summary." },
+        { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, p after ul", "quote": "click the Save button" }
+      ],
+      "preconditions": [
+        {
+          "needs": "steps-1-to-3-completed",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, p 1", "quote": "Once the new template is complete and correct, click the Next button to review it" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Name: alphanumeric, hyphens, underscores only; Description: alphanumeric only, max 255 characters",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, ul li 1", "quote": "Use only alphanumeric characters, hyphens (-), and underscores (_) in the template name." },
+            { "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, ul li 2", "quote": "Use only alphanumeric characters (not exceeding 255 characters) in the description text." }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Template is saved and ready for use",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/event_template.dita", "locator": "Step 4, p after ul", "quote": "The template is now ready for use." }]
+        }
+      ],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Source says 'Four templates have been defined for the Thermostat program' (example only); not a general constraint.",
+    "Step 1 list item 12 ('When you have edited the step to which you returned, click Next') refers to returning to a step, but no preceding step describes going back; ordering within the page is unclear.",
+    "Step 1 item 4 says events can be scheduled in program time zone or service point time zone 'depending on how your Program Manager has defined your programs'; where that is configured is not documented.",
+    "Required/optional flags for most Step 1 fields (time type, day, start/end time, duration, reason) are not documented.",
+    "Step 4 says Description 'defaults to Optional' while limiting to alphanumeric characters; whether spaces are allowed is not documented.",
+    "The Dispatch Granularity quote says 'Non-overlapping groups' in the list and 'Non-overlapping Groups' in the instruction; allowed values are treated as the same.",
+    "The Rate Tier page is described as disabled; what the template does for programs whose third step is Rate Tier is not documented.",
+    "NOTE in Step 4 on OPT OUT email/SMS concerns customer behavior; its relation to the Mandatory Event option is not stated."
+  ]
+}

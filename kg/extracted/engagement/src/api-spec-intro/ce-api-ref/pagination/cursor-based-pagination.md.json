@@ -1,0 +1,76 @@
+{
+  "source": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md",
+  "title": "Cursor-Based Pagination",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "cursor-pagination-meta",
+      "fields": [
+        {
+          "name": "meta.pagination.next_cursor",
+          "required": true,
+          "type": "string",
+          "rule": "A value to retrieve the next set of results, or null if the results have been exhausted.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Response payload", "quote": "next_cursor (required, string): A value to retrieve the next set of results or null if the results have been exhausted." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "paginate-with-cursor",
+      "name": "Page through results using cursor-based pagination",
+      "api_path": null,
+      "operates_on": ["cursor-pagination-meta"],
+      "creates": [],
+      "steps": [
+        "Send the request with optional page_size",
+        "Read next_cursor from meta.pagination in the response",
+        "Send the next request with the cursor query parameter set to that value until next_cursor is null"
+      ],
+      "steps_evidence": [
+        { "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Example, request", "quote": "GET api.uplight.com/fruits?page_size=2" },
+        { "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Response payload", "quote": "Pagination meta data will be included in the meta field of the API response payload" },
+        { "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Query parameters, cursor", "quote": "This parameter is used to get to the next page" }
+      ],
+      "parameters": [
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Max number of results included in the response data set.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Query parameters", "quote": "page_size (optional, integer): This parameter specifies the max number of results included in the response data set" }]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to get to the next page; provided in the meta data of the previous API response.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Query parameters", "quote": "is provided in the meta data of the previous Customer Engagemen API response" }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "an endpoint that supports cursor-based pagination",
+          "basis": "implied",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Title", "quote": "Cursor-Based Pagination" }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [
+        {
+          "code": null,
+          "meaning": "Response contains data plus meta.pagination.next_cursor; example shows a base64-like cursor string.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/cursor-based-pagination.md", "locator": "Example, response", "quote": "\"next_cursor\": \"MjIwNDBjZTItMmYzYS00NzJhLWE2OTAtMzBhMDE1ZTA0OTgxCg==\"," }]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Default and maximum page_size, and behavior when cursor is invalid or expired, are not documented.",
+    "Compared with ul-api-ref/pagination/cursor_based.md: same parameters and fields; this page says 'Customer Engagemen API response' (typo, 'Engagement' truncated), the Uplight platform page says 'Uplight API response'. Not resolved.",
+    "The example request path is GET api.uplight.com/fruits, an illustrative resource; no real endpoint is named. Authentication base host in authentication.md is beta-api.uplight.com; relationship not documented."
+  ]
+}

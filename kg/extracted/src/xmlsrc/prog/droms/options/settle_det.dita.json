@@ -1,0 +1,79 @@
+{
+  "source": "src/xmlsrc/prog/droms/options/settle_det.dita",
+  "title": "Settlement Determinants page",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "settlement-determinants-page",
+      "description": "Options page that stores participant payment parameters used in settlement calculations; Flex itself doesn't use settlement determinants",
+      "fields": [
+        {
+          "name": "Capacity Price",
+          "required": "not documented",
+          "rule": "Dollar amount per kWh of committed capacity per month that a participant receives, regardless of actual demand response events called, unless penalized for non-performance",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "ul, li 1", "quote": "is a dollar amount per kWh of committed capacity per month that a participant receives" }]
+        },
+        {
+          "name": "Energy Payment",
+          "required": "not documented",
+          "rule": "Reduced dollar amount per kWh during a demand response event",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "ul, li 2", "quote": "is a reduced dollar amount per kWh during a demand response event" }]
+        },
+        {
+          "name": "Maximum monthly payment per participant",
+          "required": "not documented",
+          "rule": "Settable; exact field label not documented",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "ul, li 3", "quote": "You can also set maximum monthly and yearly payment amounts per participant" }]
+        },
+        {
+          "name": "Maximum yearly payment per participant",
+          "required": "not documented",
+          "rule": "Settable; exact field label not documented",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "ul, li 3", "quote": "maximum monthly and yearly payment amounts per participant" }]
+        },
+        {
+          "name": "Payment reduction for non-performance",
+          "required": "not documented",
+          "rule": "Amount of payment reduction for non-performance; exact field label not documented",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "ul, li 3", "quote": "an amount of payment reduction for non-performance" }]
+        }
+      ],
+      "evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "body, p 1", "quote": "Flex doesn't use settlement determinants" },
+        { "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "body, p 1", "quote": "an efficient mechanism for passing parameters to the AutoGrid Professional Services team for custom settlement scripts" }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "edit-settlement-determinant-field",
+      "name": "Edit a settlement determinant field",
+      "variants": { "ui": "classic" },
+      "operates_on": ["settlement-determinants-page"],
+      "creates": [],
+      "ui_path": "Programs > Options > Settlement Determinants (menu path not documented in this topic)",
+      "steps": [
+        "Hover over the field (Flex opens fields for editing on hover)",
+        "Click the Edit icon to edit the field"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "body, p 1", "quote": "Flex opens fields for editing when you hover over them." },
+        { "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "body, p 1", "quote": "Click the Edit icon to edit the field" }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Flex does not use settlement determinants; values are only stored for settlement calculations / custom scripts",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/options/settle_det.dita", "locator": "body, p 1", "quote": "Flex doesn't use settlement determinants" }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    "Source shortdesc contains the typo 'ettlement Determinants page'.",
+    "Required/optional, units, allowed values, and field labels for maximum payments and non-performance reduction are not documented.",
+    "Topic says fields open for editing on hover and also to click the Edit icon; save behavior not documented."
+  ]
+}

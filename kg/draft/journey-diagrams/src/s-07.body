@@ -36,3 +36,5 @@ q4 -.-> buy
 hlp["Stage 7c: customer help topic adds<br/>vendor sign-in credentials needed for most device workflows<br/>device categories only: thermostats, EVs, EV chargers<br/>a device the utility does not approve is removed with an email<br/>Buy Devices may not appear in some environments; automatic enrollment after purchase not confirmed"]:::note
 hlp -.- dev
 hlp -.- buy
+eng["Post-stage-8 (Dec 4): Engagement release notes, Oct 2026<br/>FlexSaver: simpler enrollment journey on the landing page; simpler My Wallet (Earnings and Savings sections removed)<br/>no steps given; applies to FlexPlus? not documented<br/>Marketplace page never names FlexSaver"]:::note
+eng -.- start

@@ -1,0 +1,59 @@
+---
+title: "CL-EVT-02 · Schedule, reschedule or delete an ad hoc notification for an event in the classic UI"
+---
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#64748b"},"flowchart":{"htmlLabels":true,"curve":"basis","wrappingWidth":380,"nodeSpacing":35,"rankSpacing":50}}}%%
+flowchart TD
+start(["Start"]):::start
+note0["Classic UI variant<br/>Classic Flex UI (UI only no API named in the sources)<br/>FlexPlus counterpart: None found: a text search of the FlexPlus journey pages (evt-01..evt-09) finds no 'ad hoc' notification procedure. Nearest: EVT-05 (manage events),...<br/>Confidence: High for the create steps (eleven numbered steps quoted) Low for reschedule/delete (no sub-steps documented)"]:::note
+start --> note0
+pre["Preconditions<br/>An already-scheduled event in the pending or active state. Stated, high. adhoc<br/>At least one messaging template available (implied, medium). adhoc. Where templates come from: see CL-EVT-04<br/>Role permitted to send ad hoc notifications: not documented<br/>Fields (adhoc entity): Messaging template (required: not documented), Email Notification section (optional..."]:::pre
+note0 --> pre
+d1{"Which path?"}:::dec
+pre --> d1
+g0s0["1. Go to the Events tab of a program<br/>Programs › program › Events tab"]:::ui
+d1 -->|schedule stated in adhoc, numbered...| g0s0
+g0s1["2. Identify an already-scheduled event in the pending or active state<br/>Events tab"]:::ui
+g0s0 --> g0s1
+g0s2["3. Click the drop-down menu next to the event name<br/>Events tab"]:::ui
+g0s1 --> g0s2
+g0s3["4. Click Schedule Ad-hoc notification the Schedule Ad-hoc Notification window opens<br/>drop-down menu"]:::ui
+g0s2 --> g0s3
+g0s4["5. In the Messaging template menu, select an available template<br/>window"]:::ui
+g0s3 --> g0s4
+g0s5["6. Make additional changes in the Email Notification section, if required<br/>window"]:::ui
+g0s4 --> g0s5
+g0s6["7. Specify notification time and date in the Notification Date/Time section<br/>window"]:::ui
+g0s5 --> g0s6
+g0s7["8. Click Next a confirmation screen appears<br/>window"]:::ui
+g0s6 --> g0s7
+g0s8["9. Click Preview to preview the email message<br/>confirmation screen"]:::ui
+g0s7 --> g0s8
+g0s9["10. Click Back<br/>preview"]:::ui
+g0s8 --> g0s9
+g0s10["11. Click Save the notification is scheduled<br/>confirmation screen"]:::ui
+g0s9 --> g0s10
+g1s0["1. Open the drop-down menu next to the event name for which the notification is scheduled"]:::ui
+d1 -->|reschedule or delete| g1s0
+g1s1["2. Choose reschedule or delete<br/>Menu item labels and sub-steps: not documented"]:::ui
+g1s0 --> g1s1
+done["Outcomes<br/>(step 11)<br/>Changes made to a template are saved as a new message template, and appear as Ad-hoc Notification templates...<br/>How a user verifies delivery of the notification afterwards: not documented"]:::done
+g0s10 --> done
+g1s1 --> done
+con["Constraints<br/>Only pending or active events, until the event ends (adhoc shortdesc, quoted above)<br/>Preview is email only"]:::note
+con -.- done
+diff["Classic vs FlexPlus (both kept)<br/>Ad hoc notification: Documented (above) / No matching procedure found on the FlexPlus...<br/>Entry point: Events tab, drop-down menu next to the event... / Not documented"]:::ref
+diff -.- done
+q1["Open question 1: CLQ-307 to CLQ-310 in gaps-section-3.md. From the extraction: step 6 says changes in 'these sections' save a new template, but only the Email Notification section is named, so whether SMS/IVR sections exist is not documented reschedule/delete steps and whether a notification can be rescheduled..."]:::q
+q1 -.-> done
+classDef start fill:#1e293b,stroke:#1e293b,color:#fff
+classDef step fill:#fff,stroke:#475569,color:#0f172a
+classDef ui fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+classDef api fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+classDef pre fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+classDef dec fill:#fef9c3,stroke:#a16207,color:#0f172a
+classDef done fill:#dcfce7,stroke:#15803d,color:#0f172a
+classDef ref fill:#e2e8f0,stroke:#64748b,color:#0f172a
+classDef note fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+classDef gap fill:#ffedd5,stroke:#c2410c,stroke-dasharray:5 4,color:#0f172a
+classDef q fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+classDef stop fill:#fecaca,stroke:#b91c1c,color:#0f172a

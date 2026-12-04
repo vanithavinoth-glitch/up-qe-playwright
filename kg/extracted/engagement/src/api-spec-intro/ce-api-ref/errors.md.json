@@ -1,0 +1,78 @@
+{
+  "source": "src/api-spec-intro/ce-api-ref/errors.md",
+  "title": "Errors",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "http-status-code",
+      "fields": [
+        {
+          "name": "Status Code",
+          "required": null,
+          "type": "integer",
+          "rule": "200 range successful; 400 range user error; 500 range Uplight error.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Errors, rule of thumb", "quote": "Codes in the 400 range indicate a user error." }]
+        },
+        {
+          "name": "Message",
+          "required": null,
+          "type": "string",
+          "rule": "Short status text such as OK, Bad Request, Not Found, Server Error.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "HTTP Status Codes table", "quote": "| 500 | Server Error |" }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "interpret-api-errors",
+      "name": "Interpret HTTP status codes returned by the Uplight API",
+      "api_path": null,
+      "operates_on": ["http-status-code"],
+      "creates": [],
+      "steps": [
+        "Check the HTTP status code of the API response",
+        "Treat 200-range as success, 400-range as user error and 500-range as Uplight error"
+      ],
+      "steps_evidence": [
+        { "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Errors", "quote": "All of our endpoints use HTTP status codes to report on API usage Errors." },
+        { "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Errors, rule of thumb", "quote": "Codes in the 500 range indicate an Uplight error." }
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Only 200, 400, 404 and 500 are listed as currently supported codes.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "HTTP Status Codes currently supported by the Uplight API", "quote": "HTTP Status Codes currently supported by the Uplight API" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "code": 200,
+          "meaning": "OK: The API request was successful.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Status table, 200 row", "quote": "The API request was successful" }]
+        },
+        {
+          "code": 400,
+          "meaning": "Bad Request: invalid request, e.g. missing or invalid parameters, incorrect data format, or unsupported request methods.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Status table, 400 row", "quote": "such as missing or invalid parameters, incorrect data format, or unsupported request methods" }]
+        },
+        {
+          "code": 404,
+          "meaning": "Not Found: incorrect endpoint URL or the requested resource does not exist.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Status table, 404 row", "quote": "if you used an incorrect endpoint URL or the specific Resource you requested doesn't exist" }]
+        },
+        {
+          "code": 500,
+          "meaning": "Server Error: unexpected server-side error while processing the request.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/errors.md", "locator": "Status table, 500 row", "quote": "An unexpected error occurred on the server side while processing your request." }]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Error response body format (fields, error codes beyond HTTP status) is not documented.",
+    "Compared with ul-api-ref/api-errors.md: status codes and meanings are the same; the 400 row text here starts 'The API request was invalid' while the Uplight platform page starts lowercase 'the API request was invalid'. Not resolved.",
+    "No 401, 403, 429 or other codes are documented, although authentication is required; whether they occur is not documented."
+  ]
+}

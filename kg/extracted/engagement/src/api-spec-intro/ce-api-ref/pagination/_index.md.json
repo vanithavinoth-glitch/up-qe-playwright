@@ -1,0 +1,54 @@
+{
+  "source": "src/api-spec-intro/ce-api-ref/pagination/_index.md",
+  "title": "Pagination",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "pagination-style",
+      "fields": [
+        {
+          "name": "Page-Based Pagination",
+          "required": null,
+          "type": "pagination style",
+          "rule": "One of the two styles supported by endpoints dealing with potentially large datasets.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/_index.md", "locator": "Pagination", "quote": "will support either Page-Based Pagination or Cursor-Based Pagination" }]
+        },
+        {
+          "name": "Cursor-Based Pagination",
+          "required": null,
+          "type": "pagination style",
+          "rule": "One of the two styles supported by endpoints dealing with potentially large datasets.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/_index.md", "locator": "Pagination", "quote": "will support either Page-Based Pagination or Cursor-Based Pagination" }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "choose-pagination-style",
+      "name": "Retrieve large datasets in chunks using pagination",
+      "api_path": null,
+      "operates_on": ["pagination-style"],
+      "creates": [],
+      "steps": [
+        "Use the pagination style (page-based or cursor-based) that the endpoint supports to retrieve data in manageable chunks"
+      ],
+      "steps_evidence": [
+        { "file": "src/api-spec-intro/ce-api-ref/pagination/_index.md", "locator": "Pagination", "quote": "Pagination allows you to retrieve data in manageable chunks" }
+      ],
+      "parameters": [],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Each endpoint dealing with potentially large datasets supports one of the two styles (either/or).",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/pagination/_index.md", "locator": "Pagination", "quote": "Customer Engagement endpoints dealing with potentially large datasets will support either" }]
+        }
+      ],
+      "outcomes": []
+    }
+  ],
+  "open_questions": [
+    "Which endpoints use page-based and which use cursor-based pagination is not documented.",
+    "Compared with ul-api-ref/pagination/_index.md: identical except 'Customer Engagement API/endpoints' here vs 'Uplight API/endpoints'. Links point to docs.uplight.com in both. Not resolved."
+  ]
+}

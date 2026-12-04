@@ -1,0 +1,190 @@
+{
+  "source": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md",
+  "title": "Dashboard",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "dashboard",
+      "fields": [
+        {
+          "name": "purpose",
+          "required": null,
+          "rule": "High-level insights into an account's recently completed billing period",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "# Dashboard", "quote": "high-level insights into an account" }
+          ]
+        },
+        {
+          "name": "position in portal",
+          "required": null,
+          "rule": "First page the user sees on login; allows quick navigation to other features",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "# Dashboard", "quote": "The Dashboard is the first page the user sees when they log into the tool." },
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "# Dashboard", "quote": "allows for quick navigation to jump to various features" }
+          ]
+        },
+        {
+          "name": "account details shown",
+          "required": null,
+          "rule": "Account number and address of usage",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "# Dashboard", "quote": "It shows account details including account number and address of usage." }
+          ]
+        },
+        {
+          "name": "billing period displayed (interval data accounts)",
+          "required": null,
+          "rule": "Last completed (at least 80%) bill period",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Tip", "quote": "Interval data accounts show the last completed (at least 80%) bill period." }
+          ]
+        },
+        {
+          "name": "billing period displayed (bill-only accounts)",
+          "required": null,
+          "rule": "Last 12 months",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Tip", "quote": "Bill-only accounts display the last 12 months." }
+          ]
+        },
+        {
+          "name": "graph hover",
+          "required": null,
+          "rule": "User can hover over any graph point for detailed information for a date",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Tip", "quote": "Your user can hover over any point on the graphs to see detailed information for a given date." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-selector",
+      "fields": [
+        {
+          "name": "display condition",
+          "required": null,
+          "rule": "Appears when multiple Service Locations are attached to an account; toggles between Service Locations",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "# Dashboard", "quote": "If multiple Service Locations are attached to an account, then an account selector will appear to toggle between each Service Location" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expense-stats",
+      "fields": [
+        {
+          "name": "purpose",
+          "required": null,
+          "rule": "At-a-glance insight into an account's recently completed billing period",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats", "quote": "Expense stats provide insight at a glance into an account" }
+          ]
+        },
+        {
+          "name": "placement",
+          "required": null,
+          "rule": "Stat boxes shown on the dashboard above the energy tracking report for a location with interval data",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats", "quote": "displayed on the dashboard above the energy tracking report for a location with interval data" }
+          ]
+        },
+        {
+          "name": "data basis",
+          "required": null,
+          "rule": "Most recent bill period, or the current period if over 80% complete",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats", "quote": "based on data from the most recent bill period or the current period if the period is over 80% complete" }
+          ]
+        },
+        {
+          "name": "Average daily spend",
+          "required": null,
+          "rule": "Bill cost divided by the number of days in the bill period",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats > Average daily spend", "quote": "Average daily spend is based on the bill cost divided by the number of days in the bill period" }
+          ]
+        },
+        {
+          "name": "Highest usage (kWh) day",
+          "required": null,
+          "rule": "Day of week with highest average usage; multiple days shown if averages are equal",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats > Highest usage (kWh) day", "quote": "The day with the highest average usage is displayed. Multiple days will display if the average is the same." }
+          ]
+        },
+        {
+          "name": "Highest usage (kWh) Period",
+          "required": null,
+          "rule": "Three-hour period with highest average usage; multiple periods shown if averages are equal",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats > Highest usage (kWh) Period", "quote": "summing the usage from each three-hour period" },
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats > Highest usage (kWh) Period", "quote": "Multiple time periods will be displayed if the average is the same." }
+          ]
+        },
+        {
+          "name": "Carbon Emissions",
+          "required": false,
+          "rule": "Scope 2 emissions information using an Emissions Factor provided by the utility; formula: CO2 EF X Total Billed Electric Usage X CO2 GWP",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats > Carbon Emissions", "quote": "information about their Scope 2 emissions" },
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "## Expense stats > Carbon Emissions", "quote": "CO2 EF X Total Billed Electric Usage X CO2 GWP" }
+          ]
+        },
+        {
+          "name": "Carbon Emissions configuration",
+          "required": null,
+          "allowed": ["Visible", "Hidden"],
+          "rule": "Carbon Emissions is optional and can be hidden on the stat box; how the option is set is not documented",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Expense Tips / Carbon Emissions Configuration", "quote": "Carbon Emissions is optional and will be hidden on the stat box" },
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Carbon Emissions Configuration", "quote": "Carbon Emissions Configuration Options are:" }
+          ]
+        },
+        {
+          "name": "Carbon Emissions tooltip",
+          "required": null,
+          "rule": "Users can hover over an icon in 'Carbon emissions' for more information",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Expense Tips", "quote": "in ‘Carbon emissions’ for more information on the statistic" }
+          ]
+        },
+        {
+          "name": "data requirement: interval data",
+          "required": true,
+          "rule": "The account must have interval data",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Expense Data Requirements", "quote": "The Account must have interval data." }
+          ]
+        },
+        {
+          "name": "data requirement: Emissions Factors by zipcode",
+          "required": true,
+          "rule": "Required from the Client for Carbon Emissions",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Expense Data Requirements", "quote": "requires additional data from Client" },
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Expense Data Requirements", "quote": "Emissions Factors by zipcode" }
+          ]
+        },
+        {
+          "name": "data requirement: Global Warming Potential",
+          "required": true,
+          "rule": "Required from the Client for Carbon Emissions",
+          "evidence": [
+            { "file": "src/ce-docs/cust_portal_widget/bcs/bcs-features/dashboard.md", "locator": "Expense Data Requirements", "quote": "Global Warming Potential" }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "The page documents no step-by-step procedures, so no tasks are extracted; how Carbon Emissions is set to Visible or Hidden (who configures it and where) is not documented.",
+    "The page says expense stat boxes appear for a location with interval data, and the Tip says bill-only accounts display the last 12 months; whether expense stats appear for bill-only accounts is not documented.",
+    "The numbered list under Expense stats begins at '3. What it Looks like' with an image reference, with no items 1 and 2; the list numbering appears broken.",
+    "The Highest usage (kWh) day description is internally unclear: it describes summing usage per weekday and dividing by the number of times the weekday occurs 'the averaging the total usage'; exact calculation is not resolved here.",
+    "The Highest usage period example gives 'three-hour period (12 AM to 3 AM, 1 AM to 4 AM, etc)'; the page does not say whether periods overlap by design.",
+    "The page mentions an interval-data threshold of 'at least 80%' and 'over 80% complete'; the page does not state whether these are the same rule.",
+    "Page contains unresolved image references ('What it Looks like' and an icon for the Carbon emissions hover) whose targets are not defined in the page; their content is not documented."
+  ]
+}

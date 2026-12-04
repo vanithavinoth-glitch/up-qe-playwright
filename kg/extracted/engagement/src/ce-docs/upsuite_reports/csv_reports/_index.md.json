@@ -1,0 +1,42 @@
+{
+  "source": "src/ce-docs/upsuite_reports/csv_reports/_index.md",
+  "title": "CSV reports",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "application-activity-report",
+      "fields": [
+        { "name": "Purpose", "rule": "Tracks the end-to-end lifecycle and status of enrollment applications, including approvals, rejections, and fulfillment.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Intro list, Application Activity Report", "quote": "Tracks the end-to-end lifecycle and status of enrollment applications, including approvals, rejections, and fulfillment." }] }
+      ],
+      "note": "Detailed columns are in application_activity.md."
+    },
+    {
+      "id": "enrollment-report",
+      "fields": [
+        { "name": "Purpose", "rule": "Tracks verified active and historical program participation, unenrollments, and device-level statuses across customer locations.", "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Intro list, Enrollment Report", "quote": "Tracks verified active and historical program participation, unenrollments, and device-level statuses across customer locations." }] }
+      ],
+      "note": "Detailed columns are in enrollment_csv_report.md."
+    },
+    {
+      "id": "csv-report-delivery-parameters",
+      "fields": [
+        { "name": "File Format", "rule": "Comma-Separated Values (.csv)", "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Report Delivery table", "quote": "Comma-Separated Values (.csv)" }] },
+        { "name": "File Structure", "rule": "Full master snapshot (Daily)", "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Report Delivery table", "quote": "Full master snapshot (Daily)" }] },
+        { "name": "Delivery Method", "rule": "Secure File Transfer Protocol (SFTP)", "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Report Delivery table", "quote": "Secure File Transfer Protocol (SFTP)" }] },
+        { "name": "Delivery Cadence", "rule": "Daily automated delivery", "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Report Delivery table", "quote": "Daily automated delivery" }] }
+      ],
+      "note": "Delivery times are in Coordinated Universal Time (UTC).",
+      "evidence": [{ "file": "src/ce-docs/upsuite_reports/csv_reports/_index.md", "locator": "Intro", "quote": "Delivery times are in Coordinated Universal Time" }]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "No documented procedures in this topic, so no tasks are extracted; access request steps appear only in the two child report topics.",
+    "Markdown twin vs DITA twin (src/xmlsrc/upsuite_reports/csv_reports/_index.dita): body text is identical after normalisation; the DITA source additionally carries the metadata label 'Flex' with weight 90, which the Markdown front matter does not.",
+    "The Enrollment Report bullet is not rendered as its own list item in the Markdown (it appears as an indented paragraph under the Application Activity Report bullet), so it may be a formatting defect.",
+    "Says 'Uplight delivers most reports to your secure file transfer (SFTP) folder'; which CSV reports (if any) are not delivered via SFTP is not documented, and the table lists SFTP as the delivery method for all.",
+    "Delivery times are not given in this topic; the child topics give 09:00-10:00 UTC (application activity) and 14:00-16:00 UTC (enrollment).",
+    "Who may download or access the SFTP folder is not documented in this topic.",
+    "Only two reports are listed under 'The following CSV reports are available'; whether other CSV reports exist is not documented."
+  ]
+}

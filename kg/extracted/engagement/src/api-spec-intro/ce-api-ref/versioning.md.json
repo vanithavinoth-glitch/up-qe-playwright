@@ -1,0 +1,56 @@
+{
+  "source": "src/api-spec-intro/ce-api-ref/versioning.md",
+  "title": "Versioning",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "api-version",
+      "fields": [
+        {
+          "name": "Accept",
+          "required": null,
+          "type": "header",
+          "rule": "Request the version through the Accept header using application/vnd.uplight+json;version=v1-beta.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/versioning.md", "locator": "Versioning", "quote": "application/vnd.uplight+json;version=v1-beta" }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "request-api-version",
+      "name": "Request the Customer Engagement API version via the Accept header",
+      "api_path": null,
+      "operates_on": ["api-version"],
+      "creates": [],
+      "steps": [
+        "Set the Accept header to application/vnd.uplight+json;version=v1-beta"
+      ],
+      "steps_evidence": [
+        { "file": "src/api-spec-intro/ce-api-ref/versioning.md", "locator": "Versioning", "quote": "You will be able to request this version through the Accept header, using the following format:" }
+      ],
+      "parameters": [
+        {
+          "name": "Accept",
+          "in": "header",
+          "required": null,
+          "type": "string",
+          "description": "Format application/vnd.uplight+json;version=v1-beta; required status not documented.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/versioning.md", "locator": "Versioning", "quote": "application/vnd.uplight+json;version=v1-beta" }]
+        }
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "The Customer Engagement API is currently in v1-beta.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/versioning.md", "locator": "Versioning heading", "quote": "The Customer Engagement API is currently in v1-beta" }]
+        }
+      ],
+      "outcomes": []
+    }
+  ],
+  "open_questions": [
+    "Compared with ul-api-ref/versioning.md: same version v1-beta and same Accept format; this page says 'Customer Engagement API', the Uplight platform page says 'Uplight API'. Not resolved.",
+    "Behavior when the Accept header is omitted, and any other supported versions, are not documented."
+  ]
+}

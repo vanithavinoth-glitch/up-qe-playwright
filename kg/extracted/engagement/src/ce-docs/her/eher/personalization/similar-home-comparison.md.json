@@ -1,0 +1,145 @@
+{
+  "source": "src/ce-docs/her/eher/personalization/similar-home-comparison.md",
+  "title": "Similar Home Comparison",
+  "variants": { "ui": "unknown", "area": "engagement" },
+  "entities": [
+    {
+      "id": "module-similar-home-comparison",
+      "description": "Dynamic text accompanying the 'How am I doing?' chart (Similar Home Comparison), comparing customer usage to similar and efficient homes",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Similar Home Comparison", "quote": "accompanies the “How am I doing?” chart (aka Similar Home Comparison)" },
+        { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Similar Home Comparison", "quote": "This text will be selected according to the customer’s recent and historical energy use." }
+      ],
+      "fields": [
+        {
+          "name": "data requirement: customer usage",
+          "required": "not documented",
+          "rule": "Customer's recent and historical energy use, compared with average-home and efficient-home usage",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Similar Home Comparison", "quote": "compares the customer’s usage to that of similar and efficient homes" }
+          ]
+        },
+        {
+          "name": "average-home cost buffer / efficient-home cost buffer",
+          "required": "not documented",
+          "rule": "Usage ranges close to, but not exactly, the average or efficient home; within the buffer counts as similar",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel", "quote": "usage ranges that are not exactly the same as the average or efficient home, but are close" }
+          ]
+        },
+        {
+          "name": "average home graphic",
+          "required": false,
+          "rule": "Not shown when customer does better than an average home; can be turned back on",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel (Note)", "quote": "the average home graphic is not shown" },
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Dual fuel (Note)", "quote": "it can be turned back on if that's preferred" }
+          ]
+        },
+        {
+          "name": "editable text",
+          "required": false,
+          "rule": "Only text in square brackets should be changed; other changes can't be validated by Uplight testing; max recommended ~200 characters (Mark OT font)",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel", "quote": "only change the text in square brackets" },
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel", "quote": "Max recommended character count: ~200" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "similar-home-single-fuel-selection",
+      "description": "Single fuel (electric-only or gas-only) selection rules; five use cases, one text each",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel (electric-only or gas-only)", "quote": "The “Definition” column shows the logic condition (or key) that will result in the selection of the associated text" }
+      ],
+      "fields": [
+        {
+          "name": "More Than Average",
+          "required": "not documented",
+          "rule": "Consumption more than average home + avg-home cost buffer",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel table, More Than Average", "quote": "consumption is more than the average home + avg-home cost buffer." }
+          ]
+        },
+        {
+          "name": "Comparable To Average",
+          "required": "not documented",
+          "rule": "Consumption more than average home and less than average home + avg-home cost buffer",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel table, Comparable To Average", "quote": "consumption is more than average home and less than the average home + avg-home cost buffer." }
+          ]
+        },
+        {
+          "name": "More Than Efficient (but Less Than Average)",
+          "required": "not documented",
+          "rule": "Consumption less than average + avg-home buffer, but more than efficient + efficient-home cost buffer",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel table, More Than Efficient", "quote": "consumption is less than average + avg-home buffer, but more than efficient + efficient-home cost buffer." }
+          ]
+        },
+        {
+          "name": "Comparable To Efficient",
+          "required": "not documented",
+          "rule": "Consumption less than average + avg-home cost buffer, more than efficient homes, and less than efficient + efficient-home cost buffer",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel table, Comparable To Efficient", "quote": "consumption is less than average + avg-home cost buffer, more than efficient homes, and less than efficient + efficient-home cost buffer." }
+          ]
+        },
+        {
+          "name": "Less Than Efficient",
+          "required": "not documented",
+          "rule": "Consumption less than efficient homes + efficient-home buffer",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Single fuel table, Less Than Efficient", "quote": "consumption is less than efficient homes + efficient-home buffer." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "similar-home-dual-fuel-selection",
+      "description": "Dual fuel (electric + gas) selection: 5 electric use cases x 5 gas use cases = 25 text variants",
+      "evidence": [
+        { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Dual fuel (electric and gas)", "quote": "explains the logic condition in more common terms that will result in selection of the associated text." }
+      ],
+      "fields": [
+        {
+          "name": "Electric use case",
+          "required": "not documented",
+          "allowed": ["More Than Average", "Comparable to Average", "More Than Efficient (but Less Than Average)", "Comparable to Efficient", "Less Than Efficient"],
+          "rule": "One of five use cases; combined with gas use case to select the text",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Dual fuel table", "quote": "Electric use case" }
+          ]
+        },
+        {
+          "name": "Gas use case",
+          "required": "not documented",
+          "allowed": ["More Than Average", "Comparable to Average", "More Than Efficient", "Comparable To Efficient", "Less Than Efficient"],
+          "rule": "One of five use cases; combined with electric use case to select the text",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Dual fuel table", "quote": "Gas use case" }
+          ]
+        },
+        {
+          "name": "Text to display (example: More Than Average / More Than Average)",
+          "required": "not documented",
+          "rule": "Text per combination is listed in the source table; $XX is a cost placeholder",
+          "evidence": [
+            { "file": "src/ce-docs/her/eher/personalization/similar-home-comparison.md", "locator": "Dual fuel table, row 1", "quote": "and your gas use was also higher than average." }
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [],
+  "open_questions": [
+    "The dual fuel table has 'Electric use case' and 'Gas use case' columns but no Definition column; whether the single-fuel definitions and buffers apply per fuel is not documented.",
+    "Values of the average-home and efficient-home cost buffers, and how they are configured, are not documented.",
+    "Single-fuel 'Comparable To Average' definition ('more than average home and less than the average home + buffer') while its text says the customer spent more than the most efficient homes; the relationship between definition and displayed text is not explained.",
+    "How the average home graphic is 'turned back on' (setting, who changes it) is not documented.",
+    "The ~200 character limit assumes 'Mark OT' font; the global configuration page recommends Arial and does not mention Mark OT.",
+    "Page covers wording selection only; the underlying 'similar homes' group data is described in eher/_index.md, not here.",
+    "No ordered configuration procedure or prerequisites documented; tasks left empty."
+  ]
+}

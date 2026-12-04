@@ -1,0 +1,110 @@
+{
+ "source": "ag-docs/help-center/docs/prog/options/analytics/analytics.ditamap",
+ "title": "analytics.ditamap",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "generated-site",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 5,
+ "href_count": 5,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "_index.md",
+   "line": 7
+  },
+  {
+   "index": 1,
+   "href": "baselines.md",
+   "line": 8
+  },
+  {
+   "index": 2,
+   "href": "resource_capacity.md",
+   "line": 9
+  },
+  {
+   "index": 3,
+   "href": "mnv_data.md",
+   "line": 10
+  },
+  {
+   "index": 4,
+   "href": "forecast-baseline.md",
+   "line": 11
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "_index.md",
+   "format": "markdown",
+   "otherprops": "82",
+   "line": 7,
+   "target": "ag-docs/help-center/docs/prog/options/analytics/_index.md",
+   "target_exists": false
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "baselines.md",
+   "format": "markdown",
+   "otherprops": "83",
+   "line": 8,
+   "target": "ag-docs/help-center/docs/prog/options/analytics/baselines.md",
+   "target_exists": false
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "resource_capacity.md",
+   "format": "markdown",
+   "otherprops": "84",
+   "line": 9,
+   "target": "ag-docs/help-center/docs/prog/options/analytics/resource_capacity.md",
+   "target_exists": false
+  },
+  {
+   "index": 3,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "mnv_data.md",
+   "format": "markdown",
+   "otherprops": "85",
+   "line": 10,
+   "target": "ag-docs/help-center/docs/prog/options/analytics/mnv_data.md",
+   "target_exists": false
+  },
+  {
+   "index": 4,
+   "tag": "topicref",
+   "parent": 0,
+   "depth": 1,
+   "href": "forecast-baseline.md",
+   "format": "markdown",
+   "otherprops": "86",
+   "line": 11,
+   "target": "ag-docs/help-center/docs/prog/options/analytics/forecast-baseline.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): _index.md (line 7)",
+  "broken reference (target not found in documentation/): baselines.md (line 8)",
+  "broken reference (target not found in documentation/): resource_capacity.md (line 9)",
+  "broken reference (target not found in documentation/): mnv_data.md (line 10)",
+  "broken reference (target not found in documentation/): forecast-baseline.md (line 11)"
+ ],
+ "href_attr_regex_count": 5
+}

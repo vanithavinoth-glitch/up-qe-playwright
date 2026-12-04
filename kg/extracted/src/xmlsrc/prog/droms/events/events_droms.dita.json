@@ -1,0 +1,215 @@
+{
+  "source": "src/xmlsrc/prog/droms/events/events_droms.dita",
+  "title": "Events tab",
+  "variants": { "ui": "classic" },
+  "entities": [
+    {
+      "id": "program",
+      "fields": [],
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "From the Programs tab, click any listed program to display the" }]
+    },
+    {
+      "id": "event",
+      "fields": [
+        { "name": "Event status (section)", "required": "not documented", "allowed": ["Active", "Pending", "Idle", "Past"],
+          "rule": "Status determines the color-coded section in which the event appears (Active green, Pending yellow, Idle blue, Past gray)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections", "quote": "Its current status determines where it appears on the" }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections", "quote": "list events according to their current status" }]
+    },
+    {
+      "id": "event-list-columns",
+      "fields": [
+        { "name": "not documented (column 1)", "required": "not documented", "rule": "Date and time notifications were sent to affected participants",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, bullet 1", "quote": "The date and time at which notifications were sent to affected participants" }] },
+        { "name": "not documented (column 2)", "required": "not documented", "rule": "Date and time the event began",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, bullet 2", "quote": "The date and time at which the event began" }] },
+        { "name": "not documented (column 3)", "required": "not documented", "rule": "Date and time the event was scheduled to end",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, bullet 3", "quote": "The date and time at which the event was scheduled to end" }] },
+        { "name": "Modification Date/Time", "required": "not documented", "rule": "Date and time the event was modified, if applicable; sortable in ascending order only",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, bullet 4 and sort paragraph", "quote": "The date and time at which the event was modified, if applicable" }] },
+        { "name": "not documented (column 5)", "required": "not documented", "rule": "Person who last modified the event template; otherwise the person who created the event",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, bullet 5", "quote": "The person who last modified the event template." }] },
+        { "name": "Target Resources", "required": "not documented", "rule": "Resources affected by the event; column hidden when the program cannot target resources or groups",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, last paragraph", "quote": "Flex does not display the Target Resources column." }] },
+        { "name": "not documented (column 7)", "required": "not documented", "rule": "Groups affected by the event, if any",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, bullet 7", "quote": "The groups affected by the event, if any" }] }
+      ],
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "The column headings across the top of the event display:" }]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "view-events-tab-classic",
+      "name": "View and sort a program's events in the Events tab (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["program", "event"],
+      "creates": [],
+      "ui_path": "Programs > <program> > Events tab",
+      "steps": [
+        "From the Programs tab, click any listed program to display the Events tab",
+        "Review the Active, Pending, Idle and Past Events sections (color-coded)",
+        "Click the link for a listed event to see a report of that event's results",
+        "Click the arrows next to the date/time columns to sort ascending or descending"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "From the Programs tab, click any listed program to display the" },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "Column headings apply to the Active Events, Pending Events, Idle Events, and Past Events sections of the page." },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "Click the link for any listed event to see a report of that event's results." },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "Click the arrows next to the date/time columns to sort listings by ascending (1-9) or descending (9-1) order" }
+      ],
+      "preconditions": [
+        {
+          "needs": "program-exists",
+          "basis": "implied",
+          "confidence": "medium",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "click any listed program to display the" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Modification Date/Time column sorts in ascending order only",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "The Modification Date/Time column only allows a sort in ascending order." }]
+        },
+        {
+          "text": "Active events (green): can modify End Date/Time or cancel",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Active", "quote": "You can modify the End Date/Time or cancel the event." }]
+        },
+        {
+          "text": "Pending events (yellow): can modify Start and End Date/Time values or cancel; rescheduling notifications sent when Event Rescheduling Time on Notification tab is selected",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Pending", "quote": "You can modify the Start Date/Time and End Date/Time values, or you can cancel the event." },
+            { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Pending", "quote": "Event Rescheduling Time on Notification tab is selected" }
+          ]
+        },
+        {
+          "text": "Idle events (blue): can modify Notification, Start and End Date/Time, or delete",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Idle", "quote": "You can modify the Notification Date/Time" },
+            { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Idle", "quote": "You can also delete the event." }
+          ]
+        },
+        {
+          "text": "Program Manager can delete a scheduled event only until the notification time; afterwards the event can be canceled or rescheduled",
+          "evidence": [
+            { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "The Program Manager can delete a scheduled event up until the notification time." },
+            { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "After the notification time, the event can be canceled or rescheduled." }
+          ]
+        },
+        {
+          "text": "Deleted events have no load-reduction data; canceled-after-active events have actual performance data",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "While deleted events have no load-reduction data, actual performance data is available for events that were canceled after becoming active." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "Flex notifies program participants automatically at the scheduled notification time in the program time zone, per their preferences",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "Flex notifies program participants automatically at the scheduled notification time within the program time zone" }]
+        },
+        {
+          "text": "Event color code on the Dashboard changes to reflect its event status",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections", "quote": "Its color code on the Dashboard changes to reflect its event status." }]
+        },
+        {
+          "text": "Flex keeps a record of past events and actual load reduction, including deleted or canceled events",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Body", "quote": "Flex keeps a record of past events and the actual load-reduction achieved." }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "export-past-events-log-classic",
+      "name": "Export the Past Events log to a spreadsheet (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Programs > <program> > Events tab > Past Events section > Export",
+      "steps": [
+        "Go to the gray Past Events section of the Events tab",
+        "Page through the log using the buttons on the left, if needed",
+        "Click the Export button on the right",
+        "In the dialog box, navigate to the directory for your export file"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "The gray section of the Events tab lists prior events, including those that were completed, canceled, or deleted." },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "Page through the log using the buttons on the left" },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "export the log to a spreadsheet by clicking the Export button on the right" },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "Flex displays a dialog box through which you can navigate to the appropriate directory for your export file." }
+      ],
+      "preconditions": [
+        {
+          "needs": "past-events-exist",
+          "basis": "implied",
+          "confidence": "low",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "lists prior events, including those that were completed, canceled, or deleted" }]
+        }
+      ],
+      "constraints": [],
+      "outcomes": [
+        {
+          "text": "Past events log exported to a spreadsheet file (format not stated here)",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "export the log to a spreadsheet" }]
+        }
+      ],
+      "api_ops": []
+    },
+    {
+      "id": "generate-post-event-notifications-via-tool-icon-classic",
+      "name": "Generate post-event notifications from the tool icon of a completed past event (classic Flex UI)",
+      "variants": { "ui": "classic" },
+      "operates_on": ["event"],
+      "creates": [],
+      "ui_path": "Programs > <program> > Events tab > Past Events section > tool icon next to Event Identifier",
+      "steps": [
+        "In the Past Events section, find a completed event that shows a tool icon next to its Event Identifier",
+        "Click the tool icon to generate post-event notifications"
+      ],
+      "step_evidence": [
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "For completed past events, Flex displays a tool icon next to the" },
+        { "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "Click the tool icon to generate post-event notifications." }
+      ],
+      "preconditions": [
+        {
+          "needs": "completed-event-with-post-notification-messaging-template-configured",
+          "basis": "stated",
+          "confidence": "high",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "if the post-notification messaging template is configured for the event" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Tool icon is not shown for canceled or deleted events",
+          "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events, NOTE", "quote": "The tool icon does not appear for the canceled or deleted events." }]
+        }
+      ],
+      "outcomes": [],
+      "api_ops": []
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Column name is 'Target Resources' here but 'Targeted Resources' in event_reporting.dita and postevent.dita; not resolved.",
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings, last paragraph", "quote": "Flex does not display the Target Resources column." }]
+    },
+    {
+      "question": "Pending events are described here as ones for which Flex has already sent notifications and dispatch signals; the shared event-stages snippet conref'd by postevent.dita (_dita_resources/event_snippets.dita) describes Pending as having no notifications sent yet. Not resolved.",
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Pending", "quote": "events for which Flex has sent notifications to participants and dispatch signals to devices, where applicable" }]
+    },
+    {
+      "question": "Column headings are described only as descriptions; the exact heading labels (except Modification Date/Time and Target Resources) are not documented. Event Identifier is referenced elsewhere in the topic.",
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "The column headings across the top of the event display:" }]
+    },
+    {
+      "question": "The sentence 'Click the link for any listed event to see a report of that event's results.' is duplicated in the source.",
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Column headings", "quote": "Click the link for any listed event to see a report of that event's results." }]
+    },
+    {
+      "question": "UI steps for modifying, canceling, deleting or rescheduling an event from the tab are not documented here (only what is allowed per status). Whether Idle events can be canceled is not stated.",
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Color-coded sections, Idle", "quote": "You can also delete the event." }]
+    },
+    {
+      "question": "Export file format (CSV vs other spreadsheet) is not stated here; event_reporting.dita calls it a CSV file.",
+      "evidence": [{ "file": "src/xmlsrc/prog/droms/events/events_droms.dita", "locator": "Past events", "quote": "export the log to a spreadsheet" }]
+    }
+  ]
+}

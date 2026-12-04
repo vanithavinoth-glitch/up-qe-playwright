@@ -1,0 +1,65 @@
+{
+ "source": "src/xmlsrc/convert.ditamap",
+ "title": "convert.ditamap",
+ "kind": "ditamap",
+ "root_element": "_wrap",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 3,
+ "href_count": 3,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "amb/_index.",
+   "line": 5
+  },
+  {
+   "index": 2,
+   "href": "config/accounts/accounts_viewall.md",
+   "line": 11
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "amb/_index.",
+   "line": 5,
+   "target": "src/xmlsrc/amb/_index.",
+   "target_exists": false
+  },
+  {
+   "index": 1,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "release_notes.dita",
+   "line": 7,
+   "target": "src/xmlsrc/release_notes.dita",
+   "target_exists": true
+  },
+  {
+   "index": 2,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "config/accounts/accounts_viewall.md",
+   "format": "markdown",
+   "line": 11,
+   "target": "src/xmlsrc/config/accounts/accounts_viewall.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): amb/_index. (line 5)",
+  "broken reference (target not found in documentation/): config/accounts/accounts_viewall.md (line 11)",
+  "map is not well-formed XML (junk after the root element); parsed leniently inside a synthetic wrapper, so node structure may be approximate"
+ ],
+ "malformed_xml": true,
+ "href_attr_regex_count": 3
+}

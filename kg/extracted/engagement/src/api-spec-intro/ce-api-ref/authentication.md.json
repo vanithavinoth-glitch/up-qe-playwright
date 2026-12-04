@@ -1,0 +1,145 @@
+{
+  "source": "src/api-spec-intro/ce-api-ref/authentication.md",
+  "title": "Authenticating Customer Engagement API requests",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "customer-engagement-api-credentials",
+      "fields": [
+        {
+          "name": "client_id",
+          "required": true,
+          "type": "string",
+          "rule": "Obtained from your Uplight Account Manager.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "You will need a client_id, client_secret, and audience." }]
+        },
+        {
+          "name": "client_secret",
+          "required": true,
+          "type": "string",
+          "rule": "Obtained from your Uplight Account Manager; shared securely.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "Credentials will be shared securely." }]
+        },
+        {
+          "name": "audience",
+          "required": true,
+          "type": "string",
+          "rule": "Obtained from your Uplight Account Manager.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "You will need a client_id, client_secret, and audience." }]
+        }
+      ]
+    },
+    {
+      "id": "access-token",
+      "fields": [
+        {
+          "name": "Access Token (Auth0)",
+          "required": null,
+          "type": "string",
+          "rule": "Returned by the Auth0 endpoint and used to access authorized Uplight endpoints. Response field names and token lifespan are not documented.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Client Credentials Flow", "quote": "Access Tokens can then be used to access your authorized Uplight endpoints." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "obtain-ce-access-token",
+      "name": "Obtain an Auth0 access token via Client Credentials Flow",
+      "api_path": "POST https://uplight-platform-api.us.auth0.com/oauth/token",
+      "operates_on": ["customer-engagement-api-credentials"],
+      "creates": ["access-token"],
+      "steps": [
+        "Contact your Uplight Account Manager to obtain client_id, client_secret and audience",
+        "POST the credentials to the Auth0 token endpoint to generate an Access Token",
+        "Use the returned Access Token to call authorized Uplight Customer Engagement endpoints"
+      ],
+      "steps_evidence": [
+        { "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 0 - Get API Credentials", "quote": "Contact your Uplight Account Manager to obtain your Customer Engagement API Credentials." },
+        { "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 1 - Authenticate with Credentials", "quote": "you can generate an Access Token using an Auth0 authentication API endpoint" },
+        { "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 2 - Authorized Access with Access Token", "quote": "Use the returned Access Token to access your authorized Uplight Customer Engagement endpoints." }
+      ],
+      "parameters": [
+        {
+          "name": "content-type",
+          "in": "header",
+          "required": null,
+          "type": "string",
+          "description": "Value application/json in the code sample; required status not documented.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "--header 'content-type: application/json'" }]
+        },
+        {
+          "name": "audience",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Placeholder <AUDIENCE>; required status stated only by Step 0 ('You will need ... audience').",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"audience\": \"<AUDIENCE>\"," }]
+        },
+        {
+          "name": "client_id",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Placeholder <YOUR_CLIENT_ID>.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"client_id\":\"<YOUR_CLIENT_ID>\"," }]
+        },
+        {
+          "name": "client_secret",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Placeholder <YOUR_CLIENT_SECRET>.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"client_secret\":\"<YOUR_CLIENT_SECRET>\"," }]
+        },
+        {
+          "name": "grant_type",
+          "in": "body",
+          "required": null,
+          "type": "string",
+          "description": "Value client_credentials.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 1, curl sample", "quote": "\"grant_type\":\"client_credentials\"" }]
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": null,
+          "type": "string",
+          "description": "Header sent with the Access Token when calling https://beta-api.uplight.com/<UPLIGHT_ENDPOINT>; the value format is masked in the source and not documented.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Step 2, curl sample", "quote": "curl https://beta-api.uplight.com/<UPLIGHT_ENDPOINT>" }]
+        }
+      ],
+      "preconditions": [
+        {
+          "needs": "Uplight Customer Engagement API credentials (client_id, client_secret, audience) from the Uplight Account Manager",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Takeaways", "quote": "You need API Credentials from Uplight. Contact your Uplight Account Manager for details." }]
+        },
+        {
+          "needs": "application set up to follow a Client Credentials Flow with Auth0",
+          "basis": "stated",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Takeaways", "quote": "You will need to set up your application to follow a Client Credentials Flow with Auth0" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Customer Engagement APIs use the Client Credentials Flow with Auth0; credentials are exchanged for an Auth0 token.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Client Credentials Flow", "quote": "This requires you to exchange your Customer Engagement API credentials for an Auth0 Token" }]
+        }
+      ],
+      "outcomes": [
+        {
+          "code": null,
+          "meaning": "An Access Token is returned that can be used to access authorized Uplight endpoints; response body not shown in the doc.",
+          "evidence": [{ "file": "src/api-spec-intro/ce-api-ref/authentication.md", "locator": "Client Credentials Flow", "quote": "Access Tokens can then be used to access your authorized Uplight endpoints." }]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Difference vs ul-api-ref/authentication.md: this page's Step 0 says you need client_id, client_secret, and audience; the Uplight platform page says only client_id and client_secret, although its Step 1 sample also contains audience. Not resolved.",
+    "Wording differs: 'Customer Engagement API credentials' / 'Uplight Customer Engagement endpoints' here vs 'Uplight API credentials' / 'Uplight endpoints' in ul-api-ref. Token URL and sample requests are the same in both.",
+    "Token response format, token lifespan, scopes and the value format of the authorization header (masked) are not documented.",
+    "Step 1 says 'audeince' (typo) in the source; the audience value source is only 'your Account Manager'."
+  ]
+}

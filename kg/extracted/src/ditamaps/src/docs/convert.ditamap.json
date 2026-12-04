@@ -1,0 +1,37 @@
+{
+ "source": "src/docs/convert.ditamap",
+ "title": "convert.ditamap",
+ "kind": "ditamap",
+ "root_element": "map",
+ "origin": "source",
+ "variants": {
+  "ui": "unknown"
+ },
+ "node_count": 1,
+ "href_count": 1,
+ "broken_refs": [
+  {
+   "index": 0,
+   "href": "messaging_tab.md",
+   "line": 7
+  }
+ ],
+ "non_file_refs": [],
+ "nodes": [
+  {
+   "index": 0,
+   "tag": "topicref",
+   "parent": null,
+   "depth": 0,
+   "href": "messaging_tab.md",
+   "format": "markdown",
+   "line": 7,
+   "target": "src/docs/messaging_tab.md",
+   "target_exists": false
+  }
+ ],
+ "open_questions": [
+  "broken reference (target not found in documentation/): messaging_tab.md (line 7)"
+ ],
+ "href_attr_regex_count": 1
+}

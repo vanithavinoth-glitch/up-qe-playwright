@@ -1,0 +1,62 @@
+{
+  "source": "src/ul-api-ref/getting-started.md",
+  "title": "Getting Started",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "uplight-ingest-spec-data",
+      "fields": [
+        {
+          "name": "ingested data in Uplight Ingest Spec format",
+          "required": true,
+          "type": "dataset",
+          "rule": "All of the Uplight APIs pull from various entities within this spec.",
+          "evidence": [{ "file": "src/ul-api-ref/getting-started.md", "locator": "Prerequisites, first bullet", "quote": "All of the Uplight APIs pull from various entities within this spec." }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "prepare-to-use-uplight-apis",
+      "name": "Complete prerequisites before using Uplight Developer Platform APIs",
+      "api_path": null,
+      "operates_on": ["uplight-ingest-spec-data"],
+      "creates": [],
+      "steps": [
+        "Ingest data to Uplight using Uplight Ingest Spec format, working with your account team",
+        "Confirm you have all the entities needed for the API you are working with",
+        "Review the Resources section within an Implementation Guide and work with your Uplight account team to validate configuration is complete"
+      ],
+      "steps_evidence": [
+        { "file": "src/ul-api-ref/getting-started.md", "locator": "Prerequisites, first bullet", "quote": "Data must be ingested to Uplight, using Uplight Ingest Spec format." },
+        { "file": "src/ul-api-ref/getting-started.md", "locator": "Prerequisites, first bullet", "quote": "confirm you have all the entities you may need for the API you are working with" },
+        { "file": "src/ul-api-ref/getting-started.md", "locator": "Prerequisites, second bullet", "quote": "work with your account team at Uplight to validate configuration is complete" }
+      ],
+      "parameters": [],
+      "preconditions": [
+        {
+          "needs": "data ingested to Uplight in Uplight Ingest Spec format",
+          "basis": "stated",
+          "evidence": [{ "file": "src/ul-api-ref/getting-started.md", "locator": "Prerequisites, first bullet", "quote": "Data must be ingested to Uplight, using Uplight Ingest Spec format." }]
+        },
+        {
+          "needs": "prior configuration of resources for the use case (may be needed)",
+          "basis": "stated",
+          "evidence": [{ "file": "src/ul-api-ref/getting-started.md", "locator": "Prerequisites, second bullet", "quote": "APIs may need prior configuration of resources to ensure your use case is executed." }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "This section does not cover Uplight Flex REST APIs.",
+          "evidence": [{ "file": "src/ul-api-ref/getting-started.md", "locator": "Note", "quote": "This section doesn't provide any details of Uplight Flex REST APIs." }]
+        }
+      ],
+      "outcomes": []
+    }
+  ],
+  "open_questions": [
+    "Compared with api-spec-intro/ce-api-ref/_index.md: this page says 'Uplight Developer Platform' and 'Uplight APIs' and points to the Flexibility Management section under Guides; the Engagement page says 'Engagement and Enrollment APIs' and links to ../flex-api-ref/_index.md. Prerequisites are otherwise the same. Not resolved.",
+    "Which Ingest Spec entities each API needs is not documented on this page."
+  ]
+}

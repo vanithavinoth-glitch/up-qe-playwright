@@ -1,0 +1,86 @@
+{
+  "source": "src/ce-api-ref/bill_forecast.md",
+  "title": "Bill forecast",
+  "variants": { "ui": "api", "area": "engagement" },
+  "entities": [
+    {
+      "id": "bill-dataset",
+      "fields": [
+        {
+          "name": "Bill",
+          "required": true,
+          "type": "UIS dataset",
+          "rule": "Past 13 continuous months of data (at least 13 data points); provide periodically, as a best practice every month.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Data requirements", "quote": "Bill: Past 13 continuous months of data (at least 13 data points)." }]
+        },
+        {
+          "name": "Account",
+          "required": true,
+          "type": "UIS dataset",
+          "rule": "Required data set in Uplight Ingest Specification format.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Data requirements", "quote": "The API requires following data sets in the Uplight Ingest Specification (UIS) format:" }]
+        },
+        {
+          "name": "Service location",
+          "required": true,
+          "type": "UIS dataset",
+          "rule": "Required data set in Uplight Ingest Specification format.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Data requirements", "quote": "The API requires following data sets in the Uplight Ingest Specification (UIS) format:" }]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "retrieve-bill-forecast",
+      "name": "Retrieve the expected bill for the current billing cycle",
+      "api_path": null,
+      "operates_on": ["bill-dataset"],
+      "creates": [],
+      "steps": [
+        "Use the bill forecast API to retrieve the energy consumer's expected bill for the current billing cycle"
+      ],
+      "steps_evidence": [
+        { "file": "src/ce-api-ref/bill_forecast.md", "locator": "Bill forecast", "quote": "retrieve the energy consumer's expected bill for the current billing cycle" }
+      ],
+      "parameters": [],
+      "preconditions": [
+        {
+          "needs": "Bill data: past 13 continuous months (at least 13 data points), plus Account and Service location data in UIS format",
+          "basis": "stated",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Data requirements", "quote": "The API requires following data sets in the Uplight Ingest Specification (UIS) format:" }]
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Fewer than 13 data points may give unreliable results even if data covers 13 months (e.g. bimonthly or quarterly billing).",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Data requirements", "quote": "The API may not show reliable results with fewer than 13 data points" }]
+        },
+        {
+          "text": "Dual fuel accounts are not supported.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Limitation", "quote": "The bill forecast API doesn't support dual fuel accounts." }]
+        },
+        {
+          "text": "Supported only for residential accounts.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Limitation", "quote": "The bill forecast API is supported only for residential accounts." }]
+        }
+      ],
+      "outcomes": [
+        {
+          "code": null,
+          "meaning": "Forecast of the end-of-cycle bill based on partial-cycle usage, historical consumption patterns and rate structures; response format not documented.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Bill forecast", "quote": "forecasts the end-of-cycle bill based on partial-cycle usage, historical consumption patterns, and rate structures" }]
+        },
+        {
+          "code": null,
+          "meaning": "Use case: prevent high bill shock to energy consumers.",
+          "evidence": [{ "file": "src/ce-api-ref/bill_forecast.md", "locator": "Use cases", "quote": "Prevent high bill shock to energy consumers" }]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "HTTP method/path, request parameters and response fields are not documented on this page.",
+    "Does not state how the account or service location is identified in a request; not documented."
+  ]
+}
