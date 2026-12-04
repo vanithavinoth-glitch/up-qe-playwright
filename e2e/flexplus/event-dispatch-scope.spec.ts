@@ -32,6 +32,7 @@ import {
   mailboxPlusAddress,
   publishEvent,
   readEventDetail,
+  readEventTableCount,
   recordCreated,
   scheduleEventWithNotification,
   setProgramEligibleAccountTypes,
@@ -236,6 +237,27 @@ test.describe.serial('TC-08A event dispatch scope', () => {
 
     // Persist the fixture so later stages reuse it instead of rebuilding it (ids only, no credentials or addresses).
     saveFixture({ ts, programId, accounts, created });
+  });
+
+  // Preflight (read-only, about 1 minute, creates nothing): proves WHERE each asserted value is shown, using an existing
+  // published event, before any timed stage. Run it first: TC08A_REUSE=1 ... --grep @preflight
+  test('C9082841 - TC-08A preflight: the asserted values are shown where the spec reads them @preflight', async ({ page }) => {
+    test.setTimeout(5 * 60_000);
+    const fx = loadFixture();
+    const published = Object.values(fx.events ?? {})[0];
+    expect(published, 'preflight needs one published event saved in the fixture file (run any @scopes test first)').toBeTruthy();
+    const eventId = (published as ScopeEvent).eventId;
+
+    // Count: a COLUMN of the DR Management > Events table (not a row of the Program Details dialog).
+    const row = await readEventTableCount(page, fx.programId, eventId);
+    expect(row.status, `event ${eventId}: Status cell`).not.toBe('');
+    expect(row.targetedResources, `event ${eventId}: "Targeted resources" cell of the DR Management Events table`).toMatch(/^\d+$/);
+
+    // Detail dialog: Dispatch type is shown; it is read-only (Close is the only button).
+    const detail = await readEventDetail(page, fx.programId, eventId);
+    expect(detail.dispatchType, `event ${eventId}: Dispatch type in the Program Details dialog`).not.toBe('');
+    await expect(detail.dialog.getByRole('button')).toHaveCount(1);
+    await closeEventDetail(page);
   });
 
   test('C9082841 - TC-08A A1 PROGRAM scope: dispatch type PROGRAM, targeted resources = subscribed accounts @scopes', async ({ page }, testInfo) => {

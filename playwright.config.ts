@@ -32,6 +32,9 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    /* Bounded waits: Playwright's default is unlimited, so one stuck click ran for the whole test timeout (22 min seen). */
+    actionTimeout: 60_000,
+    navigationTimeout: 90_000,
   },
 
   /* Configure projects for major browsers */
