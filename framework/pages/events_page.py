@@ -480,8 +480,17 @@ class EventsPage(FlexPlusPage):
         await self._accept_draft_prompt_if_shown()  # leaving Event Time creates the draft
         event_id = await self._read_wizard_event_id()
 
-        # Resources: PROGRAM dispatch (Entire Program scope).
-        await expect(self.visible_text("PROGRAM")).to_be_visible(timeout=20_000)
+        # Resources: PROGRAM dispatch (Entire Program scope). Explicitly select PROGRAM from the Dispatch type dropdown.
+        dispatch_toggle = self.dialog().locator("button.dropdown-toggle").first()
+        await expect(dispatch_toggle).to_be_visible(timeout=20_000)
+        toggle_text = await dispatch_toggle.inner_text()
+        if "PROGRAM" not in toggle_text:
+            await dispatch_toggle.click()
+            menu = self.page.locator(".dropdown-menu").filter(visible=True).first
+            await expect(menu).to_be_visible(timeout=20_000)
+            await menu.get_by_text("PROGRAM", exact=True).click()
+            await self.page.wait_for_timeout(1_000)
+        await expect(dispatch_toggle).to_contain_text("PROGRAM")
         await self._shot_step(f"resources-{program_id}")
         resources_text = re.sub(r"\s+", " ", await self.dialog().inner_text()).strip()
         await self._wizard_forward()
