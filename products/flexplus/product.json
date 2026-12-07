@@ -145,6 +145,8 @@
   "helper_files": [
     "framework/pages/flexplus_page.py",
     "framework/pages/programs_page.py",
+    "framework/pages/resources_page.py",
+    "framework/pages/events_page.py",
     "framework/utils/records.py",
     "framework/utils/flex_api.py",
     "framework/utils/flex_auth.py"

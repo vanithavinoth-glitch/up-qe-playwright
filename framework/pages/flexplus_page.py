@@ -40,6 +40,19 @@ def qa_name(label: str) -> str:
     return f"QA_AUTO_{int(time.time() * 1000)}_{label}"
 
 
+def mailbox_plus_address(tag: str) -> str:
+    """Plus-addressed QE test-mailbox address for `tag` (e.g. mailbox_plus_address('tc03a1')).
+    Reads the mailbox from the GMAIL_ID env var by NAME only; the computed address is only ever
+    passed to a Playwright fill() call and must never be logged, printed or written to a file."""
+    mailbox = os.environ.get("GMAIL_ID")
+    if not mailbox:
+        raise RuntimeError("GMAIL_ID must be set in .env (QE test mailbox; the value is never logged).")
+    at = mailbox.find("@")
+    if at < 1:
+        raise RuntimeError("GMAIL_ID must be a full email address (value not logged).")
+    return f"{mailbox[:at]}+{tag}{mailbox[at:]}"
+
+
 class FlexPlusPage(BasePage):
     @staticmethod
     def clean_route(route: str) -> str:

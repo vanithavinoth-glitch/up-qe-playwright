@@ -48,3 +48,101 @@ class ProgramsPage(FlexPlusPage):
         record_created("program", identifier)
         await self.page.get_by_role("button", name="OK").click()
         return identifier
+
+    async def _ensure_eligible_account_types(self, program_id: str, types: list[str]) -> None:
+        """Program Details > Subscription Rules > Edit > Select Types > Update. A fresh program has
+        none designated and rejects every typed account with HTTP 422 on subscribe (tenant fact).
+        Idempotent: no-ops once every type in `types` is already shown."""
+        await self.open_route(f"/pages/programs/program_details/{program_id}")
+        await self.page.wait_for_load_state("networkidle")
+        await self.visible_text("Subscription Rules").click()
+        await self.page.wait_for_load_state("networkidle")
+        row = self.page.get_by_role("row", name=re.compile("Eligible account types", re.I))
+        current = await row.inner_text() if await row.is_visible() else ""
+        missing = [t for t in types if t not in current]
+        if not missing:
+            return
+        await self.page.get_by_role("button", name=re.compile("Edit", re.I)).first.click()
+        await self.page.get_by_role("button", name="Select Types").click()
+        for program_type in missing:
+            await self.page.get_by_role("menuitem", name=program_type, exact=True).click()
+        await self.page.get_by_text("Subscription rules", exact=True).first.click()  # close the menu
+        await self.page.get_by_role("button", name="Update", exact=True).click()
+        for program_type in types:
+            await expect(row).to_contain_text(program_type, timeout=20_000)
+
+    async def subscribe_primary_account(
+        self, program_id: str, account_id: str, account_type: str = "Residential"
+    ) -> dict:
+        """Subscribe one account to `program_id` at Primary level: Programs > Subscriptions.
+        Ensures the program's Subscription Rules allow `account_type` first (see
+        `_ensure_eligible_account_types`). Ported from the verified TS `subscribePrimaryAccounts`
+        (e2e/helpers/data.ts), single-account variant. Verified live (qe-test):
+        evidence/tc03-program-subscriptions-primary.png."""
+        await self._ensure_eligible_account_types(program_id, [account_type])
+
+        await self.open_route("/pages/sched/vpp", "Market VPP Products")
+        await self.open_nav()
+        await self.page.get_by_role("link", name="Programs", exact=True).click()
+        await expect(self.page.get_by_role("link", name="Subscriptions", exact=True)).to_be_visible()
+        await self.page.get_by_role("link", name="Subscriptions", exact=True).click()
+        await expect(self.page.get_by_text("Program Subscriptions", exact=True)).to_be_visible()
+
+        await self.page.locator("#program-selection-modal").click()
+        chooser = self.page.get_by_role("dialog")
+        await expect(chooser.get_by_role("textbox", name="Program name")).to_be_visible()
+        await chooser.get_by_role("textbox", name="Program name").fill(program_id)
+        await self.page.keyboard.press("Enter")
+        await expect(chooser.get_by_role("button", name=program_id, exact=True)).to_be_visible(timeout=20_000)
+        await chooser.get_by_role("button", name=program_id, exact=True).click()
+        await chooser.get_by_role("button", name="Select", exact=True).click()
+        if await chooser.is_visible():
+            await chooser.get_by_role("button", name="Cancel", exact=True).click()
+        await expect(self.page.locator("#program-selection-modal")).to_have_text(program_id)
+
+        await self.page.get_by_text("Primary", exact=True).filter(visible=True).click()
+        header = self.page.get_by_role("columnheader").filter(has_text="Accounts")
+        account_count = header.locator("span.font-weight-normal")
+        before_count = await account_count.inner_text()
+
+        last_reason = ""
+        subscribed = False
+        for _ in range(4):
+            await header.locator("i.fa-plus-circle").click()
+            account_chooser = self.page.get_by_role("dialog")
+            await expect(account_chooser.get_by_role("textbox", name="Account ID")).to_be_visible()
+            await account_chooser.get_by_role("textbox", name="Account ID").fill(account_id)
+            await self.page.keyboard.press("Enter")
+            account_option = account_chooser.get_by_role("button").filter(has_text=account_id)
+            await expect(account_option).to_be_visible(timeout=20_000)
+            await account_option.click()
+            async with self.page.expect_response(
+                lambda r: "/api/droms/entity_create/subscriptions" in r.url
+            ) as response_info:
+                await account_chooser.get_by_role("button", name="Subscribe", exact=True).click()
+            response = await response_info.value
+            if response.ok:
+                await expect(self.page.get_by_text("Operation successful")).to_be_visible(timeout=20_000)
+                await self.page.get_by_role("button", name="OK", exact=True).click()
+                await expect(self.page.get_by_text("Operation successful")).to_be_hidden(timeout=10_000)
+                subscribed = True
+                break
+            body = await response.text()
+            last_reason = f"HTTP {response.status}: {body[:500]}"
+            cancel = account_chooser.get_by_role("button", name="Cancel", exact=True)
+            if await account_chooser.is_visible():
+                try:
+                    await cancel.click()
+                except Exception:
+                    pass
+            if re.search(r"already|exists|duplicate", last_reason, re.I):
+                subscribed = True  # a prior attempt actually landed
+                break
+            await self.page.wait_for_timeout(1_000)
+
+        if not subscribed:
+            raise RuntimeError(f"Subscription for {account_id} failed after retries. Last response {last_reason}")
+
+        await expect(account_count).not_to_have_text(before_count, timeout=20_000)
+        record_created("subscription", f"{program_id}:{account_id}", {"level": "primary"})
+        return {"program_id": program_id, "account_id": account_id, "level": "primary"}
