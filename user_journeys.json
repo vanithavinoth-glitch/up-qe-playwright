@@ -2105,6 +2105,199 @@
         "MM1UZ"
       ],
       "no_forms_reason": "The Schedule Event wizard scope controls were not reached in the 2026-12-01 capped 15-action re-exploration (cap hit at the DR Management entry route #/pages/drdispatch-v2/dr before the wizard opened). Only the read-only MM1UZ event detail dialog was captured (see detail_views). Wizard scope controls (PROGRAM/GROUP/RESOURCE) remain pending a future run via: DR Management > select program row > Schedule event."
+    },
+    {
+      "journey_id": "UJ-014",
+      "name": "Add Device: OpenADR Device model (SET-02 Pass 1)",
+      "user_goal": "Onboard a device under an existing service point using the OpenADR Device model",
+      "starting_point": {
+        "page": "Resources > Devices",
+        "route": "/#/pages/resources/devices"
+      },
+      "observed": [
+        "The Device Model ID menu has 86 options; no option is literally 'OpenADRDevice' (no space). The closest OpenADR-family options are: OpenADR 2.0b Connector, OpenADR Simple Signal, OpenADR Price Signal, OpenADR Window AC, OpenADR Central AC, OpenADR Storage Space Heat, OpenADR Non-Storage Space Heat, OpenADR Water Heater, OpenADR Gateway, 'OpenADR Device' (exact match used), OpenADR 2.0b Thermostat.",
+        "Core Add Device fields are identical regardless of model: Identifier, Service Point ID, Device Model ID, Mac Address, Device Protocol ID (dropdown-button, default 'None'), Market Product. A large collapsible 'Custom attributes' section follows (tenant-specific fields, e.g. 411_sanity, Device Type, Dispatch control method, did_number, daily_cycle_limit, etc.); none were required to create a Smart Meter or OpenADR Device in this run.",
+        "Selecting 'OpenADR Device' removes the 'Net Import/Export Restriction (kW)' row seen for other models (Angular conditionally renders per-model fields); no additional REQUIRED top-level field appears for OpenADR Device specifically.",
+        "Devices list columns: ID, Service point, Model, Status, Actions. 'Status' shows 'Active' for a successfully created device (verified live for the Smart Meter device QA_AUTO_1796625948019_DEVICE created in an earlier pass)."
+      ],
+      "forms": [
+        {
+          "name": "Add Device (OpenADR Device model)",
+          "open_route": "/pages/resources/devices",
+          "open_action": "getByRole('button', { name: 'Add device' })",
+          "dialog_locator": "locator('[role=dialog]').filter({ visible: true }).first()",
+          "controls": [
+            {
+              "label": "Identifier",
+              "control_type": "text",
+              "locator": "getByRole('textbox', { name: 'Identifier' })",
+              "default_value": null,
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Service Point ID",
+              "control_type": "text",
+              "locator": "getByRole('textbox', { name: 'Service Point ID' })",
+              "default_value": null,
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Device Model ID",
+              "control_type": "dropdown-button",
+              "locator": "dialog.locator('tr', { hasText: 'Device Model ID' }).getByRole('button')",
+              "options": ["OpenADR 2.0b Connector", "OpenADR Simple Signal", "OpenADR Price Signal", "OpenADR Window AC", "OpenADR Central AC", "OpenADR Storage Space Heat", "OpenADR Non-Storage Space Heat", "OpenADR Water Heater", "OpenADR Gateway", "OpenADR Device", "OpenADR 2.0b Thermostat"],
+              "default_value": null,
+              "required": "unknown",
+              "required_evidence": null,
+              "option_select_locator": "page.getByText('OpenADR Device', { exact: true }).filter({ visible: true }).last()",
+              "close_menu_action": "click the 'Device Model ID' field label text (never Escape; Escape closes the whole dialog, same quirk as other FlexPlus dropdowns)"
+            },
+            {
+              "label": "Mac Address",
+              "control_type": "text",
+              "locator": "getByRole('textbox', { name: 'Mac Address' })",
+              "default_value": null,
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Device Protocol ID",
+              "control_type": "dropdown-button",
+              "locator": "dialog.locator('tr', { hasText: 'Device Protocol ID' }).getByRole('button')",
+              "options": ["None"],
+              "default_value": "None",
+              "required": "false",
+              "required_evidence": "left at default 'None' in every successful device-creation run so far"
+            },
+            {
+              "label": "Market Product",
+              "control_type": "dropdown-button",
+              "locator": "dialog.locator('tr', { hasText: 'Market Product' }).getByRole('button')",
+              "options": ["regtest_FCAS_L1automated-mp-name-2025-03-03T165950", "abs_power_mkp_2", "BLAHBLAHBLAH", "regtest_FCAS_L001", "Day-Ahead VPP", "discrete_power_value_mkp_backup_4", "abs_power_mkp", "TOTAL FCR Test", "test", "regtest_FCAS_L2", "regtest_FCAS_R2", "discrete_power_value_mkp_backup_5", "Event-Flexibility", "AGAIN_3", "FCAS_L060", "discrete_power_value_mkp_backup_2", "regtest_DR_01", "VPP-ABS-ENERGY", "FCAS_R300", "regtest_DR_02", "regtest_FCAS_R1", "FCAS_R001", "regression_event_mp"],
+              "default_value": null,
+              "required": "false",
+              "required_evidence": "left unset in every successful device-creation run so far"
+            }
+          ],
+          "custom_attributes": "Collapsible 'Custom attributes' section with tenant-specific fields (411_sanity, 423_uk_custom_attrib, Device Type, Dispatch control method, did_number, daily_cycle_limit, etc.); not required, not exercised.",
+          "validation_messages": [],
+          "submit_locator": "getByRole('button', { name: 'Submit' })",
+          "cancel_locator": "getByRole('button', { name: 'Cancel' })",
+          "success_result": null,
+          "success_result_note": "Not submitted during this read-only exploration (per MODE A rules). Live creation is verified separately by `ResourcesPage.onboard_device`; see its catalog row and created_entities.json for the actual run outcome."
+        }
+      ],
+      "evidence_notes": [
+        "Captured live 2026-12-07, bounded MODE A exploration (<=15 actions, no entity created during exploration: dialog opened, model inspected, Cancel clicked each time)."
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "page": "Resources > Devices",
+          "action": "Open Add device, select Device Model ID = 'OpenADR Device'",
+          "element": "Add Device dialog",
+          "observable_result": "Core fields unchanged from the generic Add Device form; no OpenADR-specific required field appears outside the optional Custom attributes section."
+        }
+      ],
+      "exploration_status": "COMPLETED",
+      "testability": "READY",
+      "data_requirements": ["existing QA_AUTO_ service point"],
+      "evidence_snapshots": [],
+      "detail_views": [],
+      "unverifiable_in_ui": []
+    },
+    {
+      "journey_id": "DLC-E2E-01",
+      "name": "TC-01 DLC end-to-end: subscribe resource, device events",
+      "user_goal": "Subscribe a service point to a DLC program at Primary level, then inspect device Events and Dispatch Feedback (read-only probe, 2026-12-07; nothing subscribed or created)",
+      "starting_point": {"page": "Programs > Subscriptions", "route": "/#/pages/programs/subscriptions"},
+      "preconditions": [
+        "Existing DLC program QA_AUTO_1796129233000_TC08_DLC (DR - Direct Load Control)",
+        "Service Point QA_AUTO_1796622685201_SERVICE_POINT under Account QA_AUTO_1796622670229_ACCOUNT",
+        "OpenADR Device QA_AUTO_1796631097241_OADR_DEVICE under that service point",
+        "Tenant quirk: opening Programs > Subscriptions straight after login stayed on a grey skeleton (the program chooser '#program-selection-modal' never appeared, 60 s). Visiting /pages/programs/program_details/<programId> first (wait for the 'Subscription Rules' tab) and then the Subscriptions page rendered it."
+      ],
+      "steps": [
+        {"step_number": 1, "page": "Programs > Subscriptions", "action": "Open Programs menu > Subscriptions, click locator('#program-selection-modal'), fill textbox 'Program name' with the program id, Enter, click button <program id> (exact), click button 'Select' (exact)", "element": "getByRole('dialog') chooser: getByRole('textbox', { name: 'Program name' }), getByRole('button', { name: PROGRAM, exact: true }), getByRole('button', { name: 'Select', exact: true })", "observable_result": "Header 'Program Subscriptions'; the selected program id is shown on #program-selection-modal; toggles 'Primary' and 'Secondary' (getByText('Primary', { exact: true }).filter({ visible: true })) appear."},
+        {"step_number": 2, "page": "Programs > Subscriptions (Primary and Secondary toggles)", "action": "Read the column headers at each level", "element": "getByRole('columnheader')", "observable_result": "Both Primary and Secondary show three columns: 'Accounts (1)', 'Service Points (1)', 'Devices (1)' with rows QA_AUTO_1796129233000_TC08_A1 / _SP1 / _D1, each with the date range 'Dec 1, 2026 - Dec 31, 2999'. Every column header contains its own plus icon: locator('i.fa-plus-circle') (3 per level)."},
+        {"step_number": 3, "page": "Programs > Subscriptions > Primary", "action": "Click the plus icon of the Accounts column, type the service point id in the chooser, press Enter (Cancel afterwards; nothing selected)", "element": "getByRole('columnheader').filter({ hasText: 'Accounts' }).locator('i.fa-plus-circle'); chooser getByRole('textbox', { name: 'Account ID' })", "observable_result": "Chooser titled 'Subscribe Accounts' with 'Subscribe' and 'Cancel' buttons. Searching the service point id here returns 'No Accounts found'. The Accounts chooser is for accounts only."},
+        {"step_number": 4, "page": "Programs > Subscriptions > Primary", "action": "Click the plus icon of the 'Service Points' column, read the chooser, type QA_AUTO_1796622685201_SERVICE_POINT, press Enter (Cancel afterwards; nothing subscribed)", "element": "getByRole('columnheader').filter({ hasText: 'Service Points' }).locator('i.fa-plus-circle'); chooser textbox getByRole('textbox', { name: 'Service Point ID' }) (placeholder ' Service Point ID', id 'search-2')", "observable_result": "Chooser titled 'Subscribe Service Points' with a count 'Showing 10 of 920053 service points', columns ID | Account ID | Address | Status, pagination (Per page 10, pages 1 2 3 ...), buttons '×', 'Subscribe', 'Cancel'. After the search: 'Showing 1 of 1 service points' with one row button QA_AUTO_1796622685201_SERVICE_... | QA_AUTO_1796622670229_ACCOUNT | Active. A service point CAN be subscribed directly at Primary level (not only an account). The row is selectable via getByRole('button').filter({ hasText: 'QA_AUTO_1796622685201_SERVICE' }) then 'Subscribe' (the final click was NOT performed)."},
+        {"step_number": 5, "page": "Program Details > Subscription Rules", "action": "Open /pages/programs/program_details/<programId>, click the 'Subscription Rules' tab, wait up to 40 s", "element": "getByText('Subscription Rules').filter({ visible: true }).first()", "observable_result": "Tab list Overview, Subscriptions, Events, Holidays, Market products, Alerts, Analytics Profiles, Constraints, CSV Downloads, Optimization, Utility User Notifications, Subscription Rules. The panel showed 'Subscription rules / If an account is enrolled in a program, all the devices under that account will have secondary subscriptions / Loading subscription rules' and then stayed empty: the row 'Eligible account types' (getByRole('row', { name: /Eligible account types/i })) did NOT render within 40 s, so the eligible account types for this DLC program are UNVERIFIED (evidence/dlc-e2e-m1-subscription-rules.png). The existing DLC-Therm-Storage program (UJ-010) shows Eligible account types = Residential and service-point-level contracts unchecked."},
+        {"step_number": 6, "page": "Resources > Devices", "action": "Open /pages/resources/devices, fill getByRole('textbox', { name: /Device ID/i }) with the device id, Enter", "element": "getByText('Showing 1 of 1 devices', { exact: true })", "observable_result": "Columns ID | Service point | Model | Status | Actions. One row: QA_AUTO_1796631097241_OADR_DEV... | QA_AUTO_1796622685201_SERVICE_... | OpenADR Device | Active | ellipsis. The row is a <tr role='button'> (getByRole('button').filter({ hasText: deviceId.slice(0, 22) })). Clicking the ID cell (locator('td').first()) opens Device Details at /#/pages/resources/device_details/<deviceId>; clicking the middle of the row hits the 'Service point' link cell and opens Service Point Details instead."},
+        {"step_number": 7, "page": "Device Details", "action": "Read the tab list and open Events, Dispatch Feedback and Subscriptions (each tab content takes up to ~30 s to load)", "element": "getByText('Events', { exact: true }).filter({ visible: true }) (same pattern for the other tabs)", "observable_result": "Left tabs: Overview, Tree, Subscriptions, Events, Groups, Market products, Availability, Service Point History, Dispatch Feedback, Alerts, Health Configuration. Events tab: 'No Events found' (no column headers in the empty state). Dispatch Feedback tab: 'Error loading feedback' on the first load; the backend call GET /api/fer/status/<deviceId> returned 404 (no feedback record); on a second visit the panel stayed blank. Subscriptions tab: 'Manage Subscriptions' and a table Program | ID | Subscription | Aggregator Name | Start Date | End Date | Actions with one existing row QA_AUTO_1796622349981_BDR (Secondary, Dec 7, 2026 - Dec 31, 2999). No subscription to the DLC program exists yet (nothing was subscribed in this probe)."},
+        {"step_number": 8, "page": "Service Point Details > Events", "action": "Open the service point row from the devices list and click the Events tab", "element": "getByText('Events', { exact: true }).filter({ visible: true }).first()", "observable_result": "Service Point Details tabs: Overview, Tree, Devices, Groups, Subscriptions, Availability, Account History, Events, Rate Plan. Events table columns: Event ID | Program | Day | Time | Status | Parent Event ID; one row 1KEMV | QA_AUTO_1796622349981_BDR | Dec 6, 2026 | 11:10 PM - 11:59 PM | (empty status) | '-'. The service point (Devices Count = 2) already has an event from the BDR program."},
+        {"step_number": 9, "page": "DR Management > Programs", "action": "Open /pages/drdispatch-v2/dr (after visiting the Programs list once), click the 'Programs' tab, add the program to the 'N selected programs' filter if the row is not shown, tick the program row, click 'Schedule event', click 'Continue without template'", "element": "tab bar via getByText('Event Templates', { exact: true }).filter({ visible: true }).first().locator('xpath=..'); row getByRole('row', { name: /QA_AUTO_1796129233000_TC08_DLC/ }); getByRole('button', { name: 'Schedule event' }); getByRole('button', { name: 'Continue without template' })", "observable_result": "Tabs Programs | Events | Event Templates. Programs table columns: (checkbox) | Program | Status | Program type | Subscriptions | Last used; the row reads QA_AUTO_1796129233000_TC08_DLC | Enabled | DR - Direct Load Control | 1 | 6 days ago. The row was not in the saved 10-program view, so the 'N selected programs' view filter went from 10 to 11 (view preference only). 'Schedule event' shows a spinner after the row is ticked, then the first wizard step opens."},
+        {"step_number": 10, "page": "Schedule event wizard > Event Type", "action": "Read the first step; did NOT click the forward arrow", "element": "wizard heading 'Event Type'; dropdown button 'Standard'; Cancel button", "observable_result": "Heading 'Event Type'; 'Program: QA_AUTO_1796129233000_TC08_DLC' with a 'Pacific Time (US & Canada) (GMT-08:00)' chip; block 'Standard Event - The traditional demand response event where all resources are activated simultaneously.' with a dropdown button 'Standard'. Step bar: Event Type | Event Time | Resources | Control Strategy | Notifications | Summary; buttons back arrow (disabled), 'Cancel', forward arrow. The Resources step (dispatch types) is reached only after Event Time, and leaving Event Time creates a Draft, so it was NOT re-observed here; the PROGRAM / GROUP / RESOURCE dispatch types are already recorded in UJ-013 (probe-tc08 evidence)."}
+      ],
+      "pages_visited": ["Programs > Subscriptions", "Program Details > Subscription Rules", "Resources > Devices", "Device Details (Events, Dispatch Feedback, Subscriptions)", "Service Point Details > Events", "DR Management > Programs", "Schedule event wizard > Event Type"],
+      "forms": [],
+      "no_forms_reason": "Read-only probe: the subscribe choosers and the schedule wizard were opened and cancelled/abandoned without submitting; controls are recorded in the step 'element' fields.",
+      "detail_views": [
+        {
+          "view": "Device Details > Overview (QA_AUTO_1796631097241_OADR_DEVICE)",
+          "open_action": "Resources > Devices: search the device id, click the ID cell of the row (or open route /pages/resources/device_details/<deviceId>)",
+          "fields": [
+            {"label": "Identifier", "value": "QA_AUTO_1796631097241_OADR_DEVICE"},
+            {"label": "Service Point ID", "value": "QA_AUTO_1796622685201_SERVICE_POINT"},
+            {"label": "Device Model ID", "value": "OpenADR Device"},
+            {"label": "Device Protocol ID", "value": "None"},
+            {"label": "Device Type", "value": "OTHER"},
+            {"label": "Status", "value": "Active"},
+            {"label": "Device functions", "value": "Electric Metering,Load Controller"},
+            {"label": "Child Devices Count", "value": "0"}
+          ]
+        },
+        {
+          "view": "Subscribe Service Points chooser (DLC program, Primary level)",
+          "open_action": "Programs > Subscriptions > program > Primary > plus icon in the 'Service Points' column header",
+          "fields": [
+            {"label": "Title", "value": "Subscribe Service Points"},
+            {"label": "Search box", "value": "Service Point ID"},
+            {"label": "Result columns", "value": "ID | Account ID | Address | Status"},
+            {"label": "Count text", "value": "Showing 10 of 920053 service points"}
+          ]
+        }
+      ],
+      "unverifiable_in_ui": [
+        {"assertion": "Device receives the dispatch exactly once and the device-level feedback is recorded", "ui_evidence_available": "Device Details > Dispatch Feedback tab (returned 'Error loading feedback' / 404 on /api/fer/status/<deviceId> for a device with no feedback yet)", "suggested_verification": "API"},
+        {"assertion": "Notifications are actually sent to the subscribed resource's contacts", "ui_evidence_available": null, "suggested_verification": "email/SMS inbox"}
+      ],
+      "testability": "UI_PLUS_API",
+      "data_requirements": [
+        "DLC program QA_AUTO_1796129233000_TC08_DLC: found",
+        "Service point QA_AUTO_1796622685201_SERVICE_POINT visible in the Subscribe Service Points chooser: found",
+        "Eligible account types of the DLC program: not readable (Subscription Rules panel stays on 'Loading subscription rules')"
+      ],
+      "evidence_snapshots": [
+        "evidence/dlc-e2e-m1-subscriptions-program.png",
+        "evidence/dlc-e2e-m1-primary-level.png",
+        "evidence/dlc-e2e-m1-account-chooser.png",
+        "evidence/dlc-e2e-m1-service-point-chooser.png",
+        "evidence/dlc-e2e-m1-service-point-chooser-search.png",
+        "evidence/dlc-e2e-m1-secondary-level.png",
+        "evidence/dlc-e2e-m1-subscription-rules.png",
+        "evidence/dlc-e2e-m2-devices-list.png",
+        "evidence/dlc-e2e-m2-device-details.png",
+        "evidence/dlc-e2e-m2-device-events.png",
+        "evidence/dlc-e2e-m2-device-dispatch-feedback.png",
+        "evidence/dlc-e2e-m2-device-subscriptions.png",
+        "evidence/dlc-e2e-m3-dr-programs-row.png",
+        "evidence/dlc-e2e-m3-event-type-step.png"
+      ],
+      "observed_validations": [],
+      "alternate_paths": [
+        "Device Details can also be opened from the Service Point Details > Devices tab (not exercised) or by route /pages/resources/device_details/<deviceId>."
+      ],
+      "end_state": "Read-only: no subscription, draft event or entity created.",
+      "requires_human_authorization": false,
+      "exploration_status": "PARTIALLY_EXPLORED",
+      "blocked_reason": null,
+      "confidence": "MEDIUM",
+      "evidence_notes": [
+        "Subscription Rules for the DLC program and the Device Details Dispatch Feedback content were slow/unstable; recorded as observed (empty / 'Error loading feedback' + 404) and flagged unverified where not settled."
+      ]
     }
   ],
   "coverage": {
@@ -2208,6 +2401,7 @@
     "The Dashboard Events List inspection showed a past event; active, scheduled, or dispatchable event behavior remains unverified.",
     "The initial page load reported a Content Security Policy warning for an invalid script source; a third-party Tableau script also emitted a parser-blocking warning.",
     "Programs creation was explored with QA_AUTO_ data on 2026-11-20: create succeeds (201, 'Operation successful'), empty submit is rejected only by the server, duplicate is rejected with 422. The Add Program dialog fails with 'configuring program types - please try again' if opened before the page has finished loading (wait for networkidle).",
-    "2026-11-20: structured form data captured for Add Account, Add market product, Add Droop Curve, Add message template (2 steps) and Add Custom Attribute. Empty submits are rejected by the server (400) with 'Add resource failed' panels; no client-side validation. Valid creation not yet exercised for these forms."
+    "2026-11-20: structured form data captured for Add Account, Add market product, Add Droop Curve, Add message template (2 steps) and Add Custom Attribute. Empty submits are rejected by the server (400) with 'Add resource failed' panels; no client-side validation. Valid creation not yet exercised for these forms.",
+    "2026-12-07 (SET-02 Pass 1): the requested Device Model menu option 'OpenADRDevice' does not exist verbatim; the live app's closest/intended option is 'OpenADR Device' (with a space) — used as the exact match. See UJ-014."
   ]
 }

@@ -1,0 +1,137 @@
+[
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796622349981_BDR",
+    "created_at": "2026-12-07T05:46:10.063455+00:00",
+    "program_type": "DR - Behavioral Demand Response",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-program-create"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796622670229_ACCOUNT",
+    "name": "QA_AUTO_1796622670229_ACCOUNT",
+    "account_type": "Residential",
+    "created_at": "2026-12-07T05:51:25.200222+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-resources-create",
+    "evidence": "evidence/resources-created-account.png"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796622685201_SERVICE_POINT",
+    "account_id": "QA_AUTO_1796622670229_ACCOUNT",
+    "created_at": "2026-12-07T05:51:29.930670+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-resources-create",
+    "evidence": "evidence/resources-created-service-point.png"
+  },
+  {
+    "kind": "contact",
+    "account_id": "QA_AUTO_1796622670229_ACCOUNT",
+    "tag": "tc03a1",
+    "first_name": "QA",
+    "last_name": "Auto",
+    "created_at": "2026-12-07T06:19:14.454438+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-contact-subscription"
+  },
+  {
+    "kind": "subscription",
+    "program_id": "QA_AUTO_1796622349981_BDR",
+    "account_id": "QA_AUTO_1796622670229_ACCOUNT",
+    "level": "primary",
+    "created_at": "2026-12-07T06:19:35.425106+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-contact-subscription",
+    "evidence": "evidence/programs-primary-subscription.png"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796625948019_DEVICE",
+    "service_point_id": "QA_AUTO_1796622685201_SERVICE_POINT",
+    "device_model": "Smart Meter",
+    "created_at": "2026-12-07T06:46:15.444112+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-device-create",
+    "evidence": "evidence/resources-created-device.png"
+  },
+  {
+    "kind": "event",
+    "event_id": "1KEMV",
+    "program_id": "QA_AUTO_1796622349981_BDR",
+    "start": "Dec 6, 2026 @ 11:10 PM PST",
+    "end": "Dec 6, 2026 @ 11:59 PM PST",
+    "status_at_log_time": "Idle",
+    "status_note": "NOT VERIFIED: status stayed 'Idle' beyond the poll window (known tenant UI limitation, lessons.md L8/L21); publish itself succeeded and targeted_resources resolved to 1",
+    "created_at": "2026-12-07T06:58:34.571665+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-schedule-publish"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796631097241_OADR_DEVICE",
+    "service_point_id": "QA_AUTO_1796622685201_SERVICE_POINT",
+    "device_model": "OpenADR Device",
+    "status": "Active",
+    "evidence": "evidence/onboard-device-QA_AUTO_1796631097241_OADR_DEVICE.png",
+    "created_at": "2026-12-07T08:16:15.306785+00:00",
+    "environment": "qe-test",
+    "run_id": "RUN-20261207-oadr-device-onboarding"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796643808352_DLC",
+    "created_at": "2026-12-07T11:43:37.035591+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796643808352_DLC:QA_AUTO_1796622670229_ACCOUNT",
+    "created_at": "2026-12-07T12:26:17.434039+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "event",
+    "identifier": "VGW4S",
+    "created_at": "2026-12-07T12:27:50.308919+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796643808352_DLC",
+    "notifications_enabled": false
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796647051920_DLC",
+    "created_at": "2026-12-07T12:37:39.352338+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796647051920_DLC:QA_AUTO_1796622670229_ACCOUNT",
+    "created_at": "2026-12-07T12:48:45.508816+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796648235391_DLC",
+    "created_at": "2026-12-07T12:57:25.443224+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796648235391_DLC:QA_AUTO_1796622670229_ACCOUNT",
+    "created_at": "2026-12-07T13:00:15.231757+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "event",
+    "identifier": "2EU0HL",
+    "created_at": "2026-12-07T13:02:41.288607+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796648235391_DLC",
+    "notifications_enabled": false
+  }
+]

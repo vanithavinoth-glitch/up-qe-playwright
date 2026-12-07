@@ -53,12 +53,20 @@ class ProgramsPage(FlexPlusPage):
         """Program Details > Subscription Rules > Edit > Select Types > Update. A fresh program has
         none designated and rejects every typed account with HTTP 422 on subscribe (tenant fact).
         Idempotent: no-ops once every type in `types` is already shown."""
-        await self.open_route(f"/pages/programs/program_details/{program_id}")
-        await self.page.wait_for_load_state("networkidle")
-        await self.visible_text("Subscription Rules").click()
-        await self.page.wait_for_load_state("networkidle")
         row = self.page.get_by_role("row", name=re.compile("Eligible account types", re.I))
-        current = await row.inner_text() if await row.is_visible() else ""
+
+        async def _open_rules() -> str:
+            await self.open_route(f"/pages/programs/program_details/{program_id}")
+            await self.page.wait_for_load_state("networkidle")
+            await self.visible_text("Subscription Rules").click()
+            # DLC programs show 'Loading subscription rules' for up to ~60 s; editing before it clears is lost.
+            await expect(self.page.get_by_text("Loading subscription rules")).to_be_hidden(timeout=120_000)
+            await expect(self.page.get_by_role("button", name=re.compile("Edit", re.I)).first).to_be_visible(
+                timeout=30_000
+            )
+            return await row.inner_text() if await row.is_visible() else ""
+
+        current = await _open_rules()
         missing = [t for t in types if t not in current]
         if not missing:
             return
@@ -70,6 +78,71 @@ class ProgramsPage(FlexPlusPage):
         await self.page.get_by_role("button", name="Update", exact=True).click()
         for program_type in types:
             await expect(row).to_contain_text(program_type, timeout=20_000)
+        persisted = await _open_rules()  # the saved rules must survive a reload
+        for program_type in types:
+            if program_type not in persisted:
+                raise RuntimeError(f"Eligible account type {program_type!r} was not saved on {program_id}: {persisted!r}")
+
+    async def _ensure_compatible_programs(self, program_id: str, others: list[str]) -> None:
+        """Program Details > Subscription Rules > Edit > Compatible Programs > Update. An account already
+        subscribed to another program is rejected with HTTP 422 'already subscribed to incompatible
+        program(s)' unless the new program lists that program as compatible (verified live, qe-test).
+        Idempotent; verifies the saved rules after a reload."""
+        row = self.page.get_by_role("row", name=re.compile("Compatible Programs", re.I))
+
+        async def _open_rules() -> str:
+            await self.open_route(f"/pages/programs/program_details/{program_id}")
+            await self.page.wait_for_load_state("networkidle")
+            await self.visible_text("Subscription Rules").click()
+            await expect(self.page.get_by_text("Loading subscription rules")).to_be_hidden(timeout=120_000)
+            await expect(self.page.get_by_role("button", name=re.compile("Edit", re.I)).first).to_be_visible(
+                timeout=30_000
+            )
+            return await row.inner_text() if await row.is_visible() else ""
+
+        current = await _open_rules()
+        missing = [o for o in others if o not in current]
+        if not missing:
+            return
+        await self.page.get_by_role("button", name=re.compile("Edit", re.I)).first.click()
+        await self.page.get_by_text("Select programs", exact=True).filter(visible=True).first.click()
+        search = self.page.get_by_placeholder("Search...").filter(visible=True).first
+        await expect(self.page.get_by_text("Loading...", exact=True)).to_be_hidden(timeout=60_000)  # a search typed while loading is lost
+        for other in missing:  # the multi-select stays open between ticks
+            await search.fill(other)
+            option = self.page.locator("label.msd-item-row").filter(has_text=other).first
+            await expect(option).to_be_visible(timeout=30_000)
+            await option.click()
+        await self.page.get_by_text("Subscription rules", exact=True).first.click()  # close the dropdown
+        await self.page.get_by_role("button", name="Update", exact=True).click()
+        await expect(row).to_contain_text(missing[-1], timeout=20_000)
+        persisted = await _open_rules()
+        for other in others:
+            if other not in persisted:
+                raise RuntimeError(f"Compatible program {other!r} was not saved on {program_id}: {persisted!r}")
+
+    async def subscribe_resource(
+        self,
+        program_id: str,
+        account_id: str,
+        level: str = "Primary",
+        account_type: str = "Residential",
+        compatible_program_ids: list[str] | None = None,
+    ) -> dict:
+        """Subscribe a QA_AUTO account to `program_id` at Primary level so its service points and devices
+        get Secondary subscriptions (DLC allows account-level contracts; service-point-level is unchecked,
+        so a direct service-point subscription is not used: SME answer 2026-12-07). Reuses
+        `subscribe_primary_account`, which also designates the eligible account type first (HTTP 422 guard).
+        `compatible_program_ids` lists programs the account is already in; they are added to this program's
+        Compatible Programs first, otherwise the server rejects the subscription as incompatible."""
+        if level != "Primary":
+            raise ValueError("subscribe_resource only supports level='Primary'")
+        for identifier in (program_id, account_id):
+            if not identifier.startswith("QA_AUTO_"):
+                raise ValueError(f"{identifier!r} is not a QA_AUTO_ entity; refusing to subscribe it")
+        if compatible_program_ids:
+            await self._ensure_compatible_programs(program_id, compatible_program_ids)
+        return await self.subscribe_primary_account(program_id, account_id, account_type)
 
     async def subscribe_primary_account(
         self, program_id: str, account_id: str, account_type: str = "Residential"
@@ -107,6 +180,7 @@ class ProgramsPage(FlexPlusPage):
 
         last_reason = ""
         subscribed = False
+        already_subscribed = False
         for _ in range(4):
             await header.locator("i.fa-plus-circle").click()
             account_chooser = self.page.get_by_role("dialog")
@@ -135,14 +209,18 @@ class ProgramsPage(FlexPlusPage):
                     await cancel.click()
                 except Exception:
                     pass
-            if re.search(r"already|exists|duplicate", last_reason, re.I):
+            if re.search(r"already|exists|duplicate", last_reason, re.I) and not re.search(r"incompatible", last_reason, re.I):
                 subscribed = True  # a prior attempt actually landed
+                already_subscribed = True
                 break
             await self.page.wait_for_timeout(1_000)
 
         if not subscribed:
             raise RuntimeError(f"Subscription for {account_id} failed after retries. Last response {last_reason}")
 
-        await expect(account_count).not_to_have_text(before_count, timeout=20_000)
+        if already_subscribed:  # idempotent rerun: the count cannot change, it must just be non-zero
+            await expect(account_count).not_to_have_text("(0)", timeout=20_000)
+        else:
+            await expect(account_count).not_to_have_text(before_count, timeout=20_000)
         record_created("subscription", f"{program_id}:{account_id}", {"level": "primary"})
         return {"program_id": program_id, "account_id": account_id, "level": "primary"}

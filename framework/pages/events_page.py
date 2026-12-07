@@ -10,10 +10,12 @@ import asyncio
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from playwright.async_api import Locator, expect
 
 from framework.pages.flexplus_page import FlexPlusPage, mailbox_plus_address
+from framework.utils.records import record_created
 
 MONTHS = [
     "January", "February", "March", "April", "May", "June",
@@ -153,6 +155,12 @@ class EventsPage(FlexPlusPage):
         """Publish the event from the wizard Summary step (confirms a Yes/Confirm prompt if shown)."""
         publish = self.page.get_by_role("button", name=re.compile(r"^Publish", re.I)).first
         await expect(publish).to_be_visible(timeout=20_000)
+        # The Summary step runs server validation ('Validating', Publish greyed with a spinner); a click before it
+        # ends does nothing and leaves the event a Draft (DLC, verified live). Wait it out, then fail on any problem.
+        await expect(self.dialog().get_by_text("Validating")).to_be_hidden(timeout=120_000)
+        summary = re.sub(r"\s+", " ", await self.dialog().inner_text()).strip()
+        if re.search(r"\b(fail(ed)?|error|invalid|not valid)\b", summary, re.I):
+            raise RuntimeError(f"Event validation reported a problem: {summary[:400]}")
         await publish.click()
         confirm = self.page.get_by_role("button", name=re.compile(r"^(Yes|Confirm)$")).filter(visible=True).first
         try:
@@ -371,6 +379,49 @@ class EventsPage(FlexPlusPage):
             "contains_expected_tag": contains_expected_tag if expected_tag else None,
         }
 
+    async def read_event_detail(self, program_id: str, event_id: str) -> dict:
+        """Program Details > Events > click the event id cell: read the read-only 'Event' dialog as a
+        label -> value dict (ID, Day, Start time, End time, Duration, Status, Template, Notification time,
+        Dispatch type, # Targeted resources; UJ-013). Closes the dialog afterwards."""
+        await self.open_route(f"/pages/programs/program_details/{program_id}")
+        await self.page.wait_for_load_state("networkidle")
+        await self.page.get_by_role("tab", name="Events").or_(
+            self.page.get_by_text("Events", exact=True).filter(visible=True)
+        ).first.click()
+        await self.page.get_by_role("cell", name=event_id, exact=True).first.click()
+        dlg = self.dialog()
+        await expect(dlg.get_by_text("Notification time")).to_be_visible(timeout=30_000)
+        detail: dict = {}
+        for row in await dlg.locator("tr").all():
+            cells = [re.sub(r"\s+", " ", c).strip() for c in await row.locator("th, td").all_inner_texts()]
+            if len(cells) >= 2 and cells[0]:
+                detail[cells[0]] = cells[1]
+        await dlg.get_by_role("button", name=re.compile(r"Close|×", re.I)).first.click()
+        return detail
+
+    async def wait_for_event_start(
+        self, program_id: str, event_id: str, start_epoch: float, max_polls: int = 12, interval_s: int = 30
+    ) -> dict:
+        """Wait until `start_epoch`, then poll DR Management > Events until the event's Status leaves 'Idle'
+        (lessons L21: it only changes once the program-time start is reached). Returns the last row read
+        ({'status', 'targeted_resources'}); the caller asserts on it."""
+        await asyncio.sleep(max(0.0, start_epoch - time.time()))
+        info = {"status": "", "targeted_resources": ""}
+        for _ in range(max_polls):
+            info = await self._read_event_table_status(program_id, event_id)
+            if info["status"] and info["status"].strip().lower() != "idle":
+                break
+            await asyncio.sleep(interval_s)
+        return info
+
+    async def _shot_step(self, name: str) -> None:
+        """Wizard step evidence under evidence/ (diagnostics only, never fails the run)."""
+        try:
+            Path("evidence").mkdir(exist_ok=True)
+            await self.page.screenshot(path=f"evidence/dlc-e2e-wizard-{name}.png")
+        except Exception:  # noqa: BLE001
+            pass
+
     async def _select_event_reason(self, reason: str = "None") -> None:
         """Event Time step: the 'Event reason' dropdown is required (Next stays disabled, as a DOM
         `disabled` PROPERTY — not reflected by `get_attribute('disabled')` — until a value is
@@ -387,6 +438,8 @@ class EventsPage(FlexPlusPage):
         event_reason: str = "None",
         status_poll_timeout_s: int = 180,
         status_poll_interval_s: int = 10,
+        notifications_enabled: bool = True,
+        expect_no_device_models: bool = True,
     ) -> dict:
         """Schedule, publish and verify a Standard event for `program_id`: DR Management >
         Programs > Schedule event > Continue without template, with an explicit Pacific-time
@@ -429,29 +482,45 @@ class EventsPage(FlexPlusPage):
 
         # Resources: PROGRAM dispatch (Entire Program scope).
         await expect(self.visible_text("PROGRAM")).to_be_visible(timeout=20_000)
+        await self._shot_step(f"resources-{program_id}")
+        resources_text = re.sub(r"\s+", " ", await self.dialog().inner_text()).strip()
         await self._wizard_forward()
 
-        # Control Strategy: BDR smart meters — no device models (documented expectation).
-        await self.expect_any_visible(
-            self.page.get_by_text("No device models found"),
-            self.page.get_by_text(re.compile(r"Enabled device models\s*:?\s*None", re.I)),
-        )
+        # Control Strategy: BDR smart meters have no device models (documented expectation); other
+        # program types (DLC) may list models, so the check is optional and the step just advances.
+        if expect_no_device_models:
+            await self.expect_any_visible(
+                self.page.get_by_text("No device models found"),
+                self.page.get_by_text(re.compile(r"Enabled device models\s*:?\s*None", re.I)),
+            )
+        else:
+            await expect(self.visible_text("Control Strategy").first).to_be_visible(timeout=20_000)
         await self._wizard_forward()
 
-        # Notifications: enable the 'Notification' row (Default template); time must schedule (not '-').
+        # Notifications: with `notifications_enabled` turn the 'Notification' row on (Default template; time must
+        # schedule, not '-'); otherwise leave it untouched (default no-notification state).
         notification_row = self.page.get_by_role("row").filter(
             has=self.page.get_by_text("Notification", exact=True)
         ).first
         await expect(notification_row).to_be_visible(timeout=20_000)
-        toggle = notification_row.get_by_role("checkbox").or_(notification_row.get_by_role("switch")).first
-        await toggle.click()
-        await expect(notification_row).to_contain_text(re.compile(r"(AM|PM)"))
+        if notifications_enabled:
+            toggle = notification_row.get_by_role("checkbox").or_(notification_row.get_by_role("switch")).first
+            await toggle.click()
+            await expect(notification_row).to_contain_text(re.compile(r"(AM|PM)"))
         notification_row_text = re.sub(r"\s+", " ", await notification_row.inner_text()).strip()
         await self._wizard_forward()
 
         # Summary: shows the program; Publish.
         await expect(self.visible_text(program_id)).to_be_visible(timeout=20_000)
+        await self._shot_step(f"summary-{program_id}")
         await self._publish_event()
+        row_status = (await self._read_event_table_status(program_id, event_id))["status"]
+        if row_status.strip().lower() == "draft":  # the wizard closed but the event was not published
+            raise RuntimeError(
+                f"Event {event_id} is still 'Draft' after Publish (no resources targeted?). "
+                f"Resources step showed: {resources_text[:300]}"
+            )
+        record_created("event", event_id, {"program_id": program_id, "notifications_enabled": notifications_enabled})
 
         # DR Management > Events: best-effort check that the event leaves 'Idle'. This is a KNOWN
         # UI limitation on this tenant (products/flexplus/memory/lessons.md L8, L21): the stage
