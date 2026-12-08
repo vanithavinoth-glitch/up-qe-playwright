@@ -16,7 +16,9 @@ const [cmd, ...rest] = args;
 
 function cypher(query) {
   const script = path.join(__dirname, 'cypher.py');
-  const out = execFileSync('python3', [script, query], { encoding: 'utf8' });
+  const venvPy = path.join(__dirname, '..', '.venv', 'bin', 'python');
+  const py = fs.existsSync(venvPy) ? venvPy : 'python3';
+  const out = execFileSync(py, [script, query], { encoding: 'utf8' });
   return JSON.parse(out);
 }
 

@@ -34,7 +34,7 @@
   "memory_dir": "products/flexplus/memory",
   "kg_dir": "kg",
   "case_sheet": "Flex Platform - Test Cases.xlsx",
-  "case_table": "kg/draft/test-case-detail.csv",
+  "case_table": "products/flexplus/test-case-detail.csv",
   "layers": {
     "L1": "verifiable from the product UI with test data",
     "L1+": "verifiable from the product UI with an extra dependency",
