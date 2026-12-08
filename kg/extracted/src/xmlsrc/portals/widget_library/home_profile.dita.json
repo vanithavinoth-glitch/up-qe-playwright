@@ -1,8 +1,0 @@
-{
-  "source": "src/xmlsrc/portals/widget_library/home_profile.dita",
-  "title": "Home Profile widget",
-  "variants": { "ui": "unknown" },
-  "entities": [{ "id": "home-profile", "fields": [{ "name": "residence type", "required": false, "format": "pre-populated if service_location_type is provided" }, { "name": "home, appliances, lifestyle, and energy behavior answers", "required": "not stated" }] }],
-  "tasks": [{ "id": "complete-home-profile", "name": "Complete the Home Profile questionnaire", "operates_on": ["home-profile"], "creates": [], "variants": { "ui": "unknown" }, "ui_path": "Home Profile widget", "steps": ["Complete the multi-page questionnaire across its question categories"], "evidence": [{ "file": "src/xmlsrc/portals/widget_library/home_profile.dita", "locator": "What it looks like", "quote": "a sequence of quiz pages grouped by category." }], "preconditions": [], "constraints": [{ "text": "Completion depends on user participation and can leave a partial profile; question set and ordering are generally fixed.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/home_profile.dita", "locator": "Basic considerations and limitations", "quote": "Completion is dependent on user participation and may result in partial profiles." }] }], "outcomes": [{ "text": "Responses form a persistent customer profile used by other portal features.", "evidence": [{ "file": "src/xmlsrc/portals/widget_library/home_profile.dita", "locator": "Key functionality", "quote": "Structures responses into a persistent customer profile." }] }], "api_ops": [] }],
-  "constraints": [], "outcomes": [], "api_ops": [], "open_questions": []
-}

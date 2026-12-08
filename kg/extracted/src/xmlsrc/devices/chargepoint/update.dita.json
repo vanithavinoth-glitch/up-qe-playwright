@@ -1,9 +1,0 @@
-{
-  "source": "src/xmlsrc/devices/chargepoint/update.dita",
-  "title": "Updating ChargePoint",
-  "variants": { "ui": "unknown" },
-  "entities": [{ "id": "chargepoint-device", "fields": [{ "name": "params.evse_id", "required": "not stated", "format": "string" }, { "name": "params.cpn_id", "required": "not stated", "format": "integer" }, { "name": "params.port_number", "required": "not stated", "format": "string" }] }],
-  "tasks": [{ "id": "update-chargepoint-api", "name": "Update ChargePoint device parameters by API", "variants": { "ui": "api" }, "operates_on": ["chargepoint-device"], "creates": [], "ui_path": "PATCH /api/configuration/v1/devices/{device_id}", "steps": ["PATCH updated EVSE ID, CPN ID, or port number"], "preconditions": [{ "needs": "existing-chargepoint-device", "basis": "stated", "confidence": "high", "evidence": [{ "file": "src/xmlsrc/devices/chargepoint/update.dita", "locator": "Introduction", "quote": "devices that are already added in Flex" }] }], "constraints": [{ "text": "The source also documents legacy PATCH /api/v3/devices/{device_id}.", "evidence": [{ "file": "src/xmlsrc/devices/chargepoint/update.dita", "locator": "API update", "quote": "PATCH https://<flex_gateway_fqdn>/api/configuration/v1/devices/device_id" }] }], "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"] }],
-  "constraints": [], "outcomes": [], "api_ops": ["PATCH /api/configuration/v1/devices/{device_id}"],
-  "open_questions": ["CSV instructions are included by conref from sinope/update.dita; the topic provides no manual UI update steps."]
-}

@@ -1,9 +1,0 @@
-{
-  "source": "src/xmlsrc/devices/addenergie/_index.dita",
-  "title": "FLO",
-  "variants": { "ui": "unknown" },
-  "entities": [{ "id": "flo-device", "fields": [] }],
-  "tasks": [],
-  "constraints": [{ "text": "Flex treats each FLO device as a unique device; add one device per unique EVSE even when a station has multiple devices. The program type is DR - Direct Load Control.", "evidence": [{ "file": "src/xmlsrc/devices/addenergie/_index.dita", "locator": "Overview", "quote": "add one device in Flex for each unique FLO EVSE device" }] }],
-  "outcomes": [], "api_ops": [], "open_questions": []
-}
