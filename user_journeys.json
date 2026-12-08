@@ -2064,16 +2064,46 @@
           "view": "Event detail dialog 'Event (demopreview-20261201-2-MM1UZ)'",
           "open_action": "Program Details QA_AUTO_1796129233000_TC08_DLC > Events tab > click row cell 'MM1UZ' (getByRole('cell', { name: 'MM1UZ' }))",
           "fields": [
-            {"label": "ID", "value": "MM1UZ"},
-            {"label": "Day", "value": "Dec 1, 2026"},
-            {"label": "Start time", "value": "06:50 AM"},
-            {"label": "End time", "value": "07:50 AM"},
-            {"label": "Duration", "value": "1 h"},
-            {"label": "Status", "value": "Idle"},
-            {"label": "Template", "value": ""},
-            {"label": "Notification time", "value": "-"},
-            {"label": "Dispatch type", "value": "PROGRAM"},
-            {"label": "# Targeted resources", "value": "1"}
+            {
+              "label": "ID",
+              "value": "MM1UZ"
+            },
+            {
+              "label": "Day",
+              "value": "Dec 1, 2026"
+            },
+            {
+              "label": "Start time",
+              "value": "06:50 AM"
+            },
+            {
+              "label": "End time",
+              "value": "07:50 AM"
+            },
+            {
+              "label": "Duration",
+              "value": "1 h"
+            },
+            {
+              "label": "Status",
+              "value": "Idle"
+            },
+            {
+              "label": "Template",
+              "value": ""
+            },
+            {
+              "label": "Notification time",
+              "value": "-"
+            },
+            {
+              "label": "Dispatch type",
+              "value": "PROGRAM"
+            },
+            {
+              "label": "# Targeted resources",
+              "value": "1"
+            }
           ],
           "edit_affordances": "NONE: only a 'Close' (×) button; no Edit button, no editable or disabled edit control for dispatch scope",
           "evidence": ".playwright-cli/page-2026-12-01T14-19-28-513Z.yml"
@@ -2147,7 +2177,19 @@
               "label": "Device Model ID",
               "control_type": "dropdown-button",
               "locator": "dialog.locator('tr', { hasText: 'Device Model ID' }).getByRole('button')",
-              "options": ["OpenADR 2.0b Connector", "OpenADR Simple Signal", "OpenADR Price Signal", "OpenADR Window AC", "OpenADR Central AC", "OpenADR Storage Space Heat", "OpenADR Non-Storage Space Heat", "OpenADR Water Heater", "OpenADR Gateway", "OpenADR Device", "OpenADR 2.0b Thermostat"],
+              "options": [
+                "OpenADR 2.0b Connector",
+                "OpenADR Simple Signal",
+                "OpenADR Price Signal",
+                "OpenADR Window AC",
+                "OpenADR Central AC",
+                "OpenADR Storage Space Heat",
+                "OpenADR Non-Storage Space Heat",
+                "OpenADR Water Heater",
+                "OpenADR Gateway",
+                "OpenADR Device",
+                "OpenADR 2.0b Thermostat"
+              ],
               "default_value": null,
               "required": "unknown",
               "required_evidence": null,
@@ -2166,7 +2208,9 @@
               "label": "Device Protocol ID",
               "control_type": "dropdown-button",
               "locator": "dialog.locator('tr', { hasText: 'Device Protocol ID' }).getByRole('button')",
-              "options": ["None"],
+              "options": [
+                "None"
+              ],
               "default_value": "None",
               "required": "false",
               "required_evidence": "left at default 'None' in every successful device-creation run so far"
@@ -2175,7 +2219,31 @@
               "label": "Market Product",
               "control_type": "dropdown-button",
               "locator": "dialog.locator('tr', { hasText: 'Market Product' }).getByRole('button')",
-              "options": ["regtest_FCAS_L1automated-mp-name-2025-03-03T165950", "abs_power_mkp_2", "BLAHBLAHBLAH", "regtest_FCAS_L001", "Day-Ahead VPP", "discrete_power_value_mkp_backup_4", "abs_power_mkp", "TOTAL FCR Test", "test", "regtest_FCAS_L2", "regtest_FCAS_R2", "discrete_power_value_mkp_backup_5", "Event-Flexibility", "AGAIN_3", "FCAS_L060", "discrete_power_value_mkp_backup_2", "regtest_DR_01", "VPP-ABS-ENERGY", "FCAS_R300", "regtest_DR_02", "regtest_FCAS_R1", "FCAS_R001", "regression_event_mp"],
+              "options": [
+                "regtest_FCAS_L1automated-mp-name-2025-03-03T165950",
+                "abs_power_mkp_2",
+                "BLAHBLAHBLAH",
+                "regtest_FCAS_L001",
+                "Day-Ahead VPP",
+                "discrete_power_value_mkp_backup_4",
+                "abs_power_mkp",
+                "TOTAL FCR Test",
+                "test",
+                "regtest_FCAS_L2",
+                "regtest_FCAS_R2",
+                "discrete_power_value_mkp_backup_5",
+                "Event-Flexibility",
+                "AGAIN_3",
+                "FCAS_L060",
+                "discrete_power_value_mkp_backup_2",
+                "regtest_DR_01",
+                "VPP-ABS-ENERGY",
+                "FCAS_R300",
+                "regtest_DR_02",
+                "regtest_FCAS_R1",
+                "FCAS_R001",
+                "regression_event_mp"
+              ],
               "default_value": null,
               "required": "false",
               "required_evidence": "left unset in every successful device-creation run so far"
@@ -2203,7 +2271,9 @@
       ],
       "exploration_status": "COMPLETED",
       "testability": "READY",
-      "data_requirements": ["existing QA_AUTO_ service point"],
+      "data_requirements": [
+        "existing QA_AUTO_ service point"
+      ],
       "evidence_snapshots": [],
       "detail_views": [],
       "unverifiable_in_ui": []
@@ -2212,7 +2282,10 @@
       "journey_id": "DLC-E2E-01",
       "name": "TC-01 DLC end-to-end: subscribe resource, device events",
       "user_goal": "Subscribe a service point to a DLC program at Primary level, then inspect device Events and Dispatch Feedback (read-only probe, 2026-12-07; nothing subscribed or created)",
-      "starting_point": {"page": "Programs > Subscriptions", "route": "/#/pages/programs/subscriptions"},
+      "starting_point": {
+        "page": "Programs > Subscriptions",
+        "route": "/#/pages/programs/subscriptions"
+      },
       "preconditions": [
         "Existing DLC program QA_AUTO_1796129233000_TC08_DLC (DR - Direct Load Control)",
         "Service Point QA_AUTO_1796622685201_SERVICE_POINT under Account QA_AUTO_1796622670229_ACCOUNT",
@@ -2220,18 +2293,86 @@
         "Tenant quirk: opening Programs > Subscriptions straight after login stayed on a grey skeleton (the program chooser '#program-selection-modal' never appeared, 60 s). Visiting /pages/programs/program_details/<programId> first (wait for the 'Subscription Rules' tab) and then the Subscriptions page rendered it."
       ],
       "steps": [
-        {"step_number": 1, "page": "Programs > Subscriptions", "action": "Open Programs menu > Subscriptions, click locator('#program-selection-modal'), fill textbox 'Program name' with the program id, Enter, click button <program id> (exact), click button 'Select' (exact)", "element": "getByRole('dialog') chooser: getByRole('textbox', { name: 'Program name' }), getByRole('button', { name: PROGRAM, exact: true }), getByRole('button', { name: 'Select', exact: true })", "observable_result": "Header 'Program Subscriptions'; the selected program id is shown on #program-selection-modal; toggles 'Primary' and 'Secondary' (getByText('Primary', { exact: true }).filter({ visible: true })) appear."},
-        {"step_number": 2, "page": "Programs > Subscriptions (Primary and Secondary toggles)", "action": "Read the column headers at each level", "element": "getByRole('columnheader')", "observable_result": "Both Primary and Secondary show three columns: 'Accounts (1)', 'Service Points (1)', 'Devices (1)' with rows QA_AUTO_1796129233000_TC08_A1 / _SP1 / _D1, each with the date range 'Dec 1, 2026 - Dec 31, 2999'. Every column header contains its own plus icon: locator('i.fa-plus-circle') (3 per level)."},
-        {"step_number": 3, "page": "Programs > Subscriptions > Primary", "action": "Click the plus icon of the Accounts column, type the service point id in the chooser, press Enter (Cancel afterwards; nothing selected)", "element": "getByRole('columnheader').filter({ hasText: 'Accounts' }).locator('i.fa-plus-circle'); chooser getByRole('textbox', { name: 'Account ID' })", "observable_result": "Chooser titled 'Subscribe Accounts' with 'Subscribe' and 'Cancel' buttons. Searching the service point id here returns 'No Accounts found'. The Accounts chooser is for accounts only."},
-        {"step_number": 4, "page": "Programs > Subscriptions > Primary", "action": "Click the plus icon of the 'Service Points' column, read the chooser, type QA_AUTO_1796622685201_SERVICE_POINT, press Enter (Cancel afterwards; nothing subscribed)", "element": "getByRole('columnheader').filter({ hasText: 'Service Points' }).locator('i.fa-plus-circle'); chooser textbox getByRole('textbox', { name: 'Service Point ID' }) (placeholder ' Service Point ID', id 'search-2')", "observable_result": "Chooser titled 'Subscribe Service Points' with a count 'Showing 10 of 920053 service points', columns ID | Account ID | Address | Status, pagination (Per page 10, pages 1 2 3 ...), buttons '×', 'Subscribe', 'Cancel'. After the search: 'Showing 1 of 1 service points' with one row button QA_AUTO_1796622685201_SERVICE_... | QA_AUTO_1796622670229_ACCOUNT | Active. A service point CAN be subscribed directly at Primary level (not only an account). The row is selectable via getByRole('button').filter({ hasText: 'QA_AUTO_1796622685201_SERVICE' }) then 'Subscribe' (the final click was NOT performed)."},
-        {"step_number": 5, "page": "Program Details > Subscription Rules", "action": "Open /pages/programs/program_details/<programId>, click the 'Subscription Rules' tab, wait up to 40 s", "element": "getByText('Subscription Rules').filter({ visible: true }).first()", "observable_result": "Tab list Overview, Subscriptions, Events, Holidays, Market products, Alerts, Analytics Profiles, Constraints, CSV Downloads, Optimization, Utility User Notifications, Subscription Rules. The panel showed 'Subscription rules / If an account is enrolled in a program, all the devices under that account will have secondary subscriptions / Loading subscription rules' and then stayed empty: the row 'Eligible account types' (getByRole('row', { name: /Eligible account types/i })) did NOT render within 40 s, so the eligible account types for this DLC program are UNVERIFIED (evidence/dlc-e2e-m1-subscription-rules.png). The existing DLC-Therm-Storage program (UJ-010) shows Eligible account types = Residential and service-point-level contracts unchecked."},
-        {"step_number": 6, "page": "Resources > Devices", "action": "Open /pages/resources/devices, fill getByRole('textbox', { name: /Device ID/i }) with the device id, Enter", "element": "getByText('Showing 1 of 1 devices', { exact: true })", "observable_result": "Columns ID | Service point | Model | Status | Actions. One row: QA_AUTO_1796631097241_OADR_DEV... | QA_AUTO_1796622685201_SERVICE_... | OpenADR Device | Active | ellipsis. The row is a <tr role='button'> (getByRole('button').filter({ hasText: deviceId.slice(0, 22) })). Clicking the ID cell (locator('td').first()) opens Device Details at /#/pages/resources/device_details/<deviceId>; clicking the middle of the row hits the 'Service point' link cell and opens Service Point Details instead."},
-        {"step_number": 7, "page": "Device Details", "action": "Read the tab list and open Events, Dispatch Feedback and Subscriptions (each tab content takes up to ~30 s to load)", "element": "getByText('Events', { exact: true }).filter({ visible: true }) (same pattern for the other tabs)", "observable_result": "Left tabs: Overview, Tree, Subscriptions, Events, Groups, Market products, Availability, Service Point History, Dispatch Feedback, Alerts, Health Configuration. Events tab: 'No Events found' (no column headers in the empty state). Dispatch Feedback tab: 'Error loading feedback' on the first load; the backend call GET /api/fer/status/<deviceId> returned 404 (no feedback record); on a second visit the panel stayed blank. Subscriptions tab: 'Manage Subscriptions' and a table Program | ID | Subscription | Aggregator Name | Start Date | End Date | Actions with one existing row QA_AUTO_1796622349981_BDR (Secondary, Dec 7, 2026 - Dec 31, 2999). No subscription to the DLC program exists yet (nothing was subscribed in this probe)."},
-        {"step_number": 8, "page": "Service Point Details > Events", "action": "Open the service point row from the devices list and click the Events tab", "element": "getByText('Events', { exact: true }).filter({ visible: true }).first()", "observable_result": "Service Point Details tabs: Overview, Tree, Devices, Groups, Subscriptions, Availability, Account History, Events, Rate Plan. Events table columns: Event ID | Program | Day | Time | Status | Parent Event ID; one row 1KEMV | QA_AUTO_1796622349981_BDR | Dec 6, 2026 | 11:10 PM - 11:59 PM | (empty status) | '-'. The service point (Devices Count = 2) already has an event from the BDR program."},
-        {"step_number": 9, "page": "DR Management > Programs", "action": "Open /pages/drdispatch-v2/dr (after visiting the Programs list once), click the 'Programs' tab, add the program to the 'N selected programs' filter if the row is not shown, tick the program row, click 'Schedule event', click 'Continue without template'", "element": "tab bar via getByText('Event Templates', { exact: true }).filter({ visible: true }).first().locator('xpath=..'); row getByRole('row', { name: /QA_AUTO_1796129233000_TC08_DLC/ }); getByRole('button', { name: 'Schedule event' }); getByRole('button', { name: 'Continue without template' })", "observable_result": "Tabs Programs | Events | Event Templates. Programs table columns: (checkbox) | Program | Status | Program type | Subscriptions | Last used; the row reads QA_AUTO_1796129233000_TC08_DLC | Enabled | DR - Direct Load Control | 1 | 6 days ago. The row was not in the saved 10-program view, so the 'N selected programs' view filter went from 10 to 11 (view preference only). 'Schedule event' shows a spinner after the row is ticked, then the first wizard step opens."},
-        {"step_number": 10, "page": "Schedule event wizard > Event Type", "action": "Read the first step; did NOT click the forward arrow", "element": "wizard heading 'Event Type'; dropdown button 'Standard'; Cancel button", "observable_result": "Heading 'Event Type'; 'Program: QA_AUTO_1796129233000_TC08_DLC' with a 'Pacific Time (US & Canada) (GMT-08:00)' chip; block 'Standard Event - The traditional demand response event where all resources are activated simultaneously.' with a dropdown button 'Standard'. Step bar: Event Type | Event Time | Resources | Control Strategy | Notifications | Summary; buttons back arrow (disabled), 'Cancel', forward arrow. The Resources step (dispatch types) is reached only after Event Time, and leaving Event Time creates a Draft, so it was NOT re-observed here; the PROGRAM / GROUP / RESOURCE dispatch types are already recorded in UJ-013 (probe-tc08 evidence)."}
+        {
+          "step_number": 1,
+          "page": "Programs > Subscriptions",
+          "action": "Open Programs menu > Subscriptions, click locator('#program-selection-modal'), fill textbox 'Program name' with the program id, Enter, click button <program id> (exact), click button 'Select' (exact)",
+          "element": "getByRole('dialog') chooser: getByRole('textbox', { name: 'Program name' }), getByRole('button', { name: PROGRAM, exact: true }), getByRole('button', { name: 'Select', exact: true })",
+          "observable_result": "Header 'Program Subscriptions'; the selected program id is shown on #program-selection-modal; toggles 'Primary' and 'Secondary' (getByText('Primary', { exact: true }).filter({ visible: true })) appear."
+        },
+        {
+          "step_number": 2,
+          "page": "Programs > Subscriptions (Primary and Secondary toggles)",
+          "action": "Read the column headers at each level",
+          "element": "getByRole('columnheader')",
+          "observable_result": "Both Primary and Secondary show three columns: 'Accounts (1)', 'Service Points (1)', 'Devices (1)' with rows QA_AUTO_1796129233000_TC08_A1 / _SP1 / _D1, each with the date range 'Dec 1, 2026 - Dec 31, 2999'. Every column header contains its own plus icon: locator('i.fa-plus-circle') (3 per level)."
+        },
+        {
+          "step_number": 3,
+          "page": "Programs > Subscriptions > Primary",
+          "action": "Click the plus icon of the Accounts column, type the service point id in the chooser, press Enter (Cancel afterwards; nothing selected)",
+          "element": "getByRole('columnheader').filter({ hasText: 'Accounts' }).locator('i.fa-plus-circle'); chooser getByRole('textbox', { name: 'Account ID' })",
+          "observable_result": "Chooser titled 'Subscribe Accounts' with 'Subscribe' and 'Cancel' buttons. Searching the service point id here returns 'No Accounts found'. The Accounts chooser is for accounts only."
+        },
+        {
+          "step_number": 4,
+          "page": "Programs > Subscriptions > Primary",
+          "action": "Click the plus icon of the 'Service Points' column, read the chooser, type QA_AUTO_1796622685201_SERVICE_POINT, press Enter (Cancel afterwards; nothing subscribed)",
+          "element": "getByRole('columnheader').filter({ hasText: 'Service Points' }).locator('i.fa-plus-circle'); chooser textbox getByRole('textbox', { name: 'Service Point ID' }) (placeholder ' Service Point ID', id 'search-2')",
+          "observable_result": "Chooser titled 'Subscribe Service Points' with a count 'Showing 10 of 920053 service points', columns ID | Account ID | Address | Status, pagination (Per page 10, pages 1 2 3 ...), buttons '×', 'Subscribe', 'Cancel'. After the search: 'Showing 1 of 1 service points' with one row button QA_AUTO_1796622685201_SERVICE_... | QA_AUTO_1796622670229_ACCOUNT | Active. A service point CAN be subscribed directly at Primary level (not only an account). The row is selectable via getByRole('button').filter({ hasText: 'QA_AUTO_1796622685201_SERVICE' }) then 'Subscribe' (the final click was NOT performed)."
+        },
+        {
+          "step_number": 5,
+          "page": "Program Details > Subscription Rules",
+          "action": "Open /pages/programs/program_details/<programId>, click the 'Subscription Rules' tab, wait up to 40 s",
+          "element": "getByText('Subscription Rules').filter({ visible: true }).first()",
+          "observable_result": "Tab list Overview, Subscriptions, Events, Holidays, Market products, Alerts, Analytics Profiles, Constraints, CSV Downloads, Optimization, Utility User Notifications, Subscription Rules. The panel showed 'Subscription rules / If an account is enrolled in a program, all the devices under that account will have secondary subscriptions / Loading subscription rules' and then stayed empty: the row 'Eligible account types' (getByRole('row', { name: /Eligible account types/i })) did NOT render within 40 s, so the eligible account types for this DLC program are UNVERIFIED (evidence/dlc-e2e-m1-subscription-rules.png). The existing DLC-Therm-Storage program (UJ-010) shows Eligible account types = Residential and service-point-level contracts unchecked."
+        },
+        {
+          "step_number": 6,
+          "page": "Resources > Devices",
+          "action": "Open /pages/resources/devices, fill getByRole('textbox', { name: /Device ID/i }) with the device id, Enter",
+          "element": "getByText('Showing 1 of 1 devices', { exact: true })",
+          "observable_result": "Columns ID | Service point | Model | Status | Actions. One row: QA_AUTO_1796631097241_OADR_DEV... | QA_AUTO_1796622685201_SERVICE_... | OpenADR Device | Active | ellipsis. The row is a <tr role='button'> (getByRole('button').filter({ hasText: deviceId.slice(0, 22) })). Clicking the ID cell (locator('td').first()) opens Device Details at /#/pages/resources/device_details/<deviceId>; clicking the middle of the row hits the 'Service point' link cell and opens Service Point Details instead."
+        },
+        {
+          "step_number": 7,
+          "page": "Device Details",
+          "action": "Read the tab list and open Events, Dispatch Feedback and Subscriptions (each tab content takes up to ~30 s to load)",
+          "element": "getByText('Events', { exact: true }).filter({ visible: true }) (same pattern for the other tabs)",
+          "observable_result": "Left tabs: Overview, Tree, Subscriptions, Events, Groups, Market products, Availability, Service Point History, Dispatch Feedback, Alerts, Health Configuration. Events tab: 'No Events found' (no column headers in the empty state). Dispatch Feedback tab: 'Error loading feedback' on the first load; the backend call GET /api/fer/status/<deviceId> returned 404 (no feedback record); on a second visit the panel stayed blank. Subscriptions tab: 'Manage Subscriptions' and a table Program | ID | Subscription | Aggregator Name | Start Date | End Date | Actions with one existing row QA_AUTO_1796622349981_BDR (Secondary, Dec 7, 2026 - Dec 31, 2999). No subscription to the DLC program exists yet (nothing was subscribed in this probe)."
+        },
+        {
+          "step_number": 8,
+          "page": "Service Point Details > Events",
+          "action": "Open the service point row from the devices list and click the Events tab",
+          "element": "getByText('Events', { exact: true }).filter({ visible: true }).first()",
+          "observable_result": "Service Point Details tabs: Overview, Tree, Devices, Groups, Subscriptions, Availability, Account History, Events, Rate Plan. Events table columns: Event ID | Program | Day | Time | Status | Parent Event ID; one row 1KEMV | QA_AUTO_1796622349981_BDR | Dec 6, 2026 | 11:10 PM - 11:59 PM | (empty status) | '-'. The service point (Devices Count = 2) already has an event from the BDR program."
+        },
+        {
+          "step_number": 9,
+          "page": "DR Management > Programs",
+          "action": "Open /pages/drdispatch-v2/dr (after visiting the Programs list once), click the 'Programs' tab, add the program to the 'N selected programs' filter if the row is not shown, tick the program row, click 'Schedule event', click 'Continue without template'",
+          "element": "tab bar via getByText('Event Templates', { exact: true }).filter({ visible: true }).first().locator('xpath=..'); row getByRole('row', { name: /QA_AUTO_1796129233000_TC08_DLC/ }); getByRole('button', { name: 'Schedule event' }); getByRole('button', { name: 'Continue without template' })",
+          "observable_result": "Tabs Programs | Events | Event Templates. Programs table columns: (checkbox) | Program | Status | Program type | Subscriptions | Last used; the row reads QA_AUTO_1796129233000_TC08_DLC | Enabled | DR - Direct Load Control | 1 | 6 days ago. The row was not in the saved 10-program view, so the 'N selected programs' view filter went from 10 to 11 (view preference only). 'Schedule event' shows a spinner after the row is ticked, then the first wizard step opens."
+        },
+        {
+          "step_number": 10,
+          "page": "Schedule event wizard > Event Type",
+          "action": "Read the first step; did NOT click the forward arrow",
+          "element": "wizard heading 'Event Type'; dropdown button 'Standard'; Cancel button",
+          "observable_result": "Heading 'Event Type'; 'Program: QA_AUTO_1796129233000_TC08_DLC' with a 'Pacific Time (US & Canada) (GMT-08:00)' chip; block 'Standard Event - The traditional demand response event where all resources are activated simultaneously.' with a dropdown button 'Standard'. Step bar: Event Type | Event Time | Resources | Control Strategy | Notifications | Summary; buttons back arrow (disabled), 'Cancel', forward arrow. The Resources step (dispatch types) is reached only after Event Time, and leaving Event Time creates a Draft, so it was NOT re-observed here; the PROGRAM / GROUP / RESOURCE dispatch types are already recorded in UJ-013 (probe-tc08 evidence)."
+        }
       ],
-      "pages_visited": ["Programs > Subscriptions", "Program Details > Subscription Rules", "Resources > Devices", "Device Details (Events, Dispatch Feedback, Subscriptions)", "Service Point Details > Events", "DR Management > Programs", "Schedule event wizard > Event Type"],
+      "pages_visited": [
+        "Programs > Subscriptions",
+        "Program Details > Subscription Rules",
+        "Resources > Devices",
+        "Device Details (Events, Dispatch Feedback, Subscriptions)",
+        "Service Point Details > Events",
+        "DR Management > Programs",
+        "Schedule event wizard > Event Type"
+      ],
       "forms": [],
       "no_forms_reason": "Read-only probe: the subscribe choosers and the schedule wizard were opened and cancelled/abandoned without submitting; controls are recorded in the step 'element' fields.",
       "detail_views": [
@@ -2239,30 +2380,74 @@
           "view": "Device Details > Overview (QA_AUTO_1796631097241_OADR_DEVICE)",
           "open_action": "Resources > Devices: search the device id, click the ID cell of the row (or open route /pages/resources/device_details/<deviceId>)",
           "fields": [
-            {"label": "Identifier", "value": "QA_AUTO_1796631097241_OADR_DEVICE"},
-            {"label": "Service Point ID", "value": "QA_AUTO_1796622685201_SERVICE_POINT"},
-            {"label": "Device Model ID", "value": "OpenADR Device"},
-            {"label": "Device Protocol ID", "value": "None"},
-            {"label": "Device Type", "value": "OTHER"},
-            {"label": "Status", "value": "Active"},
-            {"label": "Device functions", "value": "Electric Metering,Load Controller"},
-            {"label": "Child Devices Count", "value": "0"}
+            {
+              "label": "Identifier",
+              "value": "QA_AUTO_1796631097241_OADR_DEVICE"
+            },
+            {
+              "label": "Service Point ID",
+              "value": "QA_AUTO_1796622685201_SERVICE_POINT"
+            },
+            {
+              "label": "Device Model ID",
+              "value": "OpenADR Device"
+            },
+            {
+              "label": "Device Protocol ID",
+              "value": "None"
+            },
+            {
+              "label": "Device Type",
+              "value": "OTHER"
+            },
+            {
+              "label": "Status",
+              "value": "Active"
+            },
+            {
+              "label": "Device functions",
+              "value": "Electric Metering,Load Controller"
+            },
+            {
+              "label": "Child Devices Count",
+              "value": "0"
+            }
           ]
         },
         {
           "view": "Subscribe Service Points chooser (DLC program, Primary level)",
           "open_action": "Programs > Subscriptions > program > Primary > plus icon in the 'Service Points' column header",
           "fields": [
-            {"label": "Title", "value": "Subscribe Service Points"},
-            {"label": "Search box", "value": "Service Point ID"},
-            {"label": "Result columns", "value": "ID | Account ID | Address | Status"},
-            {"label": "Count text", "value": "Showing 10 of 920053 service points"}
+            {
+              "label": "Title",
+              "value": "Subscribe Service Points"
+            },
+            {
+              "label": "Search box",
+              "value": "Service Point ID"
+            },
+            {
+              "label": "Result columns",
+              "value": "ID | Account ID | Address | Status"
+            },
+            {
+              "label": "Count text",
+              "value": "Showing 10 of 920053 service points"
+            }
           ]
         }
       ],
       "unverifiable_in_ui": [
-        {"assertion": "Device receives the dispatch exactly once and the device-level feedback is recorded", "ui_evidence_available": "Device Details > Dispatch Feedback tab (returned 'Error loading feedback' / 404 on /api/fer/status/<deviceId> for a device with no feedback yet)", "suggested_verification": "API"},
-        {"assertion": "Notifications are actually sent to the subscribed resource's contacts", "ui_evidence_available": null, "suggested_verification": "email/SMS inbox"}
+        {
+          "assertion": "Device receives the dispatch exactly once and the device-level feedback is recorded",
+          "ui_evidence_available": "Device Details > Dispatch Feedback tab (returned 'Error loading feedback' / 404 on /api/fer/status/<deviceId> for a device with no feedback yet)",
+          "suggested_verification": "API"
+        },
+        {
+          "assertion": "Notifications are actually sent to the subscribed resource's contacts",
+          "ui_evidence_available": null,
+          "suggested_verification": "email/SMS inbox"
+        }
       ],
       "testability": "UI_PLUS_API",
       "data_requirements": [
@@ -2297,6 +2482,502 @@
       "confidence": "MEDIUM",
       "evidence_notes": [
         "Subscription Rules for the DLC program and the Device Details Dispatch Feedback content were slow/unstable; recorded as observed (empty / 'Error loading feedback' + 404) and flagged unverified where not settled."
+      ]
+    },
+    {
+      "journey_id": "TC01-REL-TPL",
+      "name": "TC-01 Relative Event Template: create a template (no notifications) and schedule an event from it",
+      "user_goal": "Create a Relative Standard event template with zero enabled notifications on a DLC program, then schedule a draft event from that template (probe 2026-12-08; dumps in .qa-memory/working/probe-tc01-rel/)",
+      "starting_point": {
+        "page": "DR Management",
+        "route": "/pages/drdispatch-v2/dr"
+      },
+      "preconditions": [
+        "Existing DLC program QA_AUTO_1796666397592_DLC (created 2026-12-07; not created by this probe)",
+        "The wizard header always shows 'Program: <program id>' and 'Pacific Time (US & Canada) (GMT-08:00)'",
+        "Event Templates tab was already filtered to the program (the list showed '24 Event templates' before the probe template was added)"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "page": "DR Management > Event Templates",
+          "action": "Open route /pages/drdispatch-v2/dr, click tab 'Event Templates', click button 'Add template'",
+          "element": "getByText('Event Templates') tab; getByRole('button', { name: 'Add template' }) (icon + text)",
+          "observable_result": "Dialog 'Create Template' opens; table columns Template | Template Identifier | Program ID | Dispatch type | Type | Time | Event type | Action; each row Action cell has an unlabeled button. Evidence: m1-a-templates-tab.txt, m1-d-form.txt"
+        },
+        {
+          "step_number": 2,
+          "page": "Create Template > Event Type",
+          "action": "Read the step; click the forward arrow (unnamed icon button, no label)",
+          "element": "getByRole('button', { name: 'Standard' }); stepper list items Event Type | Time Parameters | Resources | Control Strategy | Notifications | Summary; getByRole('button', { name: 'Cancel' })",
+          "observable_result": "Text 'Program: QA_AUTO_1796666397592_DLC Pacific Time (US & Canada) (GMT-08:00) Standard Event The traditional demand response event where all resources are activated simultaneously.' Button 'Standard' is the only event type observed. A second unnamed button is [disabled] on this step. Evidence: m1-d-form.txt"
+        },
+        {
+          "step_number": 3,
+          "page": "Create Template > Time Parameters",
+          "action": "Fill textbox in the 'Name' row; leave Type = Relative, Lead time 00:15, Duration 01:00, Event reason None, Mandatory event unchecked; click forward arrow",
+          "element": "table rows: 'Name' (textbox), 'Type Relative' (button 'Relative'), 'Lead time(HH:MM)' (textbox, default 00:15), 'Duration(HH:MM)' (textbox, default 01:00), 'Event reason None' (button 'None'), 'Mandatory event' (checkbox)",
+          "observable_result": "Moves to Resources. Dialog title 'Time Parameters'. Evidence: m1-e-time.txt"
+        },
+        {
+          "step_number": 4,
+          "page": "Create Template > Time Parameters (empty name)",
+          "action": "Leave Name empty and click forward arrow",
+          "element": "dialog 'Error - Time Parameters' with buttons 'OK' and 'Back'; checkbox 'Error details'",
+          "observable_result": "Error dialog text 'Invalid event template name'; Error details table: Status 400, Reason 'Bad Request : Failed to create an event template', Details JSON {Title 'Events Svc Api Error', Detail 'Invalid event template name', Status 400}. The template is validated server-side when leaving Time Parameters (the Resources step then already shows 'Template: <name>'). Evidence: m1-g-empty-name-forward.txt, m1-g2-after-ok.txt"
+        },
+        {
+          "step_number": 5,
+          "page": "Create Template > Resources",
+          "action": "Keep Dispatch type PROGRAM; click forward arrow",
+          "element": "getByRole('button', { name: 'PROGRAM' }) next to text 'Dispatch type:'",
+          "observable_result": "Header 'Template: QA_AUTO_1796718778652_TC01_REL_TPL'. Whether the button opens a PROGRAM/RESOURCE/GROUP menu in the template wizard: see G2 (evidence_notes)."
+        },
+        {
+          "step_number": 6,
+          "page": "Create Template > Control Strategy",
+          "action": "Leave defaults; click 'Next'",
+          "element": "table row 'OpenADR Device' (checkbox + button, unchecked) with combobox 'simple_level: *' options Normal [selected] | Moderate | High | Special; getByRole('button', { name: 'Next' }) (labelled 'Next' on this step only)",
+          "observable_result": "Moves to Notifications. The device-model checkbox is unchecked and Summary later shows 'Enabled device models None'. Evidence: m1-i-control.txt"
+        },
+        {
+          "step_number": 7,
+          "page": "Create Template > Notifications",
+          "action": "Enable nothing; click forward arrow",
+          "element": "table 'Default notifications': rows Notification (00:14), Reminder (00:13), Event start (At event start), Event end (At event end), each with a disabled 'Default' message-template button and an Enabled checkbox; collapsible checkbox 'Show additional notification types (0 selected)' with sections 'Event changes' (Event rescheduled, Event canceled) and 'Resource updates' (Resource added (active), Resource removed (active), Resource added (pending), ...) all with '---' time",
+          "observable_result": "All Enabled checkboxes unchecked by default (no notification configured). Evidence: m1-j-notifications.txt"
+        },
+        {
+          "step_number": 8,
+          "page": "Create Template > Summary",
+          "action": "Read the summary; click 'OK'",
+          "element": "collapsible checkboxes 'General', 'Resources', 'Control Strategy', 'Notifications'; getByRole('button', { name: 'OK' })",
+          "observable_result": "General: Name QA_AUTO_1796718778652_TC01_REL_TPL, Program ID QA_AUTO_1796666397592_DLC, Lead time (mins) 15, Duration (mins) 60, Event reason '-', Mandatory event No. Resources: Resource dispatch type Program. Control Strategy: Enabled device models None. Notifications: Enabled notifications None. After OK the template appears in the Event Templates list. Evidence: m1-k-summary.txt, m1-l-list-after-create.txt"
+        },
+        {
+          "step_number": 9,
+          "page": "DR Management > Programs",
+          "action": "Open tab 'Programs', select the program row (first button in the row), click 'Schedule event'",
+          "element": "getByRole('row', { name: /<programId>/ }).getByRole('button').first(); getByRole('button', { name: 'Schedule event' })",
+          "observable_result": "Dialog 'Select Event Template' opens: columns Template | Dispatch type | Event reason | Template type | Event type | Time. Row (a button named '<template> Program - Relative Standard Lead 15 min | Dur. 60 min') with cells Program / '-' / Relative / Standard / 'Lead 15 min | Dur. 60 min'. Buttons: 'Select' [disabled until a row is chosen], 'Continue without template', 'Cancel'. Evidence: m2-a-schedule-dialog.txt"
+        },
+        {
+          "step_number": 10,
+          "page": "Select Event Template",
+          "action": "Click the template row, click 'Select'",
+          "element": "getByRole('button', { name: /QA_AUTO_1796718778652_TC01_REL_TPL/ }); getByRole('button', { name: 'Select' })",
+          "observable_result": "Dialog 'Schedule From Template'; table Event start | Event end | Duration with prefilled row 'Dec 8, 2026 @ 1:11 AM PST' | 'Dec 8, 2026 @ 2:11 AM PST' | '1 h' (prefill = now + template lead 15 min, 1 h long). Stepper: Event Time, Resources, Control Strategy, Notifications, Summary. Evidence: m2-b-after-select.txt"
+        },
+        {
+          "step_number": 11,
+          "page": "Schedule From Template",
+          "action": "Click the forward arrow (unnamed icon button)",
+          "element": "dialog 'Create Draft Event?' with buttons 'Yes' and 'No'",
+          "observable_result": "Text 'Create draft event from selected template ?'. Yes/No was not answered for the 15-min template; the Yes path is covered by the 25:00 template (steps 12-14). Option menu of 'Type' read from m1-f-type-menu.png (Specific, Relative). Evidence: m2-c-next.txt"
+        },
+        {
+          "step_number": 12,
+          "page": "Select Event Template (25:00 template)",
+          "action": "Programs tab > select program row > 'Schedule event'; the list now has two rows: '...TPL25 Program - Relative Standard Lead 1500 min | Dur. 60 min' and '...TPL Program - Relative Standard Lead 15 min | Dur. 60 min'. Click the TPL25 row (regex /TC01_REL_TPL25/ to avoid matching the 15-min template), click 'Select'",
+          "element": "getByRole('button', { name: /QA_AUTO_1796720798918_TC01_REL_TPL25/ }); getByRole('button', { name: 'Select', exact: true })",
+          "observable_result": "With a row chosen 'Select' is enabled and 'Continue without template' becomes [disabled]. 'Schedule From Template' prefill (at 2026-12-08 01:09 AM PST): Event start 'Dec 9, 2026 @ 2:09 AM PST', Event end 'Dec 9, 2026 @ 3:09 AM PST', Duration '1 h' = now + 1500 min (25 h) on the NEXT Pacific day, so the prefill already satisfies the >24 h requirement; no date/time editing was needed. Evidence: g3-a-template-chosen.txt, g3-b-schedule-from-template.txt, g3-times.txt"
+        },
+        {
+          "step_number": 13,
+          "page": "Schedule From Template",
+          "action": "Click the forward arrow (unnamed icon button: dialog.locator('button:has(i[class*=\"arrow-right\"])')), then getByRole('button', { name: 'Yes', exact: true }) on 'Create Draft Event?'; wait ~4 s",
+          "element": "dialog 'Create Draft Event?' (Yes / No)",
+          "observable_result": "The wizard jumps DIRECTLY to Summary (no Resources / Control Strategy / Notifications steps are shown after Yes when scheduling from a template). Evidence: g3-c-create-draft-prompt.txt, g3-d-after-yes.txt"
+        },
+        {
+          "step_number": 14,
+          "page": "Schedule From Template > Summary (draft)",
+          "action": "Read the Summary dialog; do not click Publish (out of scope)",
+          "element": "dialog title 'Summary- ( Qa_auto_1796720798918_tc01_rel_tpl25 )'; collapsible rows 'QA_AUTO_1796666397592_DLC ▶ 0 resources / Valid' and 'Event Details ▶'; buttons 'Cancel' and 'Publish'; back arrow (unnamed icon button); stepper Event Time | Resources | Control Strategy | Notifications | Summary (no Event Type step)",
+          "observable_result": "Text 'Review your event validation results and configuration details before publishing'; '0 resources currently targeted. Final resource count is determined after publishing.'; Event Details: Event ID demopreview-20261208-2-2UKYZG, Program ID QA_AUTO_1796666397592_DLC, Event type STANDARD, Event time 'Dec 9, 2026: 02:09 AM - 03:09 AM PST ( 1h )', Status DRAFT, Event reason '-', Mandatory event No. 'Publish' button exists. The wizard-header regexp 'Event ID: XXXXX' used by readWizardEventId did NOT match here: the long id 'demopreview-20261208-2-2UKYZG' is shown (lower-case with hyphens, label 'Event ID' without colon); the Events list shows only the short id '2UKYZG'. Evidence: g3-d-after-yes.txt/.png"
+        },
+        {
+          "step_number": 15,
+          "page": "DR Management > Events",
+          "action": "Close the wizard (dialog 'Close' button) and open tab 'Events' with the program in the saved view (revealRow / findEventRow({ where: 'dr', programId, eventId: '2UKYZG' }))",
+          "element": "row with span data-testid='event-id-link-identifier-demopreview-20261208-2-2UKYZG' (text '2UKYZG'); actions button inside data-testid='event-actions-identifier-demopreview-20261208-2-2UKYZG' (ellipsis icon, unnamed)",
+          "observable_result": "Row text: '2UKYZG QA_AUTO_1796666397592_DLC Dec 8, 2026 Dec 9, 2026 02:09 AM PST - 03:09 AM PST Draft Standard'. Columns Created date | Event day | Time window | Status | Event type | Targeted resources (empty) | View reports (empty) | Action. Status cell shows pen icon + 'Draft'. Clicking the row did not open anything; clicking the ellipsis action button showed no menu text in the probe (menu contents unverified). Evidence: g3-event-row.txt, g3-event-row-html.txt, g3-i-events-tab.png, g3-j0-actions-menu.png"
+        }
+      ],
+      "pages_visited": [
+        "DR Management > Event Templates",
+        "DR Management > Event Templates > Create Template wizard",
+        "DR Management > Programs",
+        "DR Management > Select Event Template",
+        "DR Management > Schedule From Template"
+      ],
+      "forms": [
+        {
+          "name": "Create Template wizard (Relative, Standard)",
+          "open_action": "getByRole('button', { name: 'Add template' }) on the Event Templates tab",
+          "submit_locator": "getByRole('button', { name: 'OK' }) on the Summary step (forward arrow: unnamed icon button on earlier steps; 'Next' on Control Strategy)",
+          "cancel_locator": "getByRole('button', { name: 'Cancel' })",
+          "validation_messages": [
+            "Invalid event template name (dialog 'Error - Time Parameters', Status 400, 'Bad Request : Failed to create an event template') when Name is empty and the forward arrow is clicked"
+          ],
+          "success_result": "Template QA_AUTO_1796718778652_TC01_REL_TPL listed on the Event Templates tab (list shows it after OK; m1-l-list-after-create.txt)",
+          "duplicate_result": null,
+          "controls": [
+            {
+              "label": "Event Type",
+              "control_type": "button",
+              "locator": "getByRole('button', { name: 'Standard' })",
+              "default_value": "Standard",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Name",
+              "control_type": "text",
+              "locator": "getByRole('row', { name: 'Name' }).getByRole('textbox')",
+              "default_value": null,
+              "required": "true",
+              "required_evidence": "Empty name + forward => 'Invalid event template name' (400)"
+            },
+            {
+              "label": "Type",
+              "control_type": "dropdown-button",
+              "locator": "getByRole('button', { name: 'Relative' })",
+              "options": [
+                "Specific",
+                "Relative"
+              ],
+              "default_value": "Relative",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Lead time(HH:MM)",
+              "control_type": "text",
+              "locator": "getByRole('row', { name: /Lead time/ }).getByRole('textbox')",
+              "default_value": "00:15",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Duration(HH:MM)",
+              "control_type": "text",
+              "locator": "getByRole('row', { name: /Duration/ }).getByRole('textbox')",
+              "default_value": "01:00",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Event reason",
+              "control_type": "dropdown-button",
+              "locator": "getByRole('button', { name: 'None' })",
+              "options": [
+                "None (default; menu options unverified, m1-f-reason-menu.txt shows no open menu)"
+              ],
+              "default_value": "None",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Mandatory event",
+              "control_type": "checkbox",
+              "locator": "getByRole('row', { name: 'Mandatory event' }).getByRole('checkbox')",
+              "default_value": "unchecked",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "Dispatch type",
+              "control_type": "dropdown-button",
+              "locator": "getByRole('button', { name: 'PROGRAM' })",
+              "options": [
+                "PROGRAM (default)",
+                "GROUP (menu items observed in the template wizard: menuitem 'PROGRAM', menuitem 'GROUP'; there is NO 'RESOURCE' item here, unlike the schedule wizard)"
+              ],
+              "default_value": "PROGRAM",
+              "required": "unknown",
+              "required_evidence": null
+            },
+            {
+              "label": "OpenADR Device simple_level",
+              "control_type": "native-select",
+              "locator": "getByRole('combobox', { name: /simple_level/ })",
+              "options": [
+                "Normal",
+                "Moderate",
+                "High",
+                "Special"
+              ],
+              "default_value": "Normal",
+              "required": "unknown",
+              "required_evidence": "label shows asterisk 'simple_level: *' (applies when the OpenADR Device model checkbox is ticked; the checkbox was left unchecked)"
+            },
+            {
+              "label": "Notification Enabled checkboxes (Notification, Reminder, Event start, Event end, Event rescheduled, Event canceled, Resource added/removed ...)",
+              "control_type": "checkbox",
+              "locator": "getByRole('row', { name: /^Notification Default/ }).getByRole('checkbox')",
+              "default_value": "unchecked",
+              "required": "false",
+              "required_evidence": "Template created with all unchecked; Summary 'Enabled notifications None'"
+            }
+          ]
+        }
+      ],
+      "detail_views": [
+        {
+          "view": "Template Summary step",
+          "open_action": "Complete steps Event Type to Notifications with the forward arrow",
+          "fields": [
+            {
+              "label": "Name",
+              "value": "QA_AUTO_1796718778652_TC01_REL_TPL"
+            },
+            {
+              "label": "Program ID",
+              "value": "QA_AUTO_1796666397592_DLC"
+            },
+            {
+              "label": "Lead time (mins)",
+              "value": "15"
+            },
+            {
+              "label": "Duration (mins)",
+              "value": "60"
+            },
+            {
+              "label": "Event reason",
+              "value": "-"
+            },
+            {
+              "label": "Mandatory event",
+              "value": "No"
+            },
+            {
+              "label": "Resource dispatch type",
+              "value": "Program"
+            },
+            {
+              "label": "Enabled device models",
+              "value": "None"
+            },
+            {
+              "label": "Enabled notifications",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "view": "Draft event Summary (scheduled from template TPL25)",
+          "open_action": "Schedule event > choose template > Select > forward arrow > Yes",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "demopreview-20261208-2-2UKYZG"
+            },
+            {
+              "label": "Program ID",
+              "value": "QA_AUTO_1796666397592_DLC"
+            },
+            {
+              "label": "Event type",
+              "value": "STANDARD"
+            },
+            {
+              "label": "Event time",
+              "value": "Dec 9, 2026: 02:09 AM - 03:09 AM PST ( 1h )"
+            },
+            {
+              "label": "Status",
+              "value": "DRAFT"
+            },
+            {
+              "label": "Event reason",
+              "value": "-"
+            },
+            {
+              "label": "Mandatory event",
+              "value": "No"
+            },
+            {
+              "label": "Validation result row",
+              "value": "QA_AUTO_1796666397592_DLC: 0 resources / Valid"
+            }
+          ]
+        },
+        {
+          "view": "Select Event Template row",
+          "open_action": "Programs tab > select program row > Schedule event",
+          "fields": [
+            {
+              "label": "Template",
+              "value": "QA_AUTO_1796718778652_TC01_REL_TPL"
+            },
+            {
+              "label": "Dispatch type",
+              "value": "Program"
+            },
+            {
+              "label": "Event reason",
+              "value": "-"
+            },
+            {
+              "label": "Template type",
+              "value": "Relative"
+            },
+            {
+              "label": "Event type",
+              "value": "Standard"
+            },
+            {
+              "label": "Time",
+              "value": "Lead 15 min | Dur. 60 min"
+            }
+          ]
+        },
+        {
+          "view": "Template Details (GROUP template, read-only)",
+          "open_action": "DR Management > Event Templates > 'Per page' dropdown (getByText('Per page:').locator('xpath=..').getByRole('button').first) > '50' (the new templates are on the last page, 29 rows) > click the template name link in row getByRole('row', {name: /QA_AUTO_1796728415175_TC01_REL_TPL_GROUP/}); closes with the dialog's single × button (dlg.getByRole('button').first)",
+          "fields": [
+            {
+              "label": "Name",
+              "value": "QA_AUTO_1796728415175_TC01_REL_TPL_GROUP"
+            },
+            {
+              "label": "Program ID",
+              "value": "QA_AUTO_1796727348977_DLC"
+            },
+            {
+              "label": "Lead time (mins)",
+              "value": "1500"
+            },
+            {
+              "label": "Duration (mins)",
+              "value": "60"
+            },
+            {
+              "label": "Resource dispatch type",
+              "value": "Group"
+            },
+            {
+              "label": "# Targeted Groups",
+              "value": "1"
+            },
+            {
+              "label": "Enabled device models",
+              "value": "None"
+            },
+            {
+              "label": "Enabled notifications",
+              "value": "None"
+            }
+          ],
+          "evidence": [
+            "evidence/tc01-group-probe/a3-template-open.png",
+            "evidence/tc01-group-probe/a3-template-open.txt",
+            "evidence/tc01-group-probe/a2-template-row.png"
+          ]
+        },
+        {
+          "view": "Event Details page of Draft 103XGJ, left menu 'Resources' (read-only)",
+          "open_action": "DR Management > Events > row 103XGJ > page.getByTestId('event-id-link-identifier-demopreview-20261208-2-103XGJ').click() (route #/pages/events/demopreview-20261208-2-103XGJ); left menu is a table of td cells: General | Resources | Targeted resources | Control strategy | Notifications",
+          "fields": [
+            {
+              "label": "Resource dispatch type",
+              "value": "Group"
+            },
+            {
+              "label": "Targeted group(s)",
+              "value": "QA_AUTO_1796727442063_TC01_GRP"
+            },
+            {
+              "label": "# Targeted resources",
+              "value": "0"
+            },
+            {
+              "label": "Status",
+              "value": "DRAFT"
+            },
+            {
+              "label": "Targeted resources menu item",
+              "value": "td.disabled-menu aria-disabled=true"
+            }
+          ],
+          "evidence": [
+            "evidence/tc01-group-probe/b4-event-details-targeted-resources.png",
+            "evidence/tc01-group-probe/b5-event-details-resources.txt",
+            "evidence/tc01-group-probe/b3-event-details-general.png"
+          ]
+        }
+      ],
+      "unverifiable_in_ui": [
+        {
+          "assertion": "No notification job is created or sent for an event scheduled from the no-notification template",
+          "ui_evidence_available": "Template Summary 'Enabled notifications None'; draft Notifications step (see G3)",
+          "suggested_verification": "API"
+        },
+        {
+          "assertion": "Each primary-subscribed resource is dispatched exactly once and no resource outside the targeted scope is dispatched",
+          "ui_evidence_available": null,
+          "suggested_verification": "API"
+        }
+      ],
+      "testability": "UI_ONLY",
+      "data_requirements": [
+        "DLC program QA_AUTO_1796666397592_DLC: found (existing)",
+        "Template QA_AUTO_1796718778652_TC01_REL_TPL (Lead 15 min, Dur. 60 min, PROGRAM): created in the probe; creation time approx 2026-12-08T08:32:58Z (from the name epoch); not found in qa-auto-records.json (recordCreated was not called) => unverified for cleanup",
+        "A >24 h lead event needs a template with Lead time >= 25:00 or a manually edited Event Time: Template QA_AUTO_1796720798918_TC01_REL_TPL25 (Lead 25:00 = 1500 min, Dur 60 min, PROGRAM, no notifications) created 2026-12-08T09:06:38Z in the G1 probe and recorded in qa-auto-records.json (kind event_template)"
+      ],
+      "evidence_snapshots": [
+        ".qa-memory/working/probe-tc01-rel/m1-a-templates-tab.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-d-form.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-e-time.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-g-empty-name-forward.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-h-resources.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-i-control.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-j-notifications.txt",
+        ".qa-memory/working/probe-tc01-rel/m1-k-summary.txt",
+        ".qa-memory/working/probe-tc01-rel/m2-a-schedule-dialog.txt",
+        ".qa-memory/working/probe-tc01-rel/m2-b-after-select.txt",
+        ".qa-memory/working/probe-tc01-rel/m2-c-next.txt",
+        ".qa-memory/working/probe-tc01-rel/g1-b-time-25.txt",
+        ".qa-memory/working/probe-tc01-rel/g1-h-summary.txt",
+        ".qa-memory/working/probe-tc01-rel/g1-i-list.png",
+        ".qa-memory/working/probe-tc01-rel/g2-a-dispatch-menu.txt",
+        ".qa-memory/working/probe-tc01-rel/g2-b-group-selected.txt",
+        ".qa-memory/working/probe-tc01-rel/g3-a-template-chosen.txt",
+        ".qa-memory/working/probe-tc01-rel/g3-b-schedule-from-template.txt",
+        ".qa-memory/working/probe-tc01-rel/g3-c-create-draft-prompt.txt",
+        ".qa-memory/working/probe-tc01-rel/g3-d-after-yes.txt",
+        ".qa-memory/working/probe-tc01-rel/g3-event-row.txt",
+        ".qa-memory/working/probe-tc01-rel/g3-i-events-tab.png",
+        "evidence/tc01-group-probe/a1b-templates-all.png",
+        "evidence/tc01-group-probe/a2-template-row.png",
+        "evidence/tc01-group-probe/a3-template-open.png",
+        "evidence/tc01-group-probe/b1-events-row.png",
+        "evidence/tc01-group-probe/b2-warning-tooltip.png",
+        "evidence/tc01-group-probe/b3-event-details-general.png",
+        "evidence/tc01-group-probe/b4-event-details-targeted-resources.png",
+        "evidence/tc01-group-probe/b5-event-details-resources.png",
+        "evidence/tc01-group-probe/b3-event-actions-menu.png"
+      ],
+      "observed_validations": [
+        "Invalid event template name (400) on empty Name"
+      ],
+      "alternate_paths": [
+        "Programs tab > Schedule event > 'Continue without template' (existing helper scheduleEventWithNotification)"
+      ],
+      "end_state": "Two templates exist (Lead 15 and Lead 1500, both PROGRAM, no notifications). A DRAFT event demopreview-20261208-2-2UKYZG (Dec 9, 2026 02:09-03:09 AM PST) exists on the program; stopped at Summary, not published.",
+      "requires_human_authorization": false,
+      "exploration_status": "PARTIALLY_EXPLORED",
+      "blocked_reason": "Draft's Resources / Control Strategy / Notifications step states, the Events-row action menu, GROUP template save with a chosen group, and the max accepted lead above 25:00 were not observed (see evidence_notes).",
+      "confidence": "MEDIUM",
+      "evidence_notes": [
+        "G1 OBSERVED 2026-12-08: template QA_AUTO_1796720798918_TC01_REL_TPL25 (created 2026-12-08T09:06:38Z by name epoch; recorded in qa-auto-records.json as event_template at 09:07:27Z) accepted Lead time 25:00 with Duration 01:00: forward went to Resources with no error; Summary showed 'Lead time (mins) 1500', 'Duration (mins) 60', Resource dispatch type Program, Enabled device models None, Enabled notifications None. No validation text for 25:00; 23:59 fallback was not needed. Max accepted lead above 25:00 unverified. The Event Templates list then showed '26 Event templates' (was 24). Evidence: g1-b-time-25.txt, g1-c-after-forward-25.txt, g1-h-summary.txt, g1-i-list.png",
+        "G2 OBSERVED: in the template wizard Resources step the button 'PROGRAM' (getByRole('button', { name: 'PROGRAM' }), becomes [expanded]) opens a menu with only menuitem 'PROGRAM' and menuitem 'GROUP' (no RESOURCE). Choosing 'GROUP' (page.locator('.dropdown-menu').filter({visible:true}).getByText('GROUP', {exact:true})) swaps the step to 'Groups' + 'Show Targeted' [disabled] checkbox, button 'GROUP', a 'Groups' count (1948 on this tenant), textbox 'Group name' (placeholder 'Group name'), table columns '' (tick) | Group Name | Group ID, 10 rows per page ('Per page' button '10'). Selecting 'PROGRAM' again restored the plain Resources step. No group was ticked and no GROUP template was saved: how a group is chosen and the saved GROUP template are unverified in the template wizard (same widget as the schedule wizard: probe-tc08/g1-group-search.txt, g2-group-selected.txt: search box then tick row, row moves under 'Targeted Groups'). Whether a GROUP template is saved with a group or without one: unverified. Evidence: g2-a-dispatch-menu.txt, g2-b-group-selected.txt, g2-c-back-to-program.txt",
+        "G3 OBSERVED 2026-12-08 (draft created ~09:10Z): scheduled from template QA_AUTO_1796720798918_TC01_REL_TPL25 on program QA_AUTO_1796666397592_DLC; Event time Dec 9, 2026 02:09-03:09 AM PST (created 01:09 AM PST Dec 8 => 25 h ahead, next Pacific day); 'Create Draft Event?' Yes => wizard went straight to Summary; event id demopreview-20261208-2-2UKYZG (list short id 2UKYZG); Status DRAFT; 'Publish' button exists and was NOT clicked; nothing deleted; draft remains Draft on the Events tab (recorded in qa-auto-records.json kind event). UNVERIFIED: wizard Resources / Control Strategy / Notifications states for the draft (the wizard skipped them after Yes, and the back-arrow / actions-menu route to reach them was not reached in the probe: row click opened nothing, the ellipsis action menu showed no text); targeted-resource count shows '0 resources' on Summary (the program has a primary subscription, final count is 'determined after publishing'); notifications enabled on the draft: unverified in UI (template had none enabled, template Summary 'Enabled notifications None').",
+        "Chooser note: 'Add template' on the Event Templates tab first opens dialog 'Select Program' (columns Program | Program ID, rows are role=button, 'Select' [disabled] until a row is chosen, data-testid 'program-template-selector-select-button'; Cancel). It lists only programs in the saved 'N selected programs' view, so first reveal the program on the Programs tab (revealRow); otherwise the program row QA_AUTO_1796666397592_DLC is missing (observed). Evidence: m1-c-add-dialog2.png",
+        "2026-12-08 MODE A probe (evidence/tc01-group-probe/): QUESTION why Publish of Draft 103XGJ says 'No Resources were added to event'. (1) The saved GROUP template RETAINS its group choice: Template Details shows 'Resource dispatch type Group', '# Targeted Groups 1' (the dialog shows only the COUNT, not the group name). The template IS in the Event Templates table (row: dispatch type GROUP, Lead 1500 min | Dur. 60 min) but only after setting 'Per page' to 50: the default 10-row first page hides it, so the helper's listed_in_table=false is a false negative. (2) The Draft event 103XGJ carries the group too: Event Details > Resources shows 'Resource dispatch type Group', 'Targeted group(s) QA_AUTO_1796727442063_TC01_GRP', '# Targeted resources 0'; the 'Targeted resources' menu item is disabled. The Draft row in DR Management > Events shows an orange warning icon (tooltip 'No Resources were added to event', locator row.locator('i.icon--warning')) and an empty Targeted resources cell. So the failure is NOT a lost group selection in the template or the event; the group is attached by name but resolves to 0 targeted resources. (3) schedule_from_template (framework/pages/events_page.py ~940) does NOT handle a Resources step: it goes Schedule From Template > Next > 'Create Draft Event?' Yes > Summary, and its docstring says Resources/Control/Notifications are skipped. The program-dispatch template worked (event F9Z7N published, 3 targeted) because PROGRAM dispatch resolves to the program's subscribers without a pick. Cause of the 0 count is UNVERIFIED: hypothesis = the group's members are only resolved into targeted resources when the group is picked in the schedule wizard's Resources step (the TC-08 flow, probe-tc08 g1/g2: Dispatch type GROUP, search box getByRole('textbox').filter(visible=True).first fill + Enter, click first td of the group row, Dispatch panel then shows '1Targeted Groups' and 'Show Targeted'), which the template path never visits.",
+        "NOT REACHED (frontier): (a) the template row action menu (data-testid='event-template-actions-identifier-<template name>', button#button-basic) and (b) the Draft event row action menu (data-testid='event-actions-identifier-demopreview-20261208-2-103XGJ') did NOT open on button click, mouse down/up, or icon click in headless Chromium (aria-expanded stays false, no menu element, evidence b3-event-actions-menu.png), and the Event Details page has no Edit/Continue button, so no UI route to re-open Draft 103XGJ in the schedule wizard Resources step was found; the Resources-step selectors that would make Publish succeed are therefore taken from probe-tc08 (above), not re-observed on 103XGJ. Nothing was saved, published or created. Transient 503 (nginx) seen on login twice; retry after 45 s worked."
       ]
     }
   ],
@@ -2403,5 +3084,25 @@
     "Programs creation was explored with QA_AUTO_ data on 2026-11-20: create succeeds (201, 'Operation successful'), empty submit is rejected only by the server, duplicate is rejected with 422. The Add Program dialog fails with 'configuring program types - please try again' if opened before the page has finished loading (wait for networkidle).",
     "2026-11-20: structured form data captured for Add Account, Add market product, Add Droop Curve, Add message template (2 steps) and Add Custom Attribute. Empty submits are rejected by the server (400) with 'Add resource failed' panels; no client-side validation. Valid creation not yet exercised for these forms.",
     "2026-12-07 (SET-02 Pass 1): the requested Device Model menu option 'OpenADRDevice' does not exist verbatim; the live app's closest/intended option is 'OpenADR Device' (with a space) — used as the exact match. See UJ-014."
-  ]
+  ],
+  "environment_record": {
+    "selectors_used": [
+      {
+        "purpose": "Event Templates: page-size dropdown (needed to see new templates)",
+        "locator": "page.getByText('Per page:').locator('xpath=..').getByRole('button').first, then menu item '50'"
+      },
+      {
+        "purpose": "Template row action cell (menu did not open headless)",
+        "locator": "getByTestId('event-template-actions-identifier-<template name>')"
+      },
+      {
+        "purpose": "Open Event Details of a Draft",
+        "locator": "getByTestId('event-id-link-identifier-<long event id>')"
+      },
+      {
+        "purpose": "Draft warning icon (tooltip 'No Resources were added to event')",
+        "locator": "row.locator('i.icon--warning') hover"
+      }
+    ]
+  }
 }

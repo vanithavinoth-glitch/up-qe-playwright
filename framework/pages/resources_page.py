@@ -1,5 +1,7 @@
 """FlexPlus Resources page object for QA account and service-point creation."""
+import asyncio
 import re
+import time
 from pathlib import Path
 
 from playwright.async_api import Locator, expect
@@ -443,4 +445,79 @@ class ResourcesPage(FlexPlusPage):
             "events_tab_text": events_text[-400:],
             "dispatch_feedback_state": feedback_state,
             "evidence": [str(events_shot), str(feedback_shot)],
+        }
+
+    async def set_account_zip(self, account_id: str, zip_code: str) -> None:
+        """Set an account's Zip: Account Details > Edit > Zip > Submit; verified by the new value showing on the
+        Overview. UNVERIFIED in Python: ported from the TS `setAccountZip` (e2e/helpers/data.ts, branch
+        feature/tc03-orchestration-setup), which ran live in TC-08A. The Zip input has no accessible name, so it is
+        found through its table row (label 'Zip'), not by name."""
+        self._require_qa_identifier(account_id)
+        await self.open_route(f"/pages/resources/account_details/{account_id}", "Account Details")
+        await self.page.get_by_role("button", name=re.compile("Edit")).filter(visible=True).first.click()
+        form = self.dialog()
+        await expect(form.get_by_role("button", name="Submit")).to_be_visible(timeout=20_000)
+        await form.get_by_role("row").filter(has_text=re.compile(r"^\s*Zip\b")).get_by_role("textbox").fill(zip_code)
+        await form.get_by_role("button", name="Submit").click()
+        ok = self.page.get_by_role("button", name="OK")
+        shown_zip = self.visible_text(zip_code)
+        await self.expect_any_visible(ok, shown_zip, timeout=30_000)
+        if await ok.is_visible():
+            await ok.click()
+        await expect(shown_zip).to_be_visible(timeout=20_000)
+
+    async def create_group_by_account_zip(self, group_name: str, zip_code: str, expected_count: int) -> dict:
+        """Create a group whose members are the ACCOUNTS with a given Zip: Resources > Groups > Add group > Account >
+        Zip > value. The group is defined by attribute values (no member list), so use a Zip only the fixture accounts
+        have; the dialog's member preview ('Count:' refresh -> 'Accounts: n  Service points: n  Devices: n') must equal
+        `expected_count` BEFORE Submit (a tenant-wide Zip would silently target real accounts), otherwise this raises
+        and nothing is submitted. UNVERIFIED in Python: ported from the TS `createGroupByAccountZip` (data.ts), which
+        ran live in TC-08A (group QA_AUTO_1796289524583_TC08A_GRP on Zip Q9524583).
+        Returns what the UI shows: group_name, zip, member_count (the Accounts preview number), service_points,
+        devices, preview. It does NOT return a group id: the Groups list columns (Name, ID, ...) were never read here."""
+        if not group_name.startswith("QA_AUTO_"):
+            raise ValueError("Group names must start with QA_AUTO_.")
+        await self.open_route("/pages/resources/groups", "Add group")
+        await self.page.get_by_role("button", name=re.compile("Add group", re.I)).click()
+        dlg = self.dialog()
+        name_input = dlg.locator("input#group_name")
+        await expect(name_input).to_be_visible(timeout=20_000)
+        await name_input.fill(group_name)
+        await dlg.get_by_text("Zip", exact=True).first.click()  # the first 'Zip' is under Account
+        await dlg.get_by_test_id("search-input-box--").fill(zip_code)
+        await self.page.keyboard.press("Enter")
+        await dlg.get_by_text(zip_code, exact=True).first.click()
+        # The footer shows 'Count:' with a refresh icon; clicking it calculates the member preview.
+        footer = dlg.get_by_text(re.compile(r"Count:")).first.locator("xpath=..")
+        await footer.scroll_into_view_if_needed()
+        await footer.locator("button, i, a, [role=button]").first.click()
+        preview = ""
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            preview = re.sub(r"\s+", " ", await dlg.get_by_text(re.compile(r"Accounts:")).first.locator("xpath=..").inner_text())
+            if re.search(rf"Accounts:\s*{expected_count}(?!\d)", preview):
+                break
+            await asyncio.sleep(1)
+        found = re.search(r"Accounts:\s*(\d+)", preview)
+        member_count = int(found.group(1)) if found else None
+        if member_count != expected_count:
+            raise AssertionError(
+                f"Group preview for Zip {zip_code} shows {preview!r}, expected Accounts: {expected_count}; "
+                "nothing was submitted."
+            )
+        await dlg.get_by_role("button", name="Submit").click()
+        ok = self.page.get_by_role("button", name="OK")
+        await self.expect_any_visible(ok, self.page.get_by_text(group_name).filter(visible=True), timeout=30_000)
+        if await ok.is_visible():
+            await ok.click()
+        record_created("group", group_name, {"zip": zip_code, "memberCount": member_count})
+        service_points = re.search(r"Service points:\s*(\d+)", preview)
+        devices = re.search(r"Devices:\s*(\d+)", preview)
+        return {
+            "group_name": group_name,
+            "zip": zip_code,
+            "member_count": member_count,
+            "service_points": int(service_points.group(1)) if service_points else None,
+            "devices": int(devices.group(1)) if devices else None,
+            "preview": preview,
         }

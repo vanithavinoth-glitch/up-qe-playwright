@@ -1,0 +1,1 @@
+Dashboard Monitoring Programs Resources Energy markets Reports Messaging Tools Levko Karmazyn Event Details Event ID: 103XGJProgram: QA_AUTO_1796727348977_DLC Draft General Resources Targeted resources Control strategy Notifications Resource dispatch type Group Targeted group(s) QA_AUTO_1796727442063_TC01_GRP # Targeted resources 0 PST FlexPlus 

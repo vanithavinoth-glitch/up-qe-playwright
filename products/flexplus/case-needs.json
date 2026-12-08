@@ -1,11 +1,60 @@
 {
   "_about": "Per-test-case needs, consumed by scripts/case-brief.js. 'capabilities' are substrings matched against the first column of helper-catalog.md. 'docs' are KG files the agents should read for this case (paths only; do not load the whole KG). Add an entry for each new case; the memory-librarian BRIEF operation drafts it from the KG, a human confirms.",
   "TC-01": {
-    "journeys": ["EVT-01", "S-01", "S-03", "S-04"],
-    "capabilities": ["Create a program", "Create account", "Create service point", "Create smart meter", "primary subscription", "Schedule an event", "Publish an event"],
-    "assertions": ["A1 scope resolves to the right resources", "A2 each resource dispatched exactly once", "B1 no notification sent", "F1 dispatch feedback present"],
-    "docs": ["kg/draft/tc-01-automation-plan.md", "kg/draft/tc-01-sme-questions.md"],
-    "open_items": ["Exactly-once needs a count view (SME)", "tc-01-automation-plan.md status is stale: DLC is offered and the scheduling path is known"]
+    "journeys": ["EVT-01", "EVT-05", "S-01", "S-03", "S-04"],
+    "capabilities": [
+      "Create a program",
+      "Create account",
+      "Create service point",
+      "Create smart meter",
+      "primary subscription",
+      "Create a resource group with members",
+      "Create a Relative Event Template with no notifications",
+      "Schedule an event from an Event Template",
+      "Select dispatch target in wizard Resources step (PROGRAM / GROUP / RESOURCE)",
+      "Publish an event",
+      "Read event detail",
+      "Delete entities"
+    ],
+    "assertions": [
+      "A1 Use Case 1 (Entire Program + Relative Template, >24h day-ahead lead): all primary-subscribed resources targeted once, zero notifications configured/sent",
+      "A2 Use Case 2 (Group Dispatch + Relative Template, >24h day-ahead lead): only group members targeted once, out-of-scope subscribed resource NOT targeted/dispatched, zero notifications configured/sent",
+      "B1 Dispatch feedback enabled on event; no notification template or notification job created"
+    ],
+    "docs": [
+      "neo4j://Journey/EVT-01",
+      "neo4j://Journey/EVT-05",
+      "neo4j://Journey/S-01",
+      "neo4j://Journey/S-03",
+      "neo4j://Journey/S-04"
+    ],
+    "status": "PARTIAL",
+    "split": {
+      "TC-01a": {
+        "scope": "PROGRAM",
+        "creation_method": "Template - Relative",
+        "timing": "Future (day-ahead, >24h lead)",
+        "assertions": [
+          "Scheduled >24h ahead via Relative Event Template with zero notifications",
+          "Dispatch type = PROGRAM, every primary-subscribed resource resolved once, no notification sent"
+        ]
+      },
+      "TC-01b": {
+        "scope": "GROUP",
+        "creation_method": "Template - Relative",
+        "timing": "Future (day-ahead, >24h lead)",
+        "assertions": [
+          "Scheduled >24h ahead via Relative Event Template with zero notifications",
+          "Dispatch type = GROUP, only group member resources targeted once, out-of-scope resource excluded, no notification sent"
+        ]
+      }
+    },
+    "open_items": [
+      "Program type: use 'DR - Direct Load Control' (DLC) in createProgram",
+      "Probe UI steps and selectors to create a Relative Event Template with zero notification types/channels",
+      "Probe UI steps and selectors to schedule a >24h day-ahead event from a Relative Event Template for both PROGRAM and GROUP scopes",
+      "Reuse group creation helper from TC-08 (create resource group with members) + add out-of-scope subscribed resource"
+    ]
   },
   "TC-03": {
     "journeys": ["EVT-01", "EVT-05", "S-01", "S-03", "S-04"],

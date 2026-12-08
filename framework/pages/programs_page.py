@@ -20,19 +20,26 @@ class ProgramsPage(FlexPlusPage):
         await self.page.wait_for_load_state("networkidle")
         form = self.dialog().get_by_role("textbox", name=re.compile("Identifier"))
         retry = self.dialog().get_by_role("button", name="Retry")
-        for attempt in range(3):  # a click before the page has wired its handler opens nothing: click again
-            await self.page.get_by_role("button", name=re.compile("Add program", re.I)).click()
+        # Each round: open the dialog when it is not open (a click before the page has wired its handler opens nothing,
+        # and Retry CLOSES the dialog after it reloads the program types: verified live after visiting DR Management,
+        # lessons L32), then wait for the form OR Retry; Retry is clicked and the next round reopens the dialog.
+        for attempt in range(8):
+            if not await self.dialog().is_visible():
+                await self.page.get_by_role("button", name=re.compile("Add program", re.I)).click()
             try:
                 await expect(form.or_(retry).first).to_be_visible(timeout=10_000)
-                break
             except AssertionError:
-                if attempt == 2:
+                if attempt == 7:
                     raise
-        for _ in range(6):
-            await expect(form.or_(retry).first).to_be_visible(timeout=20_000)
+                continue
             if await form.is_visible():
                 return self.dialog()
-            await retry.dispatch_event("click")  # the panel re-renders, so a normal click never sees a stable element
+            # the panel re-renders, so a normal click never sees a stable element
+            await retry.dispatch_event("click")
+            try:  # Retry normally closes the dialog; if it stays open and re-renders, the next round re-checks it
+                await expect(self.page.locator("[role=dialog]").filter(visible=True)).to_have_count(0, timeout=5_000)
+            except AssertionError:
+                pass
         await expect(form).to_be_visible(timeout=20_000)
         return self.dialog()
 

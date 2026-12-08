@@ -272,5 +272,616 @@
     "environment": "qe-test",
     "program_id": "QA_AUTO_1796666397592_DLC",
     "notifications_enabled": false
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796723423130_TC01_A1",
+    "created_at": "2026-12-08T09:50:28.246275+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796723423130_TC01_A1",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796723429375_TC01_A1_SP",
+    "created_at": "2026-12-08T09:50:31.918071+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796723423130_TC01_A1"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796723432942_TC01_A1_METER",
+    "created_at": "2026-12-08T09:50:40.199333+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796723429375_TC01_A1_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796723440996_TC01_A1_OADR",
+    "created_at": "2026-12-08T09:50:47.468296+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796723429375_TC01_A1_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796723448268_TC01_A2",
+    "created_at": "2026-12-08T09:50:50.403009+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796723448268_TC01_A2",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796723451221_TC01_A2_SP",
+    "created_at": "2026-12-08T09:50:53.792593+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796723448268_TC01_A2"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796723454810_TC01_A2_METER",
+    "created_at": "2026-12-08T09:51:01.961381+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796723451221_TC01_A2_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796723462761_TC01_A2_OADR",
+    "created_at": "2026-12-08T09:51:09.218585+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796723451221_TC01_A2_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796723470025_TC01_X_OUT",
+    "created_at": "2026-12-08T09:51:12.164408+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796723470025_TC01_X_OUT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796723473785_TC01_X_OUT_SP",
+    "created_at": "2026-12-08T09:51:16.355123+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796723470025_TC01_X_OUT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796723477220_TC01_X_OUT_METER",
+    "created_at": "2026-12-08T09:51:24.465234+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796723473785_TC01_X_OUT_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796723485270_TC01_X_OUT_OADR",
+    "created_at": "2026-12-08T09:51:32.190769+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796723473785_TC01_X_OUT_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796723492993_DLC",
+    "created_at": "2026-12-08T09:51:40.817252+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796723492993_DLC:QA_AUTO_1796723423130_TC01_A1",
+    "created_at": "2026-12-08T09:52:13.585947+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796723492993_DLC:QA_AUTO_1796723448268_TC01_A2",
+    "created_at": "2026-12-08T09:52:26.858671+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796723492993_DLC:QA_AUTO_1796723470025_TC01_X_OUT",
+    "created_at": "2026-12-08T09:52:39.533039+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "group",
+    "identifier": "QA_AUTO_1796723564010_TC01_GRP",
+    "created_at": "2026-12-08T09:52:59.694072+00:00",
+    "environment": "qe-test",
+    "zip": "Q6723423",
+    "memberCount": 2
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796725723461_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-08T10:29:33.726848+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796723492993_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796726068642_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-08T10:35:09.190624+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796723492993_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event",
+    "identifier": "YPNS7",
+    "created_at": "2026-12-08T10:35:18.815373+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796723492993_DLC",
+    "template": "QA_AUTO_1796726068642_TC01_REL_TPL_PROGRAM",
+    "long_id": "demopreview-20261208-2-YPNS7",
+    "stage": "draft"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796727269990_TC01_A1",
+    "created_at": "2026-12-08T10:54:34.945111+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796727269990_TC01_A1",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796727276576_TC01_A1_SP",
+    "created_at": "2026-12-08T10:54:38.652504+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796727269990_TC01_A1"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796727280285_TC01_A1_METER",
+    "created_at": "2026-12-08T10:54:53.581517+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796727276576_TC01_A1_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796727294397_TC01_A1_OADR",
+    "created_at": "2026-12-08T10:55:00.835748+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796727276576_TC01_A1_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796727301652_TC01_A2",
+    "created_at": "2026-12-08T10:55:04.272654+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796727301652_TC01_A2",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796727305415_TC01_A2_SP",
+    "created_at": "2026-12-08T10:55:07.495514+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796727301652_TC01_A2"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796727308502_TC01_A2_METER",
+    "created_at": "2026-12-08T10:55:17.399853+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796727305415_TC01_A2_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796727318213_TC01_A2_OADR",
+    "created_at": "2026-12-08T10:55:25.792571+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796727305415_TC01_A2_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796727326604_TC01_X_OUT",
+    "created_at": "2026-12-08T10:55:28.751473+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796727326604_TC01_X_OUT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796727329588_TC01_X_OUT_SP",
+    "created_at": "2026-12-08T10:55:32.125341+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796727326604_TC01_X_OUT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796727332934_TC01_X_OUT_METER",
+    "created_at": "2026-12-08T10:55:40.786733+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796727329588_TC01_X_OUT_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796727341600_TC01_X_OUT_OADR",
+    "created_at": "2026-12-08T10:55:48.164741+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796727329588_TC01_X_OUT_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796727348977_DLC",
+    "created_at": "2026-12-08T10:55:59.433050+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796727348977_DLC:QA_AUTO_1796727269990_TC01_A1",
+    "created_at": "2026-12-08T10:56:47.041537+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796727348977_DLC:QA_AUTO_1796727301652_TC01_A2",
+    "created_at": "2026-12-08T10:57:01.662508+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796727348977_DLC:QA_AUTO_1796727326604_TC01_X_OUT",
+    "created_at": "2026-12-08T10:57:15.168823+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "group",
+    "identifier": "QA_AUTO_1796727442063_TC01_GRP",
+    "created_at": "2026-12-08T10:57:38.455691+00:00",
+    "environment": "qe-test",
+    "zip": "Q6727269",
+    "memberCount": 2
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796727529097_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-08T10:59:38.808559+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event",
+    "identifier": "F9Z7N",
+    "created_at": "2026-12-08T10:59:49.055237+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796727529097_TC01_REL_TPL_PROGRAM",
+    "long_id": "demopreview-20261208-2-F9Z7N",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796728415175_TC01_REL_TPL_GROUP",
+    "created_at": "2026-12-08T11:14:02.069919+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "103XGJ",
+    "created_at": "2026-12-08T11:14:11.745838+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796728415175_TC01_REL_TPL_GROUP",
+    "long_id": "demopreview-20261208-2-103XGJ",
+    "stage": "draft"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796730891938_TC01_A1",
+    "created_at": "2026-12-08T11:54:56.965578+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796730891938_TC01_A1",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796730898599_TC01_A1_SP",
+    "created_at": "2026-12-08T11:55:01.187762+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796730891938_TC01_A1"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796730902802_TC01_A1_METER",
+    "created_at": "2026-12-08T11:55:11.256771+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796730898599_TC01_A1_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796730912060_TC01_A1_OADR",
+    "created_at": "2026-12-08T11:55:18.755533+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796730898599_TC01_A1_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796730919553_TC01_A2",
+    "created_at": "2026-12-08T11:55:21.681616+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796730919553_TC01_A2",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796730922706_TC01_A2_SP",
+    "created_at": "2026-12-08T11:55:25.290236+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796730919553_TC01_A2"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796730926931_TC01_A2_METER",
+    "created_at": "2026-12-08T11:55:34.889198+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796730922706_TC01_A2_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796730935693_TC01_A2_OADR",
+    "created_at": "2026-12-08T11:55:42.230763+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796730922706_TC01_A2_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796730943032_TC01_X_OUT",
+    "created_at": "2026-12-08T11:55:45.137044+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796730943032_TC01_X_OUT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796730946004_TC01_X_OUT_SP",
+    "created_at": "2026-12-08T11:55:48.577624+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796730943032_TC01_X_OUT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796730949410_TC01_X_OUT_METER",
+    "created_at": "2026-12-08T11:55:57.386571+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796730946004_TC01_X_OUT_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796730958188_TC01_X_OUT_OADR",
+    "created_at": "2026-12-08T11:56:04.870739+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796730946004_TC01_X_OUT_SP",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796730965681_DLC",
+    "created_at": "2026-12-08T11:56:12.537158+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796731559847_DLC",
+    "created_at": "2026-12-08T12:06:07.428147+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732051569_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:14:49.200502+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "BL0MH",
+    "created_at": "2026-12-08T12:14:58.628609+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732051569_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-BL0MH",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732126871_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:15:54.468291+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "2HUYXW",
+    "created_at": "2026-12-08T12:16:03.868539+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732126871_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-2HUYXW",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732254851_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:18:08.912691+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "HA3CV",
+    "created_at": "2026-12-08T12:18:19.556436+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732254851_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-HA3CV",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732385147_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:20:12.773866+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "F76KD",
+    "created_at": "2026-12-08T12:20:22.264213+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732385147_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-F76KD",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732487742_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:21:55.895114+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "1OTQL8",
+    "created_at": "2026-12-08T12:22:05.634023+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732487742_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-1OTQL8",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732624872_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:24:18.048459+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "28I6LJ",
+    "created_at": "2026-12-08T12:24:27.523340+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732624872_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-28I6LJ",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796732788309_TC01_PROBE_GRP",
+    "created_at": "2026-12-08T12:26:58.275607+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796727442063_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "144SCW",
+    "created_at": "2026-12-08T12:27:09.167423+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796727348977_DLC",
+    "template": "QA_AUTO_1796732788309_TC01_PROBE_GRP",
+    "long_id": "demopreview-20261208-2-144SCW",
+    "stage": "draft"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796731559847_DLC:QA_AUTO_1796730891938_TC01_A1",
+    "created_at": "2026-12-08T12:54:59.071632+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796731559847_DLC:QA_AUTO_1796730919553_TC01_A2",
+    "created_at": "2026-12-08T12:55:17.273460+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796731559847_DLC:QA_AUTO_1796730943032_TC01_X_OUT",
+    "created_at": "2026-12-08T12:55:36.588939+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "group",
+    "identifier": "QA_AUTO_1796734541570_TC01_GRP",
+    "created_at": "2026-12-08T12:55:58.913647+00:00",
+    "environment": "qe-test",
+    "zip": "Q6730891",
+    "memberCount": 2
   }
 ]

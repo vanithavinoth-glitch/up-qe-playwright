@@ -15,6 +15,7 @@ from pathlib import Path
 from playwright.async_api import Locator, expect
 
 from framework.pages.flexplus_page import FlexPlusPage, mailbox_plus_address
+from framework.utils.pacific_time import pacific_now, pacific_start_plus_25h as _pacific_start_plus_25h
 from framework.utils.records import record_created
 
 MONTHS = [
@@ -583,3 +584,475 @@ class EventsPage(FlexPlusPage):
             "status_note": status_note,
             "targeted_resources": status_info["targeted_resources"],
         }
+
+    # ------------------------------------------------------------------------------------------------------------
+    # Relative event templates and day-ahead events from a template (TC-01 / C9082282).
+    # UNVERIFIED: built from probe evidence (.qa-memory/working/probe-tc01-rel/, user_journeys.json TC01-REL-TPL)
+    # and the verified sibling flows; nothing here has run live yet. Steps not seen in the probe are marked
+    # '# UNVERIFIED' and fail with 'VALIDATION_ERROR:' / 'NEEDS_EXPLORATION:' text instead of trying alternatives.
+    # ------------------------------------------------------------------------------------------------------------
+    _VALIDATION_TEXT = re.compile(
+        r"Validation failed|Invalid event template name|Not enough eligible|Events cannot span|"
+        r"minimum interval|No Resources were added|must be eligible|Error\s+-\s+\w",
+        re.I,
+    )
+
+    @staticmethod
+    def pacific_start_plus_25h(now: datetime | None = None, after: datetime | None = None) -> tuple[datetime, datetime]:
+        """(start, end) in Pacific for a day-ahead event; raises `RerunLater` when it would span midnight Pacific.
+        Thin wrapper over `framework.utils.pacific_time.pacific_start_plus_25h` (pure date maths, no browser)."""
+        return _pacific_start_plus_25h(now, after)
+
+    async def _raise_on_validation(self, step: str) -> None:
+        """Fail loudly on any validation modal or banner ('Error - ...', 'Validation failed: ...'), never wait it out."""
+        hit = self.page.get_by_text(self._VALIDATION_TEXT).filter(visible=True).first
+        if await hit.is_visible():
+            shown = " | ".join(
+                re.sub(r"\s+", " ", text).strip()
+                for text in await self.page.locator("[role=dialog]").filter(visible=True).all_inner_texts()
+            )
+            raise RuntimeError(f"VALIDATION_ERROR: at '{step}': {shown[:600]}")
+
+    async def _wait_wizard_title(self, pattern: str, timeout_s: float = 30) -> None:
+        """Wait until the open wizard's `.modal-title` matches `pattern`; a validation message raises at once."""
+        title = (
+            self.page.locator(".modal-title").filter(visible=True).filter(has_text=re.compile(pattern, re.I)).first
+        )
+        deadline = time.monotonic() + timeout_s
+        while True:
+            await self._raise_on_validation(pattern)
+            if await title.is_visible():
+                return
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"wizard step '{pattern}' did not open within {timeout_s}s")
+            await asyncio.sleep(0.5)
+
+    async def _click_next(self) -> None:
+        """Forward button of the template and schedule wizards (`data-testid=next-button`: an arrow icon on most steps,
+        labelled 'Next' on Control Strategy; observed in every step's HTML)."""
+        nxt = self.page.get_by_test_id("next-button").filter(visible=True).first
+        await expect(nxt).to_be_enabled(timeout=20_000)
+        await nxt.click()
+
+    async def _dialog_text(self) -> str:
+        """Whole-dialog text including collapsed sections (text_content, whitespace normalised)."""
+        return re.sub(r"\s+", " ", (await self.dialog().text_content()) or "").strip()
+
+    async def _select_program_row(self, program_id: str) -> Locator:
+        """DR Management > Programs with the QA_AUTO program revealed in the saved 'N selected programs' view (the
+        Select Program / Select Event Template choosers only list programs of that view, L3)."""
+        await self._open_dr_management("Programs")
+        row = self.page.get_by_role("row", name=re.compile(re.escape(program_id))).first
+        await self._reveal_row(row, program_id)
+        await expect(row).to_be_visible(timeout=20_000)
+        return row
+
+    async def create_relative_template(
+        self,
+        program_id: str,
+        name: str,
+        lead: str = "25:00",
+        duration: str = "01:00",
+        dispatch: str = "PROGRAM",
+        group_name: str | None = None,
+    ) -> dict:
+        """Create a Relative, Standard event template with ZERO notifications enabled: DR Management > Event
+        Templates > Add template > 'Select Program' > wizard Event Type > Time Parameters (Name, Lead time
+        `lead` HH:MM, Duration `duration` HH:MM; Type stays Relative, Event reason None, Mandatory unchecked) >
+        Resources (`dispatch` PROGRAM keeps the default; GROUP picks `group_name`) > Control Strategy ('Next',
+        nothing ticked) > Notifications (nothing ticked; asserts the four default rows unchecked) > Summary
+        (asserts Name, Program ID, Lead/Duration minutes, Resource dispatch type, Enabled device models None,
+        Enabled notifications None) > OK. Records the template with kind 'event_template'.
+
+        Verified in the probe (PROGRAM): every step above, lead 25:00 accepted (Summary 'Lead time (mins) 1500').
+        UNVERIFIED (GROUP): ticking the group in the template wizard and the saved GROUP template; the group branch is
+        written from the schedule-wizard group search (probe-tc08 g1/g2) and raises 'NEEDS_EXPLORATION:' if the
+        selection is not retained. Returns name, program_id, lead_minutes, duration_minutes, dispatch, group_name,
+        summary (dict of the asserted rows), summary_text, notification_rows_unchecked, list_count_before/after,
+        listed_in_table."""
+        if not name.startswith("QA_AUTO_"):
+            raise ValueError("Template names must start with QA_AUTO_.")
+        if dispatch not in {"PROGRAM", "GROUP"}:
+            raise ValueError("dispatch must be 'PROGRAM' or 'GROUP'.")
+        if dispatch == "GROUP" and not group_name:
+            raise ValueError("dispatch='GROUP' needs group_name.")
+        minutes = {}
+        for label, value in (("lead", lead), ("duration", duration)):
+            if not re.fullmatch(r"\d{1,3}:[0-5]\d", value):
+                raise ValueError(f"{label} must be HH:MM, got {value!r}")
+            hours, mins = value.split(":")
+            minutes[label] = int(hours) * 60 + int(mins)
+
+        # Reveal the program on the Programs tab first, then move to Event Templates (the chooser lists only
+        # programs of the saved view). The tab sits next to 'Programs' and 'Events'.
+        await self._select_program_row(program_id)
+        await self.page.get_by_text("Event Templates", exact=True).filter(visible=True).first.click()
+        add_template = self.page.get_by_role("button", name=re.compile("Add template"))
+        await expect(add_template).to_be_visible(timeout=20_000)
+        count_label = self.page.get_by_text(re.compile(r"\d+ Event templates")).filter(visible=True).first
+        count_before = None
+        try:
+            found = re.search(r"(\d+) Event templates", await count_label.inner_text(timeout=10_000))
+            count_before = int(found.group(1)) if found else None
+        except Exception:  # noqa: BLE001 - the count is supporting evidence only
+            pass
+        await add_template.click()
+
+        # 'Select Program' chooser (rows are buttons named '<program> <program id>').
+        chooser = self.dialog()
+        await expect(chooser.get_by_text("Select Program")).to_be_visible(timeout=20_000)
+        program_button = chooser.get_by_role("button", name=re.compile(re.escape(program_id)))
+        await expect(program_button, f"program {program_id} must be in the Select Program list").to_be_visible(
+            timeout=20_000
+        )
+        await program_button.click()
+        await chooser.get_by_role("button", name="Select", exact=True).click()
+
+        # Event Type: 'Standard' is the only type; forward.
+        await self._wait_wizard_title(r"^\s*Create Template", 30)
+        await expect(self.dialog().get_by_text("Standard Event")).to_be_visible(timeout=20_000)
+        await self._click_next()
+
+        # Time Parameters.
+        await self._wait_wizard_title(r"^\s*Time Parameters", 30)
+        dlg = self.dialog()
+        await dlg.get_by_test_id("input-name").fill(name)
+        await expect(dlg.get_by_role("button", name="Relative", exact=True)).to_be_visible()
+        lead_box = dlg.get_by_role("row", name=re.compile(r"^Lead time")).get_by_role("textbox")
+        duration_box = dlg.get_by_role("row", name=re.compile(r"^Duration")).get_by_role("textbox")
+        await lead_box.fill(lead)
+        await duration_box.fill(duration)
+        await expect(lead_box).to_have_value(lead)
+        await expect(duration_box).to_have_value(duration)
+        await expect(dlg.get_by_role("row", name=re.compile(r"^Mandatory event")).get_by_role("checkbox")).not_to_be_checked()
+        await self._click_next()  # the template is validated server-side when leaving this step
+
+        # Resources.
+        await self._wait_wizard_title(r"^\s*Resources", 30)
+        dlg = self.dialog()
+        if dispatch == "PROGRAM":
+            await expect(dlg.get_by_role("button", name="PROGRAM", exact=True)).to_be_visible(timeout=20_000)
+        else:
+            # UNVERIFIED in the template wizard: the menu items and the Groups list were observed (probe G2), the pick was not.
+            await dlg.get_by_role("button", name="PROGRAM", exact=True).click()
+            await self.page.get_by_role("menuitem", name="GROUP", exact=True).click()
+            # The box's accessible name ('Group name') comes from its placeholder, which disappears once text is
+            # typed, so a name-based locator stops resolving after fill(). The Resources step has one textbox.
+            search = dlg.get_by_role("textbox").filter(visible=True).first
+            await expect(search).to_be_visible(timeout=20_000)
+            await search.fill(group_name)
+            await search.press("Enter")
+            group_row = dlg.get_by_role("row").filter(has_text=group_name).first
+            await expect(group_row, f"NEEDS_EXPLORATION: group {group_name} not in the template wizard list").to_be_visible(
+                timeout=30_000
+            )
+            await group_row.locator("td").first.click()  # UNVERIFIED: tick cell, as in the schedule wizard (probe-tc08 g2)
+            try:
+                await expect(dlg.get_by_text(re.compile(r"Targeted Groups"))).to_be_visible(timeout=20_000)
+            except AssertionError as error:
+                raise RuntimeError(
+                    f"NEEDS_EXPLORATION: ticking group {group_name} in the template wizard did not show "
+                    "'Targeted Groups'; the selection is not retained (probe step needed)."
+                ) from error
+        await self._click_next()
+
+        # Control Strategy: nothing ticked ('Next').
+        await self._wait_wizard_title(r"^\s*Control Strategy", 30)
+        await self._click_next()
+
+        # Notifications: nothing ticked; the four default rows must be unchecked.
+        await self._wait_wizard_title(r"^\s*Notifications", 30)
+        dlg = self.dialog()
+        unchecked = []
+        for row_name in ("Notification", "Reminder", "Event start", "Event end"):
+            # Match the row by its first cell: the 'Default' message-template button text renders late (row name was
+            # 'Notification  24:59' without 'Default' in one run), so a row-name regex with 'Default' is flaky.
+            checkbox = (
+                dlg.get_by_role("row")
+                .filter(has=self.page.get_by_role("cell", name=row_name, exact=True))
+                .first.get_by_role("checkbox")
+            )
+            await expect(checkbox, f"'{row_name}' notification must be unchecked").not_to_be_checked()
+            unchecked.append(row_name)
+        await expect(
+            dlg.get_by_role("checkbox", name=re.compile(r"Show additional notification types \(0 selected\)"))
+        ).to_be_visible()
+        await self._click_next()
+
+        # Summary: assert what the template will do, then OK.
+        await self._wait_wizard_title(r"^\s*Summary", 30)
+        dlg = self.dialog()
+        # The Summary tables render after the title (the title alone showed no tables) and the accordion cards
+        # Resources / Control Strategy / Notifications start collapsed (hidden checkbox + label, ids
+        # '<section>_summary', probe m1-k): wait for the General table, then expand each card by its label.
+        await expect(dlg.get_by_test_id("property-cell-Name"), "template Summary tables did not render").to_be_visible(
+            timeout=30_000
+        )
+        for card in ("general", "resources", "control_strategy", "notification"):
+            toggle = dlg.locator(f"input#{card}_summary")
+            if not await toggle.is_checked():
+                await dlg.locator(f"label[for='{card}_summary']").click()
+                await expect(toggle).to_be_checked(timeout=10_000)
+        dispatch_label = "Program" if dispatch == "PROGRAM" else "Group"
+        expected = {
+            "name": ("Name", re.compile(rf"^\s*{re.escape(name)}\s*$")),
+            "program_id": ("Program ID", re.compile(rf"^\s*{re.escape(program_id)}\s*$")),
+            "lead_minutes": ("Lead time (mins)", re.compile(rf"^\s*{minutes['lead']}\s*$")),
+            "duration_minutes": ("Duration (mins)", re.compile(rf"^\s*{minutes['duration']}\s*$")),
+            "dispatch_type": ("Resource dispatch type", re.compile(rf"^\s*{dispatch_label}\s*$", re.I)),
+            "enabled_device_models": ("Enabled device models", re.compile(r"^\s*None\s*$", re.I)),
+            "enabled_notifications": ("Enabled notifications", re.compile(r"^\s*None\s*$", re.I)),
+        }
+        text = await self._dialog_text()
+        for key, (label, pattern) in expected.items():
+            cell = dlg.get_by_test_id(f"property-cell-{label}")
+            try:
+                await expect(cell).to_be_visible(timeout=15_000)
+                await expect(cell).to_have_text(pattern, timeout=10_000)
+            except AssertionError as error:
+                raise AssertionError(
+                    f"Template Summary check '{key}' failed ({label} must match {pattern.pattern}); "
+                    f"Summary text: {text[:700]}"
+                ) from error
+        await self.dialog().get_by_role("button", name="OK", exact=True).click()
+        summary_title = self.page.locator(".modal-title").filter(visible=True).filter(has_text=re.compile(r"^\s*Summary"))
+        deadline = time.monotonic() + 30
+        while await summary_title.first.is_visible():
+            await self._raise_on_validation("template OK")
+            if time.monotonic() > deadline:
+                raise TimeoutError("the template Summary stayed open 30s after OK")
+            await asyncio.sleep(0.5)
+        record_created(
+            "event_template",
+            name,
+            {"program_id": program_id, "lead": lead, "duration": duration, "dispatch": dispatch, "group_name": group_name},
+        )
+
+        # The list shows the new template (it can be on a later page: the header count rising also counts).
+        row = self.page.get_by_role("row", name=re.compile(re.escape(name))).first
+        count_after = None
+        listed = False
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            if await row.is_visible():
+                listed = True
+                break
+            try:
+                found = re.search(r"(\d+) Event templates", await count_label.inner_text(timeout=2_000))
+                count_after = int(found.group(1)) if found else count_after
+            except Exception:  # noqa: BLE001
+                pass
+            if count_before is not None and count_after is not None and count_after > count_before:
+                break
+            await asyncio.sleep(1)
+        if not listed and not (count_before is not None and count_after is not None and count_after > count_before):
+            raise AssertionError(
+                f"Template {name} is neither in the Event Templates list nor counted (before={count_before}, "
+                f"after={count_after})."
+            )
+        return {
+            "name": name,
+            "program_id": program_id,
+            "lead_minutes": minutes["lead"],
+            "duration_minutes": minutes["duration"],
+            "dispatch": dispatch,
+            "group_name": group_name,
+            "summary": {key: True for key in expected},
+            "summary_text": text[:900],
+            "notification_rows_unchecked": unchecked,
+            "list_count_before": count_before,
+            "list_count_after": count_after,
+            "listed_in_table": listed,
+        }
+
+    @staticmethod
+    def _parse_app_datetime(text: str) -> datetime:
+        """'Dec 9, 2026 @ 2:09 AM PST' -> naive datetime (program time zone)."""
+        found = re.search(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4}) @ (\d{1,2}):(\d{2}) (AM|PM)", text)
+        if not found:
+            raise ValueError(f"not an app date-time: {text!r}")
+        return datetime.strptime(" ".join(found.groups()), "%b %d %Y %I %M %p")
+
+    async def _pick_schedule_date(self, index: int, target: datetime) -> None:
+        """Event start (index 0) / end (index 1) date picker: calendar popup with month arrows, same widget as the
+        'Continue without template' wizard (`_set_event_time_explicit`)."""
+        await self.page.locator("app-date-picker .link").nth(index).click()
+        calendar = self.page.locator("bs-datepicker-container").first
+        await expect(calendar).to_be_visible(timeout=10_000)
+        month_button = calendar.get_by_role("button").nth(1)
+        year_button = calendar.get_by_role("button").nth(2)
+        for _ in range(24):
+            shown_text = (await month_button.inner_text()).strip()
+            shown_month = MONTHS.index(shown_text) if shown_text in MONTHS else -1
+            shown_year = int((await year_button.inner_text()).strip())
+            delta = (target.year - shown_year) * 12 + ((target.month - 1) - shown_month)
+            if delta == 0:
+                break
+            await calendar.get_by_role("button", name="\u2039" if delta < 0 else "\u203a").click()
+        await calendar.locator('td[role="gridcell"] span:not(.is-other-month)').get_by_text(
+            str(target.day), exact=True
+        ).first.click()
+        await expect(calendar).to_be_hidden(timeout=10_000)
+
+    async def _pick_schedule_time(self, index: int, target: datetime) -> None:
+        """Event start/end time picker (popover with 'hours' / 'minutes' textboxes and an AM/PM button)."""
+        want_pm = target.hour >= 12
+        await self.page.locator("app-time-picker .time-text").nth(index).click()
+        popover = self.page.locator(".timePickerPopover").first
+        await expect(popover).to_be_visible(timeout=10_000)
+        await popover.get_by_role("textbox", name="hours").fill(str(target.hour % 12 or 12))
+        await popover.get_by_role("textbox", name="minutes").fill(f"{target.minute:02d}")
+        meridian = popover.get_by_role("button", name=re.compile(r"^(AM|PM)$"))
+        if ("PM" in await meridian.inner_text()) != want_pm:
+            await meridian.click()
+        await self.page.locator(".modal-title").filter(visible=True).first.click()  # closes the popover
+        await expect(popover).to_be_hidden(timeout=10_000)
+
+    async def _read_template_flow_event_id(self, timeout_s: float = 30) -> dict:
+        """Event ID on the Summary of a draft scheduled from a template. The wizard shows the LONG form without a
+        colon ('Event ID demopreview-20261208-2-2UKYZG', probe G3), unlike `_read_wizard_event_id` ('Event ID: H6X1U');
+        the Events table shows only the short id (the last '-' token). Returns event_id (short), event_long_id, status."""
+        pattern = re.compile(r"Event ID\s*:?\s*([A-Za-z0-9][A-Za-z0-9_-]{3,})(?=\s|$)")
+        deadline = time.monotonic() + timeout_s
+        while True:
+            await self._raise_on_validation("draft Summary")
+            try:
+                text = re.sub(r"\s+", " ", await self.dialog().inner_text())
+            except Exception:  # noqa: BLE001
+                text = ""
+            found = pattern.search(text)
+            if found:
+                long_id = found.group(1)
+                short_id = long_id.rsplit("-", 1)[-1]
+                if not re.fullmatch(r"[A-Z0-9]{4,10}", short_id):
+                    raise RuntimeError(f"Event ID {long_id!r} does not end in a short id; Summary text: {text[:300]}")
+                status = re.search(r"Status\s+([A-Za-z]+)", text)
+                return {
+                    "event_id": short_id,
+                    "event_long_id": long_id,
+                    "status": status.group(1).upper() if status else "",
+                    "summary_text": text[:600],
+                }
+            if time.monotonic() > deadline:
+                raise TimeoutError("the draft Summary must show 'Event ID <id>' once the draft exists")
+            await asyncio.sleep(1)
+
+    async def schedule_from_template(
+        self, program_id: str, template_name: str, start: datetime, end: datetime
+    ) -> dict:
+        """DR Management > Programs > program row > Schedule event > 'Select Event Template' (row matched by the exact
+        template name, so a similarly named template is not picked) > Select > 'Schedule From Template': sets Event
+        start/end explicitly (Pacific, naive or aware `datetime`s; the prefill is NOT relied on) > forward > 'Create
+        Draft Event?' > Yes > Summary (Resources/Control/Notifications are skipped for a template). Asserts the start
+        is more than 24 h ahead and on a later Pacific day, the event is 1 h on one day, and the Summary shows Status
+        DRAFT. Records the draft with kind 'event'. Does NOT publish (see `publish_event`).
+        Returns event_id (short, as in the Events table), event_long_id, status, start, end, prefill_start,
+        prefill_end. Verified in the probe for a PROGRAM template; the GROUP template path is UNVERIFIED."""
+        start_pt = start.replace(tzinfo=None) if start.tzinfo is None else start.astimezone(pacific_now().tzinfo).replace(tzinfo=None)
+        end_pt = end.replace(tzinfo=None) if end.tzinfo is None else end.astimezone(pacific_now().tzinfo).replace(tzinfo=None)
+        now_pt = pacific_now().replace(tzinfo=None)
+        if start_pt - now_pt <= timedelta(hours=24) or start_pt.date() <= now_pt.date():
+            raise AssertionError(f"start {start_pt} is not more than 24 h ahead on a later Pacific day (now {now_pt})")
+        if end_pt - start_pt != timedelta(hours=1) or end_pt.date() != start_pt.date():
+            raise AssertionError(f"event must be 1 h on one Pacific day, got {start_pt} -> {end_pt}")
+
+        program_row = await self._select_program_row(program_id)
+        await program_row.get_by_role("button").first.click()  # row radio
+        await self.page.get_by_role("button", name="Schedule event").click()
+        chooser = self.dialog()
+        await expect(chooser.get_by_text("Select Event Template")).to_be_visible(timeout=20_000)
+        template_button = chooser.get_by_role("button", name=re.compile(re.escape(template_name) + r"(?!\w)"))
+        await expect(
+            template_button, f"template {template_name} must be listed for program {program_id}"
+        ).to_be_visible(timeout=20_000)
+        await template_button.click()
+        await chooser.get_by_role("button", name="Select", exact=True).click()
+
+        await self._wait_wizard_title(r"^\s*Schedule From Template", 30)
+        cells = self.dialog().get_by_role("row").filter(
+            has_text=re.compile(r"@.*(AM|PM).*@.*(AM|PM)")
+        ).first.get_by_role("cell")
+        prefill_start = re.sub(r"\s+", " ", await cells.nth(0).inner_text()).strip()
+        prefill_end = re.sub(r"\s+", " ", await cells.nth(1).inner_text()).strip()
+        await self._pick_schedule_date(0, start_pt)
+        await self._pick_schedule_time(0, start_pt)
+        await self._pick_schedule_date(1, end_pt)
+        await self._pick_schedule_time(1, end_pt)
+        shown_start = self._parse_app_datetime(await cells.nth(0).inner_text())
+        shown_end = self._parse_app_datetime(await cells.nth(1).inner_text())
+        if shown_start != start_pt or shown_end != end_pt:
+            raise AssertionError(f"Schedule From Template shows {shown_start} -> {shown_end}, wanted {start_pt} -> {end_pt}")
+        await expect(self.dialog().get_by_role("cell", name=re.compile(r"^\s*1 h\s*$"))).to_be_visible()
+
+        await self._click_next()
+        await self._accept_draft_prompt_if_shown()  # 'Create Draft Event?' > Yes; raises on any validation text
+        await self._wait_wizard_title(r"^\s*Summary", 60)
+        draft = await self._read_template_flow_event_id()
+        if draft["status"] != "DRAFT":
+            raise AssertionError(f"draft from template {template_name} shows Status {draft['status']!r}, wanted DRAFT")
+        record_created(
+            "event",
+            draft["event_id"],
+            {"program_id": program_id, "template": template_name, "long_id": draft["event_long_id"], "stage": "draft"},
+        )
+        return {
+            "event_id": draft["event_id"],
+            "event_long_id": draft["event_long_id"],
+            "status": draft["status"],
+            "program_id": program_id,
+            "template_name": template_name,
+            "start": start_pt.isoformat(),
+            "end": end_pt.isoformat(),
+            "prefill_start": prefill_start,
+            "prefill_end": prefill_end,
+            "summary_text": draft["summary_text"],
+        }
+
+    async def publish_event(self, event_id: str, program_id: str | None = None) -> dict:
+        """Publish the event whose wizard Summary is open (wraps `_publish_event`: waits out 'Validating', fails on
+        a validation problem, confirms a Yes/Confirm prompt if shown). With `program_id` it then reads the Events
+        table and raises if the event is still 'Draft' (the orange warning tooltip text is added, L28). Raises
+        'VALIDATION_ERROR:' on any validation text. UNVERIFIED for a Summary reached through 'Schedule From
+        Template' (the probe never clicked Publish). Returns event_id, status, targeted_resources (table text)."""
+        await self._raise_on_validation("Summary before Publish")
+        try:
+            await self._publish_event()
+        except Exception:
+            await self._raise_on_validation("Publish")
+            raise
+        status = {"status": "", "targeted_resources": ""}
+        if program_id:
+            status = await self._read_event_table_status(program_id, event_id)
+            if status["status"].strip().lower() == "draft":
+                warning = await self._read_draft_warning(program_id, event_id)
+                raise RuntimeError(
+                    f"VALIDATION_ERROR: event {event_id} is still 'Draft' after Publish. App warning: {warning or 'none shown'}"
+                )
+        return {"event_id": event_id, **status}
+
+    async def read_event_row(
+        self,
+        program_id: str,
+        event_id: str,
+        wait_for_count: bool = True,
+        timeout_s: float = 180,
+        interval_s: float = 10,
+    ) -> dict:
+        """DR Management > Events row of `event_id` (the SHORT id the table shows): {'status', 'targeted_resources'
+        (cell text), 'targeted_count' (int or None)}. With `wait_for_count` it re-reads until the 'Targeted
+        resources' column holds a number (it is empty on a Draft and fills in after Publish), up to `timeout_s`."""
+        deadline = time.monotonic() + timeout_s
+        while True:
+            row = await self._read_event_table_status(program_id, event_id)
+            found = re.fullmatch(r"\s*(\d+)\s*", row["targeted_resources"] or "")
+            row["targeted_count"] = int(found.group(1)) if found else None
+            if row["targeted_count"] is not None or not wait_for_count:
+                return row
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"'Targeted resources' of event {event_id} stayed empty for {timeout_s}s: {row}")
+            await asyncio.sleep(interval_s)
+
+    async def read_targeted_count(self, program_id: str, event_id: str, timeout_s: float = 180) -> int:
+        """Number in the 'Targeted resources' COLUMN of the DR Management > Events table (lessons L15: the event dialog
+        does not carry it). Wraps `_read_event_table_status` through `read_event_row`; polls until it is a number."""
+        return (await self.read_event_row(program_id, event_id, True, timeout_s))["targeted_count"]
