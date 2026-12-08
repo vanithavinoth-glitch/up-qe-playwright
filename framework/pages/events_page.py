@@ -280,6 +280,19 @@ class EventsPage(FlexPlusPage):
         await expect(row).to_be_visible(timeout=30_000)
         return row
 
+    async def _read_draft_warning(self, program_id: str, event_id: str) -> str:
+        """Text of the orange warning icon's tooltip on a Draft event's Status cell (e.g. 'No Resources were added to
+        event'), so a failed publish reports the app's own reason. Best effort: returns '' if nothing can be read."""
+        try:
+            row = await self._find_event_row(program_id, event_id)
+            await row.locator("td").filter(has_text="Draft").locator("i, svg").last.hover(timeout=10_000)
+            await self.page.wait_for_timeout(1_000)
+            tips = self.page.locator("[role=tooltip], .tooltip, .popover, .tooltip-inner")
+            texts = {" ".join(t.split()) for t in await tips.all_inner_texts() if t.strip()}
+            return "; ".join(sorted(texts))
+        except Exception:  # noqa: BLE001 - diagnostics must never mask the real failure
+            return ""
+
     async def _read_event_table_status(self, program_id: str, event_id: str) -> dict:
         """Read the 'Status' and 'Targeted resources' cells of the event's row (a table column;
         the Program Details event dialog has no targeted-resources row)."""
@@ -481,7 +494,7 @@ class EventsPage(FlexPlusPage):
         event_id = await self._read_wizard_event_id()
 
         # Resources: PROGRAM dispatch (Entire Program scope). Explicitly select PROGRAM from the Dispatch type dropdown.
-        dispatch_toggle = self.dialog().locator("button.dropdown-toggle").first()
+        dispatch_toggle = self.dialog().locator("button.dropdown-toggle").first
         await expect(dispatch_toggle).to_be_visible(timeout=20_000)
         toggle_text = await dispatch_toggle.inner_text()
         if "PROGRAM" not in toggle_text:
@@ -525,8 +538,9 @@ class EventsPage(FlexPlusPage):
         await self._publish_event()
         row_status = (await self._read_event_table_status(program_id, event_id))["status"]
         if row_status.strip().lower() == "draft":  # the wizard closed but the event was not published
+            warning = await self._read_draft_warning(program_id, event_id)
             raise RuntimeError(
-                f"Event {event_id} is still 'Draft' after Publish (no resources targeted?). "
+                f"Event {event_id} is still 'Draft' after Publish. App warning: {warning or 'none shown'}. "
                 f"Resources step showed: {resources_text[:300]}"
             )
         record_created("event", event_id, {"program_id": program_id, "notifications_enabled": notifications_enabled})

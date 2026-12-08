@@ -18,9 +18,16 @@ class ProgramsPage(FlexPlusPage):
         await self.open_route("/pages/programs", "Add program")
         await expect(self.page.get_by_role("row").nth(1)).to_be_visible()
         await self.page.wait_for_load_state("networkidle")
-        await self.page.get_by_role("button", name=re.compile("Add program", re.I)).click()
         form = self.dialog().get_by_role("textbox", name=re.compile("Identifier"))
         retry = self.dialog().get_by_role("button", name="Retry")
+        for attempt in range(3):  # a click before the page has wired its handler opens nothing: click again
+            await self.page.get_by_role("button", name=re.compile("Add program", re.I)).click()
+            try:
+                await expect(form.or_(retry).first).to_be_visible(timeout=10_000)
+                break
+            except AssertionError:
+                if attempt == 2:
+                    raise
         for _ in range(6):
             await expect(form.or_(retry).first).to_be_visible(timeout=20_000)
             if await form.is_visible():
@@ -49,6 +56,37 @@ class ProgramsPage(FlexPlusPage):
         await self.page.get_by_role("button", name="OK").click()
         return identifier
 
+    async def _open_subscription_rules(self, program_id: str) -> None:
+        """Reach Program Details > Subscription Rules the way a user does, not by URL: Dashboard > DR Management >
+        Programs tab > (add the program to the 'N selected programs' filter if its row is hidden) > click the
+        program > Subscription Rules. Opening program_details directly left 'Loading subscription rules' spinning."""
+        from framework.pages.events_page import EventsPage  # local import: events_page already depends on this layer
+
+        events = EventsPage(self.page)
+        await events._open_dr_management("Programs")  # nav + warm-up + the Programs tab of DR Management
+        row = self.page.get_by_role("row").filter(has_text=program_id).first
+        await events._reveal_row(row, program_id)
+        await row.get_by_text(program_id, exact=True).first.click()
+        await expect(self.page).to_have_url(re.compile(r"program_details/" + re.escape(program_id)), timeout=30_000)
+        await self.page.wait_for_load_state("networkidle")
+        await self.visible_text("Subscription Rules").click()
+
+    async def _open_loaded_rules(self, program_id: str, attempts: int = 3, patience_ms: int = 45_000) -> None:
+        """Open Subscription Rules and wait until it has really loaded (spinner gone, Edit visible). The tenant
+        sometimes leaves 'Loading subscription rules' spinning for minutes on one visit while a fresh visit loads in
+        seconds, so a stuck spinner is handled like a user would: give it `patience_ms`, then reopen the page and retry.
+        Editing before the spinner clears is silently lost (L23), so this never proceeds on a half-loaded panel."""
+        edit = self.page.get_by_role("button", name=re.compile("Edit", re.I)).first
+        for attempt in range(1, attempts + 1):
+            await self._open_subscription_rules(program_id)
+            try:
+                await expect(self.page.get_by_text("Loading subscription rules")).to_be_hidden(timeout=patience_ms)
+                await expect(edit).to_be_visible(timeout=30_000)
+                return
+            except AssertionError:
+                if attempt == attempts:
+                    raise
+
     async def _ensure_eligible_account_types(self, program_id: str, types: list[str]) -> None:
         """Program Details > Subscription Rules > Edit > Select Types > Update. A fresh program has
         none designated and rejects every typed account with HTTP 422 on subscribe (tenant fact).
@@ -56,14 +94,7 @@ class ProgramsPage(FlexPlusPage):
         row = self.page.get_by_role("row", name=re.compile("Eligible account types", re.I))
 
         async def _open_rules() -> str:
-            await self.open_route(f"/pages/programs/program_details/{program_id}")
-            await self.page.wait_for_load_state("networkidle")
-            await self.visible_text("Subscription Rules").click()
-            # DLC programs show 'Loading subscription rules' for up to ~60 s; editing before it clears is lost.
-            await expect(self.page.get_by_text("Loading subscription rules")).to_be_hidden(timeout=120_000)
-            await expect(self.page.get_by_role("button", name=re.compile("Edit", re.I)).first).to_be_visible(
-                timeout=30_000
-            )
+            await self._open_loaded_rules(program_id)
             return await row.inner_text() if await row.is_visible() else ""
 
         current = await _open_rules()
@@ -91,13 +122,7 @@ class ProgramsPage(FlexPlusPage):
         row = self.page.get_by_role("row", name=re.compile("Compatible Programs", re.I))
 
         async def _open_rules() -> str:
-            await self.open_route(f"/pages/programs/program_details/{program_id}")
-            await self.page.wait_for_load_state("networkidle")
-            await self.visible_text("Subscription Rules").click()
-            await expect(self.page.get_by_text("Loading subscription rules")).to_be_hidden(timeout=120_000)
-            await expect(self.page.get_by_role("button", name=re.compile("Edit", re.I)).first).to_be_visible(
-                timeout=30_000
-            )
+            await self._open_loaded_rules(program_id)
             return await row.inner_text() if await row.is_visible() else ""
 
         current = await _open_rules()

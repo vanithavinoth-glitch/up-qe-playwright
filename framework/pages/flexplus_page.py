@@ -75,7 +75,7 @@ class FlexPlusPage(BasePage):
         await expect(self.page.get_by_text(re.compile(r"Configuring (program types|market products)", re.I))).to_have_count(0, timeout=30_000)
         text = landmark or LANDMARKS.get(clean)
         if text:
-            await expect(self.visible_text(text)).to_be_visible()
+            await expect(self.visible_text(text)).to_be_visible(timeout=30_000)
 
     async def login(self) -> None:
         """Log in through the UI. Used only by the session fixture and the login tests."""

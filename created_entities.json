@@ -133,5 +133,144 @@
     "environment": "qe-test",
     "program_id": "QA_AUTO_1796648235391_DLC",
     "notifications_enabled": false
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796657046113_DLC",
+    "created_at": "2026-12-07T15:24:19.342515+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796660338776_ACCOUNT",
+    "created_at": "2026-12-07T16:19:03.673369+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796660338776_ACCOUNT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796660345303_SERVICE_POINT",
+    "created_at": "2026-12-07T16:19:08.364133+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796660338776_ACCOUNT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796660355554_OADR_DEVICE",
+    "created_at": "2026-12-07T16:19:23.696590+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796660345303_SERVICE_POINT",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796660561484_DLC",
+    "created_at": "2026-12-07T16:22:49.833463+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796660561484_DLC:QA_AUTO_1796660338776_ACCOUNT",
+    "created_at": "2026-12-07T16:23:15.907310+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796660853068_DLC",
+    "created_at": "2026-12-07T16:27:46.553863+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796660853068_DLC:QA_AUTO_1796660338776_ACCOUNT",
+    "created_at": "2026-12-07T16:30:22.142622+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796661102020_DLC",
+    "created_at": "2026-12-07T16:31:50.603850+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796661283021_DLC",
+    "created_at": "2026-12-07T16:34:53.416489+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796661283021_DLC:QA_AUTO_1796660338776_ACCOUNT",
+    "created_at": "2026-12-07T17:00:06.276563+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796664775919_ACCOUNT",
+    "created_at": "2026-12-07T17:33:02.662899+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796664775919_ACCOUNT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796664784812_SERVICE_POINT",
+    "created_at": "2026-12-07T17:33:08.412699+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796664775919_ACCOUNT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796664790037_OADR_DEVICE",
+    "created_at": "2026-12-07T17:33:48.961353+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796664784812_SERVICE_POINT",
+    "deviceModel": "OpenADR Device"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796665032149_DLC",
+    "created_at": "2026-12-07T17:37:25.541196+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796665032149_DLC:QA_AUTO_1796664775919_ACCOUNT",
+    "created_at": "2026-12-07T17:49:44.049050+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796666212204_METER",
+    "created_at": "2026-12-07T17:57:06.465061+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796664784812_SERVICE_POINT",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796666397592_DLC",
+    "created_at": "2026-12-07T18:00:06.802821+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796666397592_DLC:QA_AUTO_1796664775919_ACCOUNT",
+    "created_at": "2026-12-07T18:00:52.814043+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "event",
+    "identifier": "1V6JFM",
+    "created_at": "2026-12-07T18:03:43.392433+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796666397592_DLC",
+    "notifications_enabled": false
   }
 ]
