@@ -16,7 +16,7 @@ class ProgramsPage(FlexPlusPage):
         Retry button: wait for the list and the network to settle first (verified tenant fact, standards.md; the one
         place a network-idle wait is allowed, tests must not), then wait for the form OR Retry and click Retry."""
         await self.open_route("/pages/programs", "Add program")
-        await expect(self.page.get_by_role("row").nth(1)).to_be_visible()
+        await expect(self.page.get_by_role("row").first).to_be_visible()  # a filtered list has a single row
         await self.page.wait_for_load_state("networkidle")
         form = self.dialog().get_by_role("textbox", name=re.compile("Identifier"))
         retry = self.dialog().get_by_role("button", name="Retry")
@@ -165,15 +165,21 @@ class ProgramsPage(FlexPlusPage):
         get Secondary subscriptions (DLC allows account-level contracts; service-point-level is unchecked,
         so a direct service-point subscription is not used: SME answer 2026-12-07). Reuses
         `subscribe_primary_account`, which also designates the eligible account type first (HTTP 422 guard).
-        `compatible_program_ids` lists programs the account is already in; they are added to this program's
-        Compatible Programs first, otherwise the server rejects the subscription as incompatible."""
+        `compatible_program_ids` lists programs the account may already be in; if the server rejects the subscription as
+        incompatible they are added to this program's Compatible Programs and the subscribe is retried once."""
         if level != "Primary":
             raise ValueError("subscribe_resource only supports level='Primary'")
         for identifier in (program_id, account_id):
             if not identifier.startswith("QA_AUTO_"):
                 raise ValueError(f"{identifier!r} is not a QA_AUTO_ entity; refusing to subscribe it")
-        if compatible_program_ids:
-            await self._ensure_compatible_programs(program_id, compatible_program_ids)
+        try:
+            return await self.subscribe_primary_account(program_id, account_id, account_type)
+        except RuntimeError as error:
+            # Only touch Compatible Programs when the server says the account is in another program (L24): brand-new
+            # accounts never need it, and that page is the slow one (L29).
+            if not compatible_program_ids or "incompatible" not in str(error).lower():
+                raise
+        await self._ensure_compatible_programs(program_id, compatible_program_ids)
         return await self.subscribe_primary_account(program_id, account_id, account_type)
 
     async def subscribe_primary_account(

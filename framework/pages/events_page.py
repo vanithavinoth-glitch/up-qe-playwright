@@ -902,9 +902,13 @@ class EventsPage(FlexPlusPage):
         await expect(popover).to_be_visible(timeout=10_000)
         await popover.get_by_role("textbox", name="hours").fill(str(target.hour % 12 or 12))
         await popover.get_by_role("textbox", name="minutes").fill(f"{target.minute:02d}")
+        await popover.get_by_role("textbox", name="minutes").press("Tab")  # commits hours/minutes; the widget may flip AM/PM
         meridian = popover.get_by_role("button", name=re.compile(r"^(AM|PM)$"))
-        if ("PM" in await meridian.inner_text()) != want_pm:
+        for _ in range(2):  # hour 12 (midnight/noon) can re-flip the meridian after a click: re-read until it matches
+            if ("PM" in await meridian.inner_text()) == want_pm:
+                break
             await meridian.click()
+            await self.page.wait_for_timeout(300)
         await self.page.locator(".modal-title").filter(visible=True).first.click()  # closes the popover
         await expect(popover).to_be_hidden(timeout=10_000)
 

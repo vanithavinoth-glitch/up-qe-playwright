@@ -94,7 +94,7 @@ def _attach(name: str, data) -> None:
 def _require_fixture(state: dict) -> None:
     missing = [
         key
-        for key in ("program_id", "accounts", "device_ids", "service_points", "group_name")
+        for key in ("program_id", "accounts", "meter_ids", "service_points", "group_name")
         if not state.get(key)
     ]
     if missing or len(state.get("subscribed", [])) != len(ROLES) or state.get("group_member_count") != 2:
@@ -102,14 +102,14 @@ def _require_fixture(state: dict) -> None:
 
 
 async def _build_fixture(page, state: dict, persist) -> dict:
-    """Program, 3 accounts (A1, A2, X_OUT) each with service point + Smart Meter + OpenADR device, Primary subscriptions,
+    """Program, 3 accounts (A1, A2, X_OUT) each with service point + Smart Meter only (as TC-08A), Primary subscriptions,
     a unique Zip on A1 and A2 only, and the group G_IN (Account Zip attribute) that must preview exactly 2 accounts.
     Idempotent from `state`: every entity is saved straight after creation, so a rerun after a partial failure reuses it."""
     resources, programs = ResourcesPage(page), ProgramsPage(page)
     state.setdefault("run_id", f"TC01-{int(time.time())}")
     state.setdefault("superseded", [])  # fresh program per run: no earlier program to make compatible (L24)
     state.setdefault("created_entities", [])
-    for key in ("accounts", "service_points", "meter_ids", "device_ids"):
+    for key in ("accounts", "service_points", "meter_ids"):
         state.setdefault(key, {})
     state.setdefault("zip", f"Q{int(time.time()) % 10_000_000:07d}")  # unique per run, derived from the epoch
     persist(state)
@@ -133,16 +133,11 @@ async def _build_fixture(page, state: dict, persist) -> dict:
             )["identifier"]
             _note(state, "device", state["meter_ids"][role])
             persist(state)
-        if role not in state["device_ids"]:
-            state["device_ids"][role] = (
-                await resources.create_device(
-                    qa_name(f"TC01_{role}_OADR"), state["service_points"][role], _mac_address(), DEVICE_MODEL
-                )
-            )["identifier"]
-            _note(state, "device", state["device_ids"][role])
-            persist(state)
 
     if not state.get("program_id"):
+        for stale in ("subscribed", "program_event", "group_event"):  # these belong to the previous program
+            state.pop(stale, None)
+        state["subscribed"] = []
         state["program_id"] = await programs.create_program("DLC", DLC_TYPE)
         _note(state, "program", state["program_id"])
         persist(state)
@@ -179,13 +174,13 @@ async def _device_view(page, state: dict, role: str, event_id: str, prefix: str)
     expected dispatch_feedback_state on qe-test, L27)."""
     try:
         return await ResourcesPage(page).verify_device_event_status(
-            state["device_ids"][role],
+            state["meter_ids"][role],
             event_id,
             evidence_prefix=prefix,
             service_point_id=state["service_points"][role],
         )
     except Exception as error:  # noqa: BLE001 - best effort by design, reported in the attachment
-        return {"device_id": state["device_ids"].get(role), "error": f"{type(error).__name__}: {str(error)[:300]}"}
+        return {"device_id": state["meter_ids"].get(role), "error": f"{type(error).__name__}: {str(error)[:300]}"}
 
 
 async def _run_scope(page, state: dict, scope: str, persist, after_end: datetime | None = None) -> dict:
@@ -402,7 +397,7 @@ class TestTc01RelativeTemplate:
                     event_note = f"read existing event {source[1]} of program {source[0]}"
             _attach("preflight", {"window": [start.isoformat(), end.isoformat()], "pair": pair_note, "event": event_note, **observed})
 
-    @allure.title("C9082282 - fixture: DLC program, 3 subscribed accounts with devices, Zip group of exactly 2")
+    @allure.title("C9082282 - fixture: DLC program, 3 subscribed accounts with Smart Meters, Zip group of exactly 2")
     @pytest.mark.testrail("C9082282")
     @pytest.mark.fixture
     async def test_fixture_program_accounts_and_zip_group(self, page):
