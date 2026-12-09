@@ -86,7 +86,7 @@
     "EVT-05"
   ],
   "lessons": "products/flexplus/memory/lessons.md",
-  "pr_branch": "feature/tc03-orchestration-setup",
+  "pr_branch": "feature/tc16-zero-notification-dispatch",
   "product_terms": [
     "FlexPlus",
     "flexplus",

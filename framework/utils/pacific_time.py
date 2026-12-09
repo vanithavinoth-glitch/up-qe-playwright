@@ -27,6 +27,37 @@ def _round_up_5(moment: datetime) -> datetime:
     return moment + timedelta(minutes=extra)
 
 
+def pacific_short_lead_window(
+    now: datetime | None = None,
+    after: datetime | None = None,
+    lead_minutes: int = 5,
+    duration_minutes: int = 1,
+    gap_minutes: int = 20,
+) -> tuple[datetime, datetime]:
+    """Return (start, end) in Pacific for a near-now event (short-lead lifecycle cases such as TC-16).
+
+    start = Pacific now + `lead_minutes`, rounded UP to 5 minutes. When `after` is given (the end of an earlier event on
+    the same program), start = max(that, after + `gap_minutes`): a program needs at least 15 minutes between events
+    (standards.md), 20 leaves a margin. end = start + `duration_minutes`.
+
+    Raises `RerunLater` when end would reach the next Pacific day (an event cannot span midnight); never shifts the time.
+    """
+    now = now or pacific_now()
+    now = now.replace(tzinfo=PACIFIC) if now.tzinfo is None else now.astimezone(PACIFIC)
+    start = _round_up_5(now + timedelta(minutes=lead_minutes))
+    if after is not None:
+        after = after.replace(tzinfo=PACIFIC) if after.tzinfo is None else after.astimezone(PACIFIC)
+        start = max(start, _round_up_5(after + timedelta(minutes=gap_minutes)))
+    end = start + timedelta(minutes=duration_minutes)
+    if end.date() != start.date():
+        next_midnight = datetime.combine(start.date() + timedelta(days=1), datetime.min.time(), tzinfo=PACIFIC)
+        raise RerunLater(
+            f"RERUN_LATER: event {start:%Y-%m-%d %H:%M} -> {end:%Y-%m-%d %H:%M} Pacific would span midnight "
+            f"Pacific; rerun after {next_midnight:%Y-%m-%d %H:%M} Pacific."
+        )
+    return start, end
+
+
 def pacific_start_plus_25h(
     now: datetime | None = None,
     after: datetime | None = None,

@@ -12,10 +12,14 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from playwright.async_api import Locator, expect
+from playwright.async_api import Error as PlaywrightError, Locator, expect
 
 from framework.pages.flexplus_page import FlexPlusPage, mailbox_plus_address
-from framework.utils.pacific_time import pacific_now, pacific_start_plus_25h as _pacific_start_plus_25h
+from framework.utils.pacific_time import (
+    pacific_now,
+    pacific_short_lead_window as _pacific_short_lead_window,
+    pacific_start_plus_25h as _pacific_start_plus_25h,
+)
 from framework.utils.records import record_created
 
 MONTHS = [
@@ -603,6 +607,63 @@ class EventsPage(FlexPlusPage):
         Thin wrapper over `framework.utils.pacific_time.pacific_start_plus_25h` (pure date maths, no browser)."""
         return _pacific_start_plus_25h(now, after)
 
+    @staticmethod
+    def pacific_short_lead_window(
+        now: datetime | None = None,
+        after: datetime | None = None,
+        lead_minutes: int = 5,
+        duration_minutes: int = 1,
+        gap_minutes: int = 20,
+    ) -> tuple[datetime, datetime]:
+        """(start, end) in Pacific for a near-now event; raises `RerunLater` when it would span midnight Pacific.
+        Thin wrapper over `framework.utils.pacific_time.pacific_short_lead_window` (pure date maths, no browser)."""
+        return _pacific_short_lead_window(now, after, lead_minutes, duration_minutes, gap_minutes)
+
+    _LIFECYCLE = {"draft": -1, "idle": 0, "pending": 1, "active": 2, "completed": 3}
+
+    async def wait_for_event_completed(
+        self, program_id: str, event_id: str, timeout_s: float, interval_s: float = 10
+    ) -> dict:
+        """Poll the DR Management > Events row of `event_id` until its Status is 'Completed', recording every distinct
+        status seen in order (Idle -> Pending -> Active -> Completed; a poll can miss a short-lived state, e.g. a 1 min
+        Active window, so the caller decides which ones it requires). Raises AssertionError on a status outside that
+        vocabulary or one that moves backwards, and TimeoutError (with the sequence) when `timeout_s` passes first.
+        Returns {'statuses': [...], 'final': {status, targeted_resources, targeted_count}, 'seconds': n}."""
+        started = time.monotonic()
+        seen: list[str] = []
+        read_errors: list[str] = []
+        failures_in_a_row = 0
+        while True:
+            try:
+                row = await self.read_event_row(program_id, event_id, wait_for_count=False)
+                failures_in_a_row = 0
+            except (AssertionError, PlaywrightError, TimeoutError) as error:
+                # A page-load blip while navigating (blank page / spinner, environment, not a finding): retry, but
+                # never more than 3 reads in a row.
+                failures_in_a_row += 1
+                read_errors.append(f"{type(error).__name__}: {str(error).splitlines()[0][:160]}")
+                if failures_in_a_row >= 3 or time.monotonic() - started > timeout_s:
+                    raise
+                await asyncio.sleep(interval_s)
+                continue
+            status = row["status"].strip().lower()
+            if status not in self._LIFECYCLE:
+                raise AssertionError(f"event {event_id} shows unexpected status {row['status']!r} after {seen}: {row}")
+            if seen and self._LIFECYCLE[status] < self._LIFECYCLE[seen[-1]]:
+                raise AssertionError(f"event {event_id} status moved backwards {seen} -> {status!r}: {row}")
+            if not seen or seen[-1] != status:
+                seen.append(status)
+            if status == "completed":
+                return {
+                    "statuses": seen,
+                    "final": row,
+                    "seconds": round(time.monotonic() - started),
+                    "read_errors": read_errors,
+                }
+            if time.monotonic() - started > timeout_s:
+                raise TimeoutError(f"event {event_id} did not reach Completed within {timeout_s}s; statuses seen: {seen}")
+            await asyncio.sleep(interval_s)
+
     async def _raise_on_validation(self, step: str) -> None:
         """Fail loudly on any validation modal or banner ('Error - ...', 'Validation failed: ...'), never wait it out."""
         hit = self.page.get_by_text(self._VALIDATION_TEXT).filter(visible=True).first
@@ -942,23 +1003,35 @@ class EventsPage(FlexPlusPage):
             await asyncio.sleep(1)
 
     async def schedule_from_template(
-        self, program_id: str, template_name: str, start: datetime, end: datetime
+        self,
+        program_id: str,
+        template_name: str,
+        start: datetime,
+        end: datetime,
+        min_lead: timedelta = timedelta(hours=24),
+        require_later_day: bool = True,
     ) -> dict:
         """DR Management > Programs > program row > Schedule event > 'Select Event Template' (row matched by the exact
         template name, so a similarly named template is not picked) > Select > 'Schedule From Template': sets Event
         start/end explicitly (Pacific, naive or aware `datetime`s; the prefill is NOT relied on) > forward > 'Create
         Draft Event?' > Yes > Summary (Resources/Control/Notifications are skipped for a template). Asserts the start
-        is more than 24 h ahead and on a later Pacific day, the event is 1 h on one day, and the Summary shows Status
-        DRAFT. Records the draft with kind 'event'. Does NOT publish (see `publish_event`).
+        is more than `min_lead` ahead (default 24 h) and, with `require_later_day` (default), on a later Pacific day;
+        the event must stay on one Pacific day and the duration cell must match end - start ('1 h', '1 min').
+        Short-lead cases pass `min_lead=timedelta(0)`, `require_later_day=False`. Records the draft with kind 'event'.
+        Does NOT publish (see `publish_event`).
         Returns event_id (short, as in the Events table), event_long_id, status, start, end, prefill_start,
         prefill_end. Verified in the probe for a PROGRAM template; the GROUP template path is UNVERIFIED."""
         start_pt = start.replace(tzinfo=None) if start.tzinfo is None else start.astimezone(pacific_now().tzinfo).replace(tzinfo=None)
         end_pt = end.replace(tzinfo=None) if end.tzinfo is None else end.astimezone(pacific_now().tzinfo).replace(tzinfo=None)
         now_pt = pacific_now().replace(tzinfo=None)
-        if start_pt - now_pt <= timedelta(hours=24) or start_pt.date() <= now_pt.date():
-            raise AssertionError(f"start {start_pt} is not more than 24 h ahead on a later Pacific day (now {now_pt})")
-        if end_pt - start_pt != timedelta(hours=1) or end_pt.date() != start_pt.date():
+        if start_pt - now_pt <= min_lead or (require_later_day and start_pt.date() <= now_pt.date()):
+            raise AssertionError(f"start {start_pt} is not more than {min_lead} ahead (now {now_pt}, later day required: {require_later_day})")
+        if end_pt <= start_pt or end_pt.date() != start_pt.date():
+            raise AssertionError(f"event must end after it starts, on one Pacific day, got {start_pt} -> {end_pt}")
+        minutes = int((end_pt - start_pt).total_seconds() // 60)
+        if require_later_day and minutes != 60:
             raise AssertionError(f"event must be 1 h on one Pacific day, got {start_pt} -> {end_pt}")
+        duration_label = f"{minutes // 60} h" if minutes % 60 == 0 else f"{minutes} min"
 
         program_row = await self._select_program_row(program_id)
         await program_row.get_by_role("button").first.click()  # row radio
@@ -986,7 +1059,9 @@ class EventsPage(FlexPlusPage):
         shown_end = self._parse_app_datetime(await cells.nth(1).inner_text())
         if shown_start != start_pt or shown_end != end_pt:
             raise AssertionError(f"Schedule From Template shows {shown_start} -> {shown_end}, wanted {start_pt} -> {end_pt}")
-        await expect(self.dialog().get_by_role("cell", name=re.compile(r"^\s*1 h\s*$"))).to_be_visible()
+        await expect(
+            self.dialog().get_by_role("cell", name=re.compile(rf"^\s*{re.escape(duration_label)}\s*$"))
+        ).to_be_visible()
 
         await self._click_next()
         await self._accept_draft_prompt_if_shown()  # 'Create Draft Event?' > Yes; raises on any validation text

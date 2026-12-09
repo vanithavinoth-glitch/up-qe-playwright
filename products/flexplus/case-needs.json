@@ -56,6 +56,57 @@
       "Reuse group creation helper from TC-08 (create resource group with members) + add out-of-scope subscribed resource"
     ]
   },
+  "TC-16": {
+    "journeys": [
+      "EVT-01",
+      "EVT-05",
+      "S-01",
+      "S-03",
+      "S-04"
+    ],
+    "capabilities": [
+      "Create a program",
+      "Create account",
+      "Create service point",
+      "Create smart meter",
+      "primary subscription",
+      "Create a resource group with members",
+      "Create a Relative Event Template with no notifications",
+      "Schedule an event from an Event Template",
+      "Select dispatch target in wizard Resources step (PROGRAM / GROUP / RESOURCE)",
+      "Publish an event",
+      "Read event detail",
+      "Delete entities"
+    ],
+    "assertions": [
+      "A1 Entire Program + Relative Template (no notification types, no channels), short lead (3 min) / short duration (1 min): every primary-subscribed Smart Meter resource targeted once (Targeted resources = enrolled count)",
+      "A2 Group Dispatch + Relative Template, same timing: only group members targeted, X_OUT subscribed resource excluded",
+      "B1 Event status moves Pending -> Active -> Completed for both scopes",
+      "C1 Zero notifications configured on the template/event (empty UI notification view); 'no notification job enqueued' is unverifiable in the UI (DB/logs)"
+    ],
+    "docs": [
+      "neo4j://Journey/EVT-01",
+      "neo4j://Journey/EVT-05",
+      "neo4j://Journey/S-01",
+      "neo4j://Journey/S-03",
+      "neo4j://Journey/S-04"
+    ],
+    "status": "PASSED_DLC",
+    "fixture_rule": "DLC program with Enabled device models None; Service Point + Smart Meter only on the primary subscription; no OpenADR or controllable devices (standards: Device Model & Dispatch Eligibility Constraints). AFC part deferred until connector mock telemetry exists.",
+    "timing_pattern": "lead_time = 3 min, duration = 1 min, Pending -> Active -> Completed (from the external TestEventTemplate test_tc16_verify_event_no_notifications; tenant minimum lead and the 15 min program event gap still apply)",
+    "unverifiable_in_ui": [
+      {
+        "assertion": "zero notification jobs enqueued",
+        "ui_evidence_available": "empty notification view on the event / template (no notification types configured)",
+        "suggested_verification": "DB"
+      }
+    ],
+    "open_items": [
+      "RESOLVED 2026-12-09: template lead 00:03 / duration 00:01 accepted; draft starting 5-9 min ahead accepted (journey TC16-SHORT-LEAD)",
+      "RESOLVED 2026-12-09: lifecycle stages ran 6.4 min (Entire Program) and 11.7 min (Group, waits for the 15 min gap) of polling",
+      "OPEN: AFC variant deferred until connector mock telemetry exists; 'zero notification jobs enqueued' needs DB verification"
+    ]
+  },
   "TC-03": {
     "journeys": ["EVT-01", "EVT-05", "S-01", "S-03", "S-04"],
     "capabilities": ["Create a program", "Create account", "Create service point", "Create smart meter", "primary subscription", "Schedule an event", "Publish an event", "N-icon", "notification CSV", "test mailbox", "Delete entities"],

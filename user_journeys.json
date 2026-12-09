@@ -2979,6 +2979,170 @@
         "2026-12-08 MODE A probe (evidence/tc01-group-probe/): QUESTION why Publish of Draft 103XGJ says 'No Resources were added to event'. (1) The saved GROUP template RETAINS its group choice: Template Details shows 'Resource dispatch type Group', '# Targeted Groups 1' (the dialog shows only the COUNT, not the group name). The template IS in the Event Templates table (row: dispatch type GROUP, Lead 1500 min | Dur. 60 min) but only after setting 'Per page' to 50: the default 10-row first page hides it, so the helper's listed_in_table=false is a false negative. (2) The Draft event 103XGJ carries the group too: Event Details > Resources shows 'Resource dispatch type Group', 'Targeted group(s) QA_AUTO_1796727442063_TC01_GRP', '# Targeted resources 0'; the 'Targeted resources' menu item is disabled. The Draft row in DR Management > Events shows an orange warning icon (tooltip 'No Resources were added to event', locator row.locator('i.icon--warning')) and an empty Targeted resources cell. So the failure is NOT a lost group selection in the template or the event; the group is attached by name but resolves to 0 targeted resources. (3) schedule_from_template (framework/pages/events_page.py ~940) does NOT handle a Resources step: it goes Schedule From Template > Next > 'Create Draft Event?' Yes > Summary, and its docstring says Resources/Control/Notifications are skipped. The program-dispatch template worked (event F9Z7N published, 3 targeted) because PROGRAM dispatch resolves to the program's subscribers without a pick. Cause of the 0 count is UNVERIFIED: hypothesis = the group's members are only resolved into targeted resources when the group is picked in the schedule wizard's Resources step (the TC-08 flow, probe-tc08 g1/g2: Dispatch type GROUP, search box getByRole('textbox').filter(visible=True).first fill + Enter, click first td of the group row, Dispatch panel then shows '1Targeted Groups' and 'Show Targeted'), which the template path never visits.",
         "NOT REACHED (frontier): (a) the template row action menu (data-testid='event-template-actions-identifier-<template name>', button#button-basic) and (b) the Draft event row action menu (data-testid='event-actions-identifier-demopreview-20261208-2-103XGJ') did NOT open on button click, mouse down/up, or icon click in headless Chromium (aria-expanded stays false, no menu element, evidence b3-event-actions-menu.png), and the Event Details page has no Edit/Continue button, so no UI route to re-open Draft 103XGJ in the schedule wizard Resources step was found; the Resources-step selectors that would make Publish succeed are therefore taken from probe-tc08 (above), not re-observed on 103XGJ. Nothing was saved, published or created. Transient 503 (nginx) seen on login twice; retry after 45 s worked."
       ]
+    },
+    {
+      "journey_id": "TC16-SHORT-LEAD",
+      "name": "TC-16 Relative Event Template with a short lead and duration: create it, then schedule a near-now draft event from it (Mode A, 2026-12-09)",
+      "user_goal": "Prove a Relative template accepts lead 00:03 / duration 00:01 on qe-test and that a draft can be scheduled from it with a start about 5 minutes ahead (Pacific), so TC-16 can drive Pending -> Active -> Completed",
+      "starting_point": {
+        "page": "DR Management",
+        "route": "/pages/drdispatch-v2/dr"
+      },
+      "preconditions": [
+        "Existing DLC program QA_AUTO_1796791779565_DLC (TC-01 fixture, not created here)",
+        "Program time zone Pacific (GMT-08:00); probe ran at 2026-12-08 23:40 PST",
+        "Helpers reused, not re-explored: EventsPage.create_relative_template and EventsPage.schedule_from_template locators"
+      ],
+      "exploration_status": "COMPLETED",
+      "steps": [
+        "M1: DR Management > Event Templates > Add template > Select Program > wizard Time Parameters: Name, Lead time 00:03, Duration 00:01 accepted; Summary shows Lead time (mins) 3, Duration (mins) 1, Resource dispatch type Program, Enabled device models None, Enabled notifications None (result.json)",
+        "M2: DR Management > Programs > program row > Schedule event > Select Event Template > Select > Schedule From Template: the prefilled start was now + 3 min (11:43 PM PST, duration 1 min); start/end re-set to 11:45 PM / 11:46 PM PST (now + ~5 min, picker accepts any minute) and forward > Create Draft Event? > Yes created a draft with NO validation error",
+        "M2: draft Summary shows Event ID, Program ID, Event type STANDARD, Event time 'Dec 8, 2026: 11:45 PM - 11:46 PM PST ( 1m )', Status DRAFT, Event reason -, Mandatory event No; Resources/Control strategy/Notifications steps are skipped for a template",
+        "M2: Events table row of the draft: Status Draft, Targeted resources empty, Time window '11:45 PM PST - 11:46 PM PST' (result2.json). Publish was NOT clicked; the explorer's draft and template are left behind (created_entities.json)"
+      ],
+      "observed": "Short lead (3 min) and short duration (1 min) are accepted by the template wizard; a start 5 min ahead is accepted when drafting from it. The Schedule From Template dialog prefills start = now + template lead. Minimum tenant lead below 3 min was not tried (cap).",
+      "forms": [
+        {
+          "name": "Time Parameters (Add Relative Event Template wizard)",
+          "open_action": "DR Management > Event Templates > Add template > Select Program > Continue (existing helper EventsPage.create_relative_template)",
+          "submit_locator": "dialog button 'OK' on Summary (wizard forward/Next between steps)",
+          "cancel_locator": "dialog button 'Cancel'",
+          "validation_messages": [],
+          "success_result": "Summary: Lead time (mins) 3, Duration (mins) 1, Enabled device models None, Enabled notifications None, then OK closes the wizard (m1-after-ok.png)",
+          "controls": [
+            {
+              "label": "Name",
+              "control_type": "text",
+              "locator": "dlg.get_by_test_id('input-name')",
+              "required": "true",
+              "required_evidence": "existing helper fills it; template needs a name"
+            },
+            {
+              "label": "Lead time",
+              "control_type": "text",
+              "locator": "dlg.get_by_role('row', name=/^Lead time/).get_by_role('textbox')",
+              "required": "true",
+              "required_evidence": "value 00:03 accepted"
+            },
+            {
+              "label": "Duration",
+              "control_type": "text",
+              "locator": "dlg.get_by_role('row', name=/^Duration/).get_by_role('textbox')",
+              "required": "true",
+              "required_evidence": "value 00:01 accepted"
+            }
+          ]
+        },
+        {
+          "name": "Schedule From Template (Event Time)",
+          "open_action": "DR Management > Programs > select program row radio > Schedule event > Select Event Template > template button > Select (existing helper EventsPage.schedule_from_template)",
+          "submit_locator": "wizard forward button, then 'Yes' on 'Create Draft Event?'",
+          "cancel_locator": "dialog button 'Cancel'",
+          "validation_messages": [],
+          "success_result": "Summary with Event ID and Status DRAFT (m2-c-draft-summary.png)",
+          "controls": [
+            {
+              "label": "Event start date",
+              "control_type": "date",
+              "locator": "page.locator('app-date-picker .link').nth(0)",
+              "required": "true",
+              "required_evidence": "prefilled now + lead; draft cannot be created without it"
+            },
+            {
+              "label": "Event start time",
+              "control_type": "button",
+              "locator": "page.locator('app-time-picker .time-text').nth(0)",
+              "required": "true",
+              "required_evidence": "any HH:MM accepted (11:45 PM set)"
+            },
+            {
+              "label": "Event end date",
+              "control_type": "date",
+              "locator": "page.locator('app-date-picker .link').nth(1)",
+              "required": "true",
+              "required_evidence": "must be the same Pacific day"
+            },
+            {
+              "label": "Event end time",
+              "control_type": "button",
+              "locator": "page.locator('app-time-picker .time-text').nth(1)",
+              "required": "true",
+              "required_evidence": "duration cell shows 1 min"
+            }
+          ]
+        }
+      ],
+      "detail_views": [
+        {
+          "view": "Draft event Summary (Schedule From Template)",
+          "open_action": "after 'Create Draft Event?' > Yes",
+          "fields": [
+            {
+              "label": "Event ID",
+              "value": "demopreview-20261208-2-1UBGUU (long form; the Events table shows the short id 1UBGUU)"
+            },
+            {
+              "label": "Event type",
+              "value": "STANDARD"
+            },
+            {
+              "label": "Event time",
+              "value": "Dec 8, 2026: 11:45 PM - 11:46 PM PST ( 1m )"
+            },
+            {
+              "label": "Status",
+              "value": "DRAFT"
+            },
+            {
+              "label": "Mandatory event",
+              "value": "No"
+            }
+          ]
+        },
+        {
+          "view": "DR Management > Events row of the draft",
+          "open_action": "DR Management > Events tab, program filter and date range include the program",
+          "fields": [
+            {
+              "label": "Status",
+              "value": "Draft"
+            },
+            {
+              "label": "Targeted resources",
+              "value": "(empty until Publish)"
+            },
+            {
+              "label": "Time window",
+              "value": "11:45 PM PST - 11:46 PM PST"
+            },
+            {
+              "label": "Event type",
+              "value": "Standard"
+            },
+            {
+              "label": "Columns",
+              "value": "Event ID, Program, Created date, Event day, Time window, Status, Event type, Targeted resources, View reports, Action"
+            }
+          ]
+        }
+      ],
+      "unverifiable_in_ui": [
+        {
+          "assertion": "zero notification jobs enqueued",
+          "ui_evidence_available": "template Summary 'Enabled notifications None'; the four default notification rows unticked; Notification time '-' in the event dialog; the N icon / Event Notification Report only exist once the event has left Idle and can say 'No Report found'",
+          "suggested_verification": "DB"
+        }
+      ],
+      "evidence_notes": [
+        ".qa-memory/working/probe-tc16/result.json",
+        ".qa-memory/working/probe-tc16/result2.json",
+        ".qa-memory/working/probe-tc16/m1-after-ok.png",
+        ".qa-memory/working/probe-tc16/m2-a-schedule-from-template.png",
+        ".qa-memory/working/probe-tc16/m2-b-times-set.png",
+        ".qa-memory/working/probe-tc16/m2-c-draft-summary.png",
+        ".qa-memory/working/probe-tc16/m2-d-events-row.png",
+        "Entities left behind by the probe: template QA_AUTO_1796801983996_TC16_EXPLORE_TPL and draft event 1UBGUU on program QA_AUTO_1796791779565_DLC (never published, never reused)"
+      ]
     }
   ],
   "coverage": {
@@ -3102,6 +3266,633 @@
       {
         "purpose": "Draft warning icon (tooltip 'No Resources were added to event')",
         "locator": "row.locator('i.icon--warning') hover"
+      }
+    ]
+  },
+  "test_case_backlog": {
+    "source": "Event_Dispatch_E2E_Test_Matrix_v2 - Unique_Test_Cases.csv",
+    "registered": "2026-12-09",
+    "platform": "FlexPlus only",
+    "note": "Backlog registry, not explored journeys. Ids absent from the source sheet (TC-08, 09, 11, 15, 23, 25, 27, 28, 31-38, 40, 48) are not registered. Device model rules: products/flexplus/standards.md > Device Model & Dispatch Eligibility Constraints.",
+    "cases": [
+      {
+        "case_id": "TC-01",
+        "priority": "P0",
+        "title": "Verify event dispatch for a DLC program scheduled more than a day ahead with no notification configuration, across both the entire-program and group dispatch scopes, confirming every resource resolved",
+        "category": "Scheduled Dispatch",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 5,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "zero_signal"
+      },
+      {
+        "case_id": "TC-02",
+        "priority": "P0",
+        "title": "Verify event dispatch for a DERMS AFC Energy Storage program scheduled a day or more ahead, confirming batteries receive a discharge signal, measurement-only models(Smart meter) receive none, and the ",
+        "category": "Scheduled Dispatch",
+        "dispatch_type": "AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 6,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "controllable"
+      },
+      {
+        "case_id": "TC-03",
+        "priority": "P1",
+        "title": "Verify event dispatch for a Behavioral DR program  confirming enrolled participant accounts are notified, no device control signal is issued, and no dispatch feedback is produced because smart meters ",
+        "category": "Scheduled Dispatch",
+        "dispatch_type": "BDR",
+        "dispatch_timing": "Future (Alliant Energy® Smart Hours - Iowa); same day (~5-6h lead time) (CLP Hong Kong); Future (day-ahead, >24h lead) (Hydro Ottawa GridFlex, San Jose Clean Energy)",
+        "creation_method": "Wizard and Template (Alliant Energy® Smart Hours - Iowa); Wizard or Template (CLP Hong Kong, Hydro Ottawa GridFlex, San Jose Clean Energy)",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS",
+        "scope": "IN_SCOPE",
+        "source_row": 7,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "zero_signal"
+      },
+      {
+        "case_id": "TC-04",
+        "priority": "P0",
+        "title": "Verify event dispatch for a future event with notifications configured, covering both the full production-default trigger set(all notifications configured) and the partial trigger sets seen in product",
+        "category": "Scheduled Dispatch",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards, San Jose Clean Energy, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 8,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "controllable"
+      },
+      {
+        "case_id": "TC-05",
+        "priority": "P0",
+        "title": "Verify event dispatch where the event is created within fifteen minutes of its start time, across all three dispatch scopes(program, individual and group), confirming the event bypasses the standard s",
+        "category": "Immediate & Short-Lead Dispatch",
+        "dispatch_type": "DLC + BDR",
+        "dispatch_timing": "Immediate (<=15 min lead)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Avangrid UI/ Avangrid NY, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 9,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-06",
+        "priority": "P1",
+        "title": "Verify event dispatch where the event is created between fifteen minutes and four hours before start, confirming no notification is scheduled in the past and any reminder lands between the notificatio",
+        "category": "Immediate & Short-Lead Dispatch",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Emergency (short-lead, 15min-4h)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 10,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-07",
+        "priority": "P1",
+        "title": "Verify event dispatch at both extremes of the production duration range, from events shorter than the notification lead time through to ten-hour events, confirming start and end signals stay inside th",
+        "category": "Immediate & Short-Lead Dispatch",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Duration extremes (5min-10h window)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, CLP Hong Kong, El Paso Electric, Evergy, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 11,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-10",
+        "priority": "P0",
+        "title": "Verify that dispatch resolves down to the primary subscription resource type for each of the three types seen in production, confirming no resource is dispatched twice when it is subscribed at more th",
+        "category": "Dispatch Targeting & Resolution",
+        "dispatch_type": "DLC + AFC + BDR",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 12,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-12",
+        "priority": "P2",
+        "title": "Verify dispatch when participants are removed from the program before the event start time, confirming removed participants are excluded from dispatch, from the reported counts and from the feedback r",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 13,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-13",
+        "priority": "P0",
+        "title": "Verify that an event created from either a relative or a specific event template inherits its notification types, channels and triggers unchanged, and that the inheritance source is recorded on the ev",
+        "category": "Notifications (CLP Hong Kong); Notifications & Opt-out (Eversource, Hydro One myEnergy Rewards, Puget Sound Energy, Sonoma Clean Power)",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead) (CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); Future (Puget Sound Energy)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (CLP Hong Kong, Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 14,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-14",
+        "priority": "P0",
+        "title": "Verify that a notification configuration changed at scheduling diverges permanently from its template and is never re-synchronised by later template edits, including the case where the template config",
+        "category": "Notifications & Opt-out",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead) (Eversource, Hydro One myEnergy Rewards); Future (Puget Sound Energy)",
+        "creation_method": "Template - Relative or Specific",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 15,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-16",
+        "priority": "P0",
+        "title": "Verify event dispatch where no notification types are configured and no channels are enabled, confirming the event still dispatches to every targeted resource and [Ameren Missouri: no notifications ar",
+        "category": "Notifications & Opt-out",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 16,
+        "exploration_status": "COMPLETED",
+        "device_model_rule": "zero_signal",
+        "journey_ids": [
+          "TC16-SHORT-LEAD",
+          "TC01-REL-TPL"
+        ],
+        "testrail_id": "C9082295",
+        "dlc_scope": "DLC, Smart Meter only; AFC deferred (connector mock telemetry)",
+        "automation_status": "PASSED (DLC, Smart Meter only; Entire Program + Group Dispatch; AFC deferred)",
+        "spec": "tests/ui/flexplus/test_tc16_zero_notifications.py",
+        "verified_2026_12_09": {
+          "program": "Pending->Active->Completed, Targeted resources 3",
+          "group": "Idle->Pending->Active->Completed, Targeted resources 2 (X_OUT excluded)",
+          "unverifiable_in_ui": "zero notification jobs enqueued (DB)"
+        }
+      },
+      {
+        "case_id": "TC-17",
+        "priority": "P1",
+        "title": "Verify the trigger to notification mapping matrix across the start, end, cancel, reschedule and reminder lifecycle actions, confirming a notification is produced only when its corresponding trigger is",
+        "category": "Notifications & Opt-out",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 17,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-18",
+        "priority": "P2",
+        "title": "Verify ad hoc notification delivery for an active event where the Ad hoc trigger is enabled, confirming scheduled notifications and the event dispatch state are left unaffected",
+        "category": "Notifications & Opt-out",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 18,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-19",
+        "priority": "P2",
+        "title": "Verify opt-out outcome handling during an active event for confirmed, failed and invalid-format submissions on a program configured with opt-out notifications only, confirming no event lifecycle notif",
+        "category": "Notifications & Opt-out",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 19,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-20",
+        "priority": "P0",
+        "title": "Verify that an event deleted before dispatch produces no dispatch, withdraws all scheduled notifications and records its participation periods as removed, and that a replacement event for the same win",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 20,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-21",
+        "priority": "P0",
+        "title": "Verify cancellation of a confirmed event at increasing proximity to the start time, from immediately after creation through to inside the ten-minute dispatch preparation window, confirming in-flight d",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (CLP Hong Kong, Eversource); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 21,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-22",
+        "priority": "P1",
+        "title": "Verify cancellation of an already active event mid-window, confirming a release signal reaches every dispatched resource and the recorded end time reflects the cancellation rather than the original en",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Active / ongoing event",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 22,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-24",
+        "priority": "P1",
+        "title": "Verify that rescheduling a future event before dispatch re-anchors every scheduled notification to the new start time and moves the dispatch, leaving nothing scheduled against the original start time",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 23,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-26",
+        "priority": "P2",
+        "title": "Verify that an event in Scheduled/Upcoming status which has not reached its start time has produced no dispatch, records participation as scheduled and remains editable",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead) (All except Alliant Energy® Smart Hours - Iowa); Future (Alliant Energy® Smart Hours - Iowa)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 24,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-29",
+        "priority": "P1",
+        "title": "Verify that all three event dispatch types is using the correct primary subscription resource type",
+        "category": "Platform & Isolation",
+        "dispatch_type": "DLC + AFC + BDR",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Avangrid UI/ Avangrid NY, CLP Hong Kong, San Jose Clean Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 25,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-30",
+        "priority": "P1",
+        "title": "Verify creation and publishing of a Predictive Capacity Dispatch parent event, confirming it carries no resources of its own, is published through the PCD service, and that every parent and child hier",
+        "category": "Predictive Capacity Dispatch (PCD)",
+        "dispatch_type": "DLC + AFC (Ameren Missouri); DLC (El Paso Electric, Hydro One myEnergy Rewards, PSE&G)",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch (parent scope only)",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 26,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-39",
+        "priority": "P0",
+        "title": "Verify dispatch across the full production resource-count range, from a single targeted resource through to the largest production dispatch of 132,103 resources, confirming no dispatch is dropped and ",
+        "category": "Scale & Concurrency",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch, Individual Resources",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 27,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-41",
+        "priority": "P0",
+        "title": "Verify concurrent events within the same program, covering overlapping windows, nested program and group scopes, and non-overlapping events on the same local calendar date, confirming shared resources",
+        "category": "Scale & Concurrency",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Ameren Missouri, Eversource, Hydro One myEnergy Rewards); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 28,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-42",
+        "priority": "P2",
+        "title": "Verify a resource targeted by concurrent events in two different programs within the same tenant, confirming the stacking rule is applied deterministically and the resource is not left uncontrolled",
+        "category": "Scale & Concurrency",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 29,
+        "exploration_status": "NOT_EXPLORED"
+      },
+      {
+        "case_id": "TC-43",
+        "priority": "P0",
+        "title": "Verify a single event dispatching to a mixed device fleet across all four fleet compositions seen in production - thermostat, battery and inverter, EV charging and water heater - confirming each vendo",
+        "category": "Device Model Dispatch",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (Eversource, Hydro One myEnergy Rewards, Sonoma Clean Power); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 30,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "controllable"
+      },
+      {
+        "case_id": "TC-44",
+        "priority": "P1",
+        "title": "Verify dispatch to a homogeneous single-model fleet for both high-volume models and the six rarest production models, confirming the correct adapter is invoked and no adapter for any other device mode",
+        "category": "Device Model Dispatch",
+        "dispatch_type": "DLC + AFC (Alliant Energy® Smart Hours - Iowa); DLC + AFC + BDR (All except Alliant Energy® Smart Hours - Iowa)",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 31,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "controllable"
+      },
+      {
+        "case_id": "TC-45",
+        "priority": "P1",
+        "title": "Verify partial adapter failure during a mixed-fleet dispatch using simulator-injected failures, confirming a single failing connector does not block the remaining models and that the feedback report d",
+        "category": "Failure Handling",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus & DROMS (All except Puget Sound Energy); FlexPlus (Puget Sound Energy)",
+        "scope": "IN_SCOPE",
+        "source_row": 32,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "controllable"
+      },
+      {
+        "case_id": "TC-46",
+        "priority": "P2",
+        "title": "Verify dispatch to OpenADR devices, confirming an event signal is published for each device but not via connectors",
+        "category": "Device Model Dispatch",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 33,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "openadr"
+      },
+      {
+        "case_id": "TC-47",
+        "priority": "P2",
+        "title": "Verify dispatch to storage paired with solar generation, confirming batteries discharge, solar is not curtailed unless configured, and smart meters are used for measurement only and produce no feedbac",
+        "category": "Device Model Dispatch",
+        "dispatch_type": "AFC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Template - Relative",
+        "dispatch_scope": "Entire Program, Group Dispatch",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 34,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "controllable"
+      },
+      {
+        "case_id": "TC-49",
+        "priority": null,
+        "title": "Handling of empty groups",
+        "category": null,
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Groups",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 35,
+        "exploration_status": "NOT_EXPLORED",
+        "priority_note": "priority blank in source sheet"
+      },
+      {
+        "case_id": "TC-50",
+        "priority": null,
+        "title": "OpenADR sending of pending events.",
+        "category": "OpenADR",
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 36,
+        "exploration_status": "NOT_EXPLORED",
+        "device_model_rule": "openadr",
+        "priority_note": "priority blank in source sheet"
+      },
+      {
+        "case_id": "TC-51",
+        "priority": null,
+        "title": "Device  Level Report Verification",
+        "category": null,
+        "dispatch_type": "DLC",
+        "dispatch_timing": "Not time-dependent",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Entire Program",
+        "verifies_dispatch_feedback": "Yes",
+        "platform": "FlexPlus",
+        "scope": "IN_SCOPE",
+        "source_row": 37,
+        "exploration_status": "NOT_EXPLORED",
+        "priority_note": "priority blank in source sheet"
+      },
+      {
+        "case_id": "TC-52",
+        "priority": "P2",
+        "title": "Verify that for mandatory events, opt out is blocked. And that Opt outs are reflected accurately in the device level report",
+        "category": "Event life cycle",
+        "dispatch_type": null,
+        "dispatch_timing": null,
+        "creation_method": null,
+        "dispatch_scope": null,
+        "verifies_dispatch_feedback": null,
+        "platform": null,
+        "scope": "IN_SCOPE",
+        "source_row": 38,
+        "exploration_status": "NOT_EXPLORED",
+        "note": "Unnumbered in source sheet; id assigned here (TC-52 = mandatory-event opt-out block + device report; TC-53 = device-level participation/M&V for opted-out thermostats)"
+      },
+      {
+        "case_id": "TC-53",
+        "priority": "P1",
+        "title": "Verify that an event is scheduled. Dispatch feedback works. Device level participation accounts across thermostat models (where applicable) have their opt out information displayed in the device level",
+        "category": "Event life cycle",
+        "dispatch_type": null,
+        "dispatch_timing": null,
+        "creation_method": null,
+        "dispatch_scope": null,
+        "verifies_dispatch_feedback": null,
+        "platform": null,
+        "scope": "IN_SCOPE",
+        "source_row": 39,
+        "exploration_status": "NOT_EXPLORED",
+        "note": "Unnumbered in source sheet; id assigned here (TC-52 = mandatory-event opt-out block + device report; TC-53 = device-level participation/M&V for opted-out thermostats)"
+      },
+      {
+        "case_id": "TESLA-PASSIVE-1",
+        "priority": "P1",
+        "title": "Case 1: Passive event scheduled with no same-day conflict",
+        "category": null,
+        "dispatch_type": null,
+        "dispatch_timing": null,
+        "creation_method": null,
+        "dispatch_scope": null,
+        "verifies_dispatch_feedback": null,
+        "platform": null,
+        "scope": "OUT_OF_SCOPE",
+        "source_row": 40,
+        "exploration_status": "NOT_EXPLORED",
+        "scope_reason": "DROMS-only Tesla Passive Dispatch (available only in the DROMS UI, not FlexPlus); excluded from FlexPlus runs"
+      },
+      {
+        "case_id": "TESLA-PASSIVE-2",
+        "priority": "P1",
+        "title": "Case 2: Passive scheduled first, then active scheduled for the same day and same devices",
+        "category": null,
+        "dispatch_type": null,
+        "dispatch_timing": null,
+        "creation_method": null,
+        "dispatch_scope": null,
+        "verifies_dispatch_feedback": null,
+        "platform": null,
+        "scope": "OUT_OF_SCOPE",
+        "source_row": 41,
+        "exploration_status": "NOT_EXPLORED",
+        "scope_reason": "DROMS-only Tesla Passive Dispatch (available only in the DROMS UI, not FlexPlus); excluded from FlexPlus runs"
+      },
+      {
+        "case_id": "TESLA-PASSIVE-3",
+        "priority": "P1",
+        "title": "Case 3: Active scheduled first, then passive attempted for the same day and same devices",
+        "category": null,
+        "dispatch_type": null,
+        "dispatch_timing": null,
+        "creation_method": null,
+        "dispatch_scope": null,
+        "verifies_dispatch_feedback": null,
+        "platform": null,
+        "scope": "OUT_OF_SCOPE",
+        "source_row": 42,
+        "exploration_status": "NOT_EXPLORED",
+        "scope_reason": "DROMS-only Tesla Passive Dispatch (available only in the DROMS UI, not FlexPlus); excluded from FlexPlus runs",
+        "priority_note": "priority blank in source sheet"
+      },
+      {
+        "case_id": "TC-26B",
+        "priority": "P2",
+        "title": "Early start dispatch with DERAPI connectors (FranklinWH, Enphase) ",
+        "category": "Event Lifecycle",
+        "dispatch_type": "DLC + AFC",
+        "dispatch_timing": "Future (day-ahead, >24h lead)",
+        "creation_method": "Wizard or Template",
+        "dispatch_scope": "Any",
+        "verifies_dispatch_feedback": "No (no connector dispatch)",
+        "platform": "FlexPlus & DROMS",
+        "scope": "IN_SCOPE",
+        "source_row": 43,
+        "exploration_status": "NOT_EXPLORED",
+        "note": "Duplicate TC-26 id in source sheet (DERAPI early-start row); disambiguated as TC-26B"
       }
     ]
   }

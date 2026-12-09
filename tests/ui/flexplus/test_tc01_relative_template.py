@@ -22,10 +22,8 @@ template draft, the event dialog's Template / Targeted group(s) values. There is
 record what they leave behind and never claim deletion.
 """
 import asyncio
-import itertools
 import json
 import re
-import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -38,17 +36,14 @@ from framework.pages.events_page import EventsPage
 from framework.pages.flexplus_page import qa_name
 from framework.pages.programs_page import ProgramsPage
 from framework.pages.resources_page import ResourcesPage
+from framework.utils.dlc_fixture import DLC_TYPE, GROUP_ROLES, METER_MODEL, ROLES, build_smart_meter_fixture
 from framework.utils.pacific_time import RerunLater, pacific_now
 
 pytestmark = [pytest.mark.asyncio(loop_scope="session")]
 
-DLC_TYPE = "DR - Direct Load Control"
-METER_MODEL = "Smart Meter"  # the service point needs a metering device BEFORE the OpenADR device (lesson L28)
 DEVICE_MODEL = "OpenADR Device"
 LEAD = "25:00"  # 1500 min: the template's own lead, fixed at creation
 DURATION = "01:00"
-ROLES = ("A1", "A2", "X_OUT")  # A1, A2 get the group Zip; X_OUT is subscribed but outside the group
-GROUP_ROLES = ("A1", "A2")
 EXPECTED_COUNT = {"program": 3, "group": 2}
 HANDOFF = Path(".qa-memory/working/tc01-relative-fixture.json")
 STATUS_OK = {"idle", "pending"}  # a >24 h event cannot be Active yet; Draft would mean Publish failed
@@ -57,14 +52,6 @@ PREFLIGHT_TIMEOUT_S = 240
 FIXTURE_TIMEOUT_S = 25 * 60
 STAGE_TIMEOUT_S = 25 * 60
 E2E_TIMEOUT_S = 75 * 60
-
-_mac_counter = itertools.count()
-
-
-def _mac_address() -> str:
-    """Unique, locally administered MAC address derived from the current time (and a counter)."""
-    digits = f"{(int(time.time() * 1000) + next(_mac_counter)) & 0xFFFFFFFFFF:010x}"
-    return "02:" + ":".join(digits[i : i + 2] for i in range(0, 10, 2))
 
 
 def _load() -> dict:
@@ -105,67 +92,7 @@ async def _build_fixture(page, state: dict, persist) -> dict:
     """Program, 3 accounts (A1, A2, X_OUT) each with service point + Smart Meter only (as TC-08A), Primary subscriptions,
     a unique Zip on A1 and A2 only, and the group G_IN (Account Zip attribute) that must preview exactly 2 accounts.
     Idempotent from `state`: every entity is saved straight after creation, so a rerun after a partial failure reuses it."""
-    resources, programs = ResourcesPage(page), ProgramsPage(page)
-    state.setdefault("run_id", f"TC01-{int(time.time())}")
-    state.setdefault("superseded", [])  # fresh program per run: no earlier program to make compatible (L24)
-    state.setdefault("created_entities", [])
-    for key in ("accounts", "service_points", "meter_ids"):
-        state.setdefault(key, {})
-    state.setdefault("zip", f"Q{int(time.time()) % 10_000_000:07d}")  # unique per run, derived from the epoch
-    persist(state)
-
-    for role in ROLES:
-        if role not in state["accounts"]:
-            state["accounts"][role] = (await resources.create_account(qa_name(f"TC01_{role}")))["identifier"]
-            _note(state, "account", state["accounts"][role])
-            persist(state)
-        if role not in state["service_points"]:
-            state["service_points"][role] = (
-                await resources.create_service_point(qa_name(f"TC01_{role}_SP"), state["accounts"][role])
-            )["identifier"]
-            _note(state, "service_point", state["service_points"][role])
-            persist(state)
-        if role not in state["meter_ids"]:
-            state["meter_ids"][role] = (
-                await resources.create_device(
-                    qa_name(f"TC01_{role}_METER"), state["service_points"][role], _mac_address(), METER_MODEL
-                )
-            )["identifier"]
-            _note(state, "device", state["meter_ids"][role])
-            persist(state)
-
-    if not state.get("program_id"):
-        for stale in ("subscribed", "program_event", "group_event"):  # these belong to the previous program
-            state.pop(stale, None)
-        state["subscribed"] = []
-        state["program_id"] = await programs.create_program("DLC", DLC_TYPE)
-        _note(state, "program", state["program_id"])
-        persist(state)
-
-    subscribed = state.setdefault("subscribed", [])
-    for role in ROLES:
-        if role not in subscribed:
-            subscription = await programs.subscribe_resource(
-                state["program_id"], state["accounts"][role], compatible_program_ids=state["superseded"] or None
-            )
-            assert subscription["level"] == "primary"
-            subscribed.append(role)
-            persist(state)
-
-    zip_set = state.setdefault("zip_set", [])
-    for role in GROUP_ROLES:  # X_OUT gets no Zip, so only A1 and A2 can be in the Zip group
-        if role not in zip_set:
-            await resources.set_account_zip(state["accounts"][role], state["zip"])
-            zip_set.append(role)
-            persist(state)
-
-    if not state.get("group_name"):
-        group = await resources.create_group_by_account_zip(qa_name("TC01_GRP"), state["zip"], expected_count=2)
-        # The UI shows the member preview, not a group id (the id column of the Groups list is not read): no group_id here.
-        state.update(group_name=group["group_name"], group_member_count=group["member_count"], group_preview=group["preview"])
-        _note(state, "group", group["group_name"])
-        persist(state)
-    return state
+    return await build_smart_meter_fixture(page, state, persist, "TC01")
 
 
 async def _device_view(page, state: dict, role: str, event_id: str, prefix: str) -> dict:
