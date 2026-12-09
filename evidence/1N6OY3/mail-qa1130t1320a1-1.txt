@@ -1,0 +1,274 @@
+Delivered-To: MASKED+qa1130t1320a1@gmail.com
+Received: by 2002:a05:6918:ab24:b0:4c8:98d9:e569 with SMTP id ka36csp12039717ysb;
+        Mon, 30 Nov 2026 01:10:03 -0800 (PST)
+X-Received: by 2002:ac8:570d:0:b0:531:1e27:90fd with SMTP id d75a77b69052e-55d76a14f88mr587738651cf.30.1796029803308;
+        Mon, 30 Nov 2026 01:10:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796029803; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NG0/Q9uh2eF4baGe4JwjSz1aSVaIjUazu9nRMHlvq9nbPZcK73WMcXR2qroBsDNNUT
+         xbkMLwMalLfBuZtBGEvkBcVuF7DHoGj2JLSCDMcDxg9QyHSdcSyU4fyQDDGLbfgHyNKs
+         mBeuYUWMYsVm+PPQxbiMRp7al5ckYwDaFB09AnAhlCmBiqPS2t5M1HNVrfFBevcSLCEs
+         XmFoA8m4j3i0UUy5WsxRVs5DgHBQenFtBkrPK8W/soW32Qm0/FAy9WzXQgnbnqpQVmqA
+         Wpxk5yXOQ3pMSZutpD0aIwD/Yi3OCescUUzUaao9T2WzUwTvH86tszxRYyYeD523k5Sw
+         AE3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=JPn2y/lDjw13eyz+dekm6f9kn+24d5ZeNxbw6kQJc4U=;
+        fh=H/btEJ8d0EvuAhT9k8cNCPpPlVkTdAzVAtbvaIJ1uD0=;
+        b=LJX0yYMW6r6XMsUZwv6uxrAVhQSWdQJcEea5y8T8QCgNZizSm79jfOPWii2+tABHQR
+         YUaykNeReNLKzw8Km6sAk3u6/lmIEfswFOOK0h8Tg5mMIQJ9jSH6Qu/BfVQ4PG9UMxPP
+         PY3cG30xQLnaQLpurY5h/SM+syyudOxI9NmscWPWZlizDu6PkL6YvxwO4IjqHhgU67QB
+         nqHN0zcyQ0lVvE2lNiBWKBQ80u5gYbYznYBeuHKqxogdFNZajYB6UJTzM9YQYKipeYXj
+         gBiOC0XdmqqPjWWjdyNZIrq/34KubdYjQCbSki/59t83dwsAyPdxKVheKbV0/Nd20KdX
+         eTlQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@notifications.autogridsystems.net header.s=qa header.b=gkGFk6S3;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=Z4d18CmX;
+       spf=pass (google.com: domain of bounces+59673064-da26-MASKED+qa1130t1320a1=gmail.com@em222.notifications.autogridsystems.net designates 149.72.172.51 as permitted sender) smtp.mailfrom="bounces+59673064-da26-MASKED+qa1130t1320a1=gmail.com@em222.notifications.autogridsystems.net";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=notifications.autogridsystems.net
+Return-Path: <bounces+59673064-da26-MASKED+qa1130t1320a1=gmail.com@em222.notifications.autogridsystems.net>
+Received: from wrqvxcpp.outbound-mail.sendgrid.net (wrqvxcpp.outbound-mail.sendgrid.net. [149.72.172.51])
+        by mx.google.com with ESMTPS id 6a1803df08f44-92134b10a8esi379399776d6.323.2026.11.30.01.10.03
+        for <MASKED+qa1130t1320a1@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 01:10:03 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+59673064-da26-MASKED+qa1130t1320a1=gmail.com@em222.notifications.autogridsystems.net designates 149.72.172.51 as permitted sender) client-ip=149.72.172.51;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@notifications.autogridsystems.net header.s=qa header.b=gkGFk6S3;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=Z4d18CmX;
+       spf=pass (google.com: domain of bounces+59673064-da26-MASKED+qa1130t1320a1=gmail.com@em222.notifications.autogridsystems.net designates 149.72.172.51 as permitted sender) smtp.mailfrom="bounces+59673064-da26-MASKED+qa1130t1320a1=gmail.com@em222.notifications.autogridsystems.net";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=notifications.autogridsystems.net
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=notifications.autogridsystems.net;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=qa; t=1796029802;
+	bh=JPn2y/lDjw13eyz+dekm6f9kn+24d5ZeNxbw6kQJc4U=;
+	b=gkGFk6S3pvsVeeGzklkjvxy7j38SBKtzdessg74gcLLeA+SuDTgPinKdk2viw2zHbKKv
+	1DwVMjEaRVUCdXiiYaXSz8SSzIUBPiiXoj5u3dZBCjeKl6OQNcyqqM/Aop9KKoH/antoAm
+	QDBTpq9QyP/HCpBqTWl8TfVGegLIJGJ+DpUWZXNg1rSo6F5BZF7IUaJBRZAcWwfvvgFjP5
+	wT7ZxIRsuzJe+0orcbt8U56dDWaVFSA6I6Dmjs5USPgvIFif287SG5r7/hJTjVggiserXY
+	4h7m4OuWonfnk1cOhBZuDHebZj86XAQbekoLG5DSa3H5qKhFL8USVHjp//FHYKtw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1796029802;
+	bh=JPn2y/lDjw13eyz+dekm6f9kn+24d5ZeNxbw6kQJc4U=;
+	b=Z4d18CmX5bpoZyRzgz9r8I0GdYLvQoLQfmYuVx0tYgIWwKZYXE4rLcB1CMf5rQMInplU
+	2iwoJcx7FfNqR5eXSH/ByvPuUaUB9t7Ri0YzUfDPwDt9GkQmz19GymMuxXm/r1PiBJGAgd
+	sswaPakJ+Seu39hDZ2r6BR2UhRs7otiyo=
+Received: by recvd-59f68bb86-q799j with SMTP id recvd-59f68bb86-q799j-1-6B0D3D6A-36
+	2026-11-30 09:10:02.946011871 +0000 UTC m=+2106051.203932313
+Received: from NTk2NzMwNjQ (unknown)
+	by geopod-ismtpd-197 (SG) with HTTP
+	id ucWHtpuPShqNYlnHCcQCUg
+	Mon, 30 Nov 2026 09:10:02.854 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=e1eae4c6c2c8e56bb089caaf04a8b38277ea89242a530ee645c57a5f4b6f
+Date: Mon, 30 Nov 2026 09:10:02 +0000 (UTC)
+From: demopreview <notifications@notifications.autogridsystems.net>
+Mime-Version: 1.0
+Message-ID: <ucWHtpuPShqNYlnHCcQCUg@geopod-ismtpd-197>
+Subject: QA_AUTO_20261130T1320_BDR_PROG Event notification 1:12AM Pacific Time
+ (US & Canada)November 30, 2026 - 2:12AM Pacific Time (US & Canada)November
+ 30, 2026
+Reply-To:
+	qa-test-03a91531-46b6-49cd-a56b-d978b19701b4-reply@qa-test-dromsweb.autogridsystems.net
+List-Unsubscribe:
+ <https://qa-test-droms-internal.ks.autogridsystems.net/unsubscribe/0TC-00jmP0c2bQER_O-bDlK2zDR4DwX12vHcyuzAwmU=>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EuUuLApcNM07diiYOi0wLueSH4Ni2kKu8TwWHjm98HDcoeMV1SNiDgBv9a?=
+ =?us-ascii?Q?HDrmX7cAPyP96rhYa+U5czMU+2j5Zy52YuitTEj?=
+ =?us-ascii?Q?q0gQcWUZmIJayopBkxH+mjGirwxr=2F=2FpBkde6mNz?=
+ =?us-ascii?Q?0RV=2FjWHPfEKf5X4xLCxw7QctLExkJ05fYglsKMI?=
+ =?us-ascii?Q?juoNHw0TEDvp7cCozAIYMSNC79g8DKUhj3QlVR=2F?=
+ =?us-ascii?Q?fNd8Kv28E29lN0EAKm9FJpZk38eRxkdQIQFE0yT?=
+ =?us-ascii?Q?jKlPlA9k18ZsmKuQPUHskr2pL9Tc3XX6283KTll?=
+ =?us-ascii?Q?Ksc+G0q4=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BvTRArY67G84tt6shkYuSFaIpSMPPfDoLPuCn?=
+ =?us-ascii?Q?gUSt6N2Tnz7a2JwTsQ4Y+soUx8zixUeXGv1DKvm?=
+ =?us-ascii?Q?fSxJWBRHuFp1AEMOOjqTt+SBPbkUS4VWhX=2F5CxD?=
+ =?us-ascii?Q?1Zn8k7MyZvoNZrNCtUHPXVtkFJHz163yGFBNfKV?=
+ =?us-ascii?Q?dPeXjJpCuyvYHcKI6lxk+5zhHMB4Wl=2FNFtgHxzA?=
+ =?us-ascii?Q?hbV1F3X6gKzsPoY8Jh6j7rEhY5Fjl+tJQJeTRz5?=
+ =?us-ascii?Q?1vihsfvk9GsMVpAOEVwdU8GxosJaiS6Bn9xvZDt?=
+ =?us-ascii?Q?gGVOpZjAAj8nesbMuPR8cmxM1TY6IIOve7Kw9yS?=
+ =?us-ascii?Q?3WRaIK=2FBtfA2mnhU2rxu+zBKSzFEVGZF+Ibe5E6?=
+ =?us-ascii?Q?9mZXm4eEd1J6iq4?=
+To: MASKED+qa1130t1320a1@gmail.com
+X-Entity-ID: u001.19QEvbib8Cu6+7OKIoFi2w==
+
+--e1eae4c6c2c8e56bb089caaf04a8b38277ea89242a530ee645c57a5f4b6f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+
+demopreviewtesting updation of email body text template <a href=3D"https://=
+u59673064.ct.sendgrid.net/ls/click?upn=3Du001.789Zl-2BTf4ZnuNzeVFj0sxZnE4OZ=
+y8uCBsvDVbIj6JtNaiM-2FJuKbN9Al1Je383iqFmSgZNVgq6uiBi86D69Wl05nnUWYyv0P1b1zI=
+GNKa1xe90n51zYcKYKzkjIwCtvr4A5Lv9HvLaoR0WeFt69aXEP6dyf4og3sNjr4IbNlCS-2BQ-3=
+D2bTf_Sly1NmipCm0vEGTPb1esqHxIdPKuTh2bWj6TACmqWr84DKAkH89cYFzOb8RwPo1e0IRFR=
+LPsSzMY0W3Wdth5L74c9Vx9zeJltKRK4TSMWUO6vtf0hF04IpibacAbfADZXf31piJsWYPjy-2F=
+Fqe0OFdMU4xn0ZkfGyj14tRFqzpJTU5Lbz11br1ldokHSazZXOkw90-2FWGYV4zboYsBoJMqYIA=
+-2BHqPb2LNco54cGETcRNgD7rSvQVWic8zfK28zQx6ERi3K-2BIIVytwsdhfuiU-2FHndPL-2Fu=
+l11ZsDs-2BSy1gGO-2BftJsO5T93nDaQmbw880v8W0KgcBK7Xf4P5iFnaSCOmd2idStkk6K6y-2=
+Fp2vP9JJqBMNPUwKuAvT8XOZnbYEMu-2BuS-2BQszp4PFPDNxctgnFmDUjYUcWPHHl6nRrJmaA-=
+2FecLRzLrUD21xETN0nXEs0jh8xg1dl0ptUpdPmFDu7hv-2FGs4Hfrd-2BLfCyLacB-2BrAP15J=
+c4dWlGhd1l0ldnsO6M9pZqGrxXP9ST-2F6bjuIfD-2B-2BhUv0c7C4n4leRKfxeZao7Pk35-2Fd=
+qYKqZ1rusumc5PKIO6v-2F2sRTHCSJyZJBjcQd6wuKog-3D-3D>Unsubscribe</a>
+--e1eae4c6c2c8e56bb089caaf04a8b38277ea89242a530ee645c57a5f4b6f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=us-ascii
+Mime-Version: 1.0
+
+<p>demopreview</p><p><br></p><p><table style =3D "border: 1px solid lightgr=
+ey; border-collapse: collapse;"> <thead> <tr> <th style =3D "font-weight: 5=
+00; border: 1px solid lightgrey; padding: 5px;">Resource ID</th> <th style =
+=3D "font-weight: 500; border: 1px solid lightgrey; padding: 5px;">Resource=
+ Type</th> <th style =3D "font-weight: 500; border: 1px solid lightgrey; pa=
+dding: 5px;">Resource Description</th> <th style =3D "font-weight: 500; bor=
+der: 1px solid lightgrey; padding: 5px;">Resource Address</th> <th style =
+=3D "font-weight: 500; border: 1px solid lightgrey; padding: 5px;">Event St=
+art Date</th> <th style =3D "font-weight: 500; border: 1px solid lightgrey;=
+ padding: 5px;">Event End date</th> </tr> </thead> <tbody> <tr style =3D "f=
+ont-size: 14px; height: 24px;"> <td style =3D "border: 1px solid lightgrey;=
+ padding: 5px; text-align: center;">**********************ACC1</td> <td sty=
+le =3D "border: 1px solid lightgrey; padding: 5px; text-align: center;">Acc=
+ount</td> <td style =3D "border: 1px solid lightgrey; padding: 5px; text-al=
+ign: center;"></td> <td style =3D "border: 1px solid lightgrey; padding: 5p=
+x; text-align: center;">101 QA Synthetic St, 95101, San Jose, CA, USA</td> =
+<td style =3D "border: 1px solid lightgrey; padding: 5px; text-align: cente=
+r;">November 30, 2026 1:12AM Pacific Time (US &amp; Canada)</td> <td style =
+=3D "border: 1px solid lightgrey; padding: 5px; text-align: center;">Novemb=
+er 30, 2026 2:12AM Pacific Time (US &amp; Canada)</td> </tr> </tbody> </tab=
+le> <a href=3D"https://u59673064.ct.sendgrid.net/ls/click?upn=3Du001.789Zl-=
+2BTf4ZnuNzeVFj0sxZnE4OZy8uCBsvDVbIj6JtNaiM-2FJuKbN9Al1Je383iqFmSgZNVgq6uiBi=
+86D69Wl05nnUWYyv0P1b1zIGNKa1xe90n51zYcKYKzkjIwCtvr4A5Lv9HvLaoR0WeFt69aXEEqk=
+TcXmvd5lIpmxRmT7UMk-3DRks8_Sly1NmipCm0vEGTPb1esqHxIdPKuTh2bWj6TACmqWr84DKAk=
+H89cYFzOb8RwPo1e0IRFRLPsSzMY0W3Wdth5L74c9Vx9zeJltKRK4TSMWUO6vtf0hF04IpibacA=
+bfADZXf31piJsWYPjy-2FFqe0OFdMU4xn0ZkfGyj14tRFqzpJTU5Lbz11br1ldokHSazZXOkw90=
+-2FWGYV4zboYsBoJMqYIA-2BHqPb2LNco54cGETcRNgD7rSvQVWic8zfK28zQx6ERi3K-2BIIVy=
+twsdhfuiU-2FHndPL-2Ful11ZsDs-2BSy1gGO-2Bfugp6CApTIYs9W1szCCp9bBv9-2BUjkA5iD=
+jso3LrChir8rGjriDxI30LY-2B-2BHLu-2BI520yUAHkM9ai1KvxZmsVXqlZ8Od-2F-2B4kcplD=
+z4iatQxAyEkG0nnE25bE4B0Z-2Bxnooi0jMsHnCkHAwiltAE6LcdQau1QofevDh3AvcwM3sc-2F=
+2gih8pFZ0W7LMVpSJculKAdRx4vDQFuVYnLE-2BarIx1Ss6SYsPW1EkqUSQui4SZ-2B4qUd1h6H=
+dFzybWC7xpYhjQYpjrdYlceMXYcxa3vxVBzfMYLddkJa4sIJ9JcdTgu3Zex3Q-3D-3D">Unsubs=
+cribe</a></p><p>testing notification default of email body html template <a=
+ href=3D"https://u59673064.ct.sendgrid.net/ls/click?upn=3Du001.789Zl-2BTf4Z=
+nuNzeVFj0sxZnE4OZy8uCBsvDVbIj6JtNaiM-2FJuKbN9Al1Je383iqFmSgZNVgq6uiBi86D69W=
+l05nnUWYyv0P1b1zIGNKa1xe90n51zYcKYKzkjIwCtvr4A5Lv9HvLaoR0WeFt69aXEEqkTcXmvd=
+5lIpmxRmT7UMk-3Dv_CG_Sly1NmipCm0vEGTPb1esqHxIdPKuTh2bWj6TACmqWr84DKAkH89cYF=
+zOb8RwPo1e0IRFRLPsSzMY0W3Wdth5L74c9Vx9zeJltKRK4TSMWUO6vtf0hF04IpibacAbfADZX=
+f31piJsWYPjy-2FFqe0OFdMU4xn0ZkfGyj14tRFqzpJTU5Lbz11br1ldokHSazZXOkw90-2FWGY=
+V4zboYsBoJMqYIA-2BHqPb2LNco54cGETcRNgD7rSvQVWic8zfK28zQx6ERi3K-2BIIVytwsdhf=
+uiU-2FHndPL-2Ful11ZsDs-2BSy1gGO-2Bftw-2BlNuN8rV8XmhC4WrJ0-2BFHWMVu-2B33ubwk=
+C3Tga7dAm71QJyCeAhj35gmOBILpkJr90k-2Bek0WH-2FVBf3zuCnI1-2Flc6sQzVN-2Bj-2BQm=
+xNY2GDty3tJObokxmEy-2F16Fpoxlx6AnsKPVN8CSvd5p9wlUyot22S75qmblOaYSvBlOkJKkmK=
+mjF00YTp-2ByyRP-2BIJBsstWkfNifIAn6JcDgP1ZGGYdfD6pzoDDkkf1c4SCjUI2GI6-2FOnBZ=
+7-2B3VStoUy37Cbr-2FvpBOvgKNu9SqpextMhNA6yiJ79TcnV8SkY9dnTxtweZw-3D-3D">Unsu=
+bscribe</a></p><h3>Image uploaded via paperclip:</h3><p><img src=3D"data:im=
+age/png;base64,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
+gHLlYnxa3cQAAAABJRU5ErkJggg=3D=3D" alt=3D"Logos Download | Uplight"></p><p>=
+<a href=3D"https://u59673064.ct.sendgrid.net/ls/click?upn=3Du001.789Zl-2BTf=
+4ZnuNzeVFj0sxZnE4OZy8uCBsvDVbIj6JtNaiM-2FJuKbN9Al1Je383iqFmSgZNVgq6uiBi86D6=
+9Wl05nnUWYyv0P1b1zIGNKa1xe90n51zYcKYKzkjIwCtvr4A5Lv9HvLaoR0WeFt69aXEEqkTcXm=
+vd5lIpmxRmT7UMk-3DPo2S_Sly1NmipCm0vEGTPb1esqHxIdPKuTh2bWj6TACmqWr84DKAkH89c=
+YFzOb8RwPo1e0IRFRLPsSzMY0W3Wdth5L74c9Vx9zeJltKRK4TSMWUO6vtf0hF04IpibacAbfAD=
+ZXf31piJsWYPjy-2FFqe0OFdMU4xn0ZkfGyj14tRFqzpJTU5Lbz11br1ldokHSazZXOkw90-2FW=
+GYV4zboYsBoJMqYIA-2BHqPb2LNco54cGETcRNgD7rSvQVWic8zfK28zQx6ERi3K-2BIIVytwsd=
+hfuiU-2FHndPL-2Ful11ZsDs-2BSy1gGO-2BfteGO3nX3Zj7x0dWwlDBAoCvPOitaM5NzMMkWUS=
+bJ1g75AzirHLZdDGf2G3NozqZu3vTgZG11P0w7EdA9pjpYRhNxXeqnS2ITW96MmS8EiaOQc2sRF=
+EVyI-2BWOEg4-2FLKsFjYBepmGXlrPkrV7sbrjNwJlHDmzjBBqZrTfSkE0wliXk15xJ85YnRJJd=
+mZmQrdYrEdbrrJf-2BsEC-2FYrZff-2FgJzxE6asOzFk2Fq2poXIzEQzrg3b2ktMpzXfMyCkALz=
+4E9luywleDtWk-2B1Zq0KHWFcLTKdt-2F4fnbuDquQfI3MO5WXw-3D-3D">Unsubscribe</a> =
+</p><img src=3D"https://u59673064.ct.sendgrid.net/wf/open?upn=3Du001.N54web=
+2iX1E-2Fi7LeqUx-2FF0D3DZHbZJIzwL8BoKDUSKgl5nll9acaUkV8b-2Buj66bTs8MLWjcBh0i=
+Drwnpg44xMqQUUZGub75HMIhsWxl2kyfeEripjE00udQzbti1HofdL5ixKgeSd-2FK2nptcUWHe=
+quNbZ4BlPNds5qhn3yJOhh-2BF6iNs-2Bx2SE9Tph1XUkjBpp9dcUsuv6pVnVUxPSvSJTyo66pJ=
+hkfY-2BytTlEMC2U8dB7JSeACXt6EFVuAvfFchhIeFSuUyD-2BKo9CtFNM-2FNjP3CYXeg-2BTk=
+w7FHaOsFcEj8GxjN-2BovSaOOv26xVmobQTaevNdnVu2n13-2FvDQKUPRO5-2FaI-2BWimVbzuF=
+l-2BsloPsWJJAMEODeLiVOIU1Ma-2Fh0-2BsNs3N-2FJaMIV0YnwdeQq5cO-2FC05YmhIKJKzbj=
+lEA8Gj-2FM-2B8gbD9X4zFCcetLEDQYMyKkaI1MEhWDBC2VE4SQZQrAWEmg5ZSjJtTQeQ-2BHm-=
+2FruGQT5EahhnPGw9qST-2BNfsJc8mG6QAr-2F8o7v14dxLHOSDIHkdI8g-2BQiiI18mRzXn5y2=
+bylkdtn1SQcKP0YKOtwbxDpYoLZcEJq-2BOXtqR8ZntqgA-3D-3D" alt=3D"" width=3D"1" =
+height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !importa=
+nt;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !impor=
+tant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !impo=
+rtant;padding-bottom:0 !important;padding-right:0 !important;padding-left:0=
+ !important;"/>
+--e1eae4c6c2c8e56bb089caaf04a8b38277ea89242a530ee645c57a5f4b6f--

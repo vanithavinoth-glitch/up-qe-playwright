@@ -1,0 +1,1 @@
+Template Details (QA_AUTO_1796728415175_TC01_REL_TPL_GROUP) × General Name QA_AUTO_1796728415175_TC01_REL_TPL_GROUP Program ID QA_AUTO_1796727348977_DLC Lead time (mins) 1500 Duration (mins) 60 Event reason - Mandatory event No Resources Resource dispatch type Group # Targeted Groups 1 Control Strategy Enabled device models None Notifications Enabled notifications None

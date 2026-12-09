@@ -16,6 +16,14 @@ def config():
     """Configuration fixture."""
     return get_config()
 
+def pytest_json_runtest_metadata(item, call):
+    """Put the TestRail ids from @pytest.mark.testrail(...) into the JSON report (read by scripts/update-coverage.js)."""
+    if call.when != "call":
+        return {}
+    ids = [str(a) for m in item.iter_markers("testrail") for a in m.args]
+    return {"testrail": ids}
+
+
 def pytest_addoption(parser):
     """Add browser options for the async Playwright fixtures."""
     parser.addoption(
@@ -104,44 +112,16 @@ def pytest_sessionfinish(session, exitstatus):
     print("\n--- Generating Single-File Allure Report ---")
     report_dir = "reports/allure-results"
     output_dir = "reports/allure-report"
-
     try:
         subprocess.run(
-            [
-                "/bin/rm -rf reports/allure-results/*",
-               
-                
-            ],
-            check=True,
-        )
-        print(f"Existing reports deleted successfully.")
-    except FileNotFoundError:
-        print(
-            "Error: Allure CLI is not installed or not in your system PATH. "
-            "Install it with: brew install allure or npm install -g allure-commandline"
-        )
-    except subprocess.CalledProcessError as e:
-        print(f"Failed to delete report: {e}")
-
-        subprocess.run(
-            [
-                "allure",
-                "generate",
-                report_dir,
-                
-     
-                "--single-file",
-                "--clean",
-                 "-o",
-                output_dir,
-            ],
+            ["allure", "generate", report_dir, "--single-file", "--clean", "-o", output_dir],
             check=True,
         )
         print(f"Report successfully generated inside {output_dir}/index.html")
     except FileNotFoundError:
         print(
-            "Error: Allure CLI is not installed or not in your system PATH. "
+            "Allure CLI not found in PATH; skipping HTML report generation. "
             "Install it with: brew install allure or npm install -g allure-commandline"
         )
     except subprocess.CalledProcessError as e:
-        print(f"Failed to generate report: {e}")
+        print(f"Failed to generate Allure report: {e}")

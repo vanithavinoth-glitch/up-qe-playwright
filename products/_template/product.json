@@ -1,0 +1,80 @@
+{
+  "id": "_template",
+  "display_name": "<Product>",
+  "environment": "<fill>",
+  "platform_scope": "<fill>",
+  "env_vars": {
+    "app_url": "APP_URL",
+    "username": "APP_USERNAME",
+    "password": "APP_PASSWORD",
+    "test_mailbox": []
+  },
+  "allowed_hosts": [],
+  "forbidden_hosts": [],
+  "playwright_project": "<fill>",
+  "spec_dir": "<fill>",
+  "helpers_dir": "e2e/helpers",
+  "seed_spec": "<fill>",
+  "data_prefix": "QA_AUTO_",
+  "testrail_title_pattern": "^C\\d+ - ",
+  "retired_specs": [
+    "e2e/flexplus-workflows.spec.ts"
+  ],
+  "standards": "<fill>",
+  "helper_catalog": "<fill>",
+  "case_needs": "<fill>",
+  "memory_dir": "<fill>",
+  "kg_dir": "<fill>",
+  "case_sheet": "<fill>",
+  "case_table": "<fill>",
+  "layers": {
+    "L1": "verifiable from the product UI with test data",
+    "L1+": "verifiable from the product UI with an extra dependency",
+    "L2": "needs a connector, simulator or mock",
+    "Out": "out of scope for this product"
+  },
+  "stop_layers": [
+    "L2",
+    "Out"
+  ],
+  "run_env": {
+    "NODE_EXTRA_CA_CERTS": ".qa-pipeline/corp-ca-bundle.pem"
+  },
+  "_about": "Copy this folder to products/<id>/, fill every <fill>, add standards.md, helper-catalog.md, case-needs.json, memory/. Env var NAMES only, never values.",
+  "pr_stage_paths": [
+    "e2e/",
+    "products/",
+    ".qa-memory/episodic/",
+    ".qa-memory/semantic/"
+  ],
+  "pr_stage_confirm_paths": [
+    "user_journeys.json",
+    "extracted_requirements.json",
+    "specs/",
+    "scripts/",
+    "playwright.config.ts",
+    "kg/"
+  ],
+  "pr_never_stage": [
+    ".env",
+    ".auth/",
+    "test-results/",
+    "playwright-report/",
+    ".qa-pipeline/logs/",
+    ".qa-pipeline/inputs/",
+    ".vscode/",
+    "evidence/"
+  ],
+  "shared_journeys": [],
+  "event_journeys": [],
+  "lessons": "<fill>",
+  "pr_branch": "<fill>",
+  "product_terms": [],
+  "ui_routes": [
+    {
+      "name": "<fill>",
+      "route": "<fill>",
+      "ready": "<fill>"
+    }
+  ]
+}
