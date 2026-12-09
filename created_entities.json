@@ -883,5 +883,465 @@
     "environment": "qe-test",
     "zip": "Q6730891",
     "memberCount": 2
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796786732099_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-09T03:25:56.970892+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796731559847_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event",
+    "identifier": "PBVI",
+    "created_at": "2026-12-09T03:26:06.447431+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796731559847_DLC",
+    "template": "QA_AUTO_1796786732099_TC01_REL_TPL_PROGRAM",
+    "long_id": "demopreview-20261208-2-PBVI",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796786830826_TC01_REL_TPL_GROUP",
+    "created_at": "2026-12-09T03:27:29.935350+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796731559847_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796734541570_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "1ETNA2",
+    "created_at": "2026-12-09T03:27:39.395948+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796731559847_DLC",
+    "template": "QA_AUTO_1796786830826_TC01_REL_TPL_GROUP",
+    "long_id": "demopreview-20261208-2-1ETNA2",
+    "stage": "draft"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796787355750_DLC",
+    "created_at": "2026-12-09T03:36:08.905696+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796787355750_DLC:QA_AUTO_1796664775919_ACCOUNT",
+    "created_at": "2026-12-09T03:37:02.070131+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796787516847_DLC",
+    "created_at": "2026-12-09T03:38:56.106568+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796787516847_DLC:QA_AUTO_1796664775919_ACCOUNT",
+    "created_at": "2026-12-09T03:39:49.310935+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796787589430_DLC",
+    "created_at": "2026-12-09T03:39:58.798196+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796787589430_DLC:QA_AUTO_1796730891938_TC01_A1",
+    "created_at": "2026-12-09T03:40:49.626150+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796787589430_DLC:QA_AUTO_1796730919553_TC01_A2",
+    "created_at": "2026-12-09T03:41:11.822759+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796787589430_DLC:QA_AUTO_1796730943032_TC01_X_OUT",
+    "created_at": "2026-12-09T03:41:34.450547+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796787758186_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-09T03:43:09.017577+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796787589430_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event",
+    "identifier": "27M81A",
+    "created_at": "2026-12-09T03:43:18.444604+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796787589430_DLC",
+    "template": "QA_AUTO_1796787758186_TC01_REL_TPL_PROGRAM",
+    "long_id": "demopreview-20261208-2-27M81A",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796787935639_TC01_REL_TPL_GROUP",
+    "created_at": "2026-12-09T03:46:01.982886+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796787589430_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796734541570_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "2KO8RC",
+    "created_at": "2026-12-09T03:46:11.525135+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796787589430_DLC",
+    "template": "QA_AUTO_1796787935639_TC01_REL_TPL_GROUP",
+    "long_id": "demopreview-20261208-2-2KO8RC",
+    "stage": "draft"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796790673149_DLC",
+    "created_at": "2026-12-09T04:31:19.913685+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796790673149_DLC:QA_AUTO_1796664775919_ACCOUNT",
+    "created_at": "2026-12-09T04:32:22.135944+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796790742255_TC01_A1",
+    "created_at": "2026-12-09T04:32:26.974192+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796790742255_TC01_A1",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796790747816_TC01_A1_SP",
+    "created_at": "2026-12-09T04:32:30.930051+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796790742255_TC01_A1"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796790752549_TC01_A1_METER",
+    "created_at": "2026-12-09T04:32:40.033021+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796790747816_TC01_A1_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796790760838_TC01_A2",
+    "created_at": "2026-12-09T04:32:42.986980+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796790760838_TC01_A2",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796790763812_TC01_A2_SP",
+    "created_at": "2026-12-09T04:32:46.388937+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796790760838_TC01_A2"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796790767204_TC01_A2_METER",
+    "created_at": "2026-12-09T04:32:55.183791+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796790763812_TC01_A2_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796790777502_TC01_X_OUT",
+    "created_at": "2026-12-09T04:33:00.093920+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796790777502_TC01_X_OUT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796790781718_TC01_X_OUT_SP",
+    "created_at": "2026-12-09T04:33:04.800728+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796790777502_TC01_X_OUT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796790785715_TC01_X_OUT_METER",
+    "created_at": "2026-12-09T04:33:13.051081+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796790781718_TC01_X_OUT_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796790793841_DLC",
+    "created_at": "2026-12-09T04:33:18.791725+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796791407260_DLC",
+    "created_at": "2026-12-09T04:43:38.912363+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796791609594_DLC",
+    "created_at": "2026-12-09T04:47:00.295327+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796791779565_DLC",
+    "created_at": "2026-12-09T04:49:46.431906+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796791779565_DLC:QA_AUTO_1796790742255_TC01_A1",
+    "created_at": "2026-12-09T04:50:14.834467+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796791779565_DLC:QA_AUTO_1796790760838_TC01_A2",
+    "created_at": "2026-12-09T04:50:27.601017+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796791779565_DLC:QA_AUTO_1796790777502_TC01_X_OUT",
+    "created_at": "2026-12-09T04:50:40.391740+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "group",
+    "identifier": "QA_AUTO_1796791844986_TC01_GRP",
+    "created_at": "2026-12-09T04:51:01.034499+00:00",
+    "environment": "qe-test",
+    "zip": "Q6790742",
+    "memberCount": 2
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796791875823_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-09T04:51:40.718075+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796791779565_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event",
+    "identifier": "2TD7EX",
+    "created_at": "2026-12-09T04:51:50.181173+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796791779565_DLC",
+    "template": "QA_AUTO_1796791875823_TC01_REL_TPL_PROGRAM",
+    "long_id": "demopreview-20261208-2-2TD7EX",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796799841891_TC01_REL_TPL_GROUP",
+    "created_at": "2026-12-09T07:04:34.504100+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796791779565_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796791844986_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "1FQQ2V",
+    "created_at": "2026-12-09T07:06:04.524922+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796791779565_DLC",
+    "template": "QA_AUTO_1796799841891_TC01_REL_TPL_GROUP",
+    "long_id": "demopreview-20261208-2-1FQQ2V",
+    "stage": "draft"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796800119433_TC01_A1",
+    "created_at": "2026-12-09T07:08:44.327021+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796800119433_TC01_A1",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796800125471_TC01_A1_SP",
+    "created_at": "2026-12-09T07:08:48.059440+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796800119433_TC01_A1"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796800129706_TC01_A1_METER",
+    "created_at": "2026-12-09T07:08:59.069115+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796800125471_TC01_A1_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796800139874_TC01_A2",
+    "created_at": "2026-12-09T07:09:01.979111+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796800139874_TC01_A2",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796800142804_TC01_A2_SP",
+    "created_at": "2026-12-09T07:09:05.379717+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796800139874_TC01_A2"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796800146195_TC01_A2_METER",
+    "created_at": "2026-12-09T07:09:13.571790+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796800142804_TC01_A2_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "account",
+    "identifier": "QA_AUTO_1796800154373_TC01_X_OUT",
+    "created_at": "2026-12-09T07:09:16.504847+00:00",
+    "environment": "qe-test",
+    "name": "QA_AUTO_1796800154373_TC01_X_OUT",
+    "accountType": "Residential"
+  },
+  {
+    "kind": "service_point",
+    "identifier": "QA_AUTO_1796800157364_TC01_X_OUT_SP",
+    "created_at": "2026-12-09T07:09:19.942343+00:00",
+    "environment": "qe-test",
+    "accountId": "QA_AUTO_1796800154373_TC01_X_OUT"
+  },
+  {
+    "kind": "device",
+    "identifier": "QA_AUTO_1796800160760_TC01_X_OUT_METER",
+    "created_at": "2026-12-09T07:09:28.083126+00:00",
+    "environment": "qe-test",
+    "servicePointId": "QA_AUTO_1796800157364_TC01_X_OUT_SP",
+    "deviceModel": "Smart Meter"
+  },
+  {
+    "kind": "program",
+    "identifier": "QA_AUTO_1796800168881_DLC",
+    "created_at": "2026-12-09T07:09:33.343198+00:00",
+    "environment": "qe-test"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796800168881_DLC:QA_AUTO_1796800119433_TC01_A1",
+    "created_at": "2026-12-09T07:10:04.845542+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796800168881_DLC:QA_AUTO_1796800139874_TC01_A2",
+    "created_at": "2026-12-09T07:10:17.615008+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "subscription",
+    "identifier": "QA_AUTO_1796800168881_DLC:QA_AUTO_1796800154373_TC01_X_OUT",
+    "created_at": "2026-12-09T07:10:30.124687+00:00",
+    "environment": "qe-test",
+    "level": "primary"
+  },
+  {
+    "kind": "group",
+    "identifier": "QA_AUTO_1796800234919_TC01_GRP",
+    "created_at": "2026-12-09T07:10:52.099431+00:00",
+    "environment": "qe-test",
+    "zip": "Q6800119",
+    "memberCount": 2
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796800252101_TC01_REL_TPL_PROGRAM",
+    "created_at": "2026-12-09T07:11:03.705390+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796800168881_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "PROGRAM",
+    "group_name": null
+  },
+  {
+    "kind": "event",
+    "identifier": "236QUF",
+    "created_at": "2026-12-09T07:11:13.498583+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796800168881_DLC",
+    "template": "QA_AUTO_1796800252101_TC01_REL_TPL_PROGRAM",
+    "long_id": "demopreview-20261208-2-236QUF",
+    "stage": "draft"
+  },
+  {
+    "kind": "event_template",
+    "identifier": "QA_AUTO_1796800375922_TC01_REL_TPL_GROUP",
+    "created_at": "2026-12-09T07:13:09.720155+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796800168881_DLC",
+    "lead": "25:00",
+    "duration": "01:00",
+    "dispatch": "GROUP",
+    "group_name": "QA_AUTO_1796800234919_TC01_GRP"
+  },
+  {
+    "kind": "event",
+    "identifier": "1NGNTK",
+    "created_at": "2026-12-09T07:13:19.253844+00:00",
+    "environment": "qe-test",
+    "program_id": "QA_AUTO_1796800168881_DLC",
+    "template": "QA_AUTO_1796800375922_TC01_REL_TPL_GROUP",
+    "long_id": "demopreview-20261208-2-1NGNTK",
+    "stage": "draft"
   }
 ]
